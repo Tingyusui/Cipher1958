@@ -1,4 +1,4 @@
-[gd_scene load_steps=2 format=3 uid="uid://obstacle_scene_001"]
+[gd_scene load_steps=1 format=3 uid="uid://obstacle_scene_001"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_obstacle"]
 size = Vector2(64, 64)
@@ -9,3 +9,4 @@ size = Vector2(64, 64)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_obstacle")
+
