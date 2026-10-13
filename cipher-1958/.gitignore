@@ -10,3 +10,5 @@ ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 *~
+
+# 注意：*.uid 是 Godot 4.4+ 为脚本/着色器生成的 UID 侧车文件，必须提交，切勿加入忽略。
