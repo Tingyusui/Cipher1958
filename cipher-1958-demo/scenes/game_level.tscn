@@ -1,0 +1,200 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/game_level.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/obstacle.tscn" id="3_obstacle"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(2000, 50)
+
+[sub_resource type="StyleBoxFlat" id="paper_panel"]
+bg_color = Color(0.961, 0.902, 0.827, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 12
+
+[node name="GameLevel" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(0, 300)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(0, 0)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Obstacle1" parent="." instance=ExtResource("3_obstacle")]
+position = Vector2(200, 368)
+
+[node name="Obstacle2" parent="." instance=ExtResource("3_obstacle")]
+position = Vector2(400, 368)
+
+[node name="Obstacle3" parent="." instance=ExtResource("3_obstacle")]
+position = Vector2(600, 368)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="Root" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="MarginContainer" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+
+[node name="TopBox" type="HBoxContainer" parent="HUD/Root/TopBar"]
+layout_mode = 2
+
+[node name="ScorePanel" type="PanelContainer" parent="HUD/Root/TopBar/TopBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("paper_panel")
+
+[node name="ScoreBox" type="VBoxContainer" parent="HUD/Root/TopBar/TopBox/ScorePanel"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="ScoreLabel" type="Label" parent="HUD/Root/TopBar/TopBox/ScorePanel/ScoreBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "得分"
+
+[node name="ScoreValue" type="Label" parent="HUD/Root/TopBar/TopBox/ScorePanel/ScoreBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "0"
+
+[node name="TopSpacer" type="Control" parent="HUD/Root/TopBar/TopBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ShotsPanel" type="PanelContainer" parent="HUD/Root/TopBar/TopBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("paper_panel")
+
+[node name="ShotsBox" type="VBoxContainer" parent="HUD/Root/TopBar/TopBox/ShotsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="ShotsLabel" type="Label" parent="HUD/Root/TopBar/TopBox/ShotsPanel/ShotsBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "剩余发射"
+
+[node name="ShotsValue" type="Label" parent="HUD/Root/TopBar/TopBox/ShotsPanel/ShotsBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "3"
+
+[node name="BottomBar" type="MarginContainer" parent="HUD/Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="BottomBox" type="HBoxContainer" parent="HUD/Root/BottomBar"]
+layout_mode = 2
+
+[node name="BottomSpacer" type="Control" parent="HUD/Root/BottomBar/BottomBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PauseBtn" type="Button" parent="HUD/Root/BottomBar/BottomBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 50)
+layout_mode = 2
+text = "暂停"
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+process_mode = 3
+
+[node name="PauseRoot" type="Control" parent="PauseMenu"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="PauseMenu/PauseRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="PauseMenu/PauseRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="PauseMenu/PauseRoot/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("paper_panel")
+
+[node name="PanelMargin" type="MarginContainer" parent="PauseMenu/PauseRoot/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 40
+
+[node name="MenuBox" type="VBoxContainer" parent="PauseMenu/PauseRoot/Center/Panel/PanelMargin"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="TitleLabel" type="Label" parent="PauseMenu/PauseRoot/Center/Panel/PanelMargin/MenuBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "暂停"
+horizontal_alignment = 1
+
+[node name="ResumeBtn" type="Button" parent="PauseMenu/PauseRoot/Center/Panel/PanelMargin/MenuBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+text = "继续游戏"
+
+[node name="RestartBtn" type="Button" parent="PauseMenu/PauseRoot/Center/Panel/PanelMargin/MenuBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+text = "重新开始"
+
+[node name="QuitBtn" type="Button" parent="PauseMenu/PauseRoot/Center/Panel/PanelMargin/MenuBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+text = "退出关卡"
