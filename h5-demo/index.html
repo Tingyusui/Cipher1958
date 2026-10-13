@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="《密信·1958》—— 以 1958 年中科大为背景的弹弓物理 H5 小游戏">
+    <meta name="theme-color" content="#2C1810">
+    <title>密信·1958 | Cipher 1958</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+    <div id="game-container">
+
+        <!-- ===== 主界面 ===== -->
+        <section id="scene-main" class="scene active">
+            <div class="desk-background">
+                <div class="title-area">
+                    <h1 class="game-title" data-i18n="app.title">密信·1958</h1>
+                    <p class="subtitle" data-i18n="app.subtitle">A Secret Letter from the Gobi</p>
+                </div>
+
+                <div class="main-interactive">
+                    <div class="envelope-btn interactive-item" data-action="open-envelope" tabindex="0" role="button">
+                        <div class="envelope-icon">
+                            <div class="envelope-body"></div>
+                            <div class="envelope-flap"></div>
+                            <div class="wax-seal">信</div>
+                        </div>
+                        <span class="item-label" data-i18n="menu.envelope">信件</span>
+                    </div>
+
+                    <div class="briefcase-btn interactive-item" data-action="open-briefcase" tabindex="0" role="button">
+                        <div class="briefcase-icon">
+                            <div class="briefcase-body"></div>
+                            <div class="briefcase-handle"></div>
+                            <div class="briefcase-lock"></div>
+                        </div>
+                        <span class="item-label" data-i18n="menu.briefcase">档案</span>
+                    </div>
+                </div>
+
+                <p class="main-hint" data-i18n="menu.hint">拖动发射器，把校徽投出去</p>
+
+                <div class="system-buttons">
+                    <button class="sys-btn" data-action="open-settings" data-i18n="menu.settings">设置</button>
+                    <button class="sys-btn" data-action="exit-game" data-i18n="menu.exit">退出</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 信件界面（关卡选择） ===== -->
+        <section id="scene-envelope" class="scene">
+            <div class="letter-paper">
+                <button class="back-btn" data-action="back-to-main" data-i18n="common.back">← 返回</button>
+                <div class="letter-content">
+                    <h2 class="level-title" id="level-title">第一关</h2>
+                    <p class="level-brief" id="level-brief"></p>
+                    <div class="level-intro">
+                        <div class="intro-text" id="level-story"></div>
+                        <p class="mechanic-hint" id="level-mechanic"></p>
+                    </div>
+                    <div class="level-record unlocked" id="level-record"></div>
+                    <button class="start-btn" data-action="start-level" data-i18n="envelope.start">开始阅读</button>
+                </div>
+                <div class="letter-nav">
+                    <button class="nav-btn" data-action="prev-level" data-i18n="common.prev">← 上一关</button>
+                    <span class="page-indicator" id="page-indicator">1 / 5</span>
+                    <button class="nav-btn" data-action="next-level" data-i18n="common.next">下一关 →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 档案柜界面（剧情回顾） ===== -->
+        <section id="scene-briefcase" class="scene">
+            <div class="briefcase-open">
+                <button class="back-btn" data-action="back-to-main" data-i18n="common.back">← 返回</button>
+                <h2 class="briefcase-title" data-i18n="briefcase.title">档案柜</h2>
+                <p class="briefcase-tip" data-i18n="briefcase.tip"></p>
+                <div class="files-container" id="files-container"></div>
+            </div>
+        </section>
+
+        <!-- ===== 设置界面 ===== -->
+        <section id="scene-settings" class="scene">
+            <div class="settings-paper">
+                <button class="back-btn" data-action="back-to-main" data-i18n="common.back">← 返回</button>
+                <h2 class="settings-title" data-i18n="settings.title">设置</h2>
+                <div class="settings-content">
+                    <div class="setting-item">
+                        <label class="setting-label" for="music-volume" data-i18n="settings.music">音乐音量</label>
+                        <div class="slider-container">
+                            <input type="range" min="0" max="100" value="60" class="ink-slider" id="music-volume">
+                            <span class="slider-value" id="music-value">60%</span>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label" for="sfx-volume" data-i18n="settings.sfx">音效音量</label>
+                        <div class="slider-container">
+                            <input type="range" min="0" max="100" value="80" class="ink-slider" id="sfx-volume">
+                            <span class="slider-value" id="sfx-value">80%</span>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label" for="graphics-quality" data-i18n="settings.quality">画面质量</label>
+                        <select class="ink-select" id="graphics-quality">
+                            <option value="low" data-i18n="settings.quality.low">低</option>
+                            <option value="medium" selected data-i18n="settings.quality.medium">中</option>
+                            <option value="high" data-i18n="settings.quality.high">高</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label" for="language" data-i18n="settings.language">语言</label>
+                        <select class="ink-select" id="language">
+                            <option value="zh" selected data-i18n="settings.lang.zh">中文</option>
+                            <option value="en" data-i18n="settings.lang.en">English</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <p class="settings-stats" id="settings-stats"></p>
+                    </div>
+                    <button class="pause-option danger" data-action="reset-progress" data-i18n="settings.reset">重置进度</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 关卡内 ===== -->
+        <section id="scene-game" class="scene">
+            <div class="game-viewport">
+                <canvas id="game-canvas"></canvas>
+
+                <div class="game-ui-overlay">
+                    <div class="score-display">
+                        <span class="score-label" data-i18n="hud.score">得分</span>
+                        <span class="score-value" id="current-score">0</span>
+                    </div>
+
+                    <div class="targets-display">
+                        <span class="shots-label" data-i18n="hud.targets">目标</span>
+                        <span class="score-value" id="hud-targets">0</span>
+                    </div>
+
+                    <div class="shots-display">
+                        <span class="shots-label" data-i18n="hud.shots">剩余</span>
+                        <div class="shots-icons"></div>
+                    </div>
+                </div>
+
+                <button class="menu-btn" data-action="toggle-pause" data-i18n-tip="hud.pause" title="暂停">☰</button>
+
+                <div class="pause-menu hidden">
+                    <div class="pause-paper">
+                        <h3 data-i18n="pause.title">暂停</h3>
+                        <button class="pause-option" data-action="resume-game" data-i18n="pause.resume">继续游戏</button>
+                        <button class="pause-option" data-action="restart-level" data-i18n="pause.restart">重新开始</button>
+                        <button class="pause-option" data-action="quit-level" data-i18n="pause.quit">退出关卡</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 剧情浮层 ===== -->
+        <div id="overlay-story" class="overlay hidden">
+            <div class="overlay-paper story-paper">
+                <div class="story-head">
+                    <span class="story-chapter" id="story-chapter"></span>
+                    <button class="story-skip" data-action="story-skip" data-i18n="story.skip">跳过</button>
+                </div>
+                <div class="story-body" id="story-body"></div>
+                <p class="story-mechanic" id="story-mechanic"></p>
+                <div class="story-foot">
+                    <span class="story-progress" id="story-progress"></span>
+                    <button class="start-btn" data-action="story-next" data-i18n="story.next">继续</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 结算浮层 ===== -->
+        <div id="overlay-result" class="overlay hidden">
+            <div class="overlay-paper result-paper">
+                <h3 id="result-title" class="win" data-i18n="result.win">任务完成</h3>
+                <div class="result-stars" id="result-stars"></div>
+                <p class="result-score-line">
+                    <span data-i18n="result.score">本关得分</span>
+                    <strong id="result-score">0</strong>
+                </p>
+                <p class="result-note" id="result-note"></p>
+                <div class="result-actions">
+                    <button class="pause-option" data-action="result-retry" data-i18n="result.retry">再试一次</button>
+                    <button class="pause-option" data-action="result-next" data-i18n="result.nextLevel">下一关</button>
+                    <button class="pause-option" data-action="result-back" data-i18n="result.backToEnvelope">回到信件</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 提示条 ===== -->
+        <div id="toast" class="toast hidden"></div>
+
+        <!-- ===== 过场 ===== -->
+        <div id="scene-transition" class="scene">
+            <div class="transition-content">
+                <div class="ink-splash"></div>
+                <p class="transition-text">·</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 逻辑模块（顺序即依赖顺序） -->
+    <script src="js/core/util.js"></script>
+    <script src="js/core/i18n.js"></script>
+    <script src="js/core/save.js"></script>
+    <script src="js/core/audio.js"></script>
+    <script src="js/data/materials.js"></script>
+    <script src="js/data/levels.js"></script>
+    <script src="js/engine/physics.js"></script>
+    <script src="js/engine/simulation.js"></script>
+    <script src="js/engine/particles.js"></script>
+    <script src="js/engine/renderer.js"></script>
+    <script src="js/engine/controller.js"></script>
+    <script src="js/ui/app.js"></script>
+</body>
+</html>

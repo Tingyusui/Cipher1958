@@ -1,0 +1,28 @@
+{
+  "name": "cipher1958-h5",
+  "version": "1.0.0",
+  "private": true,
+  "description": "《密信·1958》H5 —— 以 1958 年中国科学技术大学建校与「两弹一星」为背景的弹弓物理小游戏（零依赖、可离线）",
+  "keywords": ["h5", "game", "canvas", "physics", "cipher1958", "ustc"],
+  "license": "SEE LICENSE IN ../LICENSE",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node tools/serve.js 8080",
+    "dev": "node tools/serve.js 8080",
+    "test": "node --test \"tests/*.test.js\"",
+    "check:levels": "node tools/level-check.js",
+    "check:levels:quick": "node tools/level-check.js --angles 9 --powers 6 --beam 2",
+    "build": "node tools/build.js",
+    "verify": "npm test && npm run check:levels"
+  },
+  "files": [
+    "index.html",
+    "css",
+    "js",
+    "docs",
+    "README.md",
+    "CHANGELOG.md"
+  ]
+}

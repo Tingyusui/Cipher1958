@@ -1,0 +1,10 @@
+# 构建产物
+dist/
+
+# Node（本项目运行时零依赖，仅测试/工具使用 Node 内置模块）
+node_modules/
+npm-debug.log*
+
+# 系统文件
+.DS_Store
+Thumbs.db

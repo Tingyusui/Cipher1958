@@ -1,0 +1,524 @@
+/* ==========================================================================
+   《密信·1958》H5 —— 游戏内 / 浮层 / 交互补充样式
+   与 style.css 配合使用（style.css 负责书桌、信件、档案、设置的基础外观）
+   ========================================================================== */
+
+/* ===== 通用浮层 ===== */
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(24, 14, 9, 0.72);
+    backdrop-filter: blur(2px);
+    transition: opacity 0.3s ease;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay-paper {
+    position: relative;
+    background: var(--paper-bg);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6), inset 0 0 60px rgba(120, 90, 60, 0.10);
+    animation: paperIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes paperIn {
+    from { opacity: 0; transform: translateY(24px) rotate(-0.6deg); }
+    to   { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+/* ===== 剧情信纸 ===== */
+.story-paper {
+    width: min(680px, 88%);
+    max-height: 82%;
+    padding: 44px 48px 32px;
+    display: flex;
+    flex-direction: column;
+    transform: rotate(-0.4deg);
+}
+
+.story-paper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg,
+        transparent, transparent 32px,
+        rgba(139, 69, 19, 0.05) 32px, rgba(139, 69, 19, 0.05) 33px);
+    pointer-events: none;
+}
+
+.story-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid rgba(139, 69, 19, 0.35);
+    padding-bottom: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+.story-chapter {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    color: var(--ink-dark);
+    letter-spacing: 0.08em;
+}
+
+.story-skip {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    padding: 6px 16px;
+    background: transparent;
+    border: 1px solid var(--ink-medium);
+    color: var(--ink-medium);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.story-skip:hover {
+    background: var(--ink-dark);
+    color: var(--paper-bg);
+}
+
+.story-body {
+    flex: 1;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    padding: 34px 6px;
+    position: relative;
+    z-index: 1;
+}
+
+.story-line {
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    line-height: 2.1;
+    color: var(--ink-dark);
+    letter-spacing: 0.04em;
+    animation: lineIn 0.45s ease;
+}
+
+@keyframes lineIn {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.story-mechanic {
+    font-family: var(--font-title);
+    font-size: 0.98rem;
+    color: var(--leather-brown);
+    border-left: 3px solid var(--warm-gold);
+    padding-left: 12px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+.story-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(139, 69, 19, 0.25);
+    padding-top: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+.story-progress {
+    font-family: var(--font-body);
+    color: var(--ink-medium);
+    letter-spacing: 0.1em;
+}
+
+.story-foot .start-btn {
+    font-size: 1.15rem;
+    padding: 10px 34px;
+}
+
+/* ===== 结算面板 ===== */
+.result-paper {
+    width: min(520px, 86%);
+    padding: 46px 44px 34px;
+    text-align: center;
+}
+
+#result-title {
+    font-family: var(--font-title);
+    font-size: 2.2rem;
+    letter-spacing: 0.18em;
+    margin-bottom: 18px;
+}
+
+#result-title.win { color: #2E6B3E; }
+#result-title.lose { color: #8B4513; }
+
+.result-stars {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 10px 0 22px;
+    font-size: 2.6rem;
+    color: rgba(139, 69, 19, 0.22);
+}
+
+.result-stars .star {
+    display: inline-block;
+    transform: scale(1);
+    transition: color 0.3s ease;
+}
+
+.result-stars .star.on {
+    color: #D9A441;
+    text-shadow: 0 0 14px rgba(217, 164, 65, 0.7);
+    animation: starPop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes starPop {
+    0%   { transform: scale(0.2) rotate(-30deg); opacity: 0; }
+    70%  { transform: scale(1.25) rotate(6deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.result-score-line {
+    font-family: var(--font-body);
+    color: var(--ink-medium);
+    font-size: 1.05rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 14px;
+}
+
+#result-score {
+    font-family: var(--font-title);
+    font-size: 2.4rem;
+    color: var(--ink-dark);
+}
+
+.result-note {
+    min-height: 1.4em;
+    margin: 14px 0 24px;
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    color: var(--leather-brown);
+}
+
+.result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.result-actions .pause-option {
+    margin: 0;
+    font-size: 1.05rem;
+    padding: 12px 24px;
+}
+
+/* ===== 关卡内画布 ===== */
+#scene-game {
+    background: #14100d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 100%;
+    margin: auto;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+}
+
+#game-canvas:active {
+    cursor: grabbing;
+}
+
+.game-ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.score-display,
+.shots-display,
+.targets-display {
+    background: rgba(245, 230, 211, 0.92);
+    padding: 10px 20px;
+    border-radius: 5px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    pointer-events: auto;
+    min-width: 86px;
+    text-align: center;
+}
+
+.score-label,
+.shots-label {
+    font-family: var(--font-title);
+    font-size: 0.85rem;
+    color: var(--ink-medium);
+    display: block;
+    margin-bottom: 2px;
+    letter-spacing: 0.14em;
+}
+
+.score-value {
+    font-family: var(--font-title);
+    font-size: 1.75rem;
+    color: var(--ink-dark);
+    line-height: 1.1;
+}
+
+.shots-icons {
+    display: flex;
+    gap: 7px;
+    justify-content: center;
+    padding-top: 6px;
+}
+
+.shot-icon {
+    width: 16px;
+    height: 16px;
+    background: rgba(139, 69, 19, 0.18);
+    border-radius: 50%;
+    border: 2px solid rgba(93, 64, 55, 0.35);
+    transition: all 0.25s ease;
+}
+
+.shot-icon.active {
+    background: radial-gradient(circle at 35% 32%, #f2d79a, #b8862f);
+    border-color: var(--ink-dark);
+    box-shadow: 0 0 8px rgba(217, 164, 65, 0.6);
+}
+
+.menu-btn {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    width: 52px;
+    height: 52px;
+    background: rgba(245, 230, 211, 0.92);
+    border: none;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    color: var(--ink-dark);
+    cursor: pointer;
+    pointer-events: auto;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    transition: all 0.25s ease;
+    z-index: 6;
+}
+
+.menu-btn:hover {
+    background: #fff;
+    transform: scale(1.08);
+}
+
+/* ===== 信件界面补充 ===== */
+.level-brief {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--leather-brown);
+    letter-spacing: 0.08em;
+    margin: -22px 0 22px;
+}
+
+.intro-text .intro-line {
+    font-family: var(--font-body);
+    font-size: 1.02rem;
+    line-height: 1.95;
+    color: var(--ink-medium);
+    margin-bottom: 12px;
+}
+
+.intro-text .intro-line:last-child { margin-bottom: 0; }
+
+.level-record {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--ink-medium);
+    margin-bottom: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 26px;
+}
+
+.level-record.locked { color: #8d6e63; font-size: 0.9rem; }
+.record-stars { color: #D9A441; font-size: 1.15rem; letter-spacing: 0.14em; }
+.record-best { color: var(--leather-brown); }
+
+.start-btn.disabled,
+.start-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.letter-paper {
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+/* ===== 档案柜补充 ===== */
+.briefcase-tip {
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    color: rgba(245, 230, 211, 0.72);
+    text-align: center;
+    margin: -18px 0 22px;
+}
+
+/* ===== 设置补充 ===== */
+.settings-stats {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--ink-medium);
+    text-align: center;
+    padding: 12px;
+    background: rgba(212, 165, 116, 0.14);
+    border-left: 3px solid var(--warm-gold);
+}
+
+.pause-option.danger {
+    border-color: #a5462f;
+    color: #a5462f;
+}
+
+.pause-option.danger:hover {
+    background: #a5462f;
+    color: var(--paper-bg);
+}
+
+.settings-paper {
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+/* ===== 主界面补充 ===== */
+.main-hint {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: rgba(245, 230, 211, 0.78);
+    letter-spacing: 0.14em;
+    z-index: 1;
+}
+
+/* ===== 提示条 ===== */
+.toast {
+    position: absolute;
+    left: 50%;
+    bottom: 46px;
+    transform: translate(-50%, 16px);
+    background: rgba(62, 39, 35, 0.94);
+    color: var(--paper-bg);
+    font-family: var(--font-title);
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
+    padding: 14px 30px;
+    border-radius: 4px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    z-index: 300;
+    pointer-events: none;
+    max-width: 80%;
+    text-align: center;
+}
+
+.toast.hidden { display: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ===== 过场 ===== */
+#scene-transition {
+    background: #2C1810;
+    opacity: 0;
+    transition: opacity 0.26s ease;
+    z-index: 400;
+}
+
+#scene-transition.active { opacity: 1; }
+
+/* ===== 键盘可达性 ===== */
+.interactive-item:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--warm-gold);
+    outline-offset: 3px;
+}
+
+/* ===== 小屏适配 ===== */
+@media (max-width: 768px) {
+    .main-hint { font-size: 0.85rem; }
+    .game-ui-overlay { padding: 10px; }
+    .score-display, .shots-display, .targets-display { padding: 7px 12px; min-width: 66px; }
+    .score-value { font-size: 1.25rem; }
+    .story-paper { padding: 28px 24px 22px; }
+    .story-line { font-size: 1.05rem; line-height: 1.95; }
+    .result-paper { padding: 32px 24px 24px; }
+    #result-title { font-size: 1.7rem; }
+    .result-stars { font-size: 2rem; }
+    .menu-btn { width: 44px; height: 44px; bottom: 12px; right: 12px; }
+}
+
+@media (max-height: 620px) {
+    .story-body { min-height: 90px; padding: 16px 4px; }
+    .story-line { font-size: 1rem; line-height: 1.8; }
+}
+
+/* ===== 高对比 / 减少动效 ===== */
+@media (prefers-reduced-motion: reduce) {
+    .overlay-paper,
+    .story-line,
+    .result-stars .star.on {
+        animation: none;
+    }
+}
+
+/* ===== 档案状态 ===== */
+.file-folder.cleared {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(46, 107, 62, 0.35);
+}
+
+.file-folder.cleared .folder-tab {
+    background: linear-gradient(90deg, #7a4a1e, #8B4513 60%, #6d3f18);
+}
+
+.file-folder.cleared .file-status {
+    color: #2E6B3E;
+}
+
+.file-folder.pending .file-status {
+    color: #8d6e63;
+}
+
+.file-folder.unlocked:not(.locked):hover {
+    transform: translateY(-5px) rotate(-1.2deg);
+}
