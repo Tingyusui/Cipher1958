@@ -32,8 +32,8 @@ project/assembly_name="cipher1958"
 
 [gui]
 
-theme/custom_font="res://ui/system_font.tres"
 theme/custom="res://ui/theme.tres"
+theme/custom_font="res://ui/system_font.tres"
 
 [input]
 
