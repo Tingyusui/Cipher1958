@@ -1,0 +1,94 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/story_archive.gd" id="1_script"]
+
+[node name="StoryArchive" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.173, 0.094, 0.063, 1)
+
+[node name="BackBtn" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 190.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(0.961, 0.902, 0.827, 1)
+theme_override_colors/font_hover_color = Color(0.961, 0.902, 0.827, 1)
+text = "← 返回"
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="TitleLabel" type="Label" parent="Center/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.831, 0.647, 0.455, 1)
+theme_override_font_sizes/font_size = 34
+text = "档案柜"
+horizontal_alignment = 1
+
+[node name="FilesGrid" type="GridContainer" parent="Center/Content"]
+layout_mode = 2
+theme_override_constants/h_separation = 25
+theme_override_constants/v_separation = 25
+columns = 2
+
+[node name="Folder1" type="Button" parent="Center/Content/FilesGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 110)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_colors/font_hover_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_font_sizes/font_size = 19
+text = "第一关：戈壁滩的呼唤"
+
+[node name="Folder2" type="Button" parent="Center/Content/FilesGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 110)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_colors/font_hover_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_font_sizes/font_size = 19
+text = "第二关：校园初建"
+
+[node name="Folder3" type="Button" parent="Center/Content/FilesGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 110)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_colors/font_hover_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_font_sizes/font_size = 19
+text = "第三关：实验室风云"
+
+[node name="Folder4" type="Button" parent="Center/Content/FilesGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 110)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_colors/font_hover_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_font_sizes/font_size = 19
+text = "第四关：蘑菇云升起"
