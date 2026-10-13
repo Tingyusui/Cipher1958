@@ -6,11 +6,11 @@
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
 
-[node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(0, 0)
-
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(0, 300)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(0, 0)
 
 [node name="Ground" type="StaticBody2D" parent="."]
 position = Vector2(0, 400)
