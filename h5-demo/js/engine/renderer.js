@@ -380,12 +380,11 @@
         // 地面
         this.drawGround(ctx, sim.groundY);
 
-        // 构件
+        // 构件（含飞行中的投射物）
         var bodies = sim.world.bodies;
         for (var i = 0; i < bodies.length; i++) {
             var b = bodies[i];
             if (b.isStatic) continue;
-            if (b.data && b.data.projectile) continue;
             this.drawBody(ctx, b);
         }
 
