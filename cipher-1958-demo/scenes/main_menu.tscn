@@ -1,0 +1,157 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="item_normal"]
+bg_color = Color(0.961, 0.902, 0.827, 0.15)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.831, 0.647, 0.455, 0.6)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="item_hover"]
+bg_color = Color(0.831, 0.647, 0.455, 0.3)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.831, 0.647, 0.455, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="item_pressed"]
+bg_color = Color(0.545, 0.271, 0.075, 0.5)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.831, 0.647, 0.455, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.173, 0.094, 0.063, 1)
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="HeaderMargin" type="MarginContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/margin_top = 70
+
+[node name="HeaderCenter" type="CenterContainer" parent="Layout/HeaderMargin"]
+layout_mode = 2
+
+[node name="TitleBox" type="VBoxContainer" parent="Layout/HeaderMargin/HeaderCenter"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="Layout/HeaderMargin/HeaderCenter/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.961, 0.902, 0.827, 1)
+theme_override_font_sizes/font_size = 56
+text = "密信·1958"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Layout/HeaderMargin/HeaderCenter/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.831, 0.647, 0.455, 0.8)
+theme_override_font_sizes/font_size = 18
+text = "A Secret Letter from the Gobi"
+horizontal_alignment = 1
+
+[node name="BodyCenter" type="CenterContainer" parent="Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ItemsBox" type="HBoxContainer" parent="Layout/BodyCenter"]
+layout_mode = 2
+theme_override_constants/separation = 120
+
+[node name="EnvelopeBtn" type="Button" parent="Layout/BodyCenter/ItemsBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 130)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.961, 0.902, 0.827, 1)
+theme_override_colors/font_hover_color = Color(0.961, 0.902, 0.827, 1)
+theme_override_colors/font_pressed_color = Color(0.961, 0.902, 0.827, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("item_normal")
+theme_override_styles/hover = SubResource("item_hover")
+theme_override_styles/pressed = SubResource("item_pressed")
+text = "信件"
+
+[node name="BriefcaseBtn" type="Button" parent="Layout/BodyCenter/ItemsBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 130)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.961, 0.902, 0.827, 1)
+theme_override_colors/font_hover_color = Color(0.961, 0.902, 0.827, 1)
+theme_override_colors/font_pressed_color = Color(0.961, 0.902, 0.827, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("item_normal")
+theme_override_styles/hover = SubResource("item_hover")
+theme_override_styles/pressed = SubResource("item_pressed")
+text = "档案"
+
+[node name="FooterMargin" type="MarginContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="FooterBox" type="HBoxContainer" parent="Layout/FooterMargin"]
+layout_mode = 2
+
+[node name="FooterSpacer" type="Control" parent="Layout/FooterMargin/FooterBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SystemBox" type="VBoxContainer" parent="Layout/FooterMargin/FooterBox"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="SettingsBtn" type="Button" parent="Layout/FooterMargin/FooterBox/SystemBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.961, 0.902, 0.827, 1)
+theme_override_colors/font_hover_color = Color(0.961, 0.902, 0.827, 1)
+text = "设置"
+
+[node name="QuitBtn" type="Button" parent="Layout/FooterMargin/FooterBox/SystemBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.961, 0.902, 0.827, 1)
+theme_override_colors/font_hover_color = Color(0.961, 0.902, 0.827, 1)
+text = "退出"
