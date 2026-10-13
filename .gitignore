@@ -9,3 +9,5 @@ ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 *~
+# 会话工作目录（浏览器截图等临时产物）
+.chatecnu-work/
