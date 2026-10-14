@@ -56,7 +56,7 @@
 
 - CHG-0034 | feat | tooling | 落地 Godot 4.7.2 静态检查工具 tools/godot-check.sh（两轮：逐脚本 --check-only + 带 autoload 的完整上下文加载复核），并把 H5 工具层 util.js 迁成 cipher-1958-demo/scripts/core/util.gd（含与 H5 逐位一致的 mulberry32 确定性随机、事件总线改用原生 Signal） | clauses=— | commit=pending | evidence=npm run godot:check → 9 个脚本全通过；反例（返回类型不符）能报出文件:行号；mulberry32 在 Node 与 Godot 下用种子 19581016 / 7 逐值比对完全一致
 - CHG-0035 | feat | cipher-1958-demo | 迁移自研 2D 物理引擎：physics.js → body.gd（刚体）+ physics.gd（世界；圆 / AABB 碰撞、顺序冲量、库仑摩擦、位置修正、撞击事件） | clauses=— | commit=pending | evidence=与 H5 引擎做定步长数值对照（3 刚体 × 360 步 / 120Hz）：最终位置·速度 9 位小数一致，546 次撞击事件全对齐
-
+- CHG-0036 | feat | cipher-1958-demo | 迁移材质表：materials.js → data/materials.gd（六种材质的密度 / 弹性 / 摩擦 / 耐久 / 伤害阈值 / 得分，以及面积·质量·伤害三个公式） | clauses=— | commit=pending | evidence=与 H5 逐值对照 543 项（面积 / 质量 / 伤害，覆盖 4 种撞击质量 × 3 种受击质量 × 7 档速度与未知材质回退）：数值全部一致
 ### 2026-10-14
 
 - CHG-0033 | docs | docs | 按上一条改动修订叙事与界面契约：E-9/E-10 改为「旁白写在信封旁、一次显示完，不得弹窗与反复点击」，E-14 明确「开始行动」立即进关，新增 E-18（离开信封界面须撤净、剧情改在档案重读），并同步 5.1 / 7 / 8 / 10 / 11 章与 UI_DESIGN_BOARD | clauses=E-9,E-10,E-14,E-18 | commit=pending | evidence=README 第 3 / 5 / 7 / 8 / 10 / 11 章逐条对照 + UI_DESIGN_BOARD 场景二标注
