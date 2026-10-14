@@ -54,9 +54,10 @@
 
 ### 2026-10-14
 
-- CHG-0021 | feat | board | 新增离线网页看板 board/index.html（数据文件驱动，双击即开） | clauses=— | commit=pending | evidence=open board/index.html
-- CHG-0020 | docs | tooling | 建立项目级功能改动台账（本文件）与登记校验脚本 tools/changelog-check.js | clauses=— | commit=pending | evidence=node tools/changelog-check.js
-- CHG-0019 | docs | docs | README 升级为「UI 与叙事执行标准 v0.2」：废止信封界面关卡选择，新增旁白引入状态机与密信三段式内容 | clauses=E-1,E-2,E-6,E-11 | commit=pending | evidence=评审中，尚未提交
+- CHG-0022 | fix | tooling | 修正台账校验的覆盖率统计口径：免登记提交应当计入「已覆盖」而非未覆盖 | clauses=— | commit=pending | evidence=node tools/changelog-check.js
+- CHG-0021 | feat | board | 新增离线网页看板 board/index.html（数据文件驱动，双击即开） | clauses=— | commit=4f06bff | evidence=open board/index.html
+- CHG-0020 | docs | tooling | 建立项目级功能改动台账（本文件）与登记校验脚本 tools/changelog-check.js | clauses=— | commit=4f06bff | evidence=node tools/changelog-check.js
+- CHG-0019 | docs | docs | README 升级为「UI 与叙事执行标准 v0.2」：废止信封界面关卡选择，新增旁白引入状态机与密信三段式内容 | clauses=E-1,E-2,E-6,E-11 | commit=4f06bff | evidence=README 第 12 章与验收清单已同步
 - CHG-0018 | feat | h5-demo | 接入郭沫若书法字体与字体工具链（修复 / 子集 / 字表清单） | clauses=G-4 | commit=5dd5a40 | evidence=npm run font:check
 
 ### 2026-10-13

@@ -247,7 +247,8 @@ function main() {
       entries: entries.length,
       exempt: exempt.length,
       featureCommits: scanned.length,
-      registered: scanned.filter((c) => registered.has(c.sha)).length,
+      // 覆盖 = 有台账记录 或 已登记在「免登记提交」表
+      registered: scanned.filter((c) => registered.has(c.sha) || allowed.has(c.sha)).length,
       unregistered: unregistered.length,
       pending: pending.length,
       errors: errors.length,
