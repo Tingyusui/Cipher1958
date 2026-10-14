@@ -1,30 +1,70 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-14T16:03:33.597Z",
-  "generatedAtLocal": "2026/10/15 00:03:33",
+  "generatedAt": "2026-10-14T21:21:36.236Z",
+  "generatedAtLocal": "2026/10/15 05:21:36",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 42,
+    "totalCommits": 50,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "936f527",
-      "date": "2026-10-14",
-      "subject": "chore(tooling): 回填台账提交号、修正看板快照口径并刷新数据"
+      "sha": "c132612",
+      "date": "2026-10-15",
+      "subject": "chore(board): 回填迁移记录的提交号并同步看板"
     },
     "branch": "main",
-    "dirty": 20,
-    "commitsLast7Days": 42,
+    "dirty": 1,
+    "commitsLast7Days": 50,
     "byType": {
-      "chore": 6,
+      "chore": 7,
+      "feat": 29,
       "fix": 8,
-      "feat": 22,
       "docs": 1,
       "docx": 1,
       "other": 3,
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "c132612",
+        "date": "2026-10-15",
+        "subject": "chore(board): 回填迁移记录的提交号并同步看板"
+      },
+      {
+        "sha": "b0d94b4",
+        "date": "2026-10-15",
+        "subject": "feat(cipher-1958-demo): 迁移存档与队首推导"
+      },
+      {
+        "sha": "41b0c2e",
+        "date": "2026-10-15",
+        "subject": "feat(cipher-1958-demo): 迁移全部游戏规则（关卡模拟器）"
+      },
+      {
+        "sha": "6144528",
+        "date": "2026-10-15",
+        "subject": "feat(cipher-1958-demo): 迁移关卡数据与结构校验"
+      },
+      {
+        "sha": "d4ee287",
+        "date": "2026-10-15",
+        "subject": "feat(cipher-1958-demo): 迁移材质表"
+      },
+      {
+        "sha": "4868341",
+        "date": "2026-10-15",
+        "subject": "feat(cipher-1958-demo): 迁移 H5 自研 2D 物理引擎"
+      },
+      {
+        "sha": "3b8ad15",
+        "date": "2026-10-15",
+        "subject": "feat(cipher-1958-demo): 迁移工具层与 Godot 4.7.2 静态检查工具"
+      },
+      {
+        "sha": "4961915",
+        "date": "2026-10-15",
+        "subject": "feat: 迁移前基线——H5 界面与叙事按 v0.2 返工（取自上一会话的未提交改动）"
+      },
       {
         "sha": "936f527",
         "date": "2026-10-14",
@@ -44,46 +84,6 @@ window.BOARD_GENERATED = {
         "sha": "5f67e64",
         "date": "2026-10-14",
         "subject": "chore: 会话工作目录改由 .git/info/exclude 忽略，并忽略本地打包 zip"
-      },
-      {
-        "sha": "5dd5a40",
-        "date": "2026-10-14",
-        "subject": "feat(h5-demo): 接入郭沫若书法字体与字体工具链"
-      },
-      {
-        "sha": "ca10422",
-        "date": "2026-10-13",
-        "subject": "chore: 忽略会话工作目录 .chatecnu-work/"
-      },
-      {
-        "sha": "17f65ad",
-        "date": "2026-10-13",
-        "subject": "feat(h5-demo): BGM 旋律改为中科大校歌《永恒的东风》"
-      },
-      {
-        "sha": "4235dba",
-        "date": "2026-10-13",
-        "subject": "fix(h5-demo): 炮弹发射后飞行全程不可见"
-      },
-      {
-        "sha": "affaf2c",
-        "date": "2026-10-13",
-        "subject": "feat(h5-demo): 将 H5 玩法原型纳入版本控制"
-      },
-      {
-        "sha": "7d65f47",
-        "date": "2026-10-13",
-        "subject": "chore: 同步编辑器写回的 project.godot"
-      },
-      {
-        "sha": "28a5c4f",
-        "date": "2026-10-13",
-        "subject": "fix: 提交 Godot 4.4+ 生成的脚本 .uid 侧车文件"
-      },
-      {
-        "sha": "aacf36a",
-        "date": "2026-10-13",
-        "subject": "chore: 提交 demo 项目的 Godot 模板文件"
       }
     ]
   },
@@ -91,16 +91,123 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 34,
+      "entries": 41,
       "exempt": 9,
-      "featureCommits": 30,
-      "registered": 30,
+      "featureCommits": 37,
+      "registered": 37,
       "unregistered": 0,
-      "pending": 9,
+      "pending": 0,
       "errors": 0,
-      "warnings": 9
+      "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0040",
+        "date": "2026-10-15",
+        "type": "chore",
+        "area": "board",
+        "summary": "回填本轮 6 条迁移记录的提交号，同步看板：cipher-1958-demo 玩法内核迁移完成度与事实类证据、风险与下一步改写",
+        "clauses": [],
+        "commits": [
+          "c132612"
+        ],
+        "evidence": "node tools/changelog-check.js + node tools/board-gen.js；看板数字来自脚本现场跑出，人工自评部分按 CHG-0034~0039 的对照结论改写",
+        "pending": false
+      },
+      {
+        "id": "CHG-0039",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "迁移存档与队首推导：save.js → core/save.gd（版本化存档、损坏回退、成绩取最好值、尝试次数累加、解锁推进、由通关记录推导队首密信，并对齐两端的落盘形态）",
+        "clauses": [
+          "E-2",
+          "E-16",
+          "E-17",
+          "M-5",
+          "M-6"
+        ],
+        "commits": [
+          "b0d94b4"
+        ],
+        "evidence": "与 H5 逐项对照 45 行（默认存档 / 空·损坏·版本不符·字段类型异常四种读取路径 / 9 次成绩记录与解锁推进 / 落盘 / 重置）：语义完全一致；落盘 JSON 字段与数值逐一相等（Godot 侧按键名排序，H5 保持插入序）",
+        "pending": false
+      },
+      {
+        "id": "CHG-0038",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "迁移全部游戏规则：simulation.js → engine/simulation.gd（弹弓蓄力 / 发射 / 轨迹预测 / 伤害结算 / 得分 / 胜负判定 / 星级 / 状态存取）",
+        "clauses": [
+          "E-2",
+          "E-16",
+          "E-17"
+        ],
+        "commits": [
+          "41b0c2e"
+        ],
+        "evidence": "与 H5 做完整对局对照（5 关 × 装载静置 + 6 发 + 结算 + 轨迹预测 + saveState/loadState/clone 往返，共 52 项）：阶段·得分·剩余目标·摧毁计数·星级全部一致；改用 64 位标量后发射速度与轨迹逐位一致",
+        "pending": false
+      },
+      {
+        "id": "CHG-0037",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "迁移关卡数据与校验：levels.js → data/levels.gd（5 封密信中英双语叙事、5 关构件布局、E-8 旁白红线正则、validate 结构校验与重叠检测）",
+        "clauses": [
+          "E-7",
+          "E-8",
+          "E-11",
+          "E-12",
+          "T-2"
+        ],
+        "commits": [
+          "6144528"
+        ],
+        "evidence": "与 H5 逐行对照 156 行（世界常量 / 每关构件坐标与材质 / 中英标题·旁白·背景·任务·建议·剧情·结语 / validate 结果 / 36 条红线命中探针）：完全一致",
+        "pending": false
+      },
+      {
+        "id": "CHG-0036",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "迁移材质表：materials.js → data/materials.gd（六种材质的密度 / 弹性 / 摩擦 / 耐久 / 伤害阈值 / 得分，以及面积·质量·伤害三个公式）",
+        "clauses": [],
+        "commits": [
+          "d4ee287"
+        ],
+        "evidence": "与 H5 逐值对照 543 项（面积 / 质量 / 伤害，覆盖 4 种撞击质量 × 3 种受击质量 × 7 档速度与未知材质回退）：数值全部一致",
+        "pending": false
+      },
+      {
+        "id": "CHG-0035",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "迁移自研 2D 物理引擎：physics.js → body.gd（刚体）+ physics.gd（世界；圆 / AABB 碰撞、顺序冲量、库仑摩擦、位置修正、撞击事件）",
+        "clauses": [],
+        "commits": [
+          "4868341"
+        ],
+        "evidence": "与 H5 引擎做定步长数值对照（3 刚体 × 360 步 / 120Hz）：最终位置·速度 9 位小数一致，546 次撞击事件全对齐",
+        "pending": false
+      },
+      {
+        "id": "CHG-0034",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "tooling",
+        "summary": "落地 Godot 4.7.2 静态检查工具 tools/godot-check.sh（两轮：逐脚本 --check-only + 带 autoload 的完整上下文加载复核），并把 H5 工具层 util.js 迁成 cipher-1958-demo/scripts/core/util.gd（含与 H5 逐位一致的 mulberry32 确定性随机、事件总线改用原生 Signal）",
+        "clauses": [],
+        "commits": [
+          "3b8ad15"
+        ],
+        "evidence": "npm run godot:check → 全量脚本 0 失败（当时工程共 9 个，迁移完成后 14 个）；反例（返回类型不符）能报出文件:行号；mulberry32 在 Node 与 Godot 下用种子 19581016 / 7 逐值比对完全一致",
+        "pending": false
+      },
       {
         "id": "CHG-0033",
         "date": "2026-10-14",
@@ -114,10 +221,10 @@ window.BOARD_GENERATED = {
           "E-18"
         ],
         "commits": [
-          "pending"
+          "4961915"
         ],
         "evidence": "README 第 3 / 5 / 7 / 8 / 10 / 11 章逐条对照 + UI_DESIGN_BOARD 场景二标注",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0032",
@@ -132,10 +239,10 @@ window.BOARD_GENERATED = {
           "E-18"
         ],
         "commits": [
-          "pending"
+          "4961915"
         ],
         "evidence": "npm --prefix h5-demo run verify（48 测试 + 5/5 关卡可通关）+ 浏览器实测「拾起→旁白→拆封→开始行动→关卡」与档案重读",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0031",
@@ -179,10 +286,10 @@ window.BOARD_GENERATED = {
           "B-3"
         ],
         "commits": [
-          "pending"
+          "4961915"
         ],
         "evidence": "文件顶部警示 + 场景二/三标题与要点逐条标注",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0028",
@@ -192,10 +299,10 @@ window.BOARD_GENERATED = {
         "summary": "同步 h5-demo 的 README / ARCHITECTURE 与子工程更新日志到 v0.2 流程（三态、三段式、档案口径、自检参数）",
         "clauses": [],
         "commits": [
-          "pending"
+          "4961915"
         ],
         "evidence": "文档描述与 index.html / app.js 结构逐条对照",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0027",
@@ -208,10 +315,10 @@ window.BOARD_GENERATED = {
           "E-13"
         ],
         "commits": [
-          "pending"
+          "4961915"
         ],
         "evidence": "README 第 9 章新增「已登记偏离」表",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0026",
@@ -227,10 +334,10 @@ window.BOARD_GENERATED = {
           "E-16"
         ],
         "commits": [
-          "pending"
+          "4961915"
         ],
         "evidence": "npm --prefix h5-demo run verify + 浏览器手测（?dev=1&clear=3&screen=briefcase）",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0025",
@@ -246,10 +353,10 @@ window.BOARD_GENERATED = {
           "M-9"
         ],
         "commits": [
-          "pending"
+          "4961915"
         ],
         "evidence": "浏览器截图核对（?dev=1&clear=all&screen=main）",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0024",
@@ -266,10 +373,10 @@ window.BOARD_GENERATED = {
           "T-2"
         ],
         "commits": [
-          "pending"
+          "4961915"
         ],
         "evidence": "npm --prefix h5-demo test（含旁白红线用例）",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0023",
@@ -287,10 +394,10 @@ window.BOARD_GENERATED = {
           "E-17"
         ],
         "commits": [
-          "pending"
+          "4961915"
         ],
         "evidence": "npm --prefix h5-demo run verify + 浏览器手测三态流转",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0022",
@@ -625,92 +732,9 @@ window.BOARD_GENERATED = {
       }
     ],
     "unregistered": [],
-    "pending": [
-      {
-        "id": "CHG-0033",
-        "summary": "按上一条改动修订叙事与界面契约：E-9/E-10 改为「旁白写在信封旁、一次显示完，不得弹窗与反复点击」，E-14 明确「开始行动」立即进关，新增 E-18（离开信封界面须撤净、剧情改在档案重读），并同步 5.1 / 7 / 8 / 10 / 11 章与 UI_DESIGN_BOARD",
-        "line": 57
-      },
-      {
-        "id": "CHG-0032",
-        "summary": "旁白改为写在信封旁、一次全部显示完（去掉全屏遮罩、逐行点击与「点击任意处继续」），「开始行动」一步进入关卡并撤净信封界面，关卡剧情浮层收敛为只服务档案重读",
-        "line": 58
-      },
-      {
-        "id": "CHG-0029",
-        "summary": "在 UI_DESIGN_BOARD.md 标注已废止 / 已修订章节（信封界面不再是关卡选择、档案不留锁定占位），避免照旧稿实现",
-        "line": 61
-      },
-      {
-        "id": "CHG-0028",
-        "summary": "同步 h5-demo 的 README / ARCHITECTURE 与子工程更新日志到 v0.2 流程（三态、三段式、档案口径、自检参数）",
-        "line": 62
-      },
-      {
-        "id": "CHG-0027",
-        "summary": "README §0.3 登记 H5 迁移结果，§9 登记「H5 端采用伪 3D 透视」决策与三处偏离",
-        "line": 63
-      },
-      {
-        "id": "CHG-0026",
-        "summary": "档案界面去掉未通关锁定占位、补空白档案页，结算改为「回到书桌」并在通关后自动换封",
-        "line": 64
-      },
-      {
-        "id": "CHG-0025",
-        "summary": "主界面改为伪 3D 工作台局部特写（透视桌面 + 旧纸 + 道具厚度与投影 + 指针视差），补空信封态与文字控件墨线反馈",
-        "line": 65
-      },
-      {
-        "id": "CHG-0024",
-        "summary": "5 封密信补齐旁白引入与三段式密信文案（历史背景 / 任务 / 行动建议），并按 5.2 重新包装全部玩家可见文案",
-        "line": 66
-      },
-      {
-        "id": "CHG-0023",
-        "summary": "信封界面由关卡选择改为「拾起 → 旁白引入 → 密信内容」三态，当前密信改由存档队首推导",
-        "line": 67
-      }
-    ],
+    "pending": [],
     "errors": [],
-    "warnings": [
-      {
-        "line": 57,
-        "message": "CHG-0033 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 58,
-        "message": "CHG-0032 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 61,
-        "message": "CHG-0029 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 62,
-        "message": "CHG-0028 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 63,
-        "message": "CHG-0027 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 64,
-        "message": "CHG-0026 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 65,
-        "message": "CHG-0025 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 66,
-        "message": "CHG-0024 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 67,
-        "message": "CHG-0023 尚未提交（commit=pending）：提交后请回填 sha"
-      }
-    ]
+    "warnings": []
   },
   "code": {
     "h5": {
@@ -733,8 +757,8 @@ window.BOARD_GENERATED = {
     "godotDemo": {
       "label": "cipher-1958-demo",
       "scripts": {
-        "files": 7,
-        "lines": 285
+        "files": 14,
+        "lines": 2881
       },
       "scenes": {
         "files": 7,
@@ -754,7 +778,7 @@ window.BOARD_GENERATED = {
     },
     "board": {
       "files": 4,
-      "lines": 1278
+      "lines": 1291
     }
   },
   "checks": {

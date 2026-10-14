@@ -60,7 +60,7 @@
 - CHG-0037 | feat | cipher-1958-demo | 迁移关卡数据与校验：levels.js → data/levels.gd（5 封密信中英双语叙事、5 关构件布局、E-8 旁白红线正则、validate 结构校验与重叠检测） | clauses=E-7,E-8,E-11,E-12,T-2 | commit=6144528 | evidence=与 H5 逐行对照 156 行（世界常量 / 每关构件坐标与材质 / 中英标题·旁白·背景·任务·建议·剧情·结语 / validate 结果 / 36 条红线命中探针）：完全一致
 - CHG-0038 | feat | cipher-1958-demo | 迁移全部游戏规则：simulation.js → engine/simulation.gd（弹弓蓄力 / 发射 / 轨迹预测 / 伤害结算 / 得分 / 胜负判定 / 星级 / 状态存取） | clauses=E-2,E-16,E-17 | commit=41b0c2e | evidence=与 H5 做完整对局对照（5 关 × 装载静置 + 6 发 + 结算 + 轨迹预测 + saveState/loadState/clone 往返，共 52 项）：阶段·得分·剩余目标·摧毁计数·星级全部一致；改用 64 位标量后发射速度与轨迹逐位一致
 - CHG-0039 | feat | cipher-1958-demo | 迁移存档与队首推导：save.js → core/save.gd（版本化存档、损坏回退、成绩取最好值、尝试次数累加、解锁推进、由通关记录推导队首密信，并对齐两端的落盘形态） | clauses=E-2,E-16,E-17,M-5,M-6 | commit=b0d94b4 | evidence=与 H5 逐项对照 45 行（默认存档 / 空·损坏·版本不符·字段类型异常四种读取路径 / 9 次成绩记录与解锁推进 / 落盘 / 重置）：语义完全一致；落盘 JSON 字段与数值逐一相等（Godot 侧按键名排序，H5 保持插入序）
-- CHG-0040 | chore | board | 回填本轮 6 条迁移记录的提交号，同步看板：cipher-1958-demo 玩法内核迁移完成度与事实类证据、风险与下一步改写 | clauses=— | commit=pending | evidence=node tools/changelog-check.js + node tools/board-gen.js；看板数字来自脚本现场跑出，人工自评部分按 CHG-0034~0039 的对照结论改写
+- CHG-0040 | chore | board | 回填本轮 6 条迁移记录的提交号，同步看板：cipher-1958-demo 玩法内核迁移完成度与事实类证据、风险与下一步改写 | clauses=— | commit=c132612 | evidence=node tools/changelog-check.js + node tools/board-gen.js；看板数字来自脚本现场跑出，人工自评部分按 CHG-0034~0039 的对照结论改写
 ### 2026-10-14
 
 - CHG-0033 | docs | docs | 按上一条改动修订叙事与界面契约：E-9/E-10 改为「旁白写在信封旁、一次显示完，不得弹窗与反复点击」，E-14 明确「开始行动」立即进关，新增 E-18（离开信封界面须撤净、剧情改在档案重读），并同步 5.1 / 7 / 8 / 10 / 11 章与 UI_DESIGN_BOARD | clauses=E-9,E-10,E-14,E-18 | commit=4961915 | evidence=README 第 3 / 5 / 7 / 8 / 10 / 11 章逐条对照 + UI_DESIGN_BOARD 场景二标注
