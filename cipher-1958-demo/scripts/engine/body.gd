@@ -2,6 +2,11 @@
 #
 # 由 h5-demo/js/engine/physics.js 的 `Body` 迁移而来，算法与语义保持一致。
 # 纯逻辑：不继承 Node、不引用 autoload，可被 tools/godot-check.sh 单独静态检查。
+#
+# 坐标与速度刻意用 64 位 float 标量（x / y / vx / vy），**不用 Vector2**：
+# Godot 的 Vector2 分量是 32 位浮点，而 H5 全程是 64 位 double，
+# 用 Vector2 会让同一发弹道的速度在第 5 位有效数字上出现 ~1e-4 的偏差，
+# 与「两工程行为一致」的目标冲突。
 class_name C1958Body
 extends RefCounted
 
@@ -129,6 +134,16 @@ func contains_point(px: float, py: float, pad: float = 0.0) -> bool:
 		and py >= y - hh - pad
 		and py <= y + hh + pad
 	)
+
+
+## 位置（64 位 float，与 H5 的 double 同精度）。
+func position() -> Vector2:
+	return Vector2(x, y)
+
+
+## 速度（64 位 float，与 H5 的 double 同精度）。
+func velocity() -> Vector2:
+	return Vector2(vx, vy)
 
 
 ## 形状名（用于事件载荷与判定，取值 "circle" / "box"）。
