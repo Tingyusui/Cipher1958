@@ -66,7 +66,10 @@ function collectGit() {
     firstCommitDate: first,
     head: { sha, date, subject: rest.join('|') },
     branch: git(['rev-parse', '--abbrev-ref', 'HEAD']),
-    dirty: git(['status', '--porcelain']).split('\n').filter(Boolean).length,
+    // 排除看板生成物自身：它每次生成都会变化，算进「未提交改动」只会造成自指噪声
+    dirty: git(['status', '--porcelain']).split('\n')
+      .filter(Boolean)
+      .filter((line) => !line.endsWith('board/generated.js')).length,
     commitsLast7Days: last7,
     byType,
     recent,

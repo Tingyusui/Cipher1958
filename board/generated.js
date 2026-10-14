@@ -1,30 +1,40 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-14T11:17:36.767Z",
-  "generatedAtLocal": "2026/10/14 19:17:36",
+  "generatedAt": "2026-10-14T11:22:47.877Z",
+  "generatedAtLocal": "2026/10/14 19:22:47",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 40,
+    "totalCommits": 42,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "4f06bff",
+      "sha": "7827b63",
       "date": "2026-10-14",
-      "subject": "feat(tooling): 新增进度看板、功能改动台账与登记校验"
+      "subject": "chore(tooling): 回填台账提交号、修正看板快照口径并刷新数据"
     },
     "branch": "main",
-    "dirty": 2,
-    "commitsLast7Days": 40,
+    "dirty": 0,
+    "commitsLast7Days": 42,
     "byType": {
+      "chore": 6,
+      "fix": 8,
       "feat": 22,
-      "chore": 5,
-      "fix": 7,
       "docs": 1,
       "docx": 1,
       "other": 3,
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "7827b63",
+        "date": "2026-10-14",
+        "subject": "chore(tooling): 回填台账提交号、修正看板快照口径并刷新数据"
+      },
+      {
+        "sha": "d5ec3d5",
+        "date": "2026-10-14",
+        "subject": "fix(tooling): 修正台账覆盖率统计口径，免登记提交计入已覆盖"
+      },
       {
         "sha": "4f06bff",
         "date": "2026-10-14",
@@ -74,16 +84,6 @@ window.BOARD_GENERATED = {
         "sha": "aacf36a",
         "date": "2026-10-13",
         "subject": "chore: 提交 demo 项目的 Godot 模板文件"
-      },
-      {
-        "sha": "e9b662b",
-        "date": "2026-10-13",
-        "subject": "docs: 重构 README，整理项目概述、设计与开发计划"
-      },
-      {
-        "sha": "0324ccb",
-        "date": "2026-10-13",
-        "subject": "fix: 暂停菜单按钮在暂停时无法点击"
       }
     ]
   },
@@ -93,12 +93,12 @@ window.BOARD_GENERATED = {
     "counts": {
       "entries": 23,
       "exempt": 9,
-      "featureCommits": 29,
-      "registered": 29,
+      "featureCommits": 30,
+      "registered": 30,
       "unregistered": 0,
-      "pending": 1,
+      "pending": 0,
       "errors": 0,
-      "warnings": 1
+      "warnings": 0
     },
     "entries": [
       {
@@ -109,10 +109,10 @@ window.BOARD_GENERATED = {
         "summary": "修正台账校验的覆盖率统计口径：免登记提交应当计入「已覆盖」而非未覆盖",
         "clauses": [],
         "commits": [
-          "pending"
+          "d5ec3d5"
         ],
         "evidence": "node tools/changelog-check.js",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0021",
@@ -434,20 +434,9 @@ window.BOARD_GENERATED = {
       }
     ],
     "unregistered": [],
-    "pending": [
-      {
-        "id": "CHG-0022",
-        "summary": "修正台账校验的覆盖率统计口径：免登记提交应当计入「已覆盖」而非未覆盖",
-        "line": 57
-      }
-    ],
+    "pending": [],
     "errors": [],
-    "warnings": [
-      {
-        "line": 57,
-        "message": "CHG-0022 尚未提交（commit=pending）：提交后请回填 sha"
-      }
-    ]
+    "warnings": []
   },
   "code": {
     "h5": {
@@ -491,12 +480,65 @@ window.BOARD_GENERATED = {
     },
     "board": {
       "files": 4,
-      "lines": 1266
+      "lines": 1267
     }
   },
   "checks": {
-    "ran": false,
-    "note": "本次使用 --fast，未执行自检"
+    "ran": true,
+    "tests": {
+      "pass": 35,
+      "fail": 0,
+      "ok": true
+    },
+    "levels": {
+      "ok": true,
+      "passCount": 5,
+      "total": 5,
+      "grid": "试射 1584 次",
+      "levels": [
+        {
+          "name": "第一关 · 戈壁滩的呼唤",
+          "pass": true,
+          "shots": 1,
+          "score": 1120,
+          "stars": 3,
+          "path": "27.5°/0.873"
+        },
+        {
+          "name": "第二关 · 校园初建",
+          "pass": true,
+          "shots": 2,
+          "score": 1400,
+          "stars": 2,
+          "path": "35°/0.873 → 15°/1"
+        },
+        {
+          "name": "第三关 · 实验室风云",
+          "pass": true,
+          "shots": 1,
+          "score": 1810,
+          "stars": 3,
+          "path": "27.5°/1"
+        },
+        {
+          "name": "第四关 · 蘑菇云升起",
+          "pass": true,
+          "shots": 2,
+          "score": 1960,
+          "stars": 2,
+          "path": "40°/1 → 35°/1"
+        },
+        {
+          "name": "第五关 · 密信传承",
+          "pass": true,
+          "shots": 2,
+          "score": 2500,
+          "stars": 2,
+          "path": "42.5°/0.936 → 42.5°/0.936"
+        }
+      ]
+    },
+    "error": null
   },
   "font": {
     "codepointsAvailable": 5823,
