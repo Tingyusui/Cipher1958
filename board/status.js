@@ -16,11 +16,11 @@ window.BOARD_STATUS = {
     subtitle: 'A Secret Letter from the Gobi',
     standard: 'README.md · UI 与叙事执行标准 v0.2',
     standardNote: '两个工程必须实现同一份视觉与交互契约：Godot 主工程 cipher-1958/ 与 H5 原型 h5-demo/',
-    updatedAt: '2026-10-14',
+    updatedAt: '2026-10-15',
     generatedNote: '本页数字分两类：① 人工自评（模块进度、契约状态、风险）来自本文件；② 事实类（git、台账、测试、关卡验证）由 node tools/board-gen.js 现场跑出来。',
   },
 
-  headline: 'H5 端已按 v0.2 完成 UI / 叙事迁移：信封三态（拾起 → 旁白写在信封旁、一次显示完 → 密信三段式，「开始行动」一步进关）、伪 3D 书桌、档案去占位，并补上叙事与界面契约的自动校验。当前卡点转移到 Godot 两端的返工与主工程开工。',
+  headline: 'H5 端已按 v0.2 完成 UI / 叙事迁移：信封三态（拾起 → 旁白写在信封旁、一次显示完 → 密信三段式，「开始行动」一步进关）、伪 3D 书桌、档案去占位，并补上叙事与界面契约的自动校验。Godot 原型侧已把 H5 的玩法内核（物理 / 材质 / 关卡 / 模拟规则 / 存档）用 GDScript 迁完并逐值对照过，当前卡点是原型的界面层仍按旧契约（关卡选择 + 锁定占位），以及主工程尚未开工。',
 
   legend: [
     { key: 'done', label: '已达标', note: '契约条款已满足，或已有可复现证据' },
@@ -91,17 +91,29 @@ window.BOARD_STATUS = {
       id: 'godot-demo',
       name: 'Godot 原型 cipher-1958-demo',
       weight: 10,
-      progress: 50,
-      status: '需返工',
+      progress: 65,
+      status: '玩法内核已迁移 / 界面待返工',
       facts: [
-        '7 个场景 + 7 个脚本：主菜单 / 关卡选择 / 剧情回顾 / 设置 / 关卡 / 玩家 / 障碍物',
-        'GameManager autoload 负责场景切换、关卡数据与设置持久化',
+        '7 个场景 + 14 个脚本：原有 7 个界面脚本，外加迁移进来的 7 个玩法内核脚本（core/util、core/save、data/materials、data/levels、engine/body、engine/physics、engine/simulation）',
+        'H5 玩法内核已全部迁成 GDScript，并与 H5 做过数值对照：物理引擎 360 步定步长下位置·速度 9 位小数一致（546 次撞击全对齐）；材质表 543 项数值一致；关卡数据与叙事 156 行一致；模拟器 5 关完整对局（含胜负与存档往返）结果一致，发射速度与轨迹逐位一致；存档 45 项语义一致',
+        '新增 tools/godot-check.sh：Godot 4.7.2 静态检查（逐脚本 --check-only + 带 autoload 的完整上下文加载复核），当前 14 个脚本 0 失败',
+        '玩法内核刻意不继承 Node、不引用 autoload，可离线静态检查与无渲染验证；运动状态用 64 位标量而非 Vector2，避免 32 位分量让弹道偏离 H5',
+        'GameManager autoload 负责场景切换、关卡数据与设置持久化（仍是原型自带的一套，尚未接 core/save.gd）',
         '关卡选择场景带页码与翻页箭头：与 E-1 / E-2 直接冲突；剧情回顾场景为未解锁关卡保留占位：与 B-3 冲突',
         'UI 使用系统字体，尚未接入郭沫若书法字体（G-4）',
         '缺陷：GameManager.SCENES["settings"] 指向 res://scenes/settings.tscn，实际文件是 settings_menu.tscn → 设置入口会加载失败',
       ],
-      evidence: ['cipher-1958-demo/scripts/game_manager.gd:7'],
-      next: ['修 SCENES 里的设置场景路径', '按 v0.2 改造：拆关卡选择、加旁白、密信三段式', '接入书法字体与统一 UI 主题'],
+      evidence: [
+        'npm run godot:check → 14 个脚本无解析 / 类型 / 编译错误',
+        'cipher-1958-demo/scripts/{core,data,engine}/ 下的迁移脚本 + 与 H5 的逐值对照结论（见 CHANGELOG CHG-0034 ~ CHG-0039）',
+        'cipher-1958-demo/scripts/game_manager.gd:7',
+      ],
+      next: [
+        '修 SCENES 里的设置场景路径',
+        '按 v0.2 改造界面：拆关卡选择、加旁白引入、密信三段式、档案去占位',
+        '把界面层接到已迁移的 C1958Simulation / C1958Save 上（当前关卡场景还是玩家移动脚手架）',
+        '接入书法字体与统一 UI 主题',
+      ],
     },
     {
       id: 'art',
@@ -281,7 +293,7 @@ window.BOARD_STATUS = {
 
   // ------------------------------------------------------------ 风险与偏离
   risks: [
-    { level: 'high', text: '契约迁移只完成了一端：H5 已迁到 v0.2，Godot 原型仍是 level_select + story_archive 旧结构，验收项「两工程行为一致」在原型返工前仍失守。' },
+    { level: 'high', text: '契约迁移只完成了一半：H5 的界面与叙事已迁到 v0.2，Godot 原型的玩法内核也已逐值对齐 H5，但原型的**界面层**仍是 level_select + story_archive 旧结构，验收项「两工程行为一致」在原型界面返工前仍失守。' },
     { level: 'high', text: 'Godot 主工程零代码，阶段一的真 3D 工作台是整个项目工期与风险的最大不确定项。' },
     { level: 'high', text: 'Godot 原型存在运行期缺陷：设置场景路径指向不存在的 settings.tscn，点击设置会加载失败（尚未修复）。' },
     { level: 'mid', text: 'H5 端已拍定伪 3D 透视并登记为偏离；若验收坚持真 3D，H5 主界面的实现要重做。' },
@@ -291,7 +303,8 @@ window.BOARD_STATUS = {
   ],
 
   next: [
-    { text: '按 v0.2 返工 cipher-1958-demo：拆 level_select → 加旁白引入 → 密信三段式 → 档案去占位', why: 'H5 已给出可对照的实现，趁热把「两工程行为一致」补上' },
+    { text: '按 v0.2 返工 cipher-1958-demo 的界面层：拆 level_select → 加旁白引入 → 密信三段式 → 档案去占位', why: '玩法内核已迁完并逐值对齐 H5，界面这一步做完，「两工程行为一致」才真正兑现' },
+    { text: '把关卡场景从「玩家移动脚手架」换成已迁移的 C1958Simulation（弹弓 + 物理构件）', why: '迁移的模拟器目前只有离线对照在跑，还没有任何界面在用它' },
     { text: '修 cipher-1958-demo 的 GameManager.SCENES["settings"] 路径缺陷', why: '一行改动，消除设置入口加载失败' },
     { text: '启动 Godot 主工程阶段一：真 3D 工作台 + 信封界面状态机', why: '交付目标在主工程，越早暴露引擎侧问题越好' },
     { text: '复核旁白与密信「历史背景」的史料口径，并按 E-7 定稿文案', why: 'README §9 的待定项，涉及叙事红线' },
