@@ -58,7 +58,8 @@
 - CHG-0035 | feat | cipher-1958-demo | 迁移自研 2D 物理引擎：physics.js → body.gd（刚体）+ physics.gd（世界；圆 / AABB 碰撞、顺序冲量、库仑摩擦、位置修正、撞击事件） | clauses=— | commit=pending | evidence=与 H5 引擎做定步长数值对照（3 刚体 × 360 步 / 120Hz）：最终位置·速度 9 位小数一致，546 次撞击事件全对齐
 - CHG-0036 | feat | cipher-1958-demo | 迁移材质表：materials.js → data/materials.gd（六种材质的密度 / 弹性 / 摩擦 / 耐久 / 伤害阈值 / 得分，以及面积·质量·伤害三个公式） | clauses=— | commit=pending | evidence=与 H5 逐值对照 543 项（面积 / 质量 / 伤害，覆盖 4 种撞击质量 × 3 种受击质量 × 7 档速度与未知材质回退）：数值全部一致
 - CHG-0037 | feat | cipher-1958-demo | 迁移关卡数据与校验：levels.js → data/levels.gd（5 封密信中英双语叙事、5 关构件布局、E-8 旁白红线正则、validate 结构校验与重叠检测） | clauses=E-7,E-8,E-11,E-12,T-2 | commit=pending | evidence=与 H5 逐行对照 156 行（世界常量 / 每关构件坐标与材质 / 中英标题·旁白·背景·任务·建议·剧情·结语 / validate 结果 / 36 条红线命中探针）：完全一致
-
+- CHG-0038 | feat | cipher-1958-demo | 迁移全部游戏规则：simulation.js → engine/simulation.gd（弹弓蓄力 / 发射 / 轨迹预测 / 伤害结算 / 得分 / 胜负判定 / 星级 / 状态存取） | clauses=E-2,E-16,E-17 | commit=pending | evidence=与 H5 做完整对局对照（5 关 × 装载静置 + 6 发 + 结算 + 轨迹预测 + saveState/loadState/clone 往返，共 52 项）：阶段·得分·剩余目标·摧毁计数·星级全部一致；改用 64 位标量后发射速度与轨迹逐位一致
+- CHG-0039 | feat | cipher-1958-demo | 迁移存档与队首推导：save.js → core/save.gd（版本化存档、损坏回退、成绩取最好值、尝试次数累加、解锁推进、由通关记录推导队首密信，并对齐两端的落盘形态） | clauses=E-2,E-16,E-17,M-5,M-6 | commit=pending | evidence=与 H5 逐项对照 45 行（默认存档 / 空·损坏·版本不符·字段类型异常四种读取路径 / 9 次成绩记录与解锁推进 / 落盘 / 重置）：语义完全一致；落盘 JSON 字段与数值逐一相等（Godot 侧按键名排序，H5 保持插入序）
 ### 2026-10-14
 
 - CHG-0033 | docs | docs | 按上一条改动修订叙事与界面契约：E-9/E-10 改为「旁白写在信封旁、一次显示完，不得弹窗与反复点击」，E-14 明确「开始行动」立即进关，新增 E-18（离开信封界面须撤净、剧情改在档案重读），并同步 5.1 / 7 / 8 / 10 / 11 章与 UI_DESIGN_BOARD | clauses=E-9,E-10,E-14,E-18 | commit=pending | evidence=README 第 3 / 5 / 7 / 8 / 10 / 11 章逐条对照 + UI_DESIGN_BOARD 场景二标注
