@@ -55,6 +55,7 @@
 ### 2026-10-15
 
 - CHG-0034 | feat | tooling | 落地 Godot 4.7.2 静态检查工具 tools/godot-check.sh（两轮：逐脚本 --check-only + 带 autoload 的完整上下文加载复核），并把 H5 工具层 util.js 迁成 cipher-1958-demo/scripts/core/util.gd（含与 H5 逐位一致的 mulberry32 确定性随机、事件总线改用原生 Signal） | clauses=— | commit=pending | evidence=npm run godot:check → 9 个脚本全通过；反例（返回类型不符）能报出文件:行号；mulberry32 在 Node 与 Godot 下用种子 19581016 / 7 逐值比对完全一致
+- CHG-0035 | feat | cipher-1958-demo | 迁移自研 2D 物理引擎：physics.js → body.gd（刚体）+ physics.gd（世界；圆 / AABB 碰撞、顺序冲量、库仑摩擦、位置修正、撞击事件） | clauses=— | commit=pending | evidence=与 H5 引擎做定步长数值对照（3 刚体 × 360 步 / 120Hz）：最终位置·速度 9 位小数一致，546 次撞击事件全对齐
 
 ### 2026-10-14
 
