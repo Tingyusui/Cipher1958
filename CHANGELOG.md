@@ -52,8 +52,23 @@
 
 ## [未发布]
 
+### 2026-10-15
+
+- CHG-0034 | feat | tooling | 落地 Godot 4.7.2 静态检查工具 tools/godot-check.sh（两轮：逐脚本 --check-only + 带 autoload 的完整上下文加载复核），并把 H5 工具层 util.js 迁成 cipher-1958-demo/scripts/core/util.gd（含与 H5 逐位一致的 mulberry32 确定性随机、事件总线改用原生 Signal） | clauses=— | commit=pending | evidence=npm run godot:check → 9 个脚本全通过；反例（返回类型不符）能报出文件:行号；mulberry32 在 Node 与 Godot 下用种子 19581016 / 7 逐值比对完全一致
+
 ### 2026-10-14
 
+- CHG-0033 | docs | docs | 按上一条改动修订叙事与界面契约：E-9/E-10 改为「旁白写在信封旁、一次显示完，不得弹窗与反复点击」，E-14 明确「开始行动」立即进关，新增 E-18（离开信封界面须撤净、剧情改在档案重读），并同步 5.1 / 7 / 8 / 10 / 11 章与 UI_DESIGN_BOARD | clauses=E-9,E-10,E-14,E-18 | commit=pending | evidence=README 第 3 / 5 / 7 / 8 / 10 / 11 章逐条对照 + UI_DESIGN_BOARD 场景二标注
+- CHG-0032 | ui | h5-demo | 旁白改为写在信封旁、一次全部显示完（去掉全屏遮罩、逐行点击与「点击任意处继续」），「开始行动」一步进入关卡并撤净信封界面，关卡剧情浮层收敛为只服务档案重读 | clauses=E-9,E-10,E-14,E-18 | commit=pending | evidence=npm --prefix h5-demo run verify（48 测试 + 5/5 关卡可通关）+ 浏览器实测「拾起→旁白→拆封→开始行动→关卡」与档案重读
+- CHG-0031 | ui | h5-demo | 书法字体落地「只引用不内嵌」：字体栈收敛为 css/style.css 的单一 --font-calligraphy，Canvas 文字改为运行时读 CSS（NS.Util.canvasFont），三条 @font-face 按「子集→修复版→原版→楷体」逐级回退 | clauses=G-4 | commit=5dd5a40 | evidence=浏览器实测 document.fonts 仅下载 953 KB 子集、#game-canvas computed font-family 与 canvasFont() 一致且 Canvas 实渲染为书法体
+- CHG-0030 | feat | tooling | 郭沫若书法字体接入：字表清单 font-charset.json（5823 码点，标注 demo 缺字并随源码自动更新）+ 字体工具链 font-repair/font-subset/font-manifest，子集 6.21 MB→931 KB | clauses=G-4 | commit=5dd5a40 | evidence=npm --prefix h5-demo run verify（46 项测试 + 5 关可通关）+ npm --prefix h5-demo run font:check
+- CHG-0029 | docs | docs | 在 UI_DESIGN_BOARD.md 标注已废止 / 已修订章节（信封界面不再是关卡选择、档案不留锁定占位），避免照旧稿实现 | clauses=E-1,E-2,B-3 | commit=pending | evidence=文件顶部警示 + 场景二/三标题与要点逐条标注
+- CHG-0028 | docs | h5-demo | 同步 h5-demo 的 README / ARCHITECTURE 与子工程更新日志到 v0.2 流程（三态、三段式、档案口径、自检参数） | clauses=— | commit=pending | evidence=文档描述与 index.html / app.js 结构逐条对照
+- CHG-0027 | docs | docs | README §0.3 登记 H5 迁移结果，§9 登记「H5 端采用伪 3D 透视」决策与三处偏离 | clauses=M-1,E-13 | commit=pending | evidence=README 第 9 章新增「已登记偏离」表
+- CHG-0026 | ui | h5-demo | 档案界面去掉未通关锁定占位、补空白档案页，结算改为「回到书桌」并在通关后自动换封 | clauses=B-3,B-4,B-5,M-6,E-16 | commit=pending | evidence=npm --prefix h5-demo run verify + 浏览器手测（?dev=1&clear=3&screen=briefcase）
+- CHG-0025 | ui | h5-demo | 主界面改为伪 3D 工作台局部特写（透视桌面 + 旧纸 + 道具厚度与投影 + 指针视差），补空信封态与文字控件墨线反馈 | clauses=M-1,M-2,M-5,M-8,M-9 | commit=pending | evidence=浏览器截图核对（?dev=1&clear=all&screen=main）
+- CHG-0024 | narrative | h5-demo | 5 封密信补齐旁白引入与三段式密信文案（历史背景 / 任务 / 行动建议），并按 5.2 重新包装全部玩家可见文案 | clauses=E-7,E-8,E-11,E-12,T-1,T-2 | commit=pending | evidence=npm --prefix h5-demo test（含旁白红线用例）
+- CHG-0023 | ui | h5-demo | 信封界面由关卡选择改为「拾起 → 旁白引入 → 密信内容」三态，当前密信改由存档队首推导 | clauses=E-1,E-2,E-3,E-6,E-10,E-15,E-17 | commit=pending | evidence=npm --prefix h5-demo run verify + 浏览器手测三态流转
 - CHG-0022 | fix | tooling | 修正台账校验的覆盖率统计口径：免登记提交应当计入「已覆盖」而非未覆盖 | clauses=— | commit=d5ec3d5 | evidence=node tools/changelog-check.js
 - CHG-0021 | feat | board | 新增离线网页看板 board/index.html（数据文件驱动，双击即开） | clauses=— | commit=4f06bff | evidence=open board/index.html
 - CHG-0020 | docs | tooling | 建立项目级功能改动台账（本文件）与登记校验脚本 tools/changelog-check.js | clauses=— | commit=4f06bff | evidence=node tools/changelog-check.js

@@ -13,6 +13,8 @@
     "board:fast": "node tools/board-gen.js --fast",
     "track:check": "node tools/changelog-check.js",
     "track:strict": "node tools/changelog-check.js --strict",
-    "h5": "npm --prefix h5-demo run verify"
+    "h5": "npm --prefix h5-demo run verify",
+    "godot:check": "tools/godot-check.sh",
+    "godot:check:demo": "tools/godot-check.sh --project cipher-1958-demo"
   }
 }
