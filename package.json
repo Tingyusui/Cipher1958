@@ -1,0 +1,18 @@
+{
+  "name": "cipher-1958",
+  "version": "0.2.0",
+  "private": true,
+  "description": "《密信·1958》—— 以 1958 年中国科学技术大学建校与「两弹一星」为背景的弹弓物理游戏（Godot 主工程 + H5 可玩原型）",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "board": "node tools/board-gen.js && node -e \"console.log('看板已刷新，打开 board/index.html')\"",
+    "board:gen": "node tools/board-gen.js",
+    "board:fast": "node tools/board-gen.js --fast",
+    "track:check": "node tools/changelog-check.js",
+    "track:strict": "node tools/changelog-check.js --strict",
+    "h5": "npm --prefix h5-demo run verify"
+  }
+}

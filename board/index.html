@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>密信·1958 ｜ 进度看板</title>
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="board-head">
+    <div id="head"></div>
+  </header>
+
+  <!-- 概览指标 -->
+  <section class="block">
+    <div class="metrics" id="metrics"></div>
+  </section>
+
+  <!-- 模块泳道 -->
+  <section class="block">
+    <h2 class="block-title">模块进度 <span class="tag">自评 · 权重加权</span></h2>
+    <p class="block-note">进度是人工自评（写在 board/status.js），证据与下一步写明在每条泳道内；百分比不代表工期，只表示「这一块离契约要求还有多远」。</p>
+    <div class="rule"></div>
+    <div class="lanes" id="lanes"></div>
+  </section>
+
+  <!-- 阶段看板 -->
+  <section class="block">
+    <h2 class="block-title">开发计划看板 <span class="tag">README 第 8 章 · 三阶段</span></h2>
+    <p class="block-note">按 README 的开发计划逐项拆开，按当前真实状态分列；卡片右下角小字是状态依据或缺口。</p>
+    <div class="rule"></div>
+    <div class="kanban" id="kanban"></div>
+  </section>
+
+  <!-- 契约达标 -->
+  <section class="block">
+    <h2 class="block-title">契约达标矩阵 <span class="tag">README 硬性条款逐条核对</span></h2>
+    <p class="block-note" id="contract-note"></p>
+    <div class="rule"></div>
+    <div class="legend" id="contract-legend"></div>
+    <div class="filters" id="contract-filters">
+      <button class="active" data-status="all">全部</button>
+      <button data-status="done">已达标</button>
+      <button data-status="partial">部分达标</button>
+      <button data-status="todo">未达标</button>
+      <button data-status="unchecked">待核查</button>
+    </div>
+    <div id="contract"></div>
+    <p class="block-note" id="contract-footnote"></p>
+  </section>
+
+  <!-- 迁移清单 -->
+  <section class="block">
+    <h2 class="block-title">v0.2 迁移清单 <span class="tag">要清除的旧结构</span></h2>
+    <p class="block-note">这一组是 v0.2 明确要求「删除 / 移出」的旧实现，改完一项勾一项——它比抽象进度条更能说明下一步干什么。</p>
+    <div class="rule"></div>
+    <div id="migration"></div>
+  </section>
+
+  <!-- 功能改动时间线 -->
+  <section class="block">
+    <h2 class="block-title">功能改动时间线 <span class="tag">CHANGELOG.md · 每次功能改动都在这里</span></h2>
+    <p class="block-note">每一条都来自根目录 CHANGELOG.md 的 CHG 记录，可被 tools/changelog-check.js 校验。有未登记的功能类提交时，上方指标卡会变红。</p>
+    <div class="rule"></div>
+    <div class="filters" id="timeline-filters"></div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- 风险 + 下一步 -->
+  <section class="block">
+    <h2 class="block-title">风险与下一步</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+      <div class="panel">
+        <h3>风险与待决</h3>
+        <div id="risks"></div>
+      </div>
+      <div class="panel">
+        <h3>建议的下一步</h3>
+        <div id="next-actions"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 事实与证据 -->
+  <section class="block">
+    <h2 class="block-title">事实与证据 <span class="tag">跑出来的，不是抄文档的</span></h2>
+    <p class="block-note">下面几栏由 tools/board-gen.js 在生成时现场执行：单元测试、关卡可通关性网格搜索、台账校验、代码规模、字体覆盖面。</p>
+    <div class="rule"></div>
+    <div class="facts" id="facts"></div>
+  </section>
+
+  <footer class="board-foot">
+    <div id="foot"></div>
+  </footer>
+
+</div>
+
+<script src="status.js"></script>
+<script src="generated.js"></script>
+<script src="board.js"></script>
+<script>
+  // 契约区块的说明文字来自数据文件，保持单一来源
+  (function () {
+    var S = window.BOARD_STATUS;
+    if (!S) return;
+    var note = document.getElementById('contract-note');
+    if (note) note.textContent = S.contract.note;
+    var foot = document.getElementById('contract-footnote');
+    if (foot) {
+      foot.textContent = '达标率按「已达标 = 1 分、部分达标 = 0.5 分」折算；待核查条目按未达标计，直到有人核对。改完一项请同时更新 board/status.js 与 CHANGELOG.md。';
+    }
+  })();
+</script>
+</body>
+</html>

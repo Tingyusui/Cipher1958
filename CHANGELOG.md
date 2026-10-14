@@ -1,0 +1,112 @@
+# 功能改动追踪 · 《密信·1958》
+
+> **项目级功能改动台账。** 每次功能改动（`feat` / `fix` / `perf` / `refactor` / `ui` / `narrative`）都**必须**在本文档追加一条 `CHG-xxxx` 记录，
+> 否则 `node tools/changelog-check.js` 会把它报成「未登记的功能改动」。
+>
+> 本文档是**台账**（一条改动一行，可被脚本解析、可驱动进度看板 `board/index.html`）；
+> 各子工程的**详细更新日志**见 [`h5-demo/CHANGELOG.md`](h5-demo/CHANGELOG.md)（写实现细节与已知限制，粒度更细）。
+
+---
+
+## 登记规则
+
+1. **谁改谁登记**：功能改动与它的台账记录在**同一次提交**里落地。
+2. **一条记录一行**，固定格式（`|` 分隔，脚本按此解析）：
+
+   ```
+   - CHG-0001 | feat | h5-demo | 一句话摘要 | clauses=E-1,E-2 | commit=abc1234 | evidence=npm run verify
+   ```
+
+   | 字段 | 必填 | 说明 |
+   |------|------|------|
+   | `CHG-xxxx` | 是 | 四位递增编号，不复用；**只增不改**，历史记录不改写 |
+   | 类型 | 是 | `feat` `fix` `perf` `refactor` `ui` `narrative` `docs` `chore` |
+   | 影响范围 | 是 | `h5-demo` `cipher-1958` `cipher-1958-demo` `docs` `tooling` `art` `board` |
+   | 摘要 | 是 | 玩家或团队能看懂的一句话；禁止「优化代码」「若干修复」这类空话 |
+   | `clauses=` | 否 | 关联的 [README](README.md) 契约条款，如 `M-1,E-6`；**改 UI / 叙事时必填** |
+   | `commit=` | 是 | 短 sha，多个用英文逗号分隔；尚未提交时写 `pending` |
+   | `evidence=` | 否 | 验证方式（命令 / 截图 / 手测结论）；**行为类改动建议必填** |
+
+3. **未提交的改动**先写 `commit=pending`，提交后回填 sha；校验脚本会把 `pending` 列出来提醒。
+4. **免登记**：纯格式化、合并、忽略文件、空白测试提交，登记到文末「免登记提交」区并写明理由，避免校验噪音。
+5. 改完之后依次运行：
+
+   ```bash
+   node tools/changelog-check.js    # 校验台账：有没有功能改动没登记
+   node tools/board-gen.js          # 刷新看板数据（board/generated.js）
+   open board/index.html            # 打开看板
+   ```
+
+   根目录 `npm run track:check` / `npm run board:gen` / `npm run board` 是上述命令的别名。
+
+---
+
+## 两个工程与一条契约线
+
+- `cipher-1958/` —— Godot 主工程（GDScript），**正式交付**目标。
+- `cipher-1958-demo/` —— Godot 可运行原型（早期脚手架 + 各界面场景），**已落后于 v0.2 契约**。
+- `h5-demo/` —— 零依赖 H5 可玩原型，**玩法内核最完整**，UI 流程仍为 v0.2 之前的关卡选择结构。
+- 三者**必须**实现同一份 `README.md` 的视觉与交互契约（v0.2）。
+
+---
+
+## [未发布]
+
+### 2026-10-14
+
+- CHG-0021 | feat | board | 新增离线网页看板 board/index.html（数据文件驱动，双击即开） | clauses=— | commit=pending | evidence=open board/index.html
+- CHG-0020 | docs | tooling | 建立项目级功能改动台账（本文件）与登记校验脚本 tools/changelog-check.js | clauses=— | commit=pending | evidence=node tools/changelog-check.js
+- CHG-0019 | docs | docs | README 升级为「UI 与叙事执行标准 v0.2」：废止信封界面关卡选择，新增旁白引入状态机与密信三段式内容 | clauses=E-1,E-2,E-6,E-11 | commit=pending | evidence=评审中，尚未提交
+- CHG-0018 | feat | h5-demo | 接入郭沫若书法字体与字体工具链（修复 / 子集 / 字表清单） | clauses=G-4 | commit=5dd5a40 | evidence=npm run font:check
+
+### 2026-10-13
+
+- CHG-0017 | feat | h5-demo | BGM 旋律改为中科大校歌《永恒的东风》（郭沫若词 / 吕骥曲） | clauses=G-1 | commit=17f65ad | evidence=手测听感
+- CHG-0016 | fix | h5-demo | 修复炮弹发射后飞行全程不可见（主循环漏绘投射物） | clauses=— | commit=4235dba | evidence=npm test
+- CHG-0015 | feat | h5-demo | 将 H5 玩法原型纳入版本控制：5 关 + 自研 2D 物理引擎 + 35 项测试 | clauses=— | commit=affaf2c | evidence=npm run verify（35 测试 + 5/5 关卡可通关）
+- CHG-0014 | fix | cipher-1958-demo | 提交 Godot 4.4+ 生成的脚本 .uid 侧车文件，避免编辑器反复产生差异 | clauses=— | commit=28a5c4f
+- CHG-0013 | fix | cipher-1958-demo | 修复暂停菜单按钮在暂停状态下无法点击（README 4.3） | clauses=— | commit=0324ccb | evidence=手测
+- CHG-0012 | feat | cipher-1958-demo | 改造游戏关卡场景：加入 HUD（战果 / 剩余机会）与暂停菜单（README 4.3） | clauses=— | commit=355af90
+- CHG-0011 | feat | cipher-1958-demo | 创建设置场景（长信纸样式，音量 / 画质 / 语言）（README 4.2） | clauses=— | commit=cf4eef9
+- CHG-0010 | feat | cipher-1958-demo | 创建剧情回顾场景（公文包界面，含未解锁占位） | clauses=B-1,B-3 | commit=1125b11 | evidence=⚠ 未通关占位与 B-3 冲突，待返工
+- CHG-0009 | feat | cipher-1958-demo | 创建关卡选择场景（信封界面：关卡标题 + 翻页 + 页码） | clauses=E-1,E-2 | commit=7a51f2b | evidence=⚠ 该结构已被 v0.2 废止，待返工
+- CHG-0008 | feat | cipher-1958-demo | 创建主菜单场景（信封 / 公文包 / 设置 / 退出） | clauses=M-2,M-7,M-8 | commit=ad04bed
+- CHG-0007 | feat | cipher-1958-demo | 添加 GameManager autoload：场景切换、关卡数据、设置持久化 | clauses=— | commit=b89e5f2
+- CHG-0006 | feat | cipher-1958-demo | 添加 UI 主题与系统中文字体 | clauses=G-4 | commit=62162b4 | evidence=⚠ 未使用书法体，与 G-4 有差距
+- CHG-0005 | fix | cipher-1958-demo | 修复 project.godot 配置项顺序、场景 load_steps、Godot 4.7.2 兼容与 main.tscn 解析错误 | clauses=— | commit=1b66061,c2fea0a,cab9e4a,3d64ee7
+- CHG-0004 | feat | cipher-1958-demo | Godot 原型脚手架：主场景 + 玩家（移动 / 跳跃）+ 障碍物 + 相机与输入映射 | clauses=— | commit=7ec144e,01327eb,ef604f4,4d6bac2,a36d5b7,42182e1,5c65ebe
+- CHG-0003 | docs | docs | 重构 README，整理项目概述、设计与开发计划 | clauses=— | commit=e9b662b
+
+### 2026-10-12
+
+- CHG-0002 | docs | docs | README 补入 UI、美术与主题制作想法 | clauses=— | commit=dc349ce
+
+### 2026-10-10
+
+- CHG-0001 | feat | cipher-1958 | 创建 Godot 主工程骨架（project.godot / 图标 / 编辑器配置） | clauses=— | commit=c227b73,e1f0de6
+
+### 2026-10-09
+
+- CHG-0000 | docs | docs | 仓库初始化与首版 README | clauses=— | commit=b5e35a7,fa403d8
+
+---
+
+## 免登记提交
+
+> 纯杂务、合并、忽略规则、空白测试提交。写在这里的提交**不要求**单独登记。
+
+| commit | 日期 | 提交信息 | 免登记理由 |
+|--------|------|----------|------------|
+| `f122261` | 2026-10-09 | feat: try | 空白测试提交，无实际改动 |
+| `1bbc6fc` | 2026-10-09 | delete: 删除上一个测试提交 | 空白测试提交 |
+| `740aa11` | 2026-10-10 | Merge branch 'main' | 合并提交 |
+| `8c86509` | 2026-10-10 | Merge branch 'main' | 合并提交 |
+| `7da0815` | 2026-10-11 | chore: 重整 .gitignore | 忽略规则 |
+| `aacf36a` | 2026-10-13 | chore: 提交 demo 项目的 Godot 模板文件 | 模板文件，无行为变化 |
+| `7d65f47` | 2026-10-13 | chore: 同步编辑器写回的 project.godot | 编辑器回写 |
+| `ca10422` | 2026-10-13 | chore: 忽略会话工作目录 | 忽略规则 |
+| `5f67e64` | 2026-10-14 | chore: 会话目录改由 .git/info/exclude 忽略 | 忽略规则 |
+
+---
+
+*台账版本：v1.0 ｜ 建立日期：2026-10-14 ｜ 校验：`node tools/changelog-check.js`*
