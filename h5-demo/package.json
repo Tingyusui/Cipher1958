@@ -15,13 +15,19 @@
     "check:levels": "node tools/level-check.js",
     "check:levels:quick": "node tools/level-check.js --angles 9 --powers 6 --beam 2",
     "build": "node tools/build.js",
-    "verify": "npm test && npm run check:levels"
+    "verify": "npm test && npm run check:levels",
+    "font:repair": "node tools/font-repair.js \"../郭沫若书法字体.ttf\" \"assets/fonts/郭沫若书法字体-fixed.ttf\"",
+    "font:subset": "node tools/font-subset.js \"assets/fonts/郭沫若书法字体-fixed.ttf\" \"assets/fonts/郭沫若书法字体-subset.ttf\"",
+    "font:manifest": "node tools/font-manifest.js",
+    "font:check": "node tools/font-manifest.js --check",
+    "font:all": "npm run font:repair && npm run font:subset && npm run font:manifest"
   },
   "files": [
     "index.html",
     "css",
     "js",
     "docs",
+    "assets/fonts",
     "README.md",
     "CHANGELOG.md"
   ]

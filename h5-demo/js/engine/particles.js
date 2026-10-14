@@ -25,6 +25,14 @@
         this.rng = (NS.Util ? NS.Util.createRng(20261013) : Math.random);
     }
 
+    /**
+     * 飘分文字用的字体栈。字体栈只在 css/style.css 定义一次，
+     * 这里不缓存构造时的值，避免样式表晚于脚本生效时把回退字体固化下来。
+     */
+    ParticleSystem.prototype.font = function () {
+        return (NS.Util && NS.Util.canvasFont) ? NS.Util.canvasFont() : 'KaiTi, STKaiti, serif';
+    };
+
     ParticleSystem.prototype.setQuality = function (q) {
         this.quality = q;
         this.max = q === 'low' ? 160 : (q === 'high' ? 640 : 420);
@@ -152,7 +160,7 @@
                 ctx.fill();
             } else if (p.type === 'text') {
                 ctx.fillStyle = p.color;
-                ctx.font = 'bold ' + p.size + 'px "KaiTi","STKaiti",serif';
+                ctx.font = 'bold ' + p.size + 'px ' + this.font();
                 ctx.textAlign = 'center';
                 ctx.strokeStyle = 'rgba(245,230,211,0.9)';
                 ctx.lineWidth = 4;

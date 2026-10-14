@@ -6,6 +6,27 @@
 
 ## [未发布]
 
+### 新增
+
+- 书法字体：标题、按钮、剧情强调文字等改用「郭沫若书法字体」（书体坊）。
+  字体栈唯一定义在 `css/style.css` 的 `--font-calligraphy`，
+  Canvas 内文字由 `NS.Util.canvasFont()` 运行时读取。
+  正文/剧情仍保留仿宋，保证长文可读性。
+- 字体工具链（零依赖，仅用 Node 内置模块）：
+  - `tools/font-repair.js`：修复原字体的元数据缺陷，输出修复副本（字形数据不动）。
+  - `tools/font-subset.js`：按 demo 实际用字抽取子集，6.21 MB → 931 KB。
+  - `tools/font-manifest.js`：生成/校验/查询字表清单，支持
+    `--check`（清单与字体是否一致）、`--query 字串`（某字是否收录）、
+    `--explain`（缺字出现在源码何处）。
+  - `tools/os2-ranges.js`：OS/2 位域定义，取自 OpenType 1.9.1 规范。
+  - npm 脚本：`font:repair` / `font:subset` / `font:manifest` / `font:check` / `font:all`。
+- 字表清单 `assets/font-charset.json`（约 650 KB，进版本库）：把「这款字体到底有哪些字」
+  固化成可读、可 diff、可被 agent 直接读取的文件。字体二进制不进库，此清单即团队与
+  agent 判断“某个字能不能用书法字体”的依据。含按 Unicode 区块分组的码点、字形号、
+  字体文件 sha256，以及 demo 用字情况（重点标出未收录字）。
+- 文档 `docs/FONT.md`：字体接入方式、换字体步骤、字表查询命令、排查清单。
+- 构建（`tools/build.js`）：发布包自动带上字体（优先子集）与字表清单，`dist/` 开箱可用。
+
 ### 修复
 
 - 渲染器（`js/engine/renderer.js`）：发射后的炮弹飞行全程不可见——主绘制循环把 `projectile`
@@ -16,6 +37,30 @@
 
 - 背景音乐（`js/core/audio.js`）：旋律由虚构的五声音阶循环改为中科大校歌《永恒的东风》
   主旋律（郭沫若词 / 吕骥曲，1=F，12 个乐句 × 16 步），低音改为 F 大调级进。
+- 字体改为「只引用、不内嵌」，且字体栈只定义一处：
+  - 明确**不内嵌任何字体数据**：全部走 `@font-face` + `url()` 外链，
+    换字体只需替换字体文件 + 改 `css/style.css`，不动 JS。
+  - 字体栈合并为单一变量 `--font-calligraphy`（原先 CSS 与 JS 各写一份、
+    且分成 `-zh`/`-en` 两个变量，换字体时容易漏改）。
+  - Canvas 内文字不再硬编码字体栈：改为 `#game-canvas` 的 `font-family` 暴露，
+    JS 通过 `NS.Util.canvasFont()` 在运行时读取，CSS 与 JS 不会不同步。
+
+### 说明 · 字体覆盖面的已知限制
+
+原字体收录 5823 个码点（其中 CJK 统一表意文字 4883 个），且**不含** demo 文案里
+真正会渲染的这些字（共 11 个汉字 + 2 个符号）：
+
+```
+你 内 年 木 目 磨 能 蘑 那 难 鸟    ☰    🔒(U+1F512)
+```
+
+它们会沿字体栈回退到系统楷体，属字体覆盖面所限，任何子集方案都无法补足。
+出现在剧情正文、关卡标题（「一石二鸟」「蘑菇云升起」）、材质名（木板/目标物）
+以及主标题「密信·1958」等处。若在意观感，只能给相关标题换字或人工补字。
+
+> 完整清单见 `assets/font-charset.json` 的 `demoUsage.missing`，
+> 用 `npm run font:manifest -- --explain 蘑` 可查看某个缺字出现在源码何处。
+> 注：该统计已排除注释、CSS 字体元数据与 `console.*` 调试输出，只算真正会上屏的文字。
 
 ---
 

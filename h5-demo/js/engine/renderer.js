@@ -96,6 +96,15 @@
         this.quality = q;
     };
 
+    /**
+     * Canvas 文字要用的字体栈。字体栈只在 css/style.css 定义一次，
+     * 这里交给 NS.Util.canvasFont 运行时读取，换字体不需要改 JS。
+     */
+    Renderer.prototype.resolveFont = function () {
+        if (!this._font) this._font = NS.Util.canvasFont(this.canvas);
+        return this._font;
+    };
+
     Renderer.prototype.resize = function () {
         var rect = this.canvas.getBoundingClientRect();
         var dpr = Math.min(global.devicePixelRatio || 1, this.quality === 'low' ? 1 : 2);
@@ -806,7 +815,7 @@
 
         // 文字
         var text = Math.round(power * 100) + '%  ' + Math.round(NS.Util.toDeg(angle)) + '°';
-        ctx.font = 'bold 22px "KaiTi","STKaiti",serif';
+        ctx.font = 'bold 22px ' + this.resolveFont();
         ctx.textAlign = 'center';
         ctx.lineWidth = 5;
         ctx.strokeStyle = 'rgba(245,230,211,0.9)';

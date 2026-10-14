@@ -11,3 +11,12 @@ $RECYCLE.BIN/
 *~
 # 会话工作目录（浏览器截图等临时产物）
 .chatecnu-work/
+
+# 字体（体积大，不提交）
+# 根目录：原始字体
+郭沫若书法字体.ttf
+郭沫若书法字体-fixed.ttf
+# h5-demo 内的字体文件与子集（由 tools/font-*.js 生成）
+# 注意只忽略字体二进制；同目录下的 assets/font-charset.json 是字表清单，
+# 体积小且需要进版本库（团队与 agent 靠它判断某个字能不能用书法字体）。
+h5-demo/assets/fonts/

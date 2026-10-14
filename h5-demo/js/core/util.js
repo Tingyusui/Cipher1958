@@ -129,7 +129,32 @@
         return out;
     }
 
+    /**
+     * 读取 Canvas 文字要用的字体栈。
+     *
+     * 字体栈只在 css/style.css 里定义一次（:root 的 --font-calligraphy，
+     * 并通过 #game-canvas 的 font-family 暴露），这里在运行时读出来，
+     * 避免 CSS 与 JS 两处各写一份、换字体时漏改。
+     *
+     * @param {Element} [el] 承载字体样式的元素，默认取 #game-canvas
+     * @returns {string} 去掉引号的字体栈，可直接拼进 ctx.font
+     */
+    function canvasFont(el) {
+        var doc = global.document;
+        if (!doc || !global.getComputedStyle) return 'KaiTi, STKaiti, serif';
+        try {
+            if (!el) el = doc.getElementById('game-canvas');
+            if (!el) return 'KaiTi, STKaiti, serif';
+            var family = global.getComputedStyle(el).fontFamily || '';
+            family = family.replace(/["']/g, '').trim();
+            return (family && family !== 'none') ? family : 'KaiTi, STKaiti, serif';
+        } catch (e) {
+            return 'KaiTi, STKaiti, serif';
+        }
+    }
+
     NS.Util = {
+        canvasFont: canvasFont,
         clamp: clamp,
         lerp: lerp,
         smoothstep: smoothstep,

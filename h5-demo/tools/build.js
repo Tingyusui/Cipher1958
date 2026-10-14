@@ -26,6 +26,20 @@ const INCLUDE = ['index.html', 'css', 'js', 'docs', 'README.md', 'CHANGELOG.md']
 /** 明确排除的内容 */
 const EXCLUDE = [/\.DS_Store$/, /\.map$/, /\.md\.bak$/];
 
+/**
+ * 字体不进版本库（体积大，见根目录 .gitignore），但发布包必须自带，
+ * 否则 dist/ 打开后 @font-face 取不到文件会静默回退成楷体。
+ * 优先级：子集体积最小 -> 修复版 -> 原版，取第一个存在的。
+ */
+const FONT_CANDIDATES = [
+    'assets/fonts/郭沫若书法字体-subset.ttf',
+    'assets/fonts/郭沫若书法字体-fixed.ttf',
+    'assets/fonts/郭沫若书法字体.ttf'
+];
+
+/** 字表清单（体积小、进版本库），随包发布便于查「某个字能不能用书法字体」 */
+const FONT_MANIFEST = 'assets/font-charset.json';
+
 function walk(target) {
     const stat = fs.statSync(target);
     if (stat.isFile()) return [target];
@@ -51,6 +65,14 @@ function main() {
         .map(rel => path.join(ROOT, rel))
         .filter(p => fs.existsSync(p))
         .flatMap(walk);
+
+    // 字体：单独挑一个打进包，并告知用了哪一个
+    const fontRel = FONT_CANDIDATES.find(rel => fs.existsSync(path.join(ROOT, rel)));
+    if (fontRel) files.push(path.join(ROOT, fontRel));
+
+    // 字表清单（可选，缺失时只提示）
+    const hasManifest = fs.existsSync(path.join(ROOT, FONT_MANIFEST));
+    if (hasManifest) files.push(path.join(ROOT, FONT_MANIFEST));
 
     const manifest = [];
     let totalBytes = 0;
@@ -95,6 +117,15 @@ function main() {
 
     console.log('构建完成：dist/');
     console.log('  文件 %d 个，共 %s KB', manifest.length, (totalBytes / 1024).toFixed(1));
+    if (fontRel) {
+        console.log('  字体 %s（%s KB）', fontRel, (fs.statSync(path.join(ROOT, fontRel)).size / 1024).toFixed(1));
+    } else {
+        console.log('  警告：未找到任何字体文件，包内 @font-face 会回退到楷体');
+        console.log('        先在根目录放好「郭沫若书法字体.ttf」并运行 tools/font-repair.js');
+    }
+    if (!hasManifest) {
+        console.log('  提示：未找到 %s，可运行 npm run font:manifest 生成字表清单', FONT_MANIFEST);
+    }
     if (zipped) {
         const kb = (fs.statSync(zipPath).size / 1024).toFixed(1);
         console.log('  压缩包 %s（%s KB）', zipName, kb);

@@ -70,7 +70,7 @@
 }
 
 .story-skip {
-    font-family: var(--font-body);
+    font-family: var(--font-calligraphy);
     font-size: 0.95rem;
     padding: 6px 16px;
     background: transparent;
@@ -131,7 +131,7 @@
 }
 
 .story-progress {
-    font-family: var(--font-body);
+    font-family: var(--font-calligraphy);
     color: var(--ink-medium);
     letter-spacing: 0.1em;
 }
@@ -186,7 +186,7 @@
 }
 
 .result-score-line {
-    font-family: var(--font-body);
+    font-family: var(--font-calligraphy);
     color: var(--ink-medium);
     font-size: 1.05rem;
     display: flex;
@@ -245,6 +245,9 @@
     height: 100%;
     touch-action: none;
     cursor: grab;
+    /* Canvas 内文字用的字体栈。JS 通过 NS.Util.canvasFont() 读取本行，
+       所以换字体只需改 style.css 的 --font-calligraphy，无需改 JS。 */
+    font-family: var(--font-calligraphy);
 }
 
 #game-canvas:active {
@@ -341,7 +344,7 @@
 
 /* ===== 信件界面补充 ===== */
 .level-brief {
-    font-family: var(--font-body);
+    font-family: var(--font-calligraphy);
     font-size: 1rem;
     color: var(--leather-brown);
     letter-spacing: 0.08em;
@@ -359,7 +362,7 @@
 .intro-text .intro-line:last-child { margin-bottom: 0; }
 
 .level-record {
-    font-family: var(--font-body);
+    font-family: var(--font-calligraphy);
     font-size: 0.95rem;
     color: var(--ink-medium);
     margin-bottom: 26px;
@@ -372,7 +375,7 @@
 
 .level-record.locked { color: #8d6e63; font-size: 0.9rem; }
 .record-stars { color: #D9A441; font-size: 1.15rem; letter-spacing: 0.14em; }
-.record-best { color: var(--leather-brown); }
+.record-best { color: var(--leather-brown); font-family: var(--font-calligraphy); }
 
 .start-btn.disabled,
 .start-btn:disabled {
@@ -423,7 +426,7 @@
 
 /* ===== 主界面补充 ===== */
 .main-hint {
-    font-family: var(--font-body);
+    font-family: var(--font-calligraphy);
     font-size: 1rem;
     color: rgba(245, 230, 211, 0.78);
     letter-spacing: 0.14em;

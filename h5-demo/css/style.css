@@ -1,3 +1,61 @@
+/* ==========================================================================
+   书法字体：换字体只需要改这一节 + 替换字体文件
+   ==========================================================================
+   本文件**不内嵌任何字体数据**，只用 url() 外链引用 assets/fonts/ 下的字体文件，
+   字体文件也不进版本库（见根目录 .gitignore）。
+
+   【怎么换字体】
+     1) 把新字体放进 assets/fonts/
+     2) 改下面 @font-face 的 src（url 路径）与 font-family（家族名）
+     3) 改 --font-calligraphy 的字体栈：把上一步的家族名排在第一位
+     4) 重新生成字表清单：npm run font:manifest
+     5) 若换的不是 TTF，或改了文件名，工具链脚本（tools/font*.js、build.js 的
+        FONT_CANDIDATES）里有默认路径，按需同步
+     JS 侧不需要改：Canvas 文字通过 getComputedStyle 读取本文件里
+     #game-canvas 的 font-family（见 js/engine/renderer.js 的 resolveFont），
+     所以字体栈只在这里定义一次，不存在 CSS/JS 两处不同步的问题。
+
+   【当前字体】书体坊「郭沫若书法字体」
+     来源：仓库根目录的「郭沫若书法字体.ttf」，加工链路：
+       原字体
+         └─ node tools/font-repair.js   修元数据 -> 郭沫若书法字体-fixed.ttf
+              └─ node tools/font-subset.js 抽子集 -> 郭沫若书法字体-subset.ttf
+
+   【为什么有三条 @font-face（按字体栈顺序尝试，前一个能加载就不下载后面的）】
+     GuoMoruoSubset  931 KB，只含 demo 用到的字形，渲染与完整版逐像素相同（首选）
+     GuoMoruo        6.2 MB，修复版（修好了 OS/2 的 Unicode 覆盖位）；子集缺失时兜底
+     GuoMoruoRaw     6.2 MB，未改动的原文件；前两者都缺失时兜底
+   三条**必须用不同的 family 名**：若都叫同一个名字，浏览器只会选中最后一条，
+   并不会在下载失败时回退（实测会直接去拉 6.5 MB 的原文件）。
+
+   注意：本字体只覆盖部分汉字（可用字见 assets/font-charset.json 与
+   docs/FONT.md），未收录的字会沿字体栈回退到楷体，因此字体栈里必须保留
+   中文字体，不能只写书法字体。
+   ========================================================================== */
+@font-face {
+    font-family: 'GuoMoruoSubset';
+    src: url('../assets/fonts/郭沫若书法字体-subset.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'GuoMoruo';
+    src: url('../assets/fonts/郭沫若书法字体-fixed.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'GuoMoruoRaw';
+    src: url('../assets/fonts/郭沫若书法字体.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* ===== 基础变量与重置 ===== */
 :root {
     --paper-bg: #F5E6D3;
@@ -8,10 +66,14 @@
     --warm-gold: #D4A574;
     --shadow-brown: #5D4037;
     --highlight: #A0522D;
-    
-    --font-title: 'KaiTi', 'STKaiti', '楷体', serif;
+
+    /* 书法字体栈（唯一的定义处）：书法字体优先，未收录的字回退系统楷体 */
+    --font-calligraphy: 'GuoMoruoSubset', 'GuoMoruo', 'GuoMoruoRaw', 'KaiTi', 'STKaiti', '楷体', serif;
+
+    --font-title: var(--font-calligraphy);
     --font-body: 'FangSong', 'STFangsong', '仿宋', serif;
-    --font-handwrite: 'Ma Shan Zheng', 'STXingkai', '行楷', cursive;
+    /* 手写/拉丁场合沿用同一款书法字体（它含完整 Basic Latin） */
+    --font-handwrite: var(--font-calligraphy);
 }
 
 * {
@@ -117,7 +179,7 @@ body {
 }
 
 .subtitle {
-    font-family: var(--font-body);
+    font-family: var(--font-calligraphy);
     font-size: 1.2rem;
     color: var(--warm-gold);
     letter-spacing: 0.2em;
