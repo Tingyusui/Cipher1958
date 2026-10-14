@@ -9,8 +9,10 @@ ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 *~
-# 会话工作目录（浏览器截图等临时产物）
-.chatecnu-work/
+
+# 本地打包产物：手动用 Finder「压缩」导出的 h5-demo 副本（含 __MACOSX 垃圾），
+# 正式发布包由 h5-demo 的 npm run build 生成到 h5-demo/dist/（已忽略）。
+/h5-demo.zip
 
 # 字体（体积大，不提交）
 # 根目录：原始字体
