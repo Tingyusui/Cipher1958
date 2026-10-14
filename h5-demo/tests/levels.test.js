@@ -32,17 +32,57 @@ test('关卡数据：五关齐全且结构合法（无初始重叠、不越界�
     });
 });
 
-test('关卡文案：标题 / 剧情 / 机制 / 结语均有中英双语', () => {
+test('关卡文案：标题 / 剧情 / 结语 / 旁白 / 历史背景 / 任务 / 行动建议均有中英双语', () => {
     Levels.list.forEach(level => {
-        ['title', 'brief', 'mechanic', 'epilogue'].forEach(key => {
+        ['title', 'mission', 'epilogue'].forEach(key => {
             assert.ok(level[key] && level[key].zh && level[key].en,
                 `第 ${level.id} 关缺少 ${key} 的双语文本`);
         });
-        assert.ok(Array.isArray(level.story.zh) && level.story.zh.length >= 3,
-            `第 ${level.id} 关剧情至少 3 段`);
-        assert.equal(level.story.zh.length, level.story.en.length,
-            `第 ${level.id} 关中英剧情段落数应一致`);
+        ['story', 'narration', 'background', 'strategy'].forEach(key => {
+            assert.ok(level[key] && Array.isArray(level[key].zh) && level[key].zh.length,
+                `第 ${level.id} 关缺少 ${key} 的中文文本`);
+            assert.equal(level[key].zh.length, level[key].en.length,
+                `第 ${level.id} 关 ${key} 的中英条数应一致`);
+        });
+        assert.ok(level.story.zh.length >= 3, `第 ${level.id} 关剧情至少 3 段`);
     });
+});
+
+test('密信内容：历史背景 / 任务 / 行动建议三块齐全（E-11 / T-2）', () => {
+    Levels.list.forEach(level => {
+        assert.ok(level.background.zh.length >= 3,
+            `第 ${level.id} 封密信的历史背景至少 3 段`);
+        assert.ok(level.mission.zh.length >= 12 && /机会/.test(level.mission.zh),
+            `第 ${level.id} 封密信的任务要写成含投掷机会的具体目标：${level.mission.zh}`);
+
+        const ACTIONABLE = /(角度|力度|满力|瞄|打|击|撞|滚|补|压|抬|塌|砸)/;
+        assert.ok(level.strategy.zh.length >= 2,
+            `第 ${level.id} 封密信至少 2 条行动建议`);
+        level.strategy.zh.forEach(line => {
+            assert.ok(ACTIONABLE.test(line),
+                `第 ${level.id} 封密信的行动建议必须可执行（角度 / 力度 / 瞄准点 / 连锁顺序）：${line}`);
+        });
+    });
+});
+
+test('旁白引入：3~5 行，且不出现具体数值、地名、真实姓名与玩法提示（E-6 / E-8）', () => {
+    Levels.list.forEach(level => {
+        assert.ok(level.narration.zh.length >= 3 && level.narration.zh.length <= 5,
+            `第 ${level.id} 封密信的旁白应为 3~5 行`);
+        const zhBad = Levels.narrationViolations(level.narration.zh);
+        const enBad = Levels.narrationViolations(level.narration.en);
+        assert.equal(zhBad.length, 0, `第 ${level.id} 封密信的中文旁白越线：${zhBad.join('；')}`);
+        assert.equal(enBad.length, 0, `第 ${level.id} 封密信的英文旁白越线：${enBad.join('；')}`);
+    });
+});
+
+test('旁白红线本身有效：能抓到数字、地名、姓名与玩法提示', () => {
+    assert.ok(Levels.narrationViolations(['1958 年，一批人去了罗布泊。']).length >= 2,
+        '应同时抓到数字与地名');
+    assert.ok(Levels.narrationViolations(['这一关有三面靶标，注意发射角度。']).length >= 1,
+        '应抓到玩法提示');
+    assert.equal(Levels.narrationViolations(['风从西北来，吹得帐篷布一直响。']).length, 0,
+        '合规的暗示不应被误判');
 });
 
 test('关卡难度曲线：星级阈值递增，发射次数在合理区间', () => {
@@ -88,9 +128,10 @@ test('可通关性：参考路径能在限定发射次数内通关', () => {
 test('文案渲染：中英切换后取到对应语言', () => {
     const level = Levels.get(1);
     I18n.set('zh');
-    assert.ok(I18n.pick(level.title).indexOf('第一关') === 0);
+    assert.ok(I18n.pick(level.title).indexOf('第一封密信') === 0, '标题按 5.2 用「封密信」而不是「关」');
+    assert.ok(I18n.pick(level.narration)[0].length > 0);
     I18n.set('en');
-    assert.ok(I18n.pick(level.title).indexOf('Level 1') === 0);
+    assert.ok(I18n.pick(level.title).indexOf('Letter 1') === 0);
     assert.notEqual(I18n.t('hud.score'), 'hud.score');
     assert.notEqual(I18n.t('hud.score'), I18n.t('hud.shots'));
     I18n.set('zh');

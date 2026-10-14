@@ -77,6 +77,40 @@ test('解锁判定：未通关的关卡保持锁定', () => {
     assert.equal(Save.isUnlocked(data, 3), false);
 });
 
+test('当前密信（队首）：由「未通关的下一封」推导，可复现（E-2 / E-17）', () => {
+    storage.clear();
+    let data = Save.load();
+    assert.equal(Save.queueHead(data), 1, '新存档的队首是第一封');
+
+    Save.recordResult(data, 1, { won: true, stars: 2, score: 900 });
+    assert.equal(Save.queueHead(data), 2, '通关后队首前移');
+
+    // 即便存档被改乱（maxUnlocked 很大但记录不全），队首仍由完成记录推导
+    data.maxUnlocked = 5;
+    assert.equal(Save.queueHead(data), 2, '队首不读 maxUnlocked');
+
+    Save.recordResult(data, 2, { won: true, stars: 1, score: 700 });
+    Save.recordResult(data, 3, { won: true, stars: 1, score: 700 });
+    Save.recordResult(data, 4, { won: true, stars: 1, score: 700 });
+    assert.equal(Save.queueHead(data), 5);
+    assert.equal(Save.isAllDelivered(data), false);
+    assert.equal(Save.clearedCount(data), 4);
+
+    Save.recordResult(data, 5, { won: true, stars: 3, score: 2700 });
+    assert.equal(Save.queueHead(data), null, '全部送达后没有队首');
+    assert.equal(Save.isAllDelivered(data), true, '主界面据此显示空信封（M-5）');
+    assert.equal(Save.clearedCount(data), 5);
+});
+
+test('队首不受失败记录影响：没通关就还停在那一封', () => {
+    storage.clear();
+    const data = Save.load();
+    Save.recordResult(data, 1, { won: false, stars: 0, score: 120 });
+    assert.equal(Save.queueHead(data), 1);
+    assert.equal(Save.clearedCount(data), 0);
+    assert.equal(Save.isAllDelivered(data), false);
+});
+
 test('版本迁移：未知版本号的存档被丢弃，避免脏数据', () => {
     storage.clear();
     storage.setItem(Save.KEY, JSON.stringify({ version: 999, maxUnlocked: 5, levels: {} }));

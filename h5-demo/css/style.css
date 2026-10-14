@@ -122,341 +122,857 @@ body {
     visibility: visible;
 }
 
-/* ===== 主界面 ===== */
-.desk-background {
-    width: 100%;
-    height: 100%;
-    background: 
-        linear-gradient(135deg, #8B6F47 0%, #6B4423 100%);
-    background-size: cover;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    padding: 40px;
+/* ==========================================================================
+   主界面：3D 工作台的局部特写（M-1，H5 端采用伪 3D 透视）
+   ==========================================================================
+   做法：
+     · 桌面是一个 CSS 3D 透视平面（perspective + rotateX），四边都伸出画框之外——
+       被画框切掉的是「桌沿」，不会出现「桌面边框 + 四角可见」的摆拍构图；
+     · 道具竖立在平面里：投影留在平面上（随透视自然缩短），
+       内层 .prop-stand 反向 rotateX 抵消，让信纸与包身保持直立并带厚度侧壁；
+     · 轻微俯视 + 指针视差（--px / --py 由 js/ui/app.js 的 Desk 写入）。 */
+.desk-room {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    perspective: 1150px;
+    perspective-origin: 50% 32%;
+    background: radial-gradient(120% 85% at 50% 6%, #5a3c22 0%, #34200f 46%, #1a0f07 100%);
+    --px: 0;
+    --py: 0;
 }
 
-.desk-background::before {
-    content: '';
+.desk-plane {
     position: absolute;
-    top: 0;
+    left: -18%;
+    right: -18%;
+    top: 15%;
+    bottom: -28%;
+    transform-origin: 50% 0%;
+    transform: rotateX(26deg) translate3d(calc(var(--px) * 10px), calc(var(--py) * 6px), 0);
+    background:
+        radial-gradient(85% 60% at 50% 0%, rgba(255, 226, 176, 0.18) 0%, rgba(0, 0, 0, 0) 62%),
+        linear-gradient(180deg, #7d5730 0%, #6b4626 20%, #59391e 58%, #3d2511 100%);
+    box-shadow:
+        inset 0 34px 64px rgba(0, 0, 0, 0.45),
+        inset 0 -70px 130px rgba(0, 0, 0, 0.5);
+}
+
+.desk-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.9;
+    background:
+        repeating-linear-gradient(93deg,
+            rgba(0, 0, 0, 0.05) 0px, rgba(0, 0, 0, 0.05) 2px,
+            rgba(255, 255, 255, 0.02) 3px, rgba(255, 255, 255, 0.02) 9px,
+            rgba(0, 0, 0, 0.06) 12px, rgba(0, 0, 0, 0.06) 14px,
+            transparent 21px),
+        repeating-linear-gradient(88deg,
+            transparent 0px, transparent 64px,
+            rgba(0, 0, 0, 0.07) 64px, rgba(0, 0, 0, 0.07) 68px);
+}
+
+/* 桌子的后沿：被暗部压住，制造纵深（桌沿出画，不画桌框） */
+.desk-far-edge {
+    position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
-    background: 
-        repeating-linear-gradient(
-            90deg,
-            transparent,
-            transparent 50px,
-            rgba(0,0,0,0.03) 50px,
-            rgba(0,0,0,0.03) 51px
-        ),
-        repeating-linear-gradient(
-            0deg,
-            transparent,
-            transparent 50px,
-            rgba(0,0,0,0.03) 50px,
-            rgba(0,0,0,0.03) 51px
-        );
+    top: 0;
+    height: 30px;
     pointer-events: none;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+    filter: blur(1px);
+}
+
+.desk-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    background:
+        radial-gradient(115% 88% at 50% 44%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0.45) 78%, rgba(0, 0, 0, 0.72) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 24%);
+}
+
+/* 铺在桌面上的旧纸：与效果图一致，标题与两件道具都落在纸面上 */
+.desk-paper {
+    position: absolute;
+    left: 16%;
+    right: 16%;
+    top: 5.5%;
+    bottom: -9%;
+    transform: rotate(-1.4deg);
+    border-radius: 3px;
+    background:
+        radial-gradient(60% 40% at 18% 12%, rgba(150, 110, 60, 0.16) 0%, rgba(0, 0, 0, 0) 70%),
+        radial-gradient(50% 36% at 84% 78%, rgba(150, 110, 60, 0.14) 0%, rgba(0, 0, 0, 0) 72%),
+        linear-gradient(165deg, #f2e3c5 0%, #ead8b4 46%, #dfc9a1 100%);
+    box-shadow:
+        0 22px 54px rgba(0, 0, 0, 0.5),
+        inset 0 0 90px rgba(150, 110, 60, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.paper-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(87deg,
+            rgba(120, 84, 40, 0.025) 0px, rgba(120, 84, 40, 0.025) 2px,
+            rgba(255, 255, 255, 0.03) 3px, rgba(255, 255, 255, 0.03) 6px,
+            transparent 11px),
+        repeating-linear-gradient(0deg,
+            rgba(120, 84, 40, 0.03) 0px, rgba(120, 84, 40, 0.03) 1px,
+            transparent 1px, transparent 46px);
 }
 
 .title-area {
+    position: absolute;
+    top: 4.5%;
+    left: 0;
+    right: 0;
     text-align: center;
-    z-index: 1;
+    z-index: 4;
+    pointer-events: none;
 }
 
 .game-title {
     font-family: var(--font-title);
-    font-size: 4rem;
-    color: var(--paper-bg);
-    text-shadow: 
-        3px 3px 6px rgba(0, 0, 0, 0.5),
-        0 0 20px rgba(212, 165, 116, 0.3);
-    letter-spacing: 0.3em;
-    margin-bottom: 10px;
+    font-size: 4.4rem;
+    color: #38220f;
+    text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.35),
+        0 8px 20px rgba(90, 60, 30, 0.32);
+    letter-spacing: 0.26em;
+    margin-bottom: 6px;
 }
 
 .subtitle {
     font-family: var(--font-calligraphy);
-    font-size: 1.2rem;
-    color: var(--warm-gold);
-    letter-spacing: 0.2em;
-    opacity: 0.8;
+    font-size: 1.15rem;
+    color: rgba(90, 60, 30, 0.62);
+    letter-spacing: 0.22em;
 }
 
 .main-interactive {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    transform: translate(-50%, -50%);
     display: flex;
-    gap: 120px;
-    z-index: 1;
+    align-items: flex-end;
+    gap: 130px;
+    z-index: 3;
 }
 
+/* 道具：投影与道具本体留在纸面上（随透视缩短），道具本体反向抵消保持直立（M-1） */
 .interactive-item {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     cursor: pointer;
-    transition: transform 0.3s ease;
 }
 
-.interactive-item:hover {
-    transform: translateY(-10px);
+.prop-figure {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
 }
 
+.prop-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 132%;
+    height: 54px;
+    transform: translateX(-50%);
+    background: radial-gradient(50% 50% at 50% 50%,
+        rgba(60, 36, 12, 0.5) 0%, rgba(60, 36, 12, 0.26) 45%, rgba(0, 0, 0, 0) 74%);
+    filter: blur(3px);
+    transition: transform 0.35s ease, opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.prop-stand {
+    position: relative;
+    transform-origin: 50% 100%;
+    transform: rotateX(-26deg) translate3d(calc(var(--px) * -6px), calc(var(--py) * -4px), 0);
+    transition: transform 0.35s ease;
+}
+
+.interactive-item:hover .prop-stand,
+.interactive-item:focus-visible .prop-stand {
+    transform: rotateX(-26deg) translateY(-12px);
+}
+
+.interactive-item:hover .prop-shadow,
+.interactive-item:focus-visible .prop-shadow {
+    transform: translateX(-50%) scale(1.1, 1.02);
+    opacity: 0.8;
+}
+
+/* 道具下方的常驻标签：印在纸面上（与效果图一致） */
 .item-label {
-    margin-top: 15px;
+    margin-top: 30px;
     font-family: var(--font-title);
-    font-size: 1.5rem;
-    color: var(--paper-bg);
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    font-size: 2rem;
+    color: #43290f;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
-/* 信封样式 */
+/* 信封：牛皮纸 + 折痕 + 毛边 + 侧壁厚度，火漆印章是视觉焦点（M-2） */
 .envelope-icon {
-    width: 180px;
-    height: 130px;
+    width: 250px;
+    height: 178px;
     position: relative;
 }
 
 .envelope-body {
-    width: 100%;
-    height: 100%;
-    background: var(--paper-dark);
-    border-radius: 5px;
-    box-shadow: 
-        0 5px 15px rgba(0, 0, 0, 0.3),
-        inset 0 0 20px rgba(0, 0, 0, 0.1);
-    position: relative;
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    background:
+        repeating-linear-gradient(72deg,
+            rgba(160, 120, 70, 0.07) 0px, rgba(160, 120, 70, 0.07) 3px,
+            rgba(255, 250, 235, 0.05) 3px, rgba(255, 250, 235, 0.05) 7px),
+        linear-gradient(158deg, #f3e4c9 0%, #e6d1ac 52%, #d5bb90 100%);
+    box-shadow:
+        inset 0 0 24px rgba(120, 84, 40, 0.26),
+        inset 0 -14px 20px rgba(90, 60, 28, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
+/* 纸张折痕 */
 .envelope-body::before {
     content: '';
     position: absolute;
-    top: 0;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(120, 84, 40, 0.16) 0%, rgba(0, 0, 0, 0) 12%),
+        linear-gradient(180deg, rgba(120, 84, 40, 0.12) 0%, rgba(0, 0, 0, 0) 18%);
+}
+
+/* 侧壁厚度：前壁 */
+.envelope-icon::after {
+    content: '';
+    position: absolute;
     left: 0;
     right: 0;
-    height: 50%;
-    background: linear-gradient(180deg, var(--paper-bg) 0%, var(--paper-dark) 100%);
-    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    bottom: -9px;
+    height: 10px;
+    border-radius: 0 0 3px 3px;
+    background: linear-gradient(180deg, #c6a97e 0%, #9d7c50 100%);
+    box-shadow: 0 9px 16px rgba(0, 0, 0, 0.42);
+}
+
+/* 侧壁厚度：右侧壁 */
+.envelope-icon::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    bottom: -9px;
+    right: -7px;
+    width: 8px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(90deg, #bd9e73 0%, #8f7048 100%);
 }
 
 .envelope-flap {
     position: absolute;
-    top: -5px;
-    left: 10%;
-    right: 10%;
-    height: 60%;
-    background: var(--paper-bg);
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64%;
+    transform-origin: 50% 0;
+    background: linear-gradient(180deg, #f8ecd6 0%, #e9d7b6 100%);
     clip-path: polygon(0 0, 50% 100%, 100% 0);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.2);
+    transition: transform 0.5s ease, filter 0.4s ease;
 }
 
 .wax-seal {
     position: absolute;
-    bottom: 20%;
+    top: 44%;
     left: 50%;
     transform: translateX(-50%);
-    width: 40px;
-    height: 40px;
-    background: #8B0000;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
+    background: radial-gradient(circle at 34% 28%, #c2352c 0%, #8f1d18 46%, #66100d 100%);
+    box-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.45),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.35),
+        inset 0 2px 3px rgba(255, 255, 255, 0.26);
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: var(--font-title);
-    color: var(--warm-gold);
-    font-size: 1.2rem;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    color: #f5dcab;
+    font-size: 1.3rem;
 }
 
-/* 公文包样式 */
+/* 空信封态（M-5）：全部密信已送达 —— 封口敞开、无印章 */
+.envelope-btn.is-empty .envelope-flap {
+    transform: rotateX(168deg) translateY(-6px);
+    filter: brightness(0.92);
+}
+
+.envelope-btn.is-empty .wax-seal {
+    display: none;
+}
+
+/* 公文包：做旧皮革 + 双铜扣 + 皮质提手 + 压印「档案」（M-3） */
 .briefcase-icon {
-    width: 200px;
-    height: 150px;
+    width: 300px;
+    height: 216px;
     position: relative;
 }
 
 .briefcase-body {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, #654321 0%, #3E2723 100%);
-    border-radius: 10px;
-    box-shadow: 
-        0 5px 20px rgba(0, 0, 0, 0.4),
-        inset 0 0 30px rgba(0, 0, 0, 0.3);
-    position: relative;
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background:
+        repeating-linear-gradient(96deg,
+            rgba(0, 0, 0, 0.06) 0 3px,
+            rgba(255, 255, 255, 0.02) 3px 7px,
+            transparent 7px 15px),
+        linear-gradient(150deg, #6d4523 0%, #4b2d15 58%, #331f0e 100%);
+    box-shadow:
+        inset 0 0 32px rgba(0, 0, 0, 0.5),
+        inset 0 2px 0 rgba(255, 235, 200, 0.14),
+        inset 0 -10px 18px rgba(0, 0, 0, 0.35);
 }
 
 .briefcase-body::before {
     content: '';
     position: absolute;
-    top: 50%;
     left: 0;
     right: 0;
-    height: 3px;
-    background: var(--warm-gold);
-    opacity: 0.5;
+    top: 44%;
+    height: 4px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.32), rgba(212, 165, 116, 0.55), rgba(0, 0, 0, 0.32));
+    opacity: 0.55;
+}
+
+.briefcase-emboss {
+    position: absolute;
+    left: 50%;
+    top: 68%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-title);
+    font-size: 1.9rem;
+    letter-spacing: 0.32em;
+    color: rgba(214, 179, 124, 0.3);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55), 0 -1px 0 rgba(255, 226, 180, 0.14);
+}
+
+/* 侧壁厚度 */
+.briefcase-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -11px;
+    height: 12px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(180deg, #4a2c15 0%, #2c1a0b 100%);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45);
+}
+
+.briefcase-icon::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    bottom: -11px;
+    right: -8px;
+    width: 9px;
+    border-radius: 0 4px 4px 0;
+    background: linear-gradient(90deg, #452814 0%, #29180a 100%);
 }
 
 .briefcase-handle {
     position: absolute;
-    top: -15px;
+    top: -16px;
     left: 50%;
     transform: translateX(-50%);
-    width: 60px;
-    height: 20px;
-    border: 4px solid #4A2511;
+    width: 78px;
+    height: 22px;
+    border: 5px solid #3d2210;
     border-bottom: none;
-    border-radius: 10px 10px 0 0;
+    border-radius: 12px 12px 0 0;
+    box-shadow: inset 0 2px 3px rgba(255, 220, 170, 0.18);
 }
 
+/* 双铜扣 */
 .briefcase-lock {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 30px;
-    height: 25px;
-    background: var(--warm-gold);
+    top: 42%;
+    width: 26px;
+    height: 22px;
     border-radius: 3px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(180deg, #e2c087 0%, #ad8749 100%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 245, 220, 0.5);
 }
+
+.briefcase-lock.left { left: 20%; }
+.briefcase-lock.right { right: 20%; }
 
 .briefcase-lock::before {
     content: '';
     position: absolute;
-    top: -8px;
+    top: -7px;
     left: 50%;
     transform: translateX(-50%);
-    width: 15px;
-    height: 12px;
-    border: 3px solid var(--warm-gold);
+    width: 12px;
+    height: 10px;
+    border: 3px solid #d9b678;
     border-bottom: none;
-    border-radius: 8px 8px 0 0;
+    border-radius: 7px 7px 0 0;
 }
 
-/* 系统按钮 */
+/* 系统按钮：右下角毛边纸条，上下排列（M-8） */
 .system-buttons {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 14px;
     position: absolute;
-    bottom: 40px;
-    right: 40px;
-    z-index: 1;
+    bottom: 34px;
+    right: 34px;
+    z-index: 6;
 }
 
 .sys-btn {
-    font-family: var(--font-title);
-    font-size: 1.2rem;
-    padding: 12px 30px;
-    background: transparent;
-    border: 2px solid var(--warm-gold);
-    color: var(--paper-bg);
-    cursor: pointer;
-    transition: all 0.3s ease;
     position: relative;
+    font-family: var(--font-title);
+    font-size: 1.15rem;
+    letter-spacing: 0.22em;
+    padding: 11px 28px;
+    color: var(--ink-dark);
+    background: linear-gradient(100deg, rgba(246, 232, 212, 0.94), rgba(231, 210, 180, 0.88));
+    border: none;
+    cursor: pointer;
+    transform: rotate(-1.2deg);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), inset 0 0 18px rgba(120, 84, 40, 0.12);
+    /* 毛边纸条 */
+    clip-path: polygon(1% 7%, 99% 0%, 100% 93%, 2% 100%);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
+
+.sys-btn:nth-child(2) { transform: rotate(1.4deg); }
 
 .sys-btn:hover {
-    background: rgba(212, 165, 116, 0.2);
-    text-shadow: 0 0 10px var(--warm-gold);
+    transform: rotate(0deg) translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(120, 84, 40, 0.16);
+    background: linear-gradient(100deg, rgba(252, 242, 226, 0.98), rgba(238, 218, 190, 0.94));
 }
 
-.sys-btn::after {
+/* ===== 文字类控件：毛笔下划线 / 一笔黑线加圈（M-9） ===== */
+.ink-text::after {
     content: '';
     position: absolute;
-    bottom: -5px;
-    left: 0;
-    width: 0;
+    left: 12%;
+    right: 12%;
+    bottom: 7px;
     height: 2px;
-    background: var(--warm-gold);
-    transition: width 0.3s ease;
+    background: linear-gradient(90deg,
+        rgba(62, 39, 35, 0) 0%, rgba(62, 39, 35, 0.9) 14%,
+        rgba(62, 39, 35, 0.9) 86%, rgba(62, 39, 35, 0) 100%);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.35s ease;
+    pointer-events: none;
 }
 
-.sys-btn:hover::after {
-    width: 100%;
+.ink-text:hover::after,
+.ink-text:focus-visible::after {
+    transform: scaleX(1);
 }
 
-/* ===== 信封界面（关卡选择） ===== */
+.ink-text::before {
+    content: '';
+    position: absolute;
+    inset: 3px 7px;
+    border: 2px solid rgba(62, 39, 35, 0.8);
+    border-radius: 47% 53% 51% 49% / 61% 57% 43% 39%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ink-text.stroking::before { animation: inkCircle 0.7s ease-out; }
+.ink-text.stroking::after { animation: inkStrokes 0.7s ease-out; }
+
+@keyframes inkCircle {
+    0%   { opacity: 0; transform: scale(0.7) rotate(-6deg); }
+    38%  { opacity: 0.9; transform: scale(1) rotate(0deg); }
+    100% { opacity: 0.72; transform: scale(1.02) rotate(1deg); }
+}
+
+/* 点击后左右多次画线：先由左向右画，再由右向左补一笔 */
+@keyframes inkStrokes {
+    0%   { transform: scaleX(0); transform-origin: 0 50%; }
+    40%  { transform: scaleX(1); transform-origin: 0 50%; }
+    41%  { transform: scaleX(0); transform-origin: 100% 50%; }
+    78%  { transform: scaleX(1); transform-origin: 100% 50%; }
+    100% { transform: scaleX(1); transform-origin: 100% 50%; }
+}
+
+/* ==========================================================================
+   信封界面：单一密信的三态（第 3 章）
+   PICKUP（拾起）→ NARRATION（旁白引入）→ LETTER（密信内容）
+   这里没有任何关卡选择器：没有翻页箭头、没有页码、没有锁定占位（E-1 / E-2）。
+   ========================================================================== */
 #scene-envelope {
-    background: linear-gradient(135deg, #6B4423 0%, #4A2511 100%);
+    background: radial-gradient(120% 90% at 50% 28%, #6b4423 0%, #4A2511 56%, #2a160a 100%);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.letter-paper {
-    width: 600px;
-    min-height: 700px;
-    background: var(--paper-bg);
-    padding: 60px 50px;
-    position: relative;
-    box-shadow: 
-        0 10px 40px rgba(0, 0, 0, 0.5),
-        inset 0 0 50px rgba(0, 0, 0, 0.05);
-    transform: rotate(-1deg);
+.envelope-room {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.letter-paper::before {
+.envelope-room::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: 
-        repeating-linear-gradient(
-            0deg,
-            transparent,
-            transparent 30px,
-            rgba(139, 69, 19, 0.05) 30px,
-            rgba(139, 69, 19, 0.05) 31px
-        );
+    inset: -10%;
+    background:
+        repeating-linear-gradient(91deg,
+            rgba(0, 0, 0, 0.035) 0px, rgba(0, 0, 0, 0.035) 3px,
+            rgba(255, 255, 255, 0.012) 4px, rgba(255, 255, 255, 0.012) 13px,
+            transparent 20px),
+        radial-gradient(80% 60% at 50% 40%, rgba(255, 226, 176, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
     pointer-events: none;
 }
 
+.pickup-stage.hidden,
+.letter-stage.hidden,
+.narration-stage.hidden {
+    display: none;
+}
+
+/* 侧光：突出纸张质感、火漆印章与折痕（E-3），覆盖整间屋子，不留硬边 */
+.envelope-room::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(112deg,
+        rgba(255, 234, 196, 0.16) 0%, rgba(255, 234, 196, 0.04) 30%,
+        rgba(0, 0, 0, 0) 54%, rgba(0, 0, 0, 0.46) 100%);
+}
+
+/* ---------- 状态一：拾起（PICKUP，E-3 ~ E-5） ---------- */
+.pickup-stage {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.envelope-hero {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.4s ease, filter 0.4s ease;
+    filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.5));
+}
+
+.envelope-hero .envelope-icon {
+    width: 430px;
+    height: 306px;
+}
+
+.envelope-hero .wax-seal {
+    width: 96px;
+    height: 96px;
+    font-size: 2.4rem;
+}
+
+.envelope-hero .prop-shadow {
+    height: 84px;
+    width: 120%;
+    bottom: -26px;
+}
+
+.envelope-hero:hover,
+.envelope-hero:focus-visible {
+    transform: translateY(-10px) scale(1.015);
+}
+
+.pickup-hint {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-calligraphy);
+    font-size: 1.1rem;
+    color: rgba(246, 231, 205, 0.82);
+    letter-spacing: 0.3em;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- 状态二：旁白引入（NARRATION，E-6 ~ E-10） ----------
+   信还封着：信封留在画面里，旁白写在它旁边。这是同一画面内的两栏，
+   没有遮罩、没有居中弹窗，全部旁白一次显示完，只留一个「拆封」入口（E-9 / E-10）。 */
+.narration-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(34px, 6vw, 88px);
+    padding: 4% 7%;
+}
+
+.narration-envelope {
+    position: relative;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.5));
+}
+
+.narration-envelope .envelope-icon {
+    width: 300px;
+    height: 214px;
+}
+
+.narration-envelope .wax-seal {
+    width: 74px;
+    height: 74px;
+    font-size: 1.85rem;
+}
+
+.narration-envelope .prop-shadow {
+    height: 66px;
+    width: 122%;
+    bottom: -22px;
+}
+
+.narration-side {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 clamp(320px, 44vw, 560px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+}
+
+/* 一道极淡的竖线，把旁白「挂」在信封旁边，而不是浮在画面中央 */
+.narration-side::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * clamp(17px, 3vw, 44px));
+    top: 4px;
+    bottom: 4px;
+    width: 1px;
+    background: linear-gradient(180deg,
+        rgba(244, 230, 205, 0) 0%, rgba(244, 230, 205, 0.26) 20%,
+        rgba(244, 230, 205, 0.26) 80%, rgba(244, 230, 205, 0) 100%);
+}
+
+.narration-body {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.narration-line {
+    font-family: var(--font-body);
+    font-size: 1.26rem;
+    line-height: 1.95;
+    color: #f4e6cd;
+    letter-spacing: 0.06em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    animation: narrationLineIn 0.7s ease both;
+    /* 一次显示完：整段旁白在同一拍内落定，只留极短的错落（E-9） */
+    animation-delay: calc(var(--i, 0) * 0.09s);
+}
+
+@keyframes narrationLineIn {
+    from { opacity: 0; transform: translateY(10px); filter: blur(2px); }
+    to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* ---------- 状态三：密信内容（LETTER，E-11 ~ E-15） ---------- */
+.letter-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5% 0;
+}
+
+.letter-paper {
+    width: min(830px, 96%);
+    /* 高度跟着场景走，不用 vh：容器本身是 100vh 内的一段，用 vh 会顶出画框 */
+    max-height: 100%;
+    overflow-y: auto;
+    position: relative;
+    padding: 38px 48px 16px;
+    cursor: pointer;
+    background:
+        repeating-linear-gradient(0deg,
+            transparent 0px, transparent 31px,
+            rgba(139, 69, 19, 0.05) 31px, rgba(139, 69, 19, 0.05) 32px),
+        linear-gradient(180deg, #f8ecd6 0%, #f2e1c4 55%, #e9d5b2 100%);
+    box-shadow:
+        0 18px 60px rgba(0, 0, 0, 0.55),
+        inset 0 0 60px rgba(120, 90, 60, 0.12);
+    transform: rotate(-0.5deg);
+    /* 撕裂 / 卷曲边缘（E-13）：幅度控制在几个像素内，不裁到正文 */
+    clip-path: polygon(
+        0.7% 0.6%, 14% 0.2%, 33% 0.8%, 52% 0.2%, 72% 0.9%, 89% 0.3%, 99.3% 0.7%,
+        99.8% 20%, 99.1% 44%, 99.7% 66%, 99.2% 86%, 99.6% 99.3%,
+        84% 99.8%, 63% 99.2%, 45% 99.9%, 24% 99.3%, 9% 99.8%, 0.4% 99.4%,
+        0.1% 78%, 0.7% 56%, 0.2% 34%, 0.8% 16%);
+}
+
+/* 卷曲：右下角一条浅影 */
+.letter-paper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(315deg, rgba(120, 84, 40, 0.22) 0%, rgba(0, 0, 0, 0) 14%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(0, 0, 0, 0) 16%);
+}
+
 .letter-content {
-    text-align: center;
     position: relative;
     z-index: 1;
 }
 
-.level-title {
+.letter-title {
     font-family: var(--font-title);
-    font-size: 2.5rem;
+    font-size: 1.95rem;
     color: var(--ink-dark);
-    margin-bottom: 40px;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
+    text-align: center;
+    margin-bottom: 18px;
 }
 
-.level-intro {
-    margin: 30px 0 50px;
-    padding: 30px;
-    background: rgba(212, 165, 116, 0.1);
-    border-left: 3px solid var(--leather-brown);
+.letter-block {
+    margin-bottom: 18px;
     text-align: left;
 }
 
-.intro-text {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    color: var(--ink-medium);
-    margin-bottom: 20px;
+.letter-block-title {
+    font-family: var(--font-title);
+    font-size: 1.15rem;
+    color: var(--leather-brown);
+    letter-spacing: 0.26em;
+    padding-bottom: 5px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(139, 69, 19, 0.3);
 }
 
-.mechanic-hint {
-    font-family: var(--font-title);
+.intro-text {
+    font-size: 1.02rem;
+    line-height: 2;
+    color: var(--ink-medium);
+}
+
+.letter-mission {
+    font-family: var(--font-body);
     font-size: 1rem;
+    line-height: 1.9;
+    color: var(--ink-dark);
+    background: rgba(212, 165, 116, 0.16);
+    border-left: 3px solid var(--leather-brown);
+    padding: 12px 16px;
+}
+
+.letter-strategy {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.letter-strategy li {
+    position: relative;
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    line-height: 1.8;
+    color: var(--ink-medium);
+    padding-left: 24px;
+}
+
+.letter-strategy li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
     color: var(--leather-brown);
-    font-style: italic;
+}
+
+.letter-reveal-hint {
+    font-family: var(--font-calligraphy);
+    font-size: 0.85rem;
+    color: rgba(93, 64, 55, 0.62);
+    letter-spacing: 0.16em;
+    text-align: center;
+    margin: 0 0 8px;
+}
+
+/* 密信页尾：提示 + 「开始行动」（E-14）。信纸过长时整封信可以滚动（E-13） */
+.letter-footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-top: 0;
+    padding: 10px 0 0;
+    border-top: 1px solid rgba(139, 69, 19, 0.22);
+}
+
+.letter-footer .start-btn {
+    display: inline-block;
+}
+
+/* 逐行显现（E-14）：--i 由 js/ui/app.js 按 DOM 顺序写入；点击信纸立即显示全文 */
+.letter-paper .letter-block-title,
+.letter-paper .intro-line,
+.letter-paper .letter-mission,
+.letter-paper .letter-strategy li {
+    opacity: 0;
+    animation: letterLineIn 0.55s ease forwards;
+    animation-delay: calc(var(--i, 0) * 0.22s);
+}
+
+.letter-paper.revealed .letter-block-title,
+.letter-paper.revealed .intro-line,
+.letter-paper.revealed .letter-mission,
+.letter-paper.revealed .letter-strategy li {
+    animation: none;
+    opacity: 1;
+}
+
+@keyframes letterLineIn {
+    from { opacity: 0; transform: translateY(7px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 .start-btn {
     font-family: var(--font-title);
     font-size: 1.5rem;
-    padding: 15px 50px;
+    padding: 13px 46px;
     background: var(--ink-dark);
     color: var(--paper-bg);
     border: none;
@@ -468,41 +984,6 @@ body {
 .start-btn:hover {
     background: var(--leather-brown);
     transform: scale(1.05);
-}
-
-.letter-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 40px;
-    padding-top: 30px;
-    border-top: 1px solid var(--warm-gold);
-}
-
-.nav-btn {
-    font-family: var(--font-body);
-    font-size: 1rem;
-    padding: 10px 20px;
-    background: transparent;
-    border: 1px solid var(--ink-medium);
-    color: var(--ink-medium);
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.nav-btn:hover:not(.disabled) {
-    background: var(--ink-dark);
-    color: var(--paper-bg);
-}
-
-.nav-btn.disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-}
-
-.page-indicator {
-    font-family: var(--font-body);
-    color: var(--ink-medium);
 }
 
 /* ===== 公文包界面 ===== */
@@ -538,21 +1019,53 @@ body {
 }
 
 .file-folder {
+    position: relative;
     background: var(--paper-dark);
-    border-radius: 5px;
-    overflow: hidden;
+    border-radius: 4px 8px 4px 4px;
     cursor: pointer;
-    transition: all 0.3s ease;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    /* 抽出 / 推入（B-5）：默认略微推在盒子里 */
+    transform: translateY(6px) rotate(-0.6deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.file-folder:hover:not(.locked) {
-    transform: translateY(-5px) rotate(-2deg);
+.file-folder:hover,
+.file-folder:focus-visible {
+    transform: translateY(-8px) rotate(-1.6deg);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.42);
 }
 
-.file-folder.locked {
-    opacity: 0.6;
-    cursor: not-allowed;
+/* 没有归档记录时：一张空白档案页（M-6） */
+.archive-blank {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 62px 30px;
+    transform: rotate(-0.4deg);
+    background: linear-gradient(180deg, #f7ead2 0%, #ead8ba 100%);
+    box-shadow: inset 0 0 44px rgba(120, 90, 60, 0.14), 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.archive-blank .blank-title {
+    font-family: var(--font-title);
+    font-size: 1.7rem;
+    color: var(--ink-dark);
+    letter-spacing: 0.22em;
+}
+
+.archive-blank .blank-tip {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--ink-medium);
+}
+
+.file-read {
+    font-family: var(--font-calligraphy);
+    font-size: 0.82rem;
+    color: rgba(93, 64, 55, 0.65);
+    letter-spacing: 0.12em;
 }
 
 .folder-tab {
@@ -581,7 +1094,7 @@ body {
     color: var(--ink-medium);
 }
 
-.file-folder.unlocked .file-status {
+.file-folder.cleared .file-status {
     color: #2E7D32;
 }
 
@@ -901,29 +1414,130 @@ body {
 /* ===== 响应式 ===== */
 @media (max-width: 768px) {
     .game-title {
-        font-size: 2.5rem;
+        font-size: 2.4rem;
     }
-    
+
+    .subtitle {
+        font-size: 0.95rem;
+    }
+
     .main-interactive {
-        gap: 60px;
+        gap: 64px;
+        top: 42%;
     }
-    
+
     .envelope-icon {
-        width: 120px;
-        height: 90px;
-    }
-    
-    .briefcase-icon {
         width: 140px;
         height: 100px;
     }
-    
-    .letter-paper {
-        width: 90%;
-        padding: 40px 30px;
+
+    .briefcase-icon {
+        width: 168px;
+        height: 122px;
     }
-    
+
+    .briefcase-emboss {
+        font-size: 1.3rem;
+    }
+
+    .item-label {
+        font-size: 1.4rem;
+        margin-top: 16px;
+    }
+
+    .sys-btn {
+        font-size: 1rem;
+        padding: 9px 20px;
+    }
+
+    .envelope-hero .envelope-icon {
+        width: 280px;
+        height: 200px;
+    }
+
+    .envelope-hero .wax-seal {
+        width: 66px;
+        height: 66px;
+        font-size: 1.7rem;
+    }
+
+    /* 旁白：窄屏改为「信封在上、旁白在下」，仍是同一画面内的一段文字（E-9） */
+    .narration-stage {
+        flex-direction: column;
+        gap: 30px;
+        padding: 5% 8%;
+    }
+
+    .narration-envelope .envelope-icon {
+        width: 196px;
+        height: 140px;
+    }
+
+    .narration-envelope .wax-seal {
+        width: 52px;
+        height: 52px;
+        font-size: 1.35rem;
+    }
+
+    .narration-side {
+        flex: 0 1 auto;
+        width: 100%;
+        align-items: center;
+    }
+
+    .narration-side::before { display: none; }
+
+    .narration-line {
+        font-size: 1.06rem;
+        text-align: center;
+    }
+
+    .letter-paper {
+        width: 94%;
+        padding: 34px 26px 28px;
+    }
+
+    .letter-title {
+        font-size: 1.6rem;
+    }
+
     .files-container {
         grid-template-columns: 1fr;
+    }
+}
+
+/* 矮屏（手机横屏）：宁可并排，也别把旁白挤出画面（E-9 / E-10） */
+@media (max-height: 560px) {
+    .narration-stage {
+        flex-direction: row;
+        gap: 28px;
+        padding: 3% 5%;
+    }
+
+    .narration-envelope .envelope-icon {
+        width: 158px;
+        height: 113px;
+    }
+
+    .narration-envelope .wax-seal {
+        width: 44px;
+        height: 44px;
+        font-size: 1.15rem;
+    }
+
+    .narration-side {
+        width: auto;
+        align-items: flex-start;
+    }
+
+    .narration-side::before {
+        display: block;
+        left: -15px;
+    }
+
+    .narration-line {
+        font-size: 0.96rem;
+        line-height: 1.7;
+        text-align: left;
     }
 }

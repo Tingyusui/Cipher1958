@@ -1,19 +1,19 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-14T11:22:47.877Z",
-  "generatedAtLocal": "2026/10/14 19:22:47",
+  "generatedAt": "2026-10-14T16:03:33.597Z",
+  "generatedAtLocal": "2026/10/15 00:03:33",
   "generator": "tools/board-gen.js",
   "git": {
     "totalCommits": 42,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "7827b63",
+      "sha": "936f527",
       "date": "2026-10-14",
       "subject": "chore(tooling): 回填台账提交号、修正看板快照口径并刷新数据"
     },
     "branch": "main",
-    "dirty": 0,
+    "dirty": 20,
     "commitsLast7Days": 42,
     "byType": {
       "chore": 6,
@@ -26,7 +26,7 @@ window.BOARD_GENERATED = {
     },
     "recent": [
       {
-        "sha": "7827b63",
+        "sha": "936f527",
         "date": "2026-10-14",
         "subject": "chore(tooling): 回填台账提交号、修正看板快照口径并刷新数据"
       },
@@ -91,16 +91,207 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 23,
+      "entries": 34,
       "exempt": 9,
       "featureCommits": 30,
       "registered": 30,
       "unregistered": 0,
-      "pending": 0,
+      "pending": 9,
       "errors": 0,
-      "warnings": 0
+      "warnings": 9
     },
     "entries": [
+      {
+        "id": "CHG-0033",
+        "date": "2026-10-14",
+        "type": "docs",
+        "area": "docs",
+        "summary": "按上一条改动修订叙事与界面契约：E-9/E-10 改为「旁白写在信封旁、一次显示完，不得弹窗与反复点击」，E-14 明确「开始行动」立即进关，新增 E-18（离开信封界面须撤净、剧情改在档案重读），并同步 5.1 / 7 / 8 / 10 / 11 章与 UI_DESIGN_BOARD",
+        "clauses": [
+          "E-9",
+          "E-10",
+          "E-14",
+          "E-18"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "README 第 3 / 5 / 7 / 8 / 10 / 11 章逐条对照 + UI_DESIGN_BOARD 场景二标注",
+        "pending": true
+      },
+      {
+        "id": "CHG-0032",
+        "date": "2026-10-14",
+        "type": "ui",
+        "area": "h5-demo",
+        "summary": "旁白改为写在信封旁、一次全部显示完（去掉全屏遮罩、逐行点击与「点击任意处继续」），「开始行动」一步进入关卡并撤净信封界面，关卡剧情浮层收敛为只服务档案重读",
+        "clauses": [
+          "E-9",
+          "E-10",
+          "E-14",
+          "E-18"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "npm --prefix h5-demo run verify（48 测试 + 5/5 关卡可通关）+ 浏览器实测「拾起→旁白→拆封→开始行动→关卡」与档案重读",
+        "pending": true
+      },
+      {
+        "id": "CHG-0031",
+        "date": "2026-10-14",
+        "type": "ui",
+        "area": "h5-demo",
+        "summary": "书法字体落地「只引用不内嵌」：字体栈收敛为 css/style.css 的单一 --font-calligraphy，Canvas 文字改为运行时读 CSS（NS.Util.canvasFont），三条 @font-face 按「子集→修复版→原版→楷体」逐级回退",
+        "clauses": [
+          "G-4"
+        ],
+        "commits": [
+          "5dd5a40"
+        ],
+        "evidence": "浏览器实测 document.fonts 仅下载 953 KB 子集、#game-canvas computed font-family 与 canvasFont() 一致且 Canvas 实渲染为书法体",
+        "pending": false
+      },
+      {
+        "id": "CHG-0030",
+        "date": "2026-10-14",
+        "type": "feat",
+        "area": "tooling",
+        "summary": "郭沫若书法字体接入：字表清单 font-charset.json（5823 码点，标注 demo 缺字并随源码自动更新）+ 字体工具链 font-repair/font-subset/font-manifest，子集 6.21 MB→931 KB",
+        "clauses": [
+          "G-4"
+        ],
+        "commits": [
+          "5dd5a40"
+        ],
+        "evidence": "npm --prefix h5-demo run verify（46 项测试 + 5 关可通关）+ npm --prefix h5-demo run font:check",
+        "pending": false
+      },
+      {
+        "id": "CHG-0029",
+        "date": "2026-10-14",
+        "type": "docs",
+        "area": "docs",
+        "summary": "在 UI_DESIGN_BOARD.md 标注已废止 / 已修订章节（信封界面不再是关卡选择、档案不留锁定占位），避免照旧稿实现",
+        "clauses": [
+          "E-1",
+          "E-2",
+          "B-3"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "文件顶部警示 + 场景二/三标题与要点逐条标注",
+        "pending": true
+      },
+      {
+        "id": "CHG-0028",
+        "date": "2026-10-14",
+        "type": "docs",
+        "area": "h5-demo",
+        "summary": "同步 h5-demo 的 README / ARCHITECTURE 与子工程更新日志到 v0.2 流程（三态、三段式、档案口径、自检参数）",
+        "clauses": [],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "文档描述与 index.html / app.js 结构逐条对照",
+        "pending": true
+      },
+      {
+        "id": "CHG-0027",
+        "date": "2026-10-14",
+        "type": "docs",
+        "area": "docs",
+        "summary": "README §0.3 登记 H5 迁移结果，§9 登记「H5 端采用伪 3D 透视」决策与三处偏离",
+        "clauses": [
+          "M-1",
+          "E-13"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "README 第 9 章新增「已登记偏离」表",
+        "pending": true
+      },
+      {
+        "id": "CHG-0026",
+        "date": "2026-10-14",
+        "type": "ui",
+        "area": "h5-demo",
+        "summary": "档案界面去掉未通关锁定占位、补空白档案页，结算改为「回到书桌」并在通关后自动换封",
+        "clauses": [
+          "B-3",
+          "B-4",
+          "B-5",
+          "M-6",
+          "E-16"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "npm --prefix h5-demo run verify + 浏览器手测（?dev=1&clear=3&screen=briefcase）",
+        "pending": true
+      },
+      {
+        "id": "CHG-0025",
+        "date": "2026-10-14",
+        "type": "ui",
+        "area": "h5-demo",
+        "summary": "主界面改为伪 3D 工作台局部特写（透视桌面 + 旧纸 + 道具厚度与投影 + 指针视差），补空信封态与文字控件墨线反馈",
+        "clauses": [
+          "M-1",
+          "M-2",
+          "M-5",
+          "M-8",
+          "M-9"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "浏览器截图核对（?dev=1&clear=all&screen=main）",
+        "pending": true
+      },
+      {
+        "id": "CHG-0024",
+        "date": "2026-10-14",
+        "type": "narrative",
+        "area": "h5-demo",
+        "summary": "5 封密信补齐旁白引入与三段式密信文案（历史背景 / 任务 / 行动建议），并按 5.2 重新包装全部玩家可见文案",
+        "clauses": [
+          "E-7",
+          "E-8",
+          "E-11",
+          "E-12",
+          "T-1",
+          "T-2"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "npm --prefix h5-demo test（含旁白红线用例）",
+        "pending": true
+      },
+      {
+        "id": "CHG-0023",
+        "date": "2026-10-14",
+        "type": "ui",
+        "area": "h5-demo",
+        "summary": "信封界面由关卡选择改为「拾起 → 旁白引入 → 密信内容」三态，当前密信改由存档队首推导",
+        "clauses": [
+          "E-1",
+          "E-2",
+          "E-3",
+          "E-6",
+          "E-10",
+          "E-15",
+          "E-17"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "npm --prefix h5-demo run verify + 浏览器手测三态流转",
+        "pending": true
+      },
       {
         "id": "CHG-0022",
         "date": "2026-10-14",
@@ -434,26 +625,109 @@ window.BOARD_GENERATED = {
       }
     ],
     "unregistered": [],
-    "pending": [],
+    "pending": [
+      {
+        "id": "CHG-0033",
+        "summary": "按上一条改动修订叙事与界面契约：E-9/E-10 改为「旁白写在信封旁、一次显示完，不得弹窗与反复点击」，E-14 明确「开始行动」立即进关，新增 E-18（离开信封界面须撤净、剧情改在档案重读），并同步 5.1 / 7 / 8 / 10 / 11 章与 UI_DESIGN_BOARD",
+        "line": 57
+      },
+      {
+        "id": "CHG-0032",
+        "summary": "旁白改为写在信封旁、一次全部显示完（去掉全屏遮罩、逐行点击与「点击任意处继续」），「开始行动」一步进入关卡并撤净信封界面，关卡剧情浮层收敛为只服务档案重读",
+        "line": 58
+      },
+      {
+        "id": "CHG-0029",
+        "summary": "在 UI_DESIGN_BOARD.md 标注已废止 / 已修订章节（信封界面不再是关卡选择、档案不留锁定占位），避免照旧稿实现",
+        "line": 61
+      },
+      {
+        "id": "CHG-0028",
+        "summary": "同步 h5-demo 的 README / ARCHITECTURE 与子工程更新日志到 v0.2 流程（三态、三段式、档案口径、自检参数）",
+        "line": 62
+      },
+      {
+        "id": "CHG-0027",
+        "summary": "README §0.3 登记 H5 迁移结果，§9 登记「H5 端采用伪 3D 透视」决策与三处偏离",
+        "line": 63
+      },
+      {
+        "id": "CHG-0026",
+        "summary": "档案界面去掉未通关锁定占位、补空白档案页，结算改为「回到书桌」并在通关后自动换封",
+        "line": 64
+      },
+      {
+        "id": "CHG-0025",
+        "summary": "主界面改为伪 3D 工作台局部特写（透视桌面 + 旧纸 + 道具厚度与投影 + 指针视差），补空信封态与文字控件墨线反馈",
+        "line": 65
+      },
+      {
+        "id": "CHG-0024",
+        "summary": "5 封密信补齐旁白引入与三段式密信文案（历史背景 / 任务 / 行动建议），并按 5.2 重新包装全部玩家可见文案",
+        "line": 66
+      },
+      {
+        "id": "CHG-0023",
+        "summary": "信封界面由关卡选择改为「拾起 → 旁白引入 → 密信内容」三态，当前密信改由存档队首推导",
+        "line": 67
+      }
+    ],
     "errors": [],
-    "warnings": []
+    "warnings": [
+      {
+        "line": 57,
+        "message": "CHG-0033 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 58,
+        "message": "CHG-0032 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 61,
+        "message": "CHG-0029 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 62,
+        "message": "CHG-0028 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 63,
+        "message": "CHG-0027 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 64,
+        "message": "CHG-0026 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 65,
+        "message": "CHG-0025 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 66,
+        "message": "CHG-0024 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 67,
+        "message": "CHG-0023 尚未提交（commit=pending）：提交后请回填 sha"
+      }
+    ]
   },
   "code": {
     "h5": {
       "label": "h5-demo 源码与工具",
       "files": 12,
-      "lines": 4095,
+      "lines": 4663,
       "tests": {
-        "files": 4,
-        "lines": 513
+        "files": 5,
+        "lines": 716
       },
       "tools": {
         "files": 8,
-        "lines": 2681
+        "lines": 2749
       },
       "css": {
         "files": 2,
-        "lines": 1458
+        "lines": 2016
       }
     },
     "godotDemo": {
@@ -480,13 +754,13 @@ window.BOARD_GENERATED = {
     },
     "board": {
       "files": 4,
-      "lines": 1267
+      "lines": 1278
     }
   },
   "checks": {
     "ran": true,
     "tests": {
-      "pass": 35,
+      "pass": 48,
       "fail": 0,
       "ok": true
     },
@@ -497,7 +771,7 @@ window.BOARD_GENERATED = {
       "grid": "试射 1584 次",
       "levels": [
         {
-          "name": "第一关 · 戈壁滩的呼唤",
+          "name": "第一封密信 · 戈壁滩的呼唤",
           "pass": true,
           "shots": 1,
           "score": 1120,
@@ -505,7 +779,7 @@ window.BOARD_GENERATED = {
           "path": "27.5°/0.873"
         },
         {
-          "name": "第二关 · 校园初建",
+          "name": "第二封密信 · 校园初建",
           "pass": true,
           "shots": 2,
           "score": 1400,
@@ -513,7 +787,7 @@ window.BOARD_GENERATED = {
           "path": "35°/0.873 → 15°/1"
         },
         {
-          "name": "第三关 · 实验室风云",
+          "name": "第三封密信 · 实验室风云",
           "pass": true,
           "shots": 1,
           "score": 1810,
@@ -521,7 +795,7 @@ window.BOARD_GENERATED = {
           "path": "27.5°/1"
         },
         {
-          "name": "第四关 · 蘑菇云升起",
+          "name": "第四封密信 · 蘑菇云升起",
           "pass": true,
           "shots": 2,
           "score": 1960,
@@ -529,7 +803,7 @@ window.BOARD_GENERATED = {
           "path": "40°/1 → 35°/1"
         },
         {
-          "name": "第五关 · 密信传承",
+          "name": "第五封密信 · 密信传承",
           "pass": true,
           "shots": 2,
           "score": 2500,
@@ -543,9 +817,9 @@ window.BOARD_GENERATED = {
   "font": {
     "codepointsAvailable": 5823,
     "cjk": 4883,
-    "charsUsed": 521,
-    "charsCovered": 508,
-    "missingCount": 13,
+    "charsUsed": 742,
+    "charsCovered": 726,
+    "missingCount": 16,
     "missingList": [
       {
         "cp": 9776,
@@ -563,13 +837,33 @@ window.BOARD_GENERATED = {
         "name": null
       },
       {
+        "cp": 21738,
+        "char": "哪",
+        "name": null
+      },
+      {
         "cp": 24180,
         "char": "年",
         "name": null
       },
       {
+        "cp": 25343,
+        "char": "拿",
+        "name": null
+      },
+      {
+        "cp": 25423,
+        "char": "捏",
+        "name": null
+      },
+      {
         "cp": 26408,
         "char": "木",
+        "name": null
+      },
+      {
+        "cp": 27877,
+        "char": "泥",
         "name": null
       },
       {
@@ -598,21 +892,16 @@ window.BOARD_GENERATED = {
         "name": null
       },
       {
+        "cp": 38476,
+        "char": "陌",
+        "name": null
+      },
+      {
         "cp": 38590,
         "char": "难",
         "name": null
-      },
-      {
-        "cp": 40479,
-        "char": "鸟",
-        "name": null
-      },
-      {
-        "cp": 128274,
-        "char": null,
-        "name": "U+1F512"
       }
     ],
-    "generatedAt": "2026-10-14T00:39:12.789Z"
+    "generatedAt": "2026-10-14T15:27:01.109Z"
   }
 };

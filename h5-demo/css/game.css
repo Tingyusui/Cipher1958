@@ -109,17 +109,6 @@
     to   { opacity: 1; transform: translateX(0); }
 }
 
-.story-mechanic {
-    font-family: var(--font-title);
-    font-size: 0.98rem;
-    color: var(--leather-brown);
-    border-left: 3px solid var(--warm-gold);
-    padding-left: 12px;
-    margin-bottom: 18px;
-    position: relative;
-    z-index: 1;
-}
-
 .story-foot {
     display: flex;
     align-items: center;
@@ -342,52 +331,16 @@
     transform: scale(1.08);
 }
 
-/* ===== 信件界面补充 ===== */
-.level-brief {
-    font-family: var(--font-calligraphy);
-    font-size: 1rem;
-    color: var(--leather-brown);
-    letter-spacing: 0.08em;
-    margin: -22px 0 22px;
-}
-
+/* ===== 密信信纸补充（逐行显现的正文行距） ===== */
 .intro-text .intro-line {
     font-family: var(--font-body);
-    font-size: 1.02rem;
-    line-height: 1.95;
+    font-size: 0.98rem;
+    line-height: 1.8;
     color: var(--ink-medium);
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 .intro-text .intro-line:last-child { margin-bottom: 0; }
-
-.level-record {
-    font-family: var(--font-calligraphy);
-    font-size: 0.95rem;
-    color: var(--ink-medium);
-    margin-bottom: 26px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    min-height: 26px;
-}
-
-.level-record.locked { color: #8d6e63; font-size: 0.9rem; }
-.record-stars { color: #D9A441; font-size: 1.15rem; letter-spacing: 0.14em; }
-.record-best { color: var(--leather-brown); font-family: var(--font-calligraphy); }
-
-.start-btn.disabled,
-.start-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    transform: none;
-}
-
-.letter-paper {
-    max-height: 92vh;
-    overflow-y: auto;
-}
 
 /* ===== 档案柜补充 ===== */
 .briefcase-tip {
@@ -420,17 +373,9 @@
 }
 
 .settings-paper {
-    max-height: 92vh;
+    /* 用百分比而不是 vh：#game-container 自身最高 800px，vh 会顶出画框 */
+    max-height: 92%;
     overflow-y: auto;
-}
-
-/* ===== 主界面补充 ===== */
-.main-hint {
-    font-family: var(--font-calligraphy);
-    font-size: 1rem;
-    color: rgba(245, 230, 211, 0.78);
-    letter-spacing: 0.14em;
-    z-index: 1;
 }
 
 /* ===== 提示条 ===== */
@@ -479,7 +424,6 @@ input:focus-visible {
 
 /* ===== 小屏适配 ===== */
 @media (max-width: 768px) {
-    .main-hint { font-size: 0.85rem; }
     .game-ui-overlay { padding: 10px; }
     .score-display, .shots-display, .targets-display { padding: 7px 12px; min-width: 66px; }
     .score-value { font-size: 1.25rem; }
@@ -500,28 +444,28 @@ input:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     .overlay-paper,
     .story-line,
-    .result-stars .star.on {
+    .result-stars .star.on,
+    .narration-line,
+    .ink-text.stroking::before,
+    .ink-text.stroking::after {
         animation: none;
+    }
+
+    /* 关掉动画时必须让正文直接可见（逐行显现依赖 animation-fill-mode） */
+    .letter-paper .letter-block-title,
+    .letter-paper .intro-line,
+    .letter-paper .letter-mission,
+    .letter-paper .letter-strategy li {
+        animation: none;
+        opacity: 1;
     }
 }
 
-/* ===== 档案状态 ===== */
+/* ===== 档案状态（只保留已归档的密信） ===== */
 .file-folder.cleared {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(46, 107, 62, 0.35);
 }
 
 .file-folder.cleared .folder-tab {
     background: linear-gradient(90deg, #7a4a1e, #8B4513 60%, #6d3f18);
-}
-
-.file-folder.cleared .file-status {
-    color: #2E6B3E;
-}
-
-.file-folder.pending .file-status {
-    color: #8d6e63;
-}
-
-.file-folder.unlocked:not(.locked):hover {
-    transform: translateY(-5px) rotate(-1.2deg);
 }

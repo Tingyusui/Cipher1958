@@ -1,14 +1,23 @@
 /**
- * 《密信·1958》H5 —— 界面层（场景、信件、档案、设置、剧情与结算）
+ * 《密信·1958》H5 —— 界面层（场景、密信、档案、设置、剧情与结算）
  *
- * 结构：
+ * 结构（README v0.2 第 3 章）：
  *   App（入口与状态）
  *     ├─ SceneManager   场景切换与过渡
- *     ├─ EnvelopeScreen 信件（关卡选择）
- *     ├─ ArchiveScreen  档案柜（剧情回顾）
+ *     ├─ Desk           主界面伪 3D 工作台的视差（M-1）
+ *     ├─ MainScreen     主界面状态：队首密信 / 空信封（M-5）
+ *     ├─ EnvelopeScreen 信封界面状态机：拾起 → 旁白引入 → 密信内容（E-1 ~ E-18）
+ *     ├─ ArchiveScreen  档案柜：只收已归档的密信，无记录时是空白档案页（B-1 ~ B-5 / M-6）
  *     ├─ SettingsScreen 设置
- *     ├─ StoryOverlay   剧情浮层（开始前阅读 / 档案重读）
+ *     ├─ StoryOverlay   关卡剧情浮层（只服务公文包的档案重读，B-2）
  *     └─ ResultOverlay  结算浮层
+ *
+ * 信封界面**不是关卡选择界面**：一个存档进度只对应一封当前密信，
+ * 队首由存档推导（Save.queueHead），界面上没有翻页箭头、页码与锁定占位。
+ *
+ * 三个状态都在同一画面里完成（E-9 / E-14 / E-18）：
+ *   - 旁白**不弹窗**：信还封着留在画面中，旁白写在它旁边，一次全部显示完；
+ *   - 「开始行动」**立即**进入关卡，不再插播居中剧情浮层（剧情改在档案里重读）。
  */
 (function (global) {
     'use strict';
@@ -81,85 +90,239 @@
         }
     };
 
-    // ===================== 关卡选择（信件） =====================
-    var EnvelopeScreen = {
-        index: 1,
+    // ===================== 主界面：伪 3D 工作台视差（M-1） =====================
+    var Desk = {
+        bind: function () {
+            var room = $('#desk-room');
+            if (!room) return;
+            var target = { x: 0, y: 0 };
+            var current = { x: 0, y: 0 };
+            var raf = null;
 
-        render: function (app) {
-            var level = Levels.get(this.index);
-            var unlocked = Save.isUnlocked(app.save, this.index);
-            var rec = Save.levelRecord(app.save, this.index);
+            var step = function () {
+                current.x += (target.x - current.x) * 0.07;
+                current.y += (target.y - current.y) * 0.07;
+                room.style.setProperty('--px', current.x.toFixed(3));
+                room.style.setProperty('--py', current.y.toFixed(3));
+                if (Math.abs(target.x - current.x) > 0.002 || Math.abs(target.y - current.y) > 0.002) {
+                    raf = global.requestAnimationFrame(step);
+                } else {
+                    raf = null;
+                }
+            };
 
-            $('#level-title').textContent = I18n.pick(level.title);
-            $('#level-brief').textContent = I18n.pick(level.brief);
-            var storyBox = $('#level-story');
-            storyBox.innerHTML = '';
-            I18n.pick(level.story).forEach(function (line) {
-                var p = doc.createElement('p');
-                p.className = 'intro-line';
-                p.textContent = line;
-                storyBox.appendChild(p);
+            global.addEventListener('pointermove', function (evt) {
+                var rect = room.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                target.x = Math.max(-1, Math.min(1, ((evt.clientX - rect.left) / rect.width - 0.5) * 2));
+                target.y = Math.max(-1, Math.min(1, ((evt.clientY - rect.top) / rect.height - 0.5) * 2));
+                if (!raf) raf = global.requestAnimationFrame(step);
             });
-            $('#level-mechanic').textContent = I18n.pick(level.mechanic);
-            $('#page-indicator').textContent = this.index + ' / ' + Levels.count;
-
-            var record = $('#level-record');
-            if (!unlocked) {
-                record.innerHTML = '<span class="lock-mark">🔒</span> ' + I18n.t('envelope.locked') +
-                    ' · ' + I18n.t('envelope.lockedTip');
-                record.className = 'level-record locked';
-            } else {
-                var stars = '★'.repeat(rec.stars) + '☆'.repeat(3 - rec.stars);
-                record.innerHTML = '<span class="record-stars">' + stars + '</span>' +
-                    (rec.best ? '<span class="record-best">' + I18n.t('common.best') + ' ' + Util.formatNumber(rec.best) + '</span>' : '');
-                record.className = 'level-record unlocked';
-            }
-
-            var startBtn = $('[data-action="start-level"]');
-            startBtn.disabled = !unlocked;
-            startBtn.classList.toggle('disabled', !unlocked);
-
-            var navs = $$('.letter-nav .nav-btn');
-            navs[0].classList.toggle('disabled', this.index <= 1);
-            navs[1].classList.toggle('disabled', this.index >= Levels.count);
-        },
-
-        prev: function (app) {
-            if (this.index > 1) { this.index--; this.render(app); Audio.play('ui-page'); }
-        },
-
-        next: function (app) {
-            if (this.index < Levels.count) { this.index++; this.render(app); Audio.play('ui-page'); }
         }
     };
 
-    // ===================== 档案柜 =====================
+    // ===================== 主界面状态（M-5 / E-16） =====================
+    var MainScreen = {
+        render: function (app) {
+            var head = Save.queueHead(app.save);
+            var empty = head === null;
+
+            var envelope = $('.envelope-btn');
+            if (envelope) {
+                envelope.classList.toggle('is-empty', empty);
+                envelope.setAttribute('aria-label', empty ? I18n.t('menu.envelopeEmpty') : I18n.t('menu.envelope'));
+                envelope.setAttribute('title', empty ? I18n.t('menu.envelopeEmpty') : I18n.t('envelope.pickupHint'));
+            }
+
+            var briefcase = $('.briefcase-btn');
+            if (briefcase) {
+                briefcase.classList.toggle('has-files', Save.clearedCount(app.save) > 0);
+            }
+        }
+    };
+
+    // ===================== 信封界面：拾起 → 旁白 → 密信（第 3 章） =====================
+    var EnvelopeScreen = {
+        state: 'pickup',        // pickup | narration | letter
+        level: null,            // 当前队首密信（E-2）
+        revealed: false,
+
+        /** 进入信封界面：只认存档里的队首密信；全部送达时给出提示而不是黑屏（M-5） */
+        open: function (app) {
+            var head = Save.queueHead(app.save);
+            if (head === null) {
+                app.toast(I18n.t('menu.envelopeEmpty'));
+                Audio.play('ui-page');
+                return false;
+            }
+            this.level = Levels.get(head);
+            this.render(app);
+            this.setState(app, 'pickup');
+            SceneManager.switchTo('envelope');
+            return true;
+        },
+
+        /** 状态切换（E-3 ~ E-11：三个互斥状态） */
+        setState: function (app, state) {
+            this.state = state;
+            var scene = $('#scene-envelope');
+            if (scene) scene.setAttribute('data-state', state);
+            var pickup = $('.pickup-stage');
+            var narration = $('.narration-stage');
+            var letter = $('.letter-stage');
+            if (pickup) pickup.classList.toggle('hidden', state !== 'pickup');
+            if (narration) narration.classList.toggle('hidden', state !== 'narration');
+            if (letter) letter.classList.toggle('hidden', state !== 'letter');
+        },
+
+        render: function (app) {
+            var level = this.level;
+            if (!level) return;
+
+            $('#letter-title').textContent = I18n.pick(level.title);
+
+            var bg = $('#letter-background');
+            bg.innerHTML = '';
+            I18n.pick(level.background).forEach(function (line) {
+                var p = doc.createElement('p');
+                p.className = 'intro-line';
+                p.textContent = line;
+                bg.appendChild(p);
+            });
+
+            $('#letter-mission').textContent = I18n.pick(level.mission);
+
+            var ul = $('#letter-strategy');
+            ul.innerHTML = '';
+            I18n.pick(level.strategy).forEach(function (line) {
+                var li = doc.createElement('li');
+                li.textContent = line;
+                ul.appendChild(li);
+            });
+
+            // 逐行显现的顺序：区块标题 → 该区块内容（E-14）
+            var idx = 0;
+            $$('.letter-block').forEach(function (block) {
+                var title = $('.letter-block-title', block);
+                if (title) title.style.setProperty('--i', String(idx++));
+                $$('.intro-line, .letter-mission, .letter-strategy li', block).forEach(function (el) {
+                    el.style.setProperty('--i', String(idx++));
+                });
+            });
+
+            var paper = $('.letter-paper');
+            if (paper) paper.classList.remove('revealed');
+            this.revealed = false;
+        },
+
+        // ---------- 状态一：拾起 → 触发旁白（E-6） ----------
+        startNarration: function (app) {
+            var lines = I18n.pick(this.level.narration) || [];
+            if (!lines.length) { this.openLetter(app); return; }
+            this.renderNarration(app);
+            this.setState(app, 'narration');
+            // 旁白不再逐行推进：弦乐铺底一次起，纸张摩擦错开半拍落在文字上（E-9）
+            Audio.play('narration-open');
+            global.setTimeout(function () { Audio.play('paper'); }, 260);
+        },
+
+        /**
+         * 旁白写在信封旁边、**一次全部显示完**（E-9）：
+         * 没有遮罩、没有居中弹窗，也没有「点击任意处继续」的反复点击（E-10）。
+         */
+        renderNarration: function (app) {
+            var lines = I18n.pick(this.level.narration) || [];
+            var body = $('#narration-body');
+            if (!body) return;
+            body.innerHTML = '';
+            lines.forEach(function (line, i) {
+                var p = doc.createElement('p');
+                p.className = 'narration-line';
+                p.style.setProperty('--i', String(i));
+                p.textContent = line;
+                body.appendChild(p);
+            });
+        },
+
+        /** 语言切换后重建旁白：内容一次到位，不保留「读到第几行」的中间态 */
+        rebuildNarration: function (app) {
+            if (this.state !== 'narration') return;
+            this.renderNarration(app);
+        },
+
+        // ---------- 状态三：密信内容（E-11 ~ E-15） ----------
+        openLetter: function (app) {
+            this.render(app);
+            this.setState(app, 'letter');
+            Audio.play('ui-open');
+        },
+
+        /**
+         * 离开信封界面（E-18）：信纸、旁白与「未读」状态一起撤下，
+         * 关卡画面之上不留任何本界面的元素；下次回来仍从「拾起」开始。
+         */
+        leave: function (app) {
+            var paper = $('.letter-paper');
+            if (paper) {
+                paper.classList.remove('revealed');
+                paper.scrollTop = 0;
+            }
+            var body = $('#narration-body');
+            if (body) body.innerHTML = '';
+            this.revealed = false;
+            this.setState(app, 'pickup');
+        },
+
+        /** 点击信纸：立即显示全文（E-14） */
+        revealLetter: function () {
+            if (this.revealed) return;
+            this.revealed = true;
+            var paper = $('.letter-paper');
+            if (paper) paper.classList.add('revealed');
+        }
+    };
+
+    // ===================== 档案柜（B-1 ~ B-5 / M-6） =====================
     var ArchiveScreen = {
         render: function (app) {
             var container = $('#files-container');
             container.innerHTML = '';
-            Levels.list.forEach(function (level, i) {
-                var id = i + 1;
-                var rec = Save.levelRecord(app.save, id);
-                var unlocked = Save.isUnlocked(app.save, id);
-                var cleared = !!rec.cleared;
+
+            var folded = Levels.list.filter(function (level) {
+                return !!Save.levelRecord(app.save, level.id).cleared;
+            });
+
+            // 无任何归档：一张空白档案页 + 说明（M-6）
+            if (!folded.length) {
+                var blank = doc.createElement('div');
+                blank.className = 'archive-blank';
+                blank.innerHTML =
+                    '<span class="blank-title">' + I18n.t('briefcase.empty') + '</span>' +
+                    '<span class="blank-tip">' + I18n.t('briefcase.emptyTip') + '</span>';
+                container.appendChild(blank);
+                return;
+            }
+
+            // 未通关的密信完全不出现在档案里（B-3）
+            folded.forEach(function (level) {
+                var rec = Save.levelRecord(app.save, level.id);
                 var folder = doc.createElement('div');
-                folder.className = 'file-folder ' + (cleared ? 'unlocked cleared' : (unlocked ? 'unlocked pending' : 'locked'));
-                folder.dataset.level = String(id);
-                var status = cleared
-                    ? ('★'.repeat(rec.stars) + '☆'.repeat(3 - rec.stars) + ' · ' + I18n.t('common.best') + ' ' + Util.formatNumber(rec.best))
-                    : (unlocked ? I18n.t('briefcase.read') : I18n.t('briefcase.sealed'));
+                folder.className = 'file-folder cleared';
+                folder.dataset.level = String(level.id);
+                var name = I18n.pick(level.title).split(' · ').slice(1).join(' · ') || I18n.pick(level.title);
+                var stars = '★'.repeat(rec.stars) + '☆'.repeat(3 - rec.stars);
                 folder.innerHTML =
-                    '<div class="folder-tab">' + I18n.t('common.level', id) + '</div>' +
+                    '<div class="folder-tab">' + I18n.t('common.level', level.id) + '</div>' +
                     '<div class="folder-body">' +
-                    '<span class="file-name">' + I18n.pick(level.title).replace(/^第.关 · /, '') + '</span>' +
-                    '<span class="file-status">' + status + '</span></div>';
-                if (cleared || unlocked) {
-                    folder.addEventListener('click', function () {
-                        Audio.play('ui-open');
-                        app.story.open('read', Levels.get(id), cleared);
-                    });
-                }
+                    '<span class="file-name">' + name + '</span>' +
+                    '<span class="file-status">' + stars + ' · ' + I18n.t('common.best') + ' ' +
+                    Util.formatNumber(rec.best) + '</span>' +
+                    '<span class="file-read">' + I18n.t('briefcase.read') + '</span>' +
+                    '</div>';
+                folder.addEventListener('click', function () {
+                    Audio.play('ui-open');
+                    app.story.open(level);
+                });
                 container.appendChild(folder);
             });
         }
@@ -208,9 +371,7 @@
                 };
                 Save.save(app.save);
                 app.toast(I18n.t('settings.resetDone'));
-                EnvelopeScreen.index = 1;
-                ArchiveScreen.render(app);
-                EnvelopeScreen.render(app);
+                app.refreshScreens();
                 SettingsScreen.refresh(app);
             });
         },
@@ -228,30 +389,27 @@
         }
     };
 
-    // ===================== 剧情浮层 =====================
+    // ===================== 关卡剧情浮层（只服务档案重读，B-2） =====================
+    /**
+     * 进入关卡时**不再**插播剧情浮层（E-14 / E-18）：玩家点「开始行动」即刻开打。
+     * 关卡剧情改为通关后在公文包「档案」里重读（B-2），浮层只在这一条路径上出现。
+     */
     var StoryOverlay = {
-        mode: 'play',
         level: null,
         page: 0,
         pages: [],
 
-        open: function (mode, level, cleared) {
-            this.mode = mode;
+        open: function (level) {
             this.level = level;
             this.page = 0;
             var lines = I18n.pick(level.story).slice();
-            // 只有已通关的档案才揭示结语，避免提前剧透
-            if (mode === 'read' && cleared) {
-                var epi = I18n.pick(level.epilogue);
-                if (epi && epi.length) lines = lines.concat(epi);
-            }
+            var epi = I18n.pick(level.epilogue);
+            if (epi && epi.length) lines = lines.concat(epi);
             this.pages = lines.length ? lines : [''];
             $('#story-chapter').textContent = I18n.pick(level.title);
-            $('#story-mechanic').textContent = I18n.pick(level.mechanic);
             $('#overlay-story').classList.remove('hidden');
-            $('[data-action="story-skip"]').textContent = mode === 'read' ? I18n.t('common.close') : I18n.t('story.skip');
+            $('[data-action="story-skip"]').textContent = I18n.t('common.close');
             this.render();
-            Audio.play('ui-page');
         },
 
         render: function () {
@@ -264,8 +422,8 @@
             $('#story-progress').textContent = (this.page + 1) + ' / ' + this.pages.length;
             var nextBtn = $('[data-action="story-next"]');
             var isLast = this.page >= this.pages.length - 1;
-            nextBtn.textContent = isLast ? (this.mode === 'read' ? I18n.t('common.close') : I18n.t('story.begin')) : I18n.t('story.next');
-            Audio.play('ui-page');
+            nextBtn.textContent = isLast ? I18n.t('common.close') : I18n.t('story.next');
+            Audio.play('paper');
         },
 
         next: function (app) {
@@ -277,16 +435,14 @@
             this.close(app);
         },
 
-        close: function (app) {
+        /** 只收起浮层，不触发任何跳转 —— 进入关卡前用它清场（E-18） */
+        hide: function () {
             $('#overlay-story').classList.add('hidden');
-            if (this.mode === 'play') {
-                app.beginLevel(this.level);
-            } else if (SceneManager.current === 'game') {
-                app.controller.setBlocked(false);
-                app.controller.resume();
-            } else {
-                ArchiveScreen.render(app);
-            }
+        },
+
+        close: function (app) {
+            this.hide();
+            ArchiveScreen.render(app);
         }
     };
 
@@ -294,12 +450,10 @@
     var ResultOverlay = {
         level: null,
         result: null,
-        hasNext: false,
 
         open: function (app, level, result) {
             this.level = level;
             this.result = result;
-            this.hasNext = result.won && level.id < Levels.count;
 
             $('#result-title').textContent = result.won ? I18n.t('result.win') : I18n.t('result.lose');
             $('#result-title').className = result.won ? 'win' : 'lose';
@@ -315,14 +469,18 @@
             }
 
             $('#result-score').textContent = Util.formatNumber(result.score);
+
             var notes = [];
             if (!result.won) notes.push(I18n.t('result.targetsLeft', result.targetsLeft || 0));
             if (result.isNewBest && result.won) notes.push(I18n.t('result.newRecord'));
-            if (result.unlockedLevel) notes.push(I18n.t('toast.unlocked', I18n.t('common.level', result.unlockedLevel)));
-            if (result.won && level.id === Levels.count) notes.push(I18n.t('result.allCleared'));
+            if (result.won) notes.push(I18n.t('common.cleared'));
+            // 通关即推进队首：桌上信封自动换成下一封（E-16），这里只做告知
+            if (result.unlockedLevel) {
+                notes.push(I18n.t('toast.nextLetter', I18n.t('common.level', result.unlockedLevel)));
+            }
+            if (result.won && level.id === Levels.count) notes.push(I18n.t('result.allDelivered'));
             $('#result-note').textContent = notes.join(' · ');
 
-            $('[data-action="result-next"]').style.display = this.hasNext ? '' : 'none';
             $('#overlay-result').classList.remove('hidden');
             if (result.unlockedLevel) Audio.play('unlock');
         },
@@ -353,9 +511,9 @@
             this.wireActions();
             SettingsScreen.bind(this);
             SettingsScreen.refresh(this);
-            EnvelopeScreen.render(this);
-            ArchiveScreen.render(this);
+            this.refreshScreens();
             this.refreshTexts();
+            Desk.bind();
 
             // 首次交互后解锁音频
             var self = this;
@@ -376,10 +534,25 @@
             if (!silent) I18n.applyToDom(doc);
         },
 
+        /** 与存档相关的界面状态：主界面队首 / 信封三态 / 档案归档情况 */
+        refreshScreens: function () {
+            MainScreen.render(this);
+            if (EnvelopeScreen.level) {
+                var head = Save.queueHead(this.save);
+                // 队首前移后，信封界面若还开着就换成新的那一封
+                if (head !== null && EnvelopeScreen.level.id !== head) {
+                    EnvelopeScreen.level = Levels.get(head);
+                    EnvelopeScreen.setState(this, 'pickup');
+                }
+            }
+            if (EnvelopeScreen.level) EnvelopeScreen.render(this);
+            ArchiveScreen.render(this);
+        },
+
         refreshTexts: function () {
             I18n.applyToDom(doc);
-            EnvelopeScreen.render(this);
-            ArchiveScreen.render(this);
+            this.refreshScreens();
+            EnvelopeScreen.rebuildNarration(this);
             SettingsScreen.refresh(this);
         },
 
@@ -397,6 +570,9 @@
 
         // ---------- 关卡流程 ----------
         beginLevel: function (level) {
+            // 进入关卡前清场：任何浮层都不得跟到关卡画面里（E-18）
+            StoryOverlay.hide();
+            ResultOverlay.close();
             this.controller.loadLevel(level);
             this.controller.setBlocked(false);
             this.controller.resume();
@@ -404,6 +580,8 @@
                 onEnter: function () {
                     App.controller.renderer.resize();
                     App.updateHud();
+                    // 过场之后再让信封界面归零：信纸、旁白与「读到哪」都不跟到关卡里（E-18）
+                    EnvelopeScreen.leave(App);
                 }
             });
             this.save.stats = this.save.stats || { shots: 0, destroyed: 0 };
@@ -462,7 +640,7 @@
             var self = this;
             global.setTimeout(function () {
                 self.result.open(self, level, result);
-                ArchiveScreen.render(self);
+                self.refreshScreens();
                 SettingsScreen.refresh(self);
             }, 700);
         },
@@ -496,6 +674,12 @@
             });
         },
 
+        /** 回到书桌：主界面上的信封会自动换成新的队首（E-16） */
+        backToDesk: function () {
+            this.refreshScreens();
+            SceneManager.switchTo('main');
+        },
+
         wireActions: function () {
             var self = this;
             doc.addEventListener('click', function (evt) {
@@ -505,10 +689,27 @@
                 Audio.unlock();
                 if (action !== 'exit-game') Audio.play('ui-click');
 
+                // M-9：文字类控件点击后留下「左右多次画线」的墨迹
+                var ink = evt.target.closest('.ink-text');
+                if (ink) {
+                    ink.classList.add('stroking');
+                    global.setTimeout(function () { ink.classList.remove('stroking'); }, 700);
+                }
+
                 switch (action) {
                     case 'open-envelope':
-                        EnvelopeScreen.render(self);
-                        SceneManager.switchTo('envelope');
+                        MainScreen.render(self);
+                        EnvelopeScreen.open(self);
+                        break;
+                    case 'pickup-letter':
+                        Audio.play('ui-open');
+                        EnvelopeScreen.startNarration(self);
+                        break;
+                    case 'open-letter':
+                        EnvelopeScreen.openLetter(self);
+                        break;
+                    case 'reveal-letter':
+                        EnvelopeScreen.revealLetter();
                         break;
                     case 'open-briefcase':
                         ArchiveScreen.render(self);
@@ -519,7 +720,7 @@
                         SceneManager.switchTo('settings');
                         break;
                     case 'back-to-main':
-                        SceneManager.switchTo('main');
+                        self.backToDesk();
                         break;
                     case 'exit-game':
                         if (global.confirm(I18n.t('exit.confirm'))) {
@@ -527,14 +728,10 @@
                             try { global.close(); } catch (e) { /* 浏览器通常不允许脚本关闭窗口 */ }
                         }
                         break;
-                    case 'prev-level':
-                        EnvelopeScreen.prev(self);
-                        break;
-                    case 'next-level':
-                        EnvelopeScreen.next(self);
-                        break;
                     case 'start-level':
-                        StoryOverlay.open('play', Levels.get(EnvelopeScreen.index));
+                        // 「开始行动」一步进入关卡：不弹剧情浮层、不停留（E-14）；
+                        // 信封界面的归零交给 beginLevel，免得过场里先闪一下「拾起」态（E-18）
+                        self.beginLevel(EnvelopeScreen.level);
                         break;
                     case 'story-next':
                         StoryOverlay.next(self);
@@ -555,9 +752,7 @@
                         break;
                     case 'quit-level':
                         self.togglePause(false);
-                        SceneManager.switchTo('envelope', {
-                            onEnter: function () { EnvelopeScreen.render(self); }
-                        });
+                        self.backToDesk();
                         break;
                     case 'result-retry':
                         ResultOverlay.close();
@@ -565,31 +760,40 @@
                         self.controller.setBlocked(false);
                         self.updateHud();
                         break;
-                    case 'result-next':
-                        ResultOverlay.close();
-                        EnvelopeScreen.index = Math.min(Levels.count, self.controller.level.id + 1);
-                        StoryOverlay.open('play', Levels.get(EnvelopeScreen.index));
-                        break;
                     case 'result-back':
                         ResultOverlay.close();
-                        EnvelopeScreen.render(self);
-                        SceneManager.switchTo('envelope');
+                        self.backToDesk();
                         break;
                     case 'reset-progress':
                         break;
                 }
+            });
+
+            // 键盘可达性：回车 / 空格等同于点击信件与公文包
+            doc.addEventListener('keydown', function (evt) {
+                if (evt.key !== 'Enter' && evt.key !== ' ' && evt.key !== 'Spacebar') return;
+                var el = evt.target.closest ? evt.target.closest('[data-action][role="button"]') : null;
+                if (!el) return;
+                evt.preventDefault();
+                el.click();
             });
         }
     };
 
     NS.App = App;
     NS.SceneManager = SceneManager;
+    NS.MainScreen = MainScreen;
+    NS.EnvelopeScreen = EnvelopeScreen;
+    NS.ArchiveScreen = ArchiveScreen;
 
     // ===================== 开发/自检模式 =====================
     /**
      * 通过 URL 参数驱动，便于自动化冒烟测试与录屏：
      *   ?dev=1&level=1&shots=27.5,0.873;40,1   直接进关并按脚本发射
      *   ?dev=1&level=2&input=1                 用合成指针事件走真实「拖拽→发射」链路
+     *   ?dev=1&screen=letter&level=2           直接停在信封界面的某个状态（截图 / 验收用）
+     *                                          screen 取 envelope | narration | letter | briefcase | main
+     *   ?dev=1&clear=all&screen=main           伪造「已归档 N 封」的存档，验收空信封 / 空档案等状态
      */
     var Dev = {
         params: null,
@@ -607,8 +811,57 @@
             return this.enabled;
         },
 
+        /** 只影响本地存档，用于验收「已归档若干封」之后的界面状态 */
+        seedSave: function (app) {
+            var clear = this.params.clear;
+            if (clear === undefined) return false;
+            var n = clear === 'all' ? Levels.count : Math.max(0, Math.min(Levels.count, Number(clear) || 0));
+            app.save.levels = {};
+            for (var id = 1; id <= n; id++) {
+                app.save.levels[String(id)] = { cleared: true, stars: 3, best: 1000 + id * 120, attempts: 1 };
+            }
+            app.save.maxUnlocked = Math.min(Levels.count, n + 1);
+            Save.save(app.save);
+            app.refreshScreens();
+            Dev.status('seeded cleared=' + n);
+            return true;
+        },
+
         levelId: function () {
             return Math.max(1, Math.min(Levels.count, Number(this.params.level || 1)));
+        },
+
+        /** 直接把界面停在某个状态，供截图与人工验收 */
+        openScreen: function (app) {
+            var screen = this.params.screen;
+            if (!screen) return false;
+
+            if (screen === 'main') {
+                app.backToDesk();
+                SceneManager.switchTo('main', { instant: true });
+                return true;
+            }
+            if (screen === 'briefcase') {
+                ArchiveScreen.render(app);
+                SceneManager.switchTo('briefcase', { instant: true });
+                return true;
+            }
+            if (screen === 'envelope' || screen === 'narration' || screen === 'letter') {
+                if (this.params.level) {
+                    var id = this.levelId();
+                    app.save.maxUnlocked = Math.max(app.save.maxUnlocked, id);
+                    EnvelopeScreen.level = Levels.get(id);
+                } else {
+                    EnvelopeScreen.level = Levels.get(Save.queueHead(app.save) || 1);
+                }
+                EnvelopeScreen.render(app);
+                EnvelopeScreen.setState(app, 'pickup');
+                SceneManager.switchTo('envelope', { instant: true });
+                if (screen === 'narration') EnvelopeScreen.startNarration(app);
+                if (screen === 'letter') EnvelopeScreen.openLetter(app);
+                return true;
+            }
+            return false;
         },
 
         shots: function () {
@@ -622,7 +875,6 @@
         run: function (app) {
             var self = this;
             var level = Levels.get(this.levelId());
-            EnvelopeScreen.index = level.id;
             app.save.maxUnlocked = Math.max(app.save.maxUnlocked, level.id);
             app.beginLevel(level);
 
@@ -714,6 +966,9 @@
     doc.addEventListener('DOMContentLoaded', function () {
         App.init();
         global.C1958App = App;
-        if (Dev.parse()) Dev.run(App);
+        if (Dev.parse()) {
+            Dev.seedSave(App);
+            if (!Dev.openScreen(App)) Dev.run(App);
+        }
     });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

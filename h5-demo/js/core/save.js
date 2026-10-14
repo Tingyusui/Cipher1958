@@ -128,6 +128,34 @@
         return levelId <= data.maxUnlocked;
     }
 
+    /**
+     * 当前密信（队首）：存档中尚未通关的下一封。
+     * 必须由「已完成记录」推导，而不是读 maxUnlocked —— 这样即使存档被改乱，
+     * 队首依然稳定可复现（README E-2 / E-17）。
+     * 全部密信已送达时返回 null（主界面据此显示空信封，M-5）。
+     */
+    function queueHead(data) {
+        var count = (NS.Levels && NS.Levels.count) || 0;
+        for (var id = 1; id <= count; id++) {
+            if (!levelRecord(data, id).cleared) return id;
+        }
+        return null;
+    }
+
+    function isAllDelivered(data) {
+        return queueHead(data) === null;
+    }
+
+    /** 已归档（已通关）的密信数量 */
+    function clearedCount(data) {
+        var count = (NS.Levels && NS.Levels.count) || 0;
+        var n = 0;
+        for (var id = 1; id <= count; id++) {
+            if (levelRecord(data, id).cleared) n++;
+        }
+        return n;
+    }
+
     function totalStars(data) {
         var sum = 0;
         for (var k in data.levels) sum += data.levels[k].stars || 0;
@@ -145,6 +173,9 @@
         levelRecord: levelRecord,
         recordResult: recordResult,
         isUnlocked: isUnlocked,
+        queueHead: queueHead,
+        isAllDelivered: isAllDelivered,
+        clearedCount: clearedCount,
         totalStars: totalStars
     };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

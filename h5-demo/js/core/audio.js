@@ -166,6 +166,17 @@
             tone({ freq: 300, to: 520, dur: 0.22, type: 'sine', gain: 0.14 });
             noise({ filter: 'highpass', freq: 1600, dur: 0.18, gain: 0.08 });
         },
+        /** 旁白引入：低沉弦乐铺底 + 纸张摩擦（README E-9） */
+        'narration-open': function () {
+            tone({ freq: 110, dur: 1.6, type: 'sine', gain: 0.10 });
+            tone({ freq: 164.81, dur: 1.3, type: 'triangle', gain: 0.05, delay: 0.06 });
+            tone({ freq: 220, to: 196, dur: 1.1, type: 'sine', gain: 0.04, delay: 0.14 });
+            noise({ filter: 'bandpass', freq: 2400, to: 700, dur: 0.5, q: 0.7, gain: 0.11 });
+        },
+        'paper': function () {
+            noise({ filter: 'bandpass', freq: 2100, to: 900, dur: 0.3, q: 0.8, gain: 0.1 });
+            tone({ freq: 360, to: 300, dur: 0.14, type: 'triangle', gain: 0.05 });
+        },
         'stretch': function () {
             tone({ freq: 180, to: 420, dur: 0.26, type: 'sawtooth', gain: 0.07, filter: 'lowpass', filterFreq: 900 });
         },

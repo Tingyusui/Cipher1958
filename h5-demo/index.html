@@ -12,70 +12,140 @@
 <body>
     <div id="game-container">
 
-        <!-- ===== 主界面 ===== -->
+        <!-- ===== 主界面：3D 工作台的局部特写（M-1） ===== -->
         <section id="scene-main" class="scene active">
-            <div class="desk-background">
-                <div class="title-area">
-                    <h1 class="game-title" data-i18n="app.title">密信·1958</h1>
-                    <p class="subtitle" data-i18n="app.subtitle">A Secret Letter from the Gobi</p>
+            <div class="desk-room" id="desk-room">
+                <!-- 桌面：伪 3D 透视平面，四边都延伸出画框（桌沿被裁掉） -->
+                <div class="desk-plane">
+                    <div class="desk-grain"></div>
+                    <div class="desk-far-edge"></div>
+
+                    <!-- 铺在桌面上的旧纸：标题与两件道具都落在纸面上（同效果图） -->
+                    <div class="desk-paper">
+                        <div class="paper-grain" aria-hidden="true"></div>
+
+                        <div class="title-area">
+                            <h1 class="game-title" data-i18n="app.title">密信·1958</h1>
+                            <p class="subtitle" data-i18n="app.subtitle">A Secret Letter from the Gobi</p>
+                        </div>
+
+                        <div class="main-interactive">
+                            <!-- 左：信封（开始游戏逻辑的唯一入口） -->
+                            <div class="envelope-btn interactive-item prop" data-action="open-envelope" tabindex="0" role="button">
+                                <div class="prop-figure">
+                                    <div class="prop-shadow" aria-hidden="true"></div>
+                                    <div class="prop-stand">
+                                        <div class="envelope-icon">
+                                            <div class="envelope-body"></div>
+                                            <div class="envelope-flap"></div>
+                                            <div class="wax-seal">信</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="item-label" data-i18n="menu.envelope">信件</span>
+                            </div>
+
+                            <!-- 右：公文包（内页存放「档案」） -->
+                            <div class="briefcase-btn interactive-item prop" data-action="open-briefcase" tabindex="0" role="button">
+                                <div class="prop-figure">
+                                    <div class="prop-shadow" aria-hidden="true"></div>
+                                    <div class="prop-stand">
+                                        <div class="briefcase-icon">
+                                            <div class="briefcase-body">
+                                                <span class="briefcase-emboss" aria-hidden="true">档案</span>
+                                            </div>
+                                            <div class="briefcase-handle"></div>
+                                            <div class="briefcase-lock left"></div>
+                                            <div class="briefcase-lock right"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="item-label" data-i18n="menu.briefcase">档案</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="main-interactive">
-                    <div class="envelope-btn interactive-item" data-action="open-envelope" tabindex="0" role="button">
+                <div class="desk-vignette" aria-hidden="true"></div>
+
+                <div class="system-buttons">
+                    <button class="sys-btn ink-text" data-action="open-settings" data-i18n="menu.settings">设置</button>
+                    <button class="sys-btn ink-text" data-action="exit-game" data-i18n="menu.exit">退出</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 信封界面：拾起 → 旁白引入 → 密信内容（第 3 章） ===== -->
+        <section id="scene-envelope" class="scene envelope-scene" data-state="pickup">
+            <div class="envelope-room">
+
+                <!-- 状态一：拾起（PICKUP） -->
+                <div class="pickup-stage">
+                    <div class="envelope-hero interactive-item" data-action="pickup-letter" tabindex="0" role="button">
+                        <div class="prop-shadow" aria-hidden="true"></div>
                         <div class="envelope-icon">
                             <div class="envelope-body"></div>
                             <div class="envelope-flap"></div>
                             <div class="wax-seal">信</div>
                         </div>
-                        <span class="item-label" data-i18n="menu.envelope">信件</span>
                     </div>
+                    <p class="pickup-hint" data-i18n="envelope.pickupHint">拿起桌上的信</p>
+                </div>
 
-                    <div class="briefcase-btn interactive-item" data-action="open-briefcase" tabindex="0" role="button">
-                        <div class="briefcase-icon">
-                            <div class="briefcase-body"></div>
-                            <div class="briefcase-handle"></div>
-                            <div class="briefcase-lock"></div>
+                <!-- 状态二：旁白引入（NARRATION）—— 信还封着，旁白落在信封旁边，一次显示完 -->
+                <div class="narration-stage hidden">
+                    <div class="narration-envelope" aria-hidden="true">
+                        <div class="prop-shadow" aria-hidden="true"></div>
+                        <div class="envelope-icon">
+                            <div class="envelope-body"></div>
+                            <div class="envelope-flap"></div>
+                            <div class="wax-seal">信</div>
                         </div>
-                        <span class="item-label" data-i18n="menu.briefcase">档案</span>
+                    </div>
+                    <div class="narration-side">
+                        <div class="narration-body" id="narration-body"></div>
+                        <button class="start-btn" id="narration-open" data-action="open-letter"
+                                data-i18n="narration.open" data-i18n-tip="envelope.start">拆封</button>
                     </div>
                 </div>
 
-                <p class="main-hint" data-i18n="menu.hint">拖动发射器，把校徽投出去</p>
+                <!-- 状态三：密信内容（LETTER）—— 历史背景 / 任务 / 行动建议 -->
+                <div class="letter-stage hidden">
+                    <div class="letter-paper" data-action="reveal-letter">
+                        <button class="back-btn" data-action="back-to-main" data-i18n="common.back">← 返回</button>
+                        <div class="letter-content">
+                            <h2 class="letter-title" id="letter-title"></h2>
 
-                <div class="system-buttons">
-                    <button class="sys-btn" data-action="open-settings" data-i18n="menu.settings">设置</button>
-                    <button class="sys-btn" data-action="exit-game" data-i18n="menu.exit">退出</button>
+                            <section class="letter-block">
+                                <h3 class="letter-block-title" data-i18n="letter.background">历史背景</h3>
+                                <div class="intro-text" id="letter-background"></div>
+                            </section>
+
+                            <section class="letter-block">
+                                <h3 class="letter-block-title" data-i18n="letter.mission">任务</h3>
+                                <p class="letter-mission" id="letter-mission"></p>
+                            </section>
+
+                            <section class="letter-block">
+                                <h3 class="letter-block-title" data-i18n="letter.strategy">行动建议</h3>
+                                <ul class="letter-strategy" id="letter-strategy"></ul>
+                            </section>
+
+                            <div class="letter-footer">
+                                <p class="letter-reveal-hint" data-i18n="letter.revealHint">点击信纸，立即显示全文</p>
+                                <button class="start-btn" data-action="start-level" data-i18n="letter.start">开始行动</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ===== 信件界面（关卡选择） ===== -->
-        <section id="scene-envelope" class="scene">
-            <div class="letter-paper">
-                <button class="back-btn" data-action="back-to-main" data-i18n="common.back">← 返回</button>
-                <div class="letter-content">
-                    <h2 class="level-title" id="level-title">第一关</h2>
-                    <p class="level-brief" id="level-brief"></p>
-                    <div class="level-intro">
-                        <div class="intro-text" id="level-story"></div>
-                        <p class="mechanic-hint" id="level-mechanic"></p>
-                    </div>
-                    <div class="level-record unlocked" id="level-record"></div>
-                    <button class="start-btn" data-action="start-level" data-i18n="envelope.start">开始阅读</button>
-                </div>
-                <div class="letter-nav">
-                    <button class="nav-btn" data-action="prev-level" data-i18n="common.prev">← 上一关</button>
-                    <span class="page-indicator" id="page-indicator">1 / 5</span>
-                    <button class="nav-btn" data-action="next-level" data-i18n="common.next">下一关 →</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== 档案柜界面（剧情回顾） ===== -->
+        <!-- ===== 公文包界面（档案：只收已归档的密信，B-1 ~ B-5） ===== -->
         <section id="scene-briefcase" class="scene">
             <div class="briefcase-open">
                 <button class="back-btn" data-action="back-to-main" data-i18n="common.back">← 返回</button>
-                <h2 class="briefcase-title" data-i18n="briefcase.title">档案柜</h2>
+                <h2 class="briefcase-title" data-i18n="briefcase.title">档案</h2>
                 <p class="briefcase-tip" data-i18n="briefcase.tip"></p>
                 <div class="files-container" id="files-container"></div>
             </div>
@@ -131,7 +201,7 @@
 
                 <div class="game-ui-overlay">
                     <div class="score-display">
-                        <span class="score-label" data-i18n="hud.score">得分</span>
+                        <span class="score-label" data-i18n="hud.score">战果</span>
                         <span class="score-value" id="current-score">0</span>
                     </div>
 
@@ -141,7 +211,7 @@
                     </div>
 
                     <div class="shots-display">
-                        <span class="shots-label" data-i18n="hud.shots">剩余</span>
+                        <span class="shots-label" data-i18n="hud.shots">机会</span>
                         <div class="shots-icons"></div>
                     </div>
                 </div>
@@ -152,14 +222,14 @@
                     <div class="pause-paper">
                         <h3 data-i18n="pause.title">暂停</h3>
                         <button class="pause-option" data-action="resume-game" data-i18n="pause.resume">继续游戏</button>
-                        <button class="pause-option" data-action="restart-level" data-i18n="pause.restart">重新开始</button>
-                        <button class="pause-option" data-action="quit-level" data-i18n="pause.quit">退出关卡</button>
+                        <button class="pause-option" data-action="restart-level" data-i18n="pause.restart">重新来一次</button>
+                        <button class="pause-option" data-action="quit-level" data-i18n="pause.quit">回到书桌</button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ===== 剧情浮层 ===== -->
+        <!-- ===== 关卡剧情浮层（进入密信 / 档案重读） ===== -->
         <div id="overlay-story" class="overlay hidden">
             <div class="overlay-paper story-paper">
                 <div class="story-head">
@@ -167,7 +237,6 @@
                     <button class="story-skip" data-action="story-skip" data-i18n="story.skip">跳过</button>
                 </div>
                 <div class="story-body" id="story-body"></div>
-                <p class="story-mechanic" id="story-mechanic"></p>
                 <div class="story-foot">
                     <span class="story-progress" id="story-progress"></span>
                     <button class="start-btn" data-action="story-next" data-i18n="story.next">继续</button>
@@ -178,17 +247,16 @@
         <!-- ===== 结算浮层 ===== -->
         <div id="overlay-result" class="overlay hidden">
             <div class="overlay-paper result-paper">
-                <h3 id="result-title" class="win" data-i18n="result.win">任务完成</h3>
+                <h3 id="result-title" class="win" data-i18n="result.win">任务达成</h3>
                 <div class="result-stars" id="result-stars"></div>
                 <p class="result-score-line">
-                    <span data-i18n="result.score">本关得分</span>
+                    <span data-i18n="result.score">本次战果</span>
                     <strong id="result-score">0</strong>
                 </p>
                 <p class="result-note" id="result-note"></p>
                 <div class="result-actions">
                     <button class="pause-option" data-action="result-retry" data-i18n="result.retry">再试一次</button>
-                    <button class="pause-option" data-action="result-next" data-i18n="result.nextLevel">下一关</button>
-                    <button class="pause-option" data-action="result-back" data-i18n="result.backToEnvelope">回到信件</button>
+                    <button class="pause-option" data-action="result-back" data-i18n="result.backToDesk">回到书桌</button>
                 </div>
             </div>
         </div>

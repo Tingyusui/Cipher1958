@@ -306,19 +306,87 @@ function stripCssMetadata(text) {
  *   allChars ：含注释 —— 仅供排查参考
  */
 /**
+ * 从 JS 里取出「会渲染到界面上的文字」= 字符串字面量与模板串的内容。
+ *
+ * 为什么不能只「去注释」：**正则字面量**里也会出现汉字，但那种字是代码不是文案。
+ * 典型例子：E-8 红线的违禁实名清单 /(郭沫若|钱学森|…|吕骥|毛泽东)/ ——
+ * 它是用来**拦截**文本的，吕骥、沫若 并不上屏，算进来就是假阳性。
+ * 另外 `console.*` 调试输出也不上屏，一并排除。
+ */
+function extractJsText(raw) {
+    // 先整段剔除 console.* 调用：debug 日志（如「使用默认存档」）不上屏，
+    // 其中的汉字不能算作用字。用「括号配平」的正则吃掉整段调用。
+    let text = raw.replace(
+        /console\s*\.\s*[A-Za-z_$][\w$]*\s*\(\s*(?:[^()"'`]|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`)*\s*\)/g,
+        ''
+    );
+    let out = '';
+    let i = 0;
+    const n = text.length;
+    let prevMeaningful = '';
+    while (i < n) {
+        const c = text[i];
+        const next = text[i + 1];
+        if (c === '/' && next === '/') { while (i < n && text[i] !== '\n') i++; continue; }
+        if (c === '/' && next === '*') {
+            i += 2;
+            while (i < n && !(text[i] === '*' && text[i + 1] === '/')) i++;
+            i += 2;
+            continue;
+        }
+        if (c === '"' || c === "'") {
+            const quote = c;
+            i++;
+            while (i < n) {
+                if (text[i] === '\\') { out += text[i + 1] || ''; i += 2; continue; }
+                if (text[i] === quote) { i++; break; }
+                out += text[i]; i++;
+            }
+            out += '\n';
+            prevMeaningful = ')';
+            continue;
+        }
+        if (c === '`') {
+            i++;
+            while (i < n) {
+                if (text[i] === '\\') { out += text[i + 1] || ''; i += 2; continue; }
+                if (text[i] === '`') { i++; break; }
+                out += text[i]; i++;
+            }
+            out += '\n';
+            prevMeaningful = ')';
+            continue;
+        }
+        // 正则字面量：内容不采集（是代码，不是文案）
+        if (c === '/' && /[=(,:[!&|?{};+\-*%~^]/.test(prevMeaningful)) {
+            i++;
+            let inClass = false;
+            while (i < n) {
+                const d = text[i];
+                if (d === '\\') { i += 2; continue; }
+                if (d === '[') inClass = true;
+                else if (d === ']') inClass = false;
+                else if (d === '/' && !inClass) { i++; break; }
+                else if (d === '\n') break;
+                i++;
+            }
+            prevMeaningful = ')';
+            continue;
+        }
+        if (!/\s/.test(c)) prevMeaningful = c;
+        i++;
+    }
+    return out;
+}
+
+/**
  * 返回一个文件里「真正会渲染到界面」的文本。
- *   .js   -> 去掉注释（保留字符串字面量，因为界面文案都在里面）
- *          另去掉纯调试输出：console.* / 以 [Tag] 开头的日志前缀不会上屏
+ *   .js   -> 只取字符串字面量 / 模板串内容（见 extractJsText）
  *   .html -> 去掉注释
  *   .css  -> 去掉注释与 @font-face / url() 元数据
  */
 function visibleText(file, raw) {
-    if (file.endsWith('.js')) {
-        let s = stripJsComments(raw);
-        // 去掉 console 调用（调试日志不上屏）
-        s = s.replace(/console\.[a-zA-Z]+\s*\([\s\S]*?\)\s*;/g, '');
-        return s;
-    }
+    if (file.endsWith('.js')) return extractJsText(raw);
     if (file.endsWith('.html')) return stripHtmlComments(raw);
     if (file.endsWith('.css')) return stripCssMetadata(stripCssComments(raw));
     return raw;
