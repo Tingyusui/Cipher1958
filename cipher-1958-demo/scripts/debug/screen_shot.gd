@@ -1,0 +1,86 @@
+# 《密信·1958》Godot 原型 —— 界面截图自检（窗口模式下逐屏存 PNG）
+#
+# 与 screen_smoke.gd 的分工：冒烟查「交互链路」，本脚本查「画面长什么样」——
+# 美术位图接入后，静态检查与冒烟都证明不了视觉效果，只能靠真渲染出来的截图。
+#
+# 用法（必须在窗口模式跑，headless 没有渲染结果）：
+#   godot --path cipher-1958-demo res://scenes/debug/screen_shot.tscn
+# 产物：user://screen_shots/*.png（macOS 在 ~/Library/Application Support/Godot/app_userdata/...）
+extends Node
+
+var _out := ""
+
+
+func _ready() -> void:
+	_out = ProjectSettings.globalize_path("user://screen_shots")
+	DirAccess.make_dir_recursive_absolute(_out)
+	print("截图输出目录：%s" % _out)
+	await get_tree().process_frame
+	await _shot_menu()
+	await _shot_envelope()
+	await _shot_archive()
+	await _shot_settings()
+	print("SHOT_DONE")
+	get_tree().quit(0)
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await get_tree().process_frame
+
+
+func _save(name: String) -> void:
+	var image := get_viewport().get_texture().get_image()
+	image.save_png("%s/%s.png" % [_out, name])
+	print("shot: %s" % name)
+
+
+func _shot_menu() -> void:
+	Save.data["levels"] = {}
+	var menu: Node = load("res://scenes/menu/main_menu.tscn").instantiate()
+	add_child(menu)
+	await _frames(12)
+	await _save("01_main_menu")
+	menu.queue_free()
+	await _frames(2)
+
+
+func _shot_envelope() -> void:
+	Save.data["levels"] = {}
+	var envelope: Node = load("res://scenes/menu/envelope.tscn").instantiate()
+	add_child(envelope)
+	await _frames(12)
+	await _save("02_envelope_pickup")
+	envelope._on_envelope_clicked()
+	await _frames(12)
+	await _save("03_envelope_narration")
+	envelope._open_letter()
+	envelope._reveal_all()
+	await _frames(12)
+	await _save("04_envelope_letter")
+	envelope.queue_free()
+	await _frames(2)
+
+
+func _shot_archive() -> void:
+	Save.data["levels"] = {}
+	Save.record_result(1, {"won": true, "score": 1120, "stars": 3, "shots_used": 1})
+	Save.record_result(2, {"won": true, "score": 980, "stars": 2, "shots_used": 2})
+	var archive: Node = load("res://scenes/menu/archive.tscn").instantiate()
+	add_child(archive)
+	await _frames(12)
+	await _save("05_archive")
+	archive._open_story(1)
+	await _frames(8)
+	await _save("06_archive_story")
+	archive.queue_free()
+	await _frames(2)
+
+
+func _shot_settings() -> void:
+	var settings: Node = load("res://scenes/menu/settings.tscn").instantiate()
+	add_child(settings)
+	await _frames(12)
+	await _save("07_settings")
+	settings.queue_free()
+	await _frames(2)
