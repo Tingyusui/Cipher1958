@@ -1,24 +1,24 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-15T00:53:35.683Z",
-  "generatedAtLocal": "2026/10/15 08:53:35",
+  "generatedAt": "2026-10-15T06:36:43.930Z",
+  "generatedAtLocal": "2026/10/15 14:36:43",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 62,
+    "totalCommits": 63,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "f67e59e",
+      "sha": "5a210e1",
       "date": "2026-10-15",
-      "subject": "feat(board): 看板接入 Godot 端现场自检"
+      "subject": "chore(tooling): 回填本轮 10 个提交号，并让条款校验认识 P-n"
     },
     "branch": "main",
-    "dirty": 2,
-    "commitsLast7Days": 62,
+    "dirty": 23,
+    "commitsLast7Days": 63,
     "byType": {
+      "chore": 10,
       "feat": 34,
       "docs": 3,
-      "chore": 9,
       "refactor": 2,
       "ui": 1,
       "fix": 8,
@@ -27,6 +27,11 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "5a210e1",
+        "date": "2026-10-15",
+        "subject": "chore(tooling): 回填本轮 10 个提交号，并让条款校验认识 P-n"
+      },
       {
         "sha": "f67e59e",
         "date": "2026-10-15",
@@ -81,11 +86,6 @@ window.BOARD_GENERATED = {
         "sha": "e959799",
         "date": "2026-10-15",
         "subject": "feat(tooling): 新增 Godot 端数据一致性与无渲染自检链"
-      },
-      {
-        "sha": "d17ff56",
-        "date": "2026-10-15",
-        "subject": "chore(board): 回填 CHG-0040 提交号并重跑看板数据"
       }
     ]
   },
@@ -93,16 +93,87 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 51,
+      "entries": 56,
       "exempt": 9,
       "featureCommits": 44,
       "registered": 44,
       "unregistered": 0,
-      "pending": 0,
+      "pending": 5,
       "errors": 0,
-      "warnings": 0
+      "warnings": 5
     },
     "entries": [
+      {
+        "id": "CHG-0055",
+        "date": "2026-10-15",
+        "type": "fix",
+        "area": "h5-demo",
+        "summary": "与 CHG-0054 同一钢材改动的 H5 端：materials.js 钢密度 0.00160 → 0.00780（两端材质表逐值一致的硬性要求），docs/LEVEL_DESIGN.md 材质表同步；钢材变重后第 5 关旧参考路径 [[42.5,0.936]×2]（靠掀翻钢板）失效，束搜（33 角度 × 12 力度 × 束宽 5）找到新路径 55°/1 → 35°/1 → 57.5°/1 并更新 tests/levels.test.js 的 REFERENCE_PATHS",
+        "clauses": [],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "h5 `--test` → 48 通过 0 失败（含更新后的参考路径通关断言，得分 2250、1 星、确定性复跑一致）；level-check 全量 → 5/5 可通关；godot-parity → 357 项逐值一致",
+        "pending": true
+      },
+      {
+        "id": "CHG-0054",
+        "date": "2026-10-15",
+        "type": "fix",
+        "area": "cipher-1958-demo",
+        "summary": "修两个玩法表现缺陷：①投射物飞行中不可见——projectile.gd 此前只有拖尾没有本体，补 _draw 调 MaterialArt.draw_emblem 画金底红环五角星校徽（与 H5 renderer 同一造型）；②钢材过轻易被掀翻——钢密度 0.00160 → 0.00780（对齐现实钢木比 ≈13×，也与金属校徽 0.0075 同量级），满力平射只晃动 ≤2.2° 并自行回正，符合第 5 封「打不穿、得绕过去」的设计；连带修 block.gd 撞击上报：原先用自身 Δv（J/m）估相对接近速度，重物被打时自身速度变化极小（满力命中钢板自身 Δv≈37px/s），撞击反馈被阈值吞掉，现改用求解前接触点相对速度沿法向投影（实测上报 266.6px/s）；钢材变重后第 5 关旧参考路径（靠掀翻钢板）失效，重搜并固化 42°×(0.95/0.85/0.92/0.95) 四发（与关卡行动建议「同角度变力度补射」一致）",
+        "clauses": [],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "静态自检新增物理行为探针（满力平射 34×220 钢板：命中见证、impacted 信号、转角 <12°、位移 <40px，共 3 项）；tools/godot-arena.sh → SELFCHECK 66/68（未过 2 项仅缺未入库书法字体）+ SMOKE_OK 49 + NAV_OK 7 + 5/5 关可通关（1120/1560/2080/2120/2270，第 5 关新路径三次复跑逐分一致）；godot-parity → 357 项逐值一致；tools/godot-check.sh → 31 脚本 0 失败",
+        "pending": true
+      },
+      {
+        "id": "CHG-0053",
+        "date": "2026-10-15",
+        "type": "fix",
+        "area": "cipher-1958-demo",
+        "summary": "修两个只有真机玩才暴露的导航缺陷：①信封界面根节点被存成 visible=false，从书桌点开信件后桌面与信封整体不可见（「点了没有阅读内容」），界面脚本从未 show()；②关卡的 request_quit 信号无人接收，结算与暂停菜单的「回到书桌」点了没反应——现由关卡在作为根场景运行时自己落实跳转（Game.goto(\"menu\")），被自检实例化成子节点时只转发不切场景，并给 _finish 的 0.7 秒等待补上 HUD 有效性判断（退出打通后这个窗口期才真实存在）；顺带把 Game.current_scene_name 从「读从未有人设置的 meta（恒退化为 menu）」改为按 scene_file_path 反查 SCENES 表",
+        "clauses": [
+          "E-3",
+          "E-6",
+          "E-14"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "新增端到端导航自检 scenes/debug/nav_probe.tscn（真实走 Game.goto：关卡→书桌→信封→书桌，共 7 项）：先把两个 bug 改回去验证探针确实变红（NAV_FAIL 2/7，恰好命中这两项），修复后 tools/godot-arena.sh → SELFCHECK 62/64（未过 2 项仅缺未入库书法字体）+ SMOKE_OK 49 项（新增 4 项回归断言：信封界面与道具可见、退出信号转发）+ NAV_OK 7 项 + 5/5 关可通关（1120/1560/2080/2120/2930，与修复前逐分一致）；tools/godot-check.sh → 31 脚本 0 失败；godot-arena.sh 的 --static 与 board-gen.js / board.js 同步接入导航段",
+        "pending": true
+      },
+      {
+        "id": "CHG-0052",
+        "date": "2026-10-15",
+        "type": "chore",
+        "area": "board",
+        "summary": "静态自检未通过时不再只报「0 项」：board-gen.js 解析 `SELFCHECK_FAIL 2/64` 并带出具体未过项，board.js 渲染成「62/64 项 + 逐条 ✗」；同时校正 status.js 中与仓库实况不符的条目——Godot 原型 18 脚本/8 场景改为 30/9，删除「关卡场景仍待换成 C1958Simulation」「settings 路径缺陷待修」「Godot 两端仍无旁白与三段式」等已完成项，G-4 由「已达标」记为「部分达标」（6.5 MB 字体有意不入库、代码路径两端均已就绪，但不放字体的机器上静态自检红 2 项且标题退回楷体，取回步骤见 cipher-1958-demo/README.md），风险与下一步补入「交付包需带字体」与「本机无 Node 运行时」两项；第 5 封在 Windows 上比 macOS 少 90 分（2930 vs 3020）记为待复核",
+        "clauses": [
+          "G-4"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "node tools/board-gen.js → 终端显示「静态 62/64 项通过，未通过：✗ 书法字体未能加载（G-4 标题必须用书法体）；✗ 主题里的 Calligraphy 变体不是书法体」；浏览器复核 board/index.html → 契约达标率随之变化、事实卡显示「✗ 62/64 项」并列出两条未过项；node --check board/status.js 通过",
+        "pending": true
+      },
+      {
+        "id": "CHG-0051",
+        "date": "2026-10-15",
+        "type": "fix",
+        "area": "tooling",
+        "summary": "让整条校验链在 Windows + Godot 4.7.2 上跑通：新增 tools/godot-bin.sh 统一解析 Godot 位置（$GODOT_BIN → 仓库根 .godot-bin（本机文件、不入库）→ PATH → macOS .app），godot-check.sh 去掉 BSD `stat -f` 与「--check-only 退出码恒为 0」两条只在 macOS 成立的假设、判定改为先看报错文本再看退出码，board-gen.js 共用同一套 .godot-bin 约定、去掉 shell:true 拼接（可执行路径带空格会被 cmd.exe 从空格处截断）",
+        "clauses": [],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "Windows 实测：godot-check.sh → 30 个脚本 0 失败，第一轮 14 个只因裸上下文认不到 autoload 名而交第二轮复核；反面用例（故意把 `-> int` 返回成 String）仍能报出 `res://...:4` 且退出码 1；godot-arena.sh → SMOKE_OK 45 项 + 5/5 关可通关（1120/1560/2080/2120/2930）；changelog-check → 44/44；godot-parity → 357 项逐值一致；h5 `--test` → 48 通过 0 失败、level-check → 5/5",
+        "pending": true
+      },
       {
         "id": "CHG-0050",
         "date": "2026-10-15",
@@ -912,9 +983,56 @@ window.BOARD_GENERATED = {
       }
     ],
     "unregistered": [],
-    "pending": [],
+    "pending": [
+      {
+        "id": "CHG-0051",
+        "summary": "让整条校验链在 Windows + Godot 4.7.2 上跑通：新增 tools/godot-bin.sh 统一解析 Godot 位置（$GODOT_BIN → 仓库根 .godot-bin（本机文件、不入库）→ PATH → macOS .app），godot-check.sh 去掉 BSD `stat -f` 与「--check-only 退出码恒为 0」两条只在 macOS 成立的假设、判定改为先看报错文本再看退出码，board-gen.js 共用同一套 .godot-bin 约定、去掉 shell:true 拼接（可执行路径带空格会被 cmd.exe 从空格处截断）",
+        "line": 75
+      },
+      {
+        "id": "CHG-0052",
+        "summary": "静态自检未通过时不再只报「0 项」：board-gen.js 解析 `SELFCHECK_FAIL 2/64` 并带出具体未过项，board.js 渲染成「62/64 项 + 逐条 ✗」；同时校正 status.js 中与仓库实况不符的条目——Godot 原型 18 脚本/8 场景改为 30/9，删除「关卡场景仍待换成 C1958Simulation」「settings 路径缺陷待修」「Godot 两端仍无旁白与三段式」等已完成项，G-4 由「已达标」记为「部分达标」（6.5 MB 字体有意不入库、代码路径两端均已就绪，但不放字体的机器上静态自检红 2 项且标题退回楷体，取回步骤见 cipher-1958-demo/README.md），风险与下一步补入「交付包需带字体」与「本机无 Node 运行时」两项；第 5 封在 Windows 上比 macOS 少 90 分（2930 vs 3020）记为待复核",
+        "line": 76
+      },
+      {
+        "id": "CHG-0053",
+        "summary": "修两个只有真机玩才暴露的导航缺陷：①信封界面根节点被存成 visible=false，从书桌点开信件后桌面与信封整体不可见（「点了没有阅读内容」），界面脚本从未 show()；②关卡的 request_quit 信号无人接收，结算与暂停菜单的「回到书桌」点了没反应——现由关卡在作为根场景运行时自己落实跳转（Game.goto(\"menu\")），被自检实例化成子节点时只转发不切场景，并给 _finish 的 0.7 秒等待补上 HUD 有效性判断（退出打通后这个窗口期才真实存在）；顺带把 Game.current_scene_name 从「读从未有人设置的 meta（恒退化为 menu）」改为按 scene_file_path 反查 SCENES 表",
+        "line": 77
+      },
+      {
+        "id": "CHG-0054",
+        "summary": "修两个玩法表现缺陷：①投射物飞行中不可见——projectile.gd 此前只有拖尾没有本体，补 _draw 调 MaterialArt.draw_emblem 画金底红环五角星校徽（与 H5 renderer 同一造型）；②钢材过轻易被掀翻——钢密度 0.00160 → 0.00780（对齐现实钢木比 ≈13×，也与金属校徽 0.0075 同量级），满力平射只晃动 ≤2.2° 并自行回正，符合第 5 封「打不穿、得绕过去」的设计；连带修 block.gd 撞击上报：原先用自身 Δv（J/m）估相对接近速度，重物被打时自身速度变化极小（满力命中钢板自身 Δv≈37px/s），撞击反馈被阈值吞掉，现改用求解前接触点相对速度沿法向投影（实测上报 266.6px/s）；钢材变重后第 5 关旧参考路径（靠掀翻钢板）失效，重搜并固化 42°×(0.95/0.85/0.92/0.95) 四发（与关卡行动建议「同角度变力度补射」一致）",
+        "line": 78
+      },
+      {
+        "id": "CHG-0055",
+        "summary": "与 CHG-0054 同一钢材改动的 H5 端：materials.js 钢密度 0.00160 → 0.00780（两端材质表逐值一致的硬性要求），docs/LEVEL_DESIGN.md 材质表同步；钢材变重后第 5 关旧参考路径 [[42.5,0.936]×2]（靠掀翻钢板）失效，束搜（33 角度 × 12 力度 × 束宽 5）找到新路径 55°/1 → 35°/1 → 57.5°/1 并更新 tests/levels.test.js 的 REFERENCE_PATHS",
+        "line": 79
+      }
+    ],
     "errors": [],
-    "warnings": []
+    "warnings": [
+      {
+        "line": 75,
+        "message": "CHG-0051 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 76,
+        "message": "CHG-0052 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 77,
+        "message": "CHG-0053 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 78,
+        "message": "CHG-0054 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 79,
+        "message": "CHG-0055 尚未提交（commit=pending）：提交后请回填 sha"
+      }
+    ]
   },
   "code": {
     "h5": {
@@ -923,11 +1041,11 @@ window.BOARD_GENERATED = {
       "lines": 4663,
       "tests": {
         "files": 5,
-        "lines": 716
+        "lines": 717
       },
       "tools": {
-        "files": 8,
-        "lines": 2749
+        "files": 9,
+        "lines": 2774
       },
       "css": {
         "files": 2,
@@ -937,12 +1055,12 @@ window.BOARD_GENERATED = {
     "godotDemo": {
       "label": "cipher-1958-demo",
       "scripts": {
-        "files": 30,
-        "lines": 4714
+        "files": 31,
+        "lines": 4900
       },
       "scenes": {
-        "files": 9,
-        "lines": 1274
+        "files": 10,
+        "lines": 1283
       }
     },
     "godotMain": {
@@ -958,7 +1076,7 @@ window.BOARD_GENERATED = {
     },
     "board": {
       "files": 4,
-      "lines": 1315
+      "lines": 1330
     }
   },
   "checks": {
@@ -972,7 +1090,7 @@ window.BOARD_GENERATED = {
       "ok": true,
       "passCount": 5,
       "total": 5,
-      "grid": "试射 1584 次",
+      "grid": "试射 2772 次",
       "levels": [
         {
           "name": "第一封密信 · 戈壁滩的呼唤",
@@ -1009,10 +1127,10 @@ window.BOARD_GENERATED = {
         {
           "name": "第五封密信 · 密信传承",
           "pass": true,
-          "shots": 2,
-          "score": 2500,
-          "stars": 2,
-          "path": "42.5°/0.936 → 42.5°/0.936"
+          "shots": 3,
+          "score": 2250,
+          "stars": 1,
+          "path": "55°/1 → 35°/1 → 57.5°/1"
         }
       ]
     },
@@ -1021,13 +1139,28 @@ window.BOARD_GENERATED = {
   "godotChecks": {
     "ran": true,
     "static": {
-      "ok": true,
-      "count": 64,
-      "errors": 0
+      "ok": false,
+      "count": 66,
+      "total": 68,
+      "failures": [
+        "✗ 书法字体未能加载（G-4 标题必须用书法体）",
+        "✗ 主题里的 Calligraphy 变体不是书法体"
+      ],
+      "errors": 4,
+      "note": "Command failed: D:/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64.exe --headless --path D:\\self information\\practice\\homework\\Cipher1958\\cipher-1958-demo res://scenes/debug/test_runner.tscn\nE"
     },
     "smoke": {
       "ok": true,
-      "count": 45,
+      "count": 49,
+      "total": 49,
+      "failures": [],
+      "errors": 0
+    },
+    "nav": {
+      "ok": true,
+      "count": 7,
+      "total": 7,
+      "failures": [],
       "errors": 0
     },
     "parity": {

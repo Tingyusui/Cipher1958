@@ -8,7 +8,8 @@
 #   1）书法字体真的加载成功，且能排出汉字（G-4）；
 #   2）五封密信的数据合法：叙事三段式齐全、旁白不越红线（E-7 / E-8 / E-11 / T-2）；
 #   3）材质表与 H5 同名同义（六种材质齐全、公式可算）；
-#   4）每个界面场景都能实例化、进入场景树、跑一帧（没有脚本报错 / 路径写错）。
+#   4）关键物理手感：钢板挨满力平射只能晃、不能倒（钢材配重的回归探针）；
+#   5）每个界面场景都能实例化、进入场景树、跑一帧（没有脚本报错 / 路径写错）。
 extends Node
 
 var _failures: PackedStringArray = []
@@ -20,6 +21,7 @@ func _ready() -> void:
 	await _check_fonts()
 	_check_levels()
 	_check_materials()
+	await _check_physics_behavior()
 	await _check_scenes()
 
 	print("--------------------------------------------------")
@@ -98,6 +100,59 @@ func _check_materials() -> void:
 	var damage := C1958Materials.damage_of(2.0, 1.0, "wood", 220.0)
 	_expect(is_equal_approx(damage, 100.0 * 0.24 * 2.0), "伤害公式不对：%.3f" % damage)
 	_expect(C1958Materials.damage_of(2.0, 1.0, "steel", 900.0) == 0.0, "钢材不应受伤")
+
+
+# ============================================================ 物理行为（关键手感）
+
+## 钢材是「地形与机关」：第 5 封同款的 34×220 钢板挨一记满力平射，只能晃、不能倒。
+## 直接搭一个最小物理世界（不走关卡场景），免得触发胜负结算写存档。
+func _check_physics_behavior() -> void:
+	var ground_y := C1958Constants.DEFAULT_GROUND_Y
+
+	var ground := StaticBody2D.new()
+	ground.collision_layer = C1958Constants.LAYER_TERRAIN
+	ground.collision_mask = 0
+	var ground_collider := CollisionShape2D.new()
+	var ground_rect := RectangleShape2D.new()
+	ground_rect.size = Vector2(C1958Constants.WORLD.x * 3.0, 400.0)
+	ground_collider.shape = ground_rect
+	ground.add_child(ground_collider)
+	ground.position = Vector2(C1958Constants.WORLD.x / 2.0, ground_y + 200.0)
+	add_child(ground)
+
+	var plate: C1958Block = load("res://scenes/game/block.tscn").instantiate()
+	add_child(plate)
+	plate.configure({
+		"shape": "box", "material": "steel",
+		"x": 640.0, "y": ground_y - 110.0, "w": 34.0, "h": 220.0,
+	})
+	var plate_home := plate.global_position
+
+	var hit_seen := [false]
+	plate.impacted.connect(func(_payload: Dictionary) -> void: hit_seen[0] = true)
+
+	# 满力平射，命中钢板中上部（模拟玩家不越板、直接硬砸）
+	var projectile := C1958Projectile.new()
+	add_child(projectile)
+	projectile.configure(Vector2(300.0, ground_y - 200.0), Vector2(C1958Constants.MAX_SPEED, 0.0))
+
+	# 3 秒物理（无渲染不快进，按真实时间走 120 Hz）；同时记录钢板的速度峰值作碰撞目击
+	var peak_speed := 0.0
+	for i in 360:
+		await get_tree().physics_frame
+		peak_speed = maxf(peak_speed, plate.linear_velocity.length())
+
+	_expect(peak_speed > 25.0, "物理行为探针失效：钢板没有被撞到（速度峰值 %.1f）" % peak_speed)
+	_expect(hit_seen[0], "钢板被满力击中却没有播报撞击（重构件的撞击反馈不能丢）")
+	_expect(absf(plate.rotation) < deg_to_rad(12.0),
+		"钢板被满力平射后倾斜 %.1f°（钢材应难被推倒）" % rad_to_deg(plate.rotation))
+	_expect(plate.global_position.distance_to(plate_home) < 40.0,
+		"钢板被满力平射后移位 %.0f px（钢材应难被推动）" % plate.global_position.distance_to(plate_home))
+
+	projectile.queue_free()
+	plate.queue_free()
+	ground.queue_free()
+	await get_tree().process_frame
 
 
 # ============================================================ 场景装配

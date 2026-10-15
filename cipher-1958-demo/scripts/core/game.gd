@@ -46,9 +46,16 @@ func open_settings() -> void:
 	goto("settings")
 
 
+## 当前场景在 SCENES 里的名字（设置界面的「返回」据此回到来处）。
+## 靠 scene_file_path 反查：场景无需各自登记 meta，漏登记也不会静默退化成 menu。
 func current_scene_name() -> String:
 	var scene := get_tree().current_scene
-	return str(scene.get_meta("scene_name", "menu")) if scene != null else "menu"
+	if scene == null:
+		return "menu"
+	for key: String in SCENES:
+		if scene.scene_file_path == SCENES[key]:
+			return key
+	return "menu"
 
 
 # ============================================================ 密信（队首）

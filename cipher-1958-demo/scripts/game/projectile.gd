@@ -82,6 +82,14 @@ func _physics_process(_delta: float) -> void:
 	_trail.points = _trail_points
 
 
+# ============================================================ 绘制
+
+## 本体：金底红环五角星校徽（与 H5 renderer 同一造型；换位图只改 material_art）。
+## 此前只有拖尾没有本体，飞行中几乎看不见。
+func _draw() -> void:
+	MaterialArt.draw_emblem(self, Vector2.ZERO, radius)
+
+
 # ============================================================ 撞击结算
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:

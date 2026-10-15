@@ -143,9 +143,16 @@ func _handle_impact(state: PhysicsDirectBodyState2D, speed: float) -> void:
 		var damage := C1958Materials.damage_of(attacker_mass, mass_value, material_id, speed)
 		if damage > 0.0:
 			damage_block(damage, false)
-	# 撞击事件（音效 / 尘土 / 震屏）只在速度够大时发，避免堆叠时刷屏
-	if speed >= IMPACT_REPORT_SPEED:
-		impacted.emit({"speed": speed, "position": global_position, "material": material_id})
+	# 撞击事件（音效 / 尘土 / 震屏）只在速度够大时发，避免堆叠时刷屏。
+	# 播报用「相对接近速度」而不是自身的 J/m：重构件被轻物撞时自身 Δv 很小
+	#（钢板挨满力一击也只挪几十 px/s），用自己的 J/m 会把这类撞击全部吞掉。
+	var report_speed := speed
+	for i in mini(state.get_contact_count(), 4):
+		var normal: Vector2 = state.call("get_contact_local_normal", i)
+		var other_velocity: Vector2 = state.call("get_contact_collider_velocity_at_position", i)
+		report_speed = maxf(report_speed, (other_velocity - state.linear_velocity).dot(normal))
+	if report_speed >= IMPACT_REPORT_SPEED:
+		impacted.emit({"speed": report_speed, "position": global_position, "material": material_id})
 
 
 func _touches_projectile(state: PhysicsDirectBodyState2D) -> bool:

@@ -2,18 +2,19 @@
 #
 # 《密信·1958》Godot 原型 —— 无渲染自检
 #
-# 一条命令跑完两件事：
+# 一条命令跑完三件事：
 #   1）静态自检：字体（G-4）、五封密信的数据与旁白红线（E-7 / E-8 / E-11 / T-2）、
 #      材质公式、以及每个界面场景能否实例化并跑一帧；
 #   2）界面冒烟：真的点一遍道具、切一遍信封三态、翻档案、拉滑块、暂停与结算（E-18 / B-5 等）；
-#   3）可通关性：把 selfcheck/arena.json 里的参考路径逐关打一遍，确认都能达成任务。
+#   3）端到端导航：真实走 Game.goto 切场景 —— 关卡退出回书桌、书桌打开信封且界面可见；
+#   4）可通关性：把 selfcheck/arena.json 里的参考路径逐关打一遍，确认都能达成任务。
 #
 # 注意：Godot 无渲染运行**不会快进物理** —— 一局仍按 120 Hz 的真实时间推进，
 # 因此每关要等几十秒。5 关并行跑，整体约 1.5 分钟。
 #
 # 用法：
 #   tools/godot-arena.sh                 # 静态自检 + 5 关可通关性
-#   tools/godot-arena.sh --static        # 只跑静态自检 + 界面冒烟（约 25 秒）
+#   tools/godot-arena.sh --static        # 只跑静态自检 + 界面冒烟 + 端到端导航（约 30 秒）
 #   tools/godot-arena.sh --level 3       # 只跑第 3 关
 #   tools/godot-arena.sh --level 3 --shots "27:1.0;25:1.0" --tries 3
 #
@@ -22,7 +23,6 @@ set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PROJECT_DIR="$ROOT/cipher-1958-demo"
-GODOT_BIN="${GODOT_BIN:-/Applications/Godot_mono.app/Contents/MacOS/Godot}"
 export HOME="${GODOT_CHECK_HOME:-/tmp/godot-arena-home}"
 mkdir -p "$HOME" "$HOME/logs"
 
@@ -41,10 +41,9 @@ while [ $# -gt 0 ]; do
     esac
 done
 
-if [ ! -x "$GODOT_BIN" ]; then
-    echo "✗ 找不到 Godot 可执行文件：$GODOT_BIN（可用 GODOT_BIN=... 覆盖）" >&2
-    exit 1
-fi
+# 与 godot-check.sh 共用同一套 Godot 定位规则（Windows / macOS 安装位置不同）
+. "$(dirname "${BASH_SOURCE[0]}")/godot-bin.sh"
+GODOT_BIN="$(godot_find_bin "$ROOT")" || { godot_usage_error; exit 1; }
 
 FAIL=0
 
@@ -84,9 +83,27 @@ if grep -qE '^SCRIPT ERROR|^ERROR' "$HOME/logs/smoke.log"; then
     grep -E '^SCRIPT ERROR|^ERROR' "$HOME/logs/smoke.log" | sort -u | head -5 | sed 's/^/    /'
 fi
 
+# ------------------------------------------------------- 端到端导航（真实切场景）
+echo "------------------------------------------------------------"
+echo "▶ 端到端导航（关卡 → 书桌 → 信封界面，真实走 Game.goto）"
+"$GODOT_BIN" --headless --path "$PROJECT_DIR" res://scenes/debug/nav_probe.tscn \
+    > "$HOME/logs/nav.log" 2>&1
+if grep -q 'NAV_OK' "$HOME/logs/nav.log"; then
+    grep -E 'NAV_OK' "$HOME/logs/nav.log" | sed 's/^/  /'
+else
+    FAIL=1
+    echo "  ✗ 端到端导航未通过："
+    tail -20 "$HOME/logs/nav.log" | sed 's/^/    /'
+fi
+if grep -qE '^SCRIPT ERROR|^ERROR' "$HOME/logs/nav.log"; then
+    FAIL=1
+    echo "  ✗ 端到端导航过程中出现引擎报错："
+    grep -E '^SCRIPT ERROR|^ERROR' "$HOME/logs/nav.log" | sort -u | head -5 | sed 's/^/    /'
+fi
+
 if [ "$STATIC_ONLY" = "1" ]; then
     echo "------------------------------------------------------------"
-    [ "$FAIL" = "0" ] && echo "✅ 静态自检 + 界面冒烟通过" || echo "❌ 静态自检 / 界面冒烟未通过"
+    [ "$FAIL" = "0" ] && echo "✅ 静态自检 + 界面冒烟 + 端到端导航通过" || echo "❌ 静态自检 / 界面冒烟 / 端到端导航未通过"
     exit $FAIL
 fi
 

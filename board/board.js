@@ -410,8 +410,15 @@
     if (godot.ran) {
       var gRow = function (label, data) {
         if (!data) return '';
+        // 未通过时把「共几项」和具体差在哪几项一起显示，避免只报一个 0 让人误判
+        var count = data.total && data.total !== data.count
+          ? data.count + '/' + data.total + ' 项'
+          : data.count + ' 项';
+        var detail = (data.failures && data.failures.length)
+          ? '<br><span style="font-weight:400">' + data.failures.map(esc).join('<br>') + '</span>'
+          : '';
         return '<tr><td>' + label + '</td><td class="' + (data.ok ? 'pass' : 'fail') + '">' +
-          (data.ok ? '✓ ' : '✗ ') + data.count + ' 项</td></tr>';
+          (data.ok ? '✓ ' : '✗ ') + count + detail + '</td></tr>';
       };
       html.push([
         '<div class="fact-card">',
@@ -419,6 +426,7 @@
         '<table>',
         gRow('静态自检（字体 / 关卡数据 / 场景装配）', godot.static),
         gRow('界面冒烟（三态 / 档案 / 设置 / 暂停 / 结算）', godot.smoke),
+        gRow('端到端导航（关卡 → 书桌 → 信封，真实切场景）', godot.nav),
         gRow('与 H5 逐值一致（材质 / 布局 / 叙事 / 常量）', godot.parity),
         '</table>',
         '<div style="margin-top:8px;font-size:12px;color:var(--ink-soft)">' +

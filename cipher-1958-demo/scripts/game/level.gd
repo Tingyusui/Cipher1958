@@ -55,7 +55,15 @@ func _ready() -> void:
 	var id := Game.level_id if Game.level_id > 0 else Save.queue_head()
 	load_definition(C1958Levels.get_level(id if id > 0 else 1))
 	if hud.has_signal("quit_requested"):
-		hud.connect("quit_requested", func() -> void: request_quit.emit())
+		hud.connect("quit_requested", _on_quit_requested)
+
+
+## 「回到书桌」的落实：作为根场景运行时没有别人能替本关卡接退出信号，自己跳；
+## 被自检脚本实例化成子节点时只转发 request_quit，去向由驱动方决定。
+func _on_quit_requested() -> void:
+	if get_parent() == get_tree().root:
+		Game.goto("menu")
+	request_quit.emit()
 
 
 ## 装载一份关卡定义并开局。自检脚本可以直接喂一份简化的定义进来（无需走存档）。
@@ -385,6 +393,9 @@ func _finish() -> void:
 	result["is_new_best"] = bool(outcome.get("is_new_best", false))
 	result["unlocked_level"] = int(outcome.get("unlocked_level", 0))
 	await get_tree().create_timer(0.7).timeout
+	# 等待期间玩家可能已从暂停菜单退回书桌（本场景随切场景被释放），别再碰 HUD
+	if not is_instance_valid(hud):
+		return
 	hud.call("show_result", result, int(level.get("id", 1)))
 
 

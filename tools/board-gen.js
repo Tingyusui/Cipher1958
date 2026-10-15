@@ -195,10 +195,12 @@ function runH5Checks() {
     return result;
   }
   try {
+    // 不加 shell：Node 22+ 自己就认 `--test` 的 glob；开了 shell 反而会把
+    // 命令行交给 cmd.exe 拼接，而 Windows 上可执行文件路径常带空格
+    //（如 `C:\...\Programs\Some App\app.exe`），不加引号就会被从空格处截断。
     const testOut = execFileSync(process.execPath, ['--test', 'tests/*.test.js'], {
       cwd: H5,
       encoding: 'utf8',
-      shell: true,
       timeout: 120000,
     });
     const pass = Number((testOut.match(/^ℹ pass (\d+)$/m) || [])[1] || 0);
@@ -285,34 +287,65 @@ function collectFont() {
 
 // ---------------------------------------------------------------- Godot 端自检
 /**
+ * 定位 Godot 可执行文件，顺序与 tools/godot-bin.sh 保持一致：
+ * $GODOT_BIN → 仓库根的 .godot-bin（本机文件，不入库）→ macOS 的 .app 包。
+ * 各人安装位置不同（Windows 是解压出来的单个 exe），所以不能写死绝对路径。
+ */
+function resolveGodotBin() {
+  if (process.env.GODOT_BIN && fs.existsSync(process.env.GODOT_BIN)) return process.env.GODOT_BIN;
+  const pointer = path.join(ROOT, '.godot-bin');
+  if (fs.existsSync(pointer)) {
+    const cand = fs.readFileSync(pointer, 'utf8').split(/\r?\n/)[0].trim();
+    if (cand && fs.existsSync(cand)) return cand;
+  }
+  const macBundle = '/Applications/Godot_mono.app/Contents/MacOS/Godot';
+  return fs.existsSync(macBundle) ? macBundle : null;
+}
+
+/**
  * 跑 Godot 原型的静态自检 + 界面冒烟 + 与 H5 的数据一致性比对。
  * 不跑 5 关可通关性（那是 1.5 分钟的真实时间），要看那部分用 `npm run godot:arena`。
  */
 function runGodotChecks() {
   const demo = path.join(ROOT, 'cipher-1958-demo');
-  const result = { ran: false, static: null, smoke: null, parity: null, error: null };
+  const result = { ran: false, static: null, smoke: null, nav: null, parity: null, error: null };
   if (!fs.existsSync(path.join(demo, 'project.godot'))) {
     result.error = 'cipher-1958-demo 不存在，跳过自检';
     return result;
   }
-  const godot = process.env.GODOT_BIN || '/Applications/Godot_mono.app/Contents/MacOS/Godot';
-  if (!fs.existsSync(godot)) {
-    result.error = `找不到 Godot：${godot}（可用 GODOT_BIN 覆盖）`;
+  const godot = resolveGodotBin();
+  if (!godot) {
+    result.error = '找不到 Godot：请设 GODOT_BIN，或在仓库根放一行绝对路径的 .godot-bin（该文件不入库）';
     return result;
   }
   const env = { ...process.env, HOME: process.env.GODOT_CHECK_HOME || '/tmp/godot-check-home' };
+  /**
+   * 自检输出有两种：通过时 `SELFCHECK_OK 64`，失败时 `SELFCHECK_FAIL 2/64` + 逐条 ✗。
+   * 失败也要把「共几项、过了几项、差哪几项」取出来——只报 0 项会让人分不清
+   * 是玩法坏了，还是本机缺了个不入库的字体文件。
+   */
+  const TAGS = { static: 'SELFCHECK', smoke: 'SMOKE', nav: 'NAV' };
+  const parseCheck = (key, out) => {
+    const passed = new RegExp(`${TAGS[key]}_OK (\\d+)`).exec(out);
+    const failed = new RegExp(`${TAGS[key]}_FAIL (\\d+)\\/(\\d+)`).exec(out);
+    return {
+      ok: Boolean(passed),
+      count: passed ? Number(passed[1]) : failed ? Number(failed[2]) - Number(failed[1]) : 0,
+      total: passed ? Number(passed[1]) : failed ? Number(failed[2]) : 0,
+      failures: failed ? (out.match(/^\s*✗ .*$/gm) || []).map((line) => line.trim()) : [],
+      errors: (out.match(/^SCRIPT ERROR|^ERROR/gm) || []).length,
+    };
+  };
   result.ran = true;
-  for (const [key, scene] of [['static', 'test_runner'], ['smoke', 'screen_smoke']]) {
+  for (const [key, scene] of [['static', 'test_runner'], ['smoke', 'screen_smoke'], ['nav', 'nav_probe']]) {
     try {
       const out = execFileSync(godot, ['--headless', '--path', demo, `res://scenes/debug/${scene}.tscn`], {
         encoding: 'utf8', env, timeout: 120000, stdio: ['ignore', 'pipe', 'pipe'],
       });
-      const ok = key === 'static' ? /SELFCHECK_OK (\d+)/.exec(out) : /SMOKE_OK (\d+)/.exec(out);
-      result[key] = { ok: Boolean(ok), count: ok ? Number(ok[1]) : 0, errors: (out.match(/^SCRIPT ERROR|^ERROR/gm) || []).length };
+      result[key] = parseCheck(key, out);
     } catch (error) {
       const out = `${error.stdout || ''}${error.stderr || ''}`;
-      const ok = key === 'static' ? /SELFCHECK_OK (\d+)/.exec(out) : /SMOKE_OK (\d+)/.exec(out);
-      result[key] = { ok: Boolean(ok), count: ok ? Number(ok[1]) : 0, errors: 0, note: String(error.message).slice(0, 200) };
+      result[key] = { ...parseCheck(key, out), note: String(error.message).slice(0, 200) };
     }
   }
   try {
@@ -369,8 +402,17 @@ function main() {
   const g = generated.godotChecks || {};
   if (g.ran) {
     const parts = [];
-    if (g.static) parts.push(`静态 ${g.static.count} 项${g.static.ok ? '' : '（未通过）'}`);
+    if (g.static) {
+      parts.push(g.static.ok
+        ? `静态 ${g.static.count} 项`
+        : `静态 ${g.static.count}/${g.static.total} 项通过，未通过：${g.static.failures.join('；') || '见日志'}`);
+    }
     if (g.smoke) parts.push(`冒烟 ${g.smoke.count} 项${g.smoke.ok ? '' : '（未通过）'}`);
+    if (g.nav) {
+      parts.push(g.nav.ok
+        ? `导航 ${g.nav.count} 项`
+        : `导航 ${g.nav.count}/${g.nav.total} 项通过，未通过：${g.nav.failures.join('；') || '见日志'}`);
+    }
     if (g.parity) parts.push(`与 H5 逐值一致 ${g.parity.count} 项${g.parity.ok ? '' : '（不一致）'}`);
     console.log(`Godot 自检 : ${parts.join(' · ') || '未取得结果'}`);
   } else if (g.error) {

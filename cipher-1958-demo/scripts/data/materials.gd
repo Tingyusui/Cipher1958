@@ -67,7 +67,8 @@ const MATERIALS := {
 	"steel": {
 		"id": "steel",
 		"label": {"zh": "钢材", "en": "Steel"},
-		"density": 0.00160,
+		# 密度对齐现实钢木比（≈13×）：钢材是「地形与机关」，钢板不该被一发掀翻
+		"density": 0.00780,
 		"restitution": 0.05,
 		"friction": 0.55,
 		"hp": INF,

@@ -5,7 +5,8 @@
 # 为什么需要这个脚本：
 #   1. `godot --check-only` **必须**配合 `--script` 使用；不带 `--script` 时
 #      `--check-only` 会一直挂着不退出（已实测）。
-#   2. 即使脚本有解析错误，Godot 的退出码仍然是 0，不能只看 $?。
+#   2. 退出码跨平台不一致（macOS 上有解析错误仍返回 0，Windows 4.7.2 返回 1），
+#      所以判定以「报错文本」为准，退出码只作兜底。
 #   3. `--check-only --script` 不扫工程里的 `class_name` 声明，全局类名会报
 #      「Identifier not declared」；也看不到 autoload 单例名。所以本脚本跑两轮：
 #        第一轮：逐脚本 `--check-only`（能给出精确的文件:行号与类型错误）
@@ -25,17 +26,15 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-GODOT_BIN="${GODOT_BIN:-/Applications/Godot_mono.app/Contents/MacOS/Godot}"
 PROJECT_DIR="$ROOT/cipher-1958-demo"
 
 # Godot 会往 user:// 写日志；沙箱下 HOME 可能不可写，挪到临时目录避免噪音
 export HOME="${GODOT_CHECK_HOME:-/tmp/godot-check-home}"
 mkdir -p "$HOME"
 
-if [ ! -x "$GODOT_BIN" ]; then
-    echo "✗ 找不到 Godot 可执行文件：$GODOT_BIN（可用 GODOT_BIN=... 覆盖）" >&2
-    exit 1
-fi
+# 可执行文件位置由 Windows / macOS 共用的一套规则决定（见 tools/godot-bin.sh）
+. "$(dirname "${BASH_SOURCE[0]}")/godot-bin.sh"
+GODOT_BIN="$(godot_find_bin "$ROOT")" || { godot_usage_error; exit 1; }
 
 # ---- 参数解析 ----
 FILES=()
@@ -105,18 +104,19 @@ AUTOLOADS="$(sed -n '/^\[autoload\]/,/^\[/p' "$PROJECT_DIR/project.godot" \
 
 # ---- class_name 全局类缓存 ----
 # 第一轮的 `--check-only --script` 依赖 `.godot/global_script_class_cache.cfg`。
-# 用「全部 .gd 的路径 + 修改时间」做指纹，指纹变了才补跑一次 --import（约 1.5 秒）。
+# 判断要不要补跑 `--import`（约 1.5 秒）：只要有任一 .gd 比这份缓存新，缓存就已过期。
+# 用 find -newer 而不是 stat：`stat -f` 是 BSD 语法，Git Bash 的 GNU stat 会把 -f
+# 当成「显示文件系统信息」并正常退出，从而静默拿到错的指纹。
 CLASS_CACHE="$PROJECT_DIR/.godot/global_script_class_cache.cfg"
-STAMP_DIR="$HOME/.cache"
-mkdir -p "$STAMP_DIR"
-STAMP="$STAMP_DIR/godot-class-cache.stamp"
-FINGERPRINT="$(find "$PROJECT_DIR" -name '*.gd' -not -path '*/.godot/*' -exec stat -f '%N %m' {} + 2>/dev/null | sort)"
-if [ ! -f "$CLASS_CACHE" ] || [ "$FINGERPRINT" != "$(cat "$STAMP" 2>/dev/null)" ]; then
+NEEDS_IMPORT=1
+if [ -f "$CLASS_CACHE" ] && [ -z "$(find "$PROJECT_DIR" -name '*.gd' -not -path '*/.godot/*' -newer "$CLASS_CACHE" | head -1)" ]; then
+    NEEDS_IMPORT=0
+fi
+if [ "$NEEDS_IMPORT" = 1 ]; then
     echo "（刷新 class_name 全局类缓存…）"
     if ! "$GODOT_BIN" --headless --path "$PROJECT_DIR" --import >/dev/null 2>&1; then
         echo "⚠ --import 未成功，class_name 可能解析不到" >&2
     fi
-    printf '%s' "$FINGERPRINT" > "$STAMP"
 fi
 
 echo "----------------------------------------------------------------------"
@@ -129,13 +129,10 @@ for abs in "${FILES[@]}"; do
     out="$("$GODOT_BIN" --headless --path "$PROJECT_DIR" --check-only --script "$res" 2>&1)"
     code=$?
 
-    if [ $code -ne 0 ]; then
-        echo "✗ $res（退出码 $code）"
-        printf '%s\n' "$out" | grep -vE '^\s*$|^Godot Engine v' | sed 's/^/    /'
-        FAIL=1
-        continue
-    fi
-
+    # 判定顺序：先看报错文本，最后才看退出码。
+    # 裸上下文里 autoload 单例名（Game / Save / Sfx / ThemeSetup）必然解析不到，
+    # 这类脚本要交给第二轮复核；若先按退出码判失败，就会把它们误报成缺陷
+    # ——Windows 上 Godot 正是带这类错误返回 1 的。
     if printf '%s' "$out" | grep -qE 'SCRIPT ERROR|Parse Error|Failed to load script|Compile Error'; then
         # 报出来的全是本工程的 autoload 单例名 → 交给第二轮判定
         unknown="$(printf '%s' "$out" | grep -oE 'Identifier not found: [A-Za-z_][A-Za-z0-9_]*' \
@@ -149,6 +146,11 @@ for abs in "${FILES[@]}"; do
             continue
         fi
         echo "✗ $res"
+        printf '%s\n' "$out" | grep -vE '^\s*$|^Godot Engine v' | sed 's/^/    /'
+        FAIL=1
+    elif [ $code -ne 0 ]; then
+        # 没有可识别的报错行却是非 0 退出：拿不准，保守判失败并把原始输出贴出来
+        echo "✗ $res（退出码 $code，未识别到报错明细）"
         printf '%s\n' "$out" | grep -vE '^\s*$|^Godot Engine v' | sed 's/^/    /'
         FAIL=1
     else

@@ -82,6 +82,8 @@ func _smoke_envelope() -> void:
 	var envelope: Node = load("res://scenes/menu/envelope.tscn").instantiate()
 	add_child(envelope)
 	await _frames(4)
+	_expect(bool(envelope.get("visible")), "信封界面根节点应可见（不可见则打开后看不到信封与桌面）")
+	_expect((envelope.get_node("Envelope") as Node2D).visible, "信封界面里的信封道具应可见")
 	_expect(str(envelope.get("state")) == "pickup", "信封界面初始态应为拾起（E-3）")
 	_expect(envelope.pickup_stage.visible and not envelope.letter_stage.visible, "拾起态的互斥显示不对（E-3）")
 
@@ -196,6 +198,14 @@ func _smoke_level() -> void:
 	level.hud.toggle_pause(false)
 	await _frames(2)
 	_expect(not get_tree().paused, "恢复后 SceneTree 应继续")
+
+	# 「回到书桌」的退出信号必须真的从 HUD 转发到关卡（此前没人接，点了没反应）。
+	# 这里关卡挂在冒烟场景下而不是根场景，所以只应转发、不应切场景。
+	var quit_seen := [false]
+	level.request_quit.connect(func() -> void: quit_seen[0] = true)
+	level.hud.quit_requested.emit()
+	_expect(quit_seen[0], "HUD 的退出信号没有转发到关卡（「回到书桌」会失效）")
+	_expect(get_tree().current_scene == self, "被实例化成子节点时退出不应切场景")
 
 	# 结算面板
 	level.hud.shake(8.0)

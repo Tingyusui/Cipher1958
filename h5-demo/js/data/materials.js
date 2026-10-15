@@ -52,11 +52,11 @@
             score: 140,
             destructible: true
         },
-        // 钢材：不可摧毁，用作地形与机关
+        // 钢材：不可摧毁，用作地形与机关；密度对齐现实钢木比（≈13×），否则钢板会被一发掀翻
         steel: {
             id: 'steel',
             label: { zh: '钢材', en: 'Steel' },
-            density: 0.00160,
+            density: 0.00780,
             restitution: 0.05,
             friction: 0.55,
             hp: Infinity,
