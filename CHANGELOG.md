@@ -83,6 +83,7 @@
 - CHG-0059 | ui | cipher-1958-demo | 主界面接 AI 书桌位图背景（Desk.desk_texture），设置 / 退出按钮改走主题统一的毛边纸条样式（删除场景内局部 stylebox 覆写） | clauses=M-1,M-2,M-4 | commit=pending | evidence=01_main_menu.png 对照 vibe_images/main_menu.png：构图 / 双道具 / 书法标题 / 右下双按钮一致
 - CHG-0060 | ui | cipher-1958-demo | 信封界面接位图：书桌背景 + 信纸面板换真信纸位图（撕裂边缘为位图本体，九宫格边距避开撕边，正文边距避开墨迹边框），返回按钮同走主题样式 | clauses=E-3,E-13 | commit=pending | evidence=02/03/04 三态截图复核：拾起 / 旁白 / 密信三段式均落在信纸位图上
 - CHG-0061 | ui | cipher-1958-demo | 档案界面接位图：桌面背景 + 皮革内衬 + 信纸剧情页；修掉「Button.flat=true 不绘制 normal 样式盒」导致档案夹卡片在皮革底上整体隐形的问题 | clauses=B-1,B-2,G-5 | commit=pending | evidence=05/06 截图复核：档案夹卡片在皮革上可见、剧情页可翻页
+- CHG-0062 | ui | cipher-1958-demo | 设置界面接位图：回纹长信纸 + 铜钱 / 玉珠滑杆抓钮 + 「清空读信记录」右对齐避让兰草水墨；主题层按钮全换毛边纸条位图（Button 四态 + OptionButton + 确认框，滑杆轨道补 6px 可见高度、按下字体色压深）——毛边纸条预缩 320×96 后小高度按钮九宫格不再退化 | clauses=M-8,G-3,G-5 | commit=pending | evidence=07_settings.png + option_state_debug 四状态截图复核
 ### 2026-10-14
 
 - CHG-0033 | docs | docs | 按上一条改动修订叙事与界面契约：E-9/E-10 改为「旁白写在信封旁、一次显示完，不得弹窗与反复点击」，E-14 明确「开始行动」立即进关，新增 E-18（离开信封界面须撤净、剧情改在档案重读），并同步 5.1 / 7 / 8 / 10 / 11 章与 UI_DESIGN_BOARD | clauses=E-9,E-10,E-14,E-18 | commit=4961915 | evidence=README 第 3 / 5 / 7 / 8 / 10 / 11 章逐条对照 + UI_DESIGN_BOARD 场景二标注
