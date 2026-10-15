@@ -1,38 +1,30 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/archive_screen.gd" id="1_archive"]
+[ext_resource type="Texture2D" path="res://assets/art/bg_desk_main.png" id="2_deskbg"]
+[ext_resource type="Texture2D" path="res://assets/art/leather_texture.png" id="3_leather"]
+[ext_resource type="Texture2D" path="res://assets/art/panel_letter_paper.png" id="4_letterpaper"]
 
-; 公文包内页：一块做旧皮革衬底 + 一排档案文件夹（文件夹由脚本按存档生成）
+; 公文包内页：书桌位图打底 + 做旧皮革内衬 + 一排档案文件夹（文件夹由脚本按存档生成）
 
-[sub_resource type="StyleBoxFlat" id="leather"]
-bg_color = Color(0.42, 0.259, 0.149, 1)
-border_width_left = 10
-border_width_top = 10
-border_width_right = 10
-border_width_bottom = 10
-border_color = Color(0.29, 0.173, 0.09, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="StyleBoxTexture" id="leather"]
+texture = ExtResource("3_leather")
+modulate_color = Color(0.72, 0.64, 0.58, 1)
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
 
-[sub_resource type="StyleBoxFlat" id="blank_paper"]
-bg_color = Color(0.965, 0.925, 0.855, 0.98)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.545, 0.271, 0.075, 0.55)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-shadow_color = Color(0, 0, 0, 0.4)
-shadow_size = 12
-content_margin_left = 60.0
-content_margin_top = 50.0
-content_margin_right = 60.0
-content_margin_bottom = 50.0
+[sub_resource type="StyleBoxTexture" id="blank_paper"]
+texture = ExtResource("4_letterpaper")
+texture_margin_left = 120.0
+texture_margin_top = 96.0
+texture_margin_right = 120.0
+texture_margin_bottom = 96.0
+content_margin_left = 108.0
+content_margin_top = 80.0
+content_margin_right = 108.0
+content_margin_bottom = 72.0
 
 [sub_resource type="StyleBoxFlat" id="dim"]
 bg_color = Color(0.06, 0.03, 0.02, 0.66)
@@ -41,6 +33,18 @@ bg_color = Color(0.06, 0.03, 0.02, 0.66)
 script = ExtResource("1_archive")
 
 [node name="Ui" type="CanvasLayer" parent="."]
+
+[node name="Backdrop" type="TextureRect" parent="Ui"]
+modulate = Color(0.6, 0.6, 0.6, 1)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_deskbg")
+stretch_mode = 5
 
 [node name="Root" type="Control" parent="Ui"]
 layout_mode = 3

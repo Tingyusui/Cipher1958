@@ -12,12 +12,17 @@ const KRAFT := Color("c8a878")
 const KRAFT_DARK := Color("9d7a4c")
 const SEAL := Color("8d2f26")
 
+## 美术位图：封口态 / 空信封态（M-5）；位图的视觉焦点就是暗红火漆印章
+const TEXTURE_SEALED: Texture2D = preload("res://assets/art/prop_envelope_sealed.png")
+const TEXTURE_EMPTY: Texture2D = preload("res://assets/art/prop_envelope_empty.png")
+
 
 func setup(empty: bool) -> void:
 	is_empty = empty
-	figure_size = Vector2(196, 126)
+	figure_size = Vector2(350, 315)
 	base_position = Vector2(400, 540)
 	label = "信件"
+	figure_texture = TEXTURE_EMPTY if empty else TEXTURE_SEALED
 	queue_redraw()
 
 

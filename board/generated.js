@@ -1,22 +1,22 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-15T12:56:44.508Z",
-  "generatedAtLocal": "2026/10/15 20:56:44",
+  "generatedAt": "2026-10-15T13:28:06.715Z",
+  "generatedAtLocal": "2026/10/15 21:28:06",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 65,
+    "totalCommits": 66,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "2df3af5",
+      "sha": "cb8f575",
       "date": "2026-10-15",
-      "subject": "fix: 修复结算/减轻球重/减轻木板强度"
+      "subject": "fix: 修复最后一发的结算问题"
     },
     "branch": "main",
-    "dirty": 9,
-    "commitsLast7Days": 65,
+    "dirty": 40,
+    "commitsLast7Days": 66,
     "byType": {
-      "fix": 10,
+      "fix": 11,
       "chore": 10,
       "feat": 34,
       "docs": 3,
@@ -27,6 +27,11 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "cb8f575",
+        "date": "2026-10-15",
+        "subject": "fix: 修复最后一发的结算问题"
+      },
       {
         "sha": "2df3af5",
         "date": "2026-10-15",
@@ -81,11 +86,6 @@ window.BOARD_GENERATED = {
         "sha": "59246f0",
         "date": "2026-10-15",
         "subject": "refactor(cipher-1958-demo): 玩法层改用 Godot 内建 2D 物理"
-      },
-      {
-        "sha": "24ded9c",
-        "date": "2026-10-15",
-        "subject": "refactor(cipher-1958-demo): 重建全局路由 / 存档 / 程序化音效三个 autoload"
       }
     ]
   },
@@ -93,16 +93,156 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 62,
+      "entries": 71,
       "exempt": 9,
-      "featureCommits": 46,
-      "registered": 46,
+      "featureCommits": 47,
+      "registered": 47,
       "unregistered": 0,
-      "pending": 2,
+      "pending": 1,
       "errors": 0,
-      "warnings": 2
+      "warnings": 1
     },
     "entries": [
+      {
+        "id": "CHG-0072",
+        "date": "2026-10-15",
+        "type": "fix",
+        "area": "cipher-1958-demo",
+        "summary": "「最后一发」探针在判负后仍继续钉投射物：phase 翻成 lost 后 _finish 的清场会释放 restless，循环剩余迭代对已释放对象赋 global_position，自检日志带引擎报错（在装字体的机器上做合并验证时暴露）；现两个循环在 phase 离开 settling 即跳出，探针断言语义不变",
+        "clauses": [],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "tools/godot-arena.sh → SELFCHECK_OK 72 项且 selfcheck.log 无 SCRIPT ERROR",
+        "pending": true
+      },
+      {
+        "id": "CHG-0071",
+        "date": "2026-10-15",
+        "type": "chore",
+        "area": "board",
+        "summary": "回填 CHG-0051~0055 与 CHG-0064~0070 提交号；看板同步框架界面美术位图落地（原型事实改为 33 脚本 / 12 场景，美术进度 40→60，M-8 / E-13 / G-5 说明按两端实况改写）",
+        "clauses": [],
+        "commits": [
+          "5ba11e6"
+        ],
+        "evidence": "node tools/changelog-check.js + node tools/board-gen.js",
+        "pending": false
+      },
+      {
+        "id": "CHG-0070",
+        "date": "2026-10-15",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "设置界面接位图：回纹长信纸 + 铜钱 / 玉珠滑杆抓钮 + 「清空读信记录」右对齐避让兰草水墨；主题层按钮全换毛边纸条位图（Button 四态 + OptionButton + 确认框，滑杆轨道补 6px 可见高度、按下字体色压深）——毛边纸条预缩 320×96 后小高度按钮九宫格不再退化",
+        "clauses": [
+          "M-8",
+          "G-3",
+          "G-5"
+        ],
+        "commits": [
+          "8c84abd"
+        ],
+        "evidence": "07_settings.png + option_state_debug 四状态截图复核",
+        "pending": false
+      },
+      {
+        "id": "CHG-0069",
+        "date": "2026-10-15",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "档案界面接位图：桌面背景 + 皮革内衬 + 信纸剧情页；修掉「Button.flat=true 不绘制 normal 样式盒」导致档案夹卡片在皮革底上整体隐形的问题",
+        "clauses": [
+          "B-1",
+          "B-2",
+          "G-5"
+        ],
+        "commits": [
+          "c7f183a"
+        ],
+        "evidence": "05/06 截图复核：档案夹卡片在皮革上可见、剧情页可翻页",
+        "pending": false
+      },
+      {
+        "id": "CHG-0068",
+        "date": "2026-10-15",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "信封界面接位图：书桌背景 + 信纸面板换真信纸位图（撕裂边缘为位图本体，九宫格边距避开撕边，正文边距避开墨迹边框），返回按钮同走主题样式",
+        "clauses": [
+          "E-3",
+          "E-13"
+        ],
+        "commits": [
+          "871647e"
+        ],
+        "evidence": "02/03/04 三态截图复核：拾起 / 旁白 / 密信三段式均落在信纸位图上",
+        "pending": false
+      },
+      {
+        "id": "CHG-0067",
+        "date": "2026-10-15",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "主界面接 AI 书桌位图背景（Desk.desk_texture），设置 / 退出按钮改走主题统一的毛边纸条样式（删除场景内局部 stylebox 覆写）",
+        "clauses": [
+          "M-1",
+          "M-2",
+          "M-4"
+        ],
+        "commits": [
+          "e2743ec"
+        ],
+        "evidence": "01_main_menu.png 对照 vibe_images/main_menu.png：构图 / 双道具 / 书法标题 / 右下双按钮一致",
+        "pending": false
+      },
+      {
+        "id": "CHG-0066",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "新增两个调试场景：screen_shot.tscn（主界面 / 信封拾起 / 旁白 / 密信 / 档案 / 档案剧情 / 设置共七张现场截图，落 user://screen_shots/，供美术复核）与 option_state_debug.tscn（OptionButton 常态 / 悬停 / 按下 / 聚焦四状态隔离渲染，排查主题样式盒退化用）",
+        "clauses": [],
+        "commits": [
+          "e575008"
+        ],
+        "evidence": "七张截图人工逐屏复核；隔离场景复现并验证了「撕边毛边超出九宫格边距导致小按钮退化成一条线」",
+        "pending": false
+      },
+      {
+        "id": "CHG-0065",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "道具与书桌接位图钩子：prop.gd 新增 figure_texture 出口（等比 contain、底边对齐锚点；碰撞盒推迟到 setup() 之后按最终 figure_size 建造；位图道具的落地影改用径向渐变椭圆 GradientTexture2D，替代程序化时代的同心圆 + 色块），envelope_prop 绑火漆 / 空信封两态位图，briefcase_prop 绑公文包位图，desk.gd 的 desk_texture 分支保留指针视差",
+        "clauses": [
+          "M-2",
+          "M-5",
+          "E-3"
+        ],
+        "commits": [
+          "561a00e"
+        ],
+        "evidence": "npm run godot:verify → 33 脚本 0 失败 + 357 项逐值一致 + SMOKE_OK 49 + NAV_OK 7 + 5/5 关可通关；位图道具阴影经 01/02/03 截图复核",
+        "pending": false
+      },
+      {
+        "id": "CHG-0064",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "art",
+        "summary": "框架界面美术位图全套（AI 生成 + tools/asset_prep.py 处理管线）入 cipher-1958-demo/assets/art：书桌背景、火漆信封 / 空信封、压印「档案」公文包、撕裂信纸、回纹长信纸、皮革内衬、毛边纸条按钮（预缩 320×96 供九宫格）、铜钱与玉珠滑杆抓钮共 10 张；管线负责去右下角水印、白底 / 品红底抠透明（角落采样背景色 + 距离渐变 + 去溢色）、按 alpha 包围盒自动裁剪与预缩",
+        "clauses": [
+          "G-2",
+          "G-3",
+          "G-5"
+        ],
+        "commits": [
+          "e7d4d7e"
+        ],
+        "evidence": "scenes/debug/screen_shot.tscn 现场截图七张逐屏复核（user://screen_shots/）",
+        "pending": false
+      },
       {
         "id": "CHG-0061",
         "date": "2026-10-15",
@@ -111,10 +251,10 @@ window.BOARD_GENERATED = {
         "summary": "与 CHG-0060 同源的 H5 端：checkSettled 里最后一发（shotsLeft<=0）不走 noProjectile 捷径、等 isWorldQuiet(0) 才结算（阈值收严为 0；settle() 会把接触中速度 <3.2 的刚体精确归零，阈值 0 等得到真静止），LAST_SHOT_TIMEOUT=60 超时兜底；autoShot 默认等待上限按是否最后一发取 SHOT_TIMEOUT/LAST_SHOT_TIMEOUT+2",
         "clauses": [],
         "commits": [
-          "pending"
+          "cb8f575"
         ],
         "evidence": "tests/levels.test.js 新增「最后一发等全场静止才判负」用例（钉住一个持续运动的构件：2 秒不判负、flightTime=61 后强制 lost）；h5 `--test` → 50 通过 0 失败；level-check 全量 → 5/5 可通关；godot-parity → 358 项逐值一致",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0060",
@@ -124,10 +264,10 @@ window.BOARD_GENERATED = {
         "summary": "最后一发不再提前判负：原先投射物一消失（no_projectile）就走 0.25s 静息捷径结算，最后一发投出后若目标没碎但结构已失稳，会慢慢压垮却在慢半拍的目标倒下前先判负；现最后一发（shots_left==0）不走该捷径，且「静止」按字面判定：构件阈值 0（缓慢倾塌的构件线速度可能长期低于 REST_SPEED=26，按 26 判定会把还在倒的结构误当静止——首版修复仍漏判，故收严为 0，引擎确认 sleeping 或速度精确归零才算静止；投射物 can_sleep=false 永不睡着，仍按 26 判定，否则每次失败都要干等 60 秒兜底），并新增 LAST_SHOT_TIMEOUT=60s（两端常量，parity 已登记比对）——最后一发投出 1 分钟后仍有物体在运动则强制结算；连带把 auto_play 单发等待上限 40s→65s、帧预算 4000→8000（最后一发最长可结算 60 秒）",
         "clauses": [],
         "commits": [
-          "pending"
+          "cb8f575"
         ],
         "evidence": "静态自检新增 2 项「最后一发」探针（钉一颗永远静不下来的投射物：1 秒内不判负、flight_time 抬过 60s 后强制判负；探针前后快照/恢复 Save.data）；tools/godot-arena.sh → SELFCHECK 70/72（未过 2 项仅缺未入库书法字体）+ SMOKE_OK 49 + NAV_OK 7 + 5/5 关可通关全部 tries:1（1120/1560/1840/2210/2930）；tools/godot-check.sh → 31 脚本 0 失败；阈值 0 下故意三发全丢的失败局 9 秒内完成结算（构件会正常睡着，不会死等 60 秒兜底）",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0059",
@@ -1063,25 +1203,16 @@ window.BOARD_GENERATED = {
     "unregistered": [],
     "pending": [
       {
-        "id": "CHG-0060",
-        "summary": "最后一发不再提前判负：原先投射物一消失（no_projectile）就走 0.25s 静息捷径结算，最后一发投出后若目标没碎但结构已失稳，会慢慢压垮却在慢半拍的目标倒下前先判负；现最后一发（shots_left==0）不走该捷径，且「静止」按字面判定：构件阈值 0（缓慢倾塌的构件线速度可能长期低于 REST_SPEED=26，按 26 判定会把还在倒的结构误当静止——首版修复仍漏判，故收严为 0，引擎确认 sleeping 或速度精确归零才算静止；投射物 can_sleep=false 永不睡着，仍按 26 判定，否则每次失败都要干等 60 秒兜底），并新增 LAST_SHOT_TIMEOUT=60s（两端常量，parity 已登记比对）——最后一发投出 1 分钟后仍有物体在运动则强制结算；连带把 auto_play 单发等待上限 40s→65s、帧预算 4000→8000（最后一发最长可结算 60 秒）",
-        "line": 84
-      },
-      {
-        "id": "CHG-0061",
-        "summary": "与 CHG-0060 同源的 H5 端：checkSettled 里最后一发（shotsLeft<=0）不走 noProjectile 捷径、等 isWorldQuiet(0) 才结算（阈值收严为 0；settle() 会把接触中速度 <3.2 的刚体精确归零，阈值 0 等得到真静止），LAST_SHOT_TIMEOUT=60 超时兜底；autoShot 默认等待上限按是否最后一发取 SHOT_TIMEOUT/LAST_SHOT_TIMEOUT+2",
-        "line": 85
+        "id": "CHG-0072",
+        "summary": "「最后一发」探针在判负后仍继续钉投射物：phase 翻成 lost 后 _finish 的清场会释放 restless，循环剩余迭代对已释放对象赋 global_position，自检日志带引擎报错（在装字体的机器上做合并验证时暴露）；现两个循环在 phase 离开 settling 即跳出，探针断言语义不变",
+        "line": 94
       }
     ],
     "errors": [],
     "warnings": [
       {
-        "line": 84,
-        "message": "CHG-0060 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 85,
-        "message": "CHG-0061 尚未提交（commit=pending）：提交后请回填 sha"
+        "line": 94,
+        "message": "CHG-0072 尚未提交（commit=pending）：提交后请回填 sha"
       }
     ]
   },
@@ -1106,12 +1237,12 @@ window.BOARD_GENERATED = {
     "godotDemo": {
       "label": "cipher-1958-demo",
       "scripts": {
-        "files": 31,
-        "lines": 5006
+        "files": 33,
+        "lines": 5206
       },
       "scenes": {
-        "files": 10,
-        "lines": 1283
+        "files": 12,
+        "lines": 1240
       }
     },
     "godotMain": {
@@ -1127,7 +1258,7 @@ window.BOARD_GENERATED = {
     },
     "board": {
       "files": 4,
-      "lines": 1330
+      "lines": 1331
     }
   },
   "checks": {
@@ -1190,15 +1321,11 @@ window.BOARD_GENERATED = {
   "godotChecks": {
     "ran": true,
     "static": {
-      "ok": false,
-      "count": 70,
-      "total": 72,
-      "failures": [
-        "✗ 书法字体未能加载（G-4 标题必须用书法体）",
-        "✗ 主题里的 Calligraphy 变体不是书法体"
-      ],
-      "errors": 5,
-      "note": "Command failed: D:/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64.exe --headless --path D:\\self information\\practice\\homework\\Cipher1958\\cipher-1958-demo res://scenes/debug/test_runner.tscn\nE"
+      "ok": true,
+      "count": 73,
+      "total": 73,
+      "failures": [],
+      "errors": 0
     },
     "smoke": {
       "ok": true,

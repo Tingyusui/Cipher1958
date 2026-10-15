@@ -12,12 +12,16 @@ const LEATHER := Color("6b4226")
 const LEATHER_DARK := Color("4a2c17")
 const COPPER := Color("b98a4b")
 
+## 美术位图：双铜扣、皮提手、「档案」压印都在位图里（M-3）
+const TEXTURE_CASE: Texture2D = preload("res://assets/art/prop_briefcase.png")
+
 
 func setup(files: bool) -> void:
 	has_files = files
-	figure_size = Vector2(210, 132)
+	figure_size = Vector2(350, 322)
 	base_position = Vector2(880, 540)
 	label = "档案"
+	figure_texture = TEXTURE_CASE
 	queue_redraw()
 
 

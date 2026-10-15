@@ -45,7 +45,13 @@ func _draw_room() -> void:
 ## 桌面：上窄下宽的梯形 + 从消失点发散的木纹
 func _draw_desk() -> void:
 	if desk_texture != null:
-		draw_texture_rect(desk_texture, Rect2(Vector2.ZERO, ROOM_SIZE), false)
+		# 位图模式同样保留视差：四边各留 24px 出血，按视差反向平移
+		var bleed := Vector2(24, 16)
+		draw_texture_rect(
+			desk_texture,
+			Rect2(-bleed + parallax * Vector2(10, 6), ROOM_SIZE + bleed * 2.0),
+			false
+		)
 		return
 	var top := 118.0 + parallax.y * 6.0
 	var bottom := ROOM_SIZE.y + 220.0

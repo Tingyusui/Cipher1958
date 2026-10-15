@@ -251,6 +251,8 @@ func _check_last_shot_settle() -> void:
 	instance.shots_left = 0
 	instance.phase = "settling"
 	for i in 120:
+		if instance.phase != "settling":
+			break
 		restless.global_position = Vector2(100.0, 100.0)
 		restless.linear_velocity = Vector2(500.0, 0.0)
 		await get_tree().physics_frame
@@ -258,6 +260,8 @@ func _check_last_shot_settle() -> void:
 
 	instance.flight_time = C1958Constants.LAST_SHOT_TIMEOUT + 1.0
 	for i in 150:
+		if instance.phase != "settling":
+			break
 		restless.global_position = Vector2(100.0, 100.0)
 		restless.linear_velocity = Vector2(500.0, 0.0)
 		await get_tree().physics_frame

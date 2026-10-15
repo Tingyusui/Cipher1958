@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://b670h62dgjkxt" path="res://scripts/ui/envelope_screen.gd" id="1_screen"]
 [ext_resource type="Script" uid="uid://ds0ir0ihp1rdv" path="res://scripts/art/desk.gd" id="2_desk"]
 [ext_resource type="Script" uid="uid://fhn2s4gu1138" path="res://scripts/ui/envelope_prop.gd" id="3_envelope"]
+[ext_resource type="Texture2D" path="res://assets/art/bg_desk_main.png" id="4_deskbg"]
+[ext_resource type="Texture2D" path="res://assets/art/panel_letter_paper.png" id="5_letterpaper"]
 
 [sub_resource type="StyleBoxFlat" id="narration_paper"]
 content_margin_left = 34.0
@@ -20,59 +22,24 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
-[sub_resource type="StyleBoxFlat" id="letter_paper"]
-content_margin_left = 54.0
-content_margin_top = 44.0
-content_margin_right = 54.0
-content_margin_bottom = 36.0
-bg_color = Color(0.965, 0.925, 0.855, 0.985)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.545, 0.271, 0.075, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-shadow_color = Color(0, 0, 0, 0.5)
-shadow_size = 18
-shadow_offset = Vector2(0, 6)
-
-[sub_resource type="StyleBoxFlat" id="scrap"]
-content_margin_left = 18.0
-content_margin_top = 8.0
-content_margin_right = 18.0
-content_margin_bottom = 8.0
-bg_color = Color(0.961, 0.902, 0.827, 0.92)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.545, 0.271, 0.075, 0.65)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
-[sub_resource type="StyleBoxFlat" id="scrap_hover"]
-content_margin_left = 18.0
-content_margin_top = 8.0
-content_margin_right = 18.0
-content_margin_bottom = 8.0
-bg_color = Color(0.831, 0.647, 0.455, 0.95)
-border_color = Color(0.545, 0.271, 0.075, 0.95)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
+; 密信信纸：撕裂做旧信纸位图（E-13），九宫格拉伸，墨线边框留在不拉伸的边上
+[sub_resource type="StyleBoxTexture" id="letter_paper"]
+texture = ExtResource("5_letterpaper")
+texture_margin_left = 120.0
+texture_margin_top = 96.0
+texture_margin_right = 120.0
+texture_margin_bottom = 96.0
+content_margin_left = 108.0
+content_margin_top = 78.0
+content_margin_right = 108.0
+content_margin_bottom = 68.0
 
 [node name="EnvelopeScreen" type="Node2D" unique_id=870382094]
 script = ExtResource("1_screen")
 
 [node name="Desk" type="Node2D" parent="." unique_id=1142065310]
 script = ExtResource("2_desk")
-paper_scale = 1.12
+desk_texture = ExtResource("4_deskbg")
 
 [node name="Envelope" type="Area2D" parent="." unique_id=1975384154]
 position = Vector2(640, 470)
@@ -241,9 +208,6 @@ offset_top = -70.0
 offset_right = 156.0
 offset_bottom = -26.0
 grow_vertical = 0
-theme_override_styles/normal = SubResource("scrap")
-theme_override_styles/pressed = SubResource("scrap_hover")
-theme_override_styles/hover = SubResource("scrap_hover")
 text = "回书桌"
 
 [node name="Toast" type="Label" parent="Ui/Root" unique_id=1063531851]
