@@ -1,23 +1,23 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-15T00:51:44.912Z",
-  "generatedAtLocal": "2026/10/15 08:51:44",
+  "generatedAt": "2026-10-15T00:53:35.683Z",
+  "generatedAtLocal": "2026/10/15 08:53:35",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 60,
+    "totalCommits": 62,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "421363c",
+      "sha": "f67e59e",
       "date": "2026-10-15",
-      "subject": "docs: 更新契约现状、登记物理实现偏离、补自检命令"
+      "subject": "feat(board): 看板接入 Godot 端现场自检"
     },
     "branch": "main",
-    "dirty": 3,
-    "commitsLast7Days": 60,
+    "dirty": 2,
+    "commitsLast7Days": 62,
     "byType": {
+      "feat": 34,
       "docs": 3,
-      "feat": 32,
       "chore": 9,
       "refactor": 2,
       "ui": 1,
@@ -28,34 +28,44 @@ window.BOARD_GENERATED = {
     },
     "recent": [
       {
-        "sha": "421363c",
+        "sha": "f67e59e",
+        "date": "2026-10-15",
+        "subject": "feat(board): 看板接入 Godot 端现场自检"
+      },
+      {
+        "sha": "f5c32da",
         "date": "2026-10-15",
         "subject": "docs: 更新契约现状、登记物理实现偏离、补自检命令"
       },
       {
-        "sha": "3dac500",
+        "sha": "3b5bd39",
         "date": "2026-10-15",
         "subject": "docs(cipher-1958-demo): 补原型说明文档与美术留位说明"
       },
       {
-        "sha": "139d8f6",
+        "sha": "c315959",
         "date": "2026-10-15",
         "subject": "feat(cipher-1958-demo): 加无渲染自检（静态检查 / 界面冒烟 / 自动打靶）"
       },
       {
-        "sha": "d7ea849",
+        "sha": "4cabaf9",
         "date": "2026-10-15",
         "subject": "chore(cipher-1958-demo): 清掉旧脚手架与关卡选择结构"
       },
       {
-        "sha": "35e09ca",
+        "sha": "b5fb28c",
         "date": "2026-10-15",
         "subject": "feat(cipher-1958-demo): 搭起书桌 / 信封三态 / 档案 / 设置四个界面"
       },
       {
-        "sha": "a1d3e69",
+        "sha": "ac2525c",
         "date": "2026-10-15",
-        "subject": "refactor(cipher-1958-demo): 玩法层改用 Godot 内建 2D 物理并补齐弹弓关卡"
+        "subject": "feat(cipher-1958-demo): 关卡与书桌的程序化美术（留位图替换接口）"
+      },
+      {
+        "sha": "59246f0",
+        "date": "2026-10-15",
+        "subject": "refactor(cipher-1958-demo): 玩法层改用 Godot 内建 2D 物理"
       },
       {
         "sha": "24ded9c",
@@ -76,33 +86,62 @@ window.BOARD_GENERATED = {
         "sha": "d17ff56",
         "date": "2026-10-15",
         "subject": "chore(board): 回填 CHG-0040 提交号并重跑看板数据"
-      },
-      {
-        "sha": "c132612",
-        "date": "2026-10-15",
-        "subject": "chore(board): 回填迁移记录的提交号并同步看板"
-      },
-      {
-        "sha": "b0d94b4",
-        "date": "2026-10-15",
-        "subject": "feat(cipher-1958-demo): 迁移存档与队首推导"
       }
     ]
   },
   "changelog": {
     "available": true,
-    "ok": false,
+    "ok": true,
     "counts": {
-      "entries": 49,
+      "entries": 51,
       "exempt": 9,
-      "featureCommits": 42,
-      "registered": 37,
-      "unregistered": 5,
-      "pending": 7,
+      "featureCommits": 44,
+      "registered": 44,
+      "unregistered": 0,
+      "pending": 0,
       "errors": 0,
-      "warnings": 9
+      "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0050",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "加无渲染自检：test_runner.gd（静态 64 项：书法字体能否排汉字、五封密信数据与 E-8 旁白红线、材质三公式、逐场景实例化）、screen_smoke.gd（界面冒烟 45 项：点道具 / 切三态 / 翻档案 / 拉滑块 / 暂停 / 结算，并守住 E-18「离开要撤净」）、auto_play{,_scene}.gd（按脚本发射推到结算，走与玩家手打相同的公开接口）与 selfcheck/arena.json 参考路径",
+        "clauses": [
+          "E-18",
+          "B-5",
+          "M-5",
+          "M-6",
+          "T-1"
+        ],
+        "commits": [
+          "c315959"
+        ],
+        "evidence": "tools/godot-arena.sh --static → SELFCHECK_OK 64 项 + SMOKE_OK 45 项；五关可通关性 5/5",
+        "pending": false
+      },
+      {
+        "id": "CHG-0049",
+        "date": "2026-10-15",
+        "type": "refactor",
+        "area": "cipher-1958-demo",
+        "summary": "重建全局路由 / 存档 / 程序化音效三个 autoload：Game（场景路由与兜底、当前密信读写、5.2 包装措辞的唯一出处）、Save（版本化存档、损坏回退、成绩取最好值、队首推导）、Sfx（AudioStreamWAV 现场合成的十二种音效，不引入音频文件），并删除手写 mulberry32 的 core/util.gd",
+        "clauses": [
+          "E-2",
+          "E-16",
+          "E-17",
+          "M-5",
+          "M-6",
+          "T-1"
+        ],
+        "commits": [
+          "24ded9c"
+        ],
+        "evidence": "tools/godot-arena.sh 的界面冒烟逐条验证队首推导 / 存档写回 / 音量跟随；node tools/godot-parity.js 守住与 H5 同源的玩法常量",
+        "pending": false
+      },
       {
         "id": "CHG-0048",
         "date": "2026-10-15",
@@ -114,10 +153,10 @@ window.BOARD_GENERATED = {
           "P-4"
         ],
         "commits": [
-          "pending"
+          "f67e59e"
         ],
         "evidence": "node tools/board-gen.js → 终端多出一行「Godot 自检 : 静态 64 项 · 冒烟 45 项 · 与 H5 逐值一致 357 项」，board/generated.js 的 godotChecks 字段齐全",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0047",
@@ -129,10 +168,10 @@ window.BOARD_GENERATED = {
           "G-4"
         ],
         "commits": [
-          "pending"
+          "3b5bd39"
         ],
         "evidence": "cipher-1958-demo/README.md 与 scripts/core/fonts.gd 的候选表 / tools/godot-arena.sh 的命令行逐条对照",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0046",
@@ -142,20 +181,20 @@ window.BOARD_GENERATED = {
         "summary": "修掉看板旧账里记的缺陷：设置入口指向不存在的 scenes/settings.tscn（现为 scenes/menu/settings.tscn，且由 Game.SCENES 统一登记）",
         "clauses": [],
         "commits": [
-          "pending"
+          "4cabaf9"
         ],
         "evidence": "scripts/core/game.gd 的场景表 + 静态自检里 settings.tscn 实例化通过",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0045",
         "date": "2026-10-15",
         "type": "feat",
         "area": "tooling",
-        "summary": "新增 Godot 端自检链：tools/godot-arena.sh（静态自检 + 界面冒烟 + 5 关可通关性，可 --static / --level / --shots）、tools/godot-parity.js（与 H5 逐值比对材质/关卡布局/叙事文本/玩法常量）、scripts/debug/{test_runner,screen_smoke,auto_play,auto_play_scene}.gd，并给 tools/godot-check.sh 补上「autoload 单例名」的误报豁免",
+        "summary": "新增 Godot 端自检入口：tools/godot-arena.sh（编排静态自检 + 界面冒烟 + 5 关可通关性，可 --static / --level / --shots）与 tools/godot-parity.js（把 H5 的 JS 数据源与 Godot 的 GDScript 数据源都解析出来逐值比对材质/关卡布局/叙事文本/玩法常量），并给 tools/godot-check.sh 补上「autoload 单例名」的误报豁免",
         "clauses": [],
         "commits": [
-          "3e8b5ce"
+          "e959799"
         ],
         "evidence": "node tools/godot-parity.js → 357 项逐值一致；tools/godot-arena.sh → SELFCHECK_OK 64 项 + SMOKE_OK 45 项交互 + 5/5 可通关；tools/godot-check.sh --project cipher-1958-demo → 26 脚本 0 失败",
         "pending": false
@@ -170,10 +209,10 @@ window.BOARD_GENERATED = {
           "G-4"
         ],
         "commits": [
-          "pending"
+          "190d67b"
         ],
         "evidence": "tools/godot-arena.sh 的静态自检断言（字体加载成功 + 「密」字有实际宽度 + 主题变体指向书法体）",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0043",
@@ -187,10 +226,10 @@ window.BOARD_GENERATED = {
           "G-5"
         ],
         "commits": [
-          "pending"
+          "ac2525c"
         ],
         "evidence": "scripts/art/{desk,backdrop,material_art}.gd 的 texture 分支 + scripts/data/materials.gd 的 texture 字段",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0042",
@@ -224,10 +263,10 @@ window.BOARD_GENERATED = {
           "B-5"
         ],
         "commits": [
-          "pending"
+          "b5fb28c"
         ],
         "evidence": "tools/godot-arena.sh 全绿 + scripts/debug/test_runner.gd 逐场景实例化检查（含「信封界面初始态必须是拾起」「第 1 封构件数 4」等断言）",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0041",
@@ -237,10 +276,10 @@ window.BOARD_GENERATED = {
         "summary": "玩法层改用 **Godot 内建 2D 物理**：删除自研求解器（engine/body.gd + physics.gd + simulation.gd），构件与投射物改为 RigidBody2D（密度→Mass、弹性/摩擦→PhysicsMaterial、120 Hz 与 H5 固定步长一致、重力 980×1.5918=1560），伤害仍在玩法层按「接触冲量÷质量 = 法向接近速度」结算",
         "clauses": [],
         "commits": [
-          "pending"
+          "59246f0"
         ],
         "evidence": "tools/godot-arena.sh → 静态自检 64 项 + 5 关可通关性全部通过；修复了自研引擎迁移时没有的缺陷（投射物缺 CollisionShape2D 会穿模、弹弓底座挡住小仰角出弹、物理回调里改 freeze 触发 \"flushing queries\"）",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0040",
@@ -872,109 +911,10 @@ window.BOARD_GENERATED = {
         "pending": false
       }
     ],
-    "unregistered": [
-      {
-        "sha": "139d8f6",
-        "date": "2026-10-15",
-        "subject": "feat(cipher-1958-demo): 加无渲染自检（静态检查 / 界面冒烟 / 自动打靶）"
-      },
-      {
-        "sha": "35e09ca",
-        "date": "2026-10-15",
-        "subject": "feat(cipher-1958-demo): 搭起书桌 / 信封三态 / 档案 / 设置四个界面"
-      },
-      {
-        "sha": "a1d3e69",
-        "date": "2026-10-15",
-        "subject": "refactor(cipher-1958-demo): 玩法层改用 Godot 内建 2D 物理并补齐弹弓关卡"
-      },
-      {
-        "sha": "24ded9c",
-        "date": "2026-10-15",
-        "subject": "refactor(cipher-1958-demo): 重建全局路由 / 存档 / 程序化音效三个 autoload"
-      },
-      {
-        "sha": "e959799",
-        "date": "2026-10-15",
-        "subject": "feat(tooling): 新增 Godot 端数据一致性与无渲染自检链"
-      }
-    ],
-    "pending": [
-      {
-        "id": "CHG-0041",
-        "summary": "玩法层改用 **Godot 内建 2D 物理**：删除自研求解器（engine/body.gd + physics.gd + simulation.gd），构件与投射物改为 RigidBody2D（密度→Mass、弹性/摩擦→PhysicsMaterial、120 Hz 与 H5 固定步长一致、重力 980×1.5918=1560），伤害仍在玩法层按「接触冲量÷质量 = 法向接近速度」结算",
-        "line": 57
-      },
-      {
-        "id": "CHG-0042",
-        "summary": "搭起完整可玩流程：主界面书桌（透视桌面 + 铺纸 + 视差 + 信封/公文包道具）、信封界面三态（拾起→旁白写在信封旁一次显完→密信三段式，「开始行动」一步进关）、关卡弹弓玩法（瞄准/力度环/轨迹预测/破坏得分/星级结算）、公文包档案（只收已归档 + 剧情可重读）、设置与关卡内暂停菜单",
-        "line": 58
-      },
-      {
-        "id": "CHG-0043",
-        "summary": "美术留位：每处绘制都留了位图开关（背景/书桌/铺纸/木架/六种材质贴图），程序化配色集中到 scripts/art/theme_palette.gd 与材料表的 texture 字段，后期换素材不动绘制代码",
-        "line": 59
-      },
-      {
-        "id": "CHG-0044",
-        "summary": "接入郭沫若书法字体（G-4）：assets/fonts 内本地字体 + 运行时注入主题（Title / Calligraphy 两个类型变体），正文回落系统仿宋/楷体，标题、道具标签、旁白、密信标题、HUD 全部改走书法体",
-        "line": 60
-      },
-      {
-        "id": "CHG-0046",
-        "summary": "修掉看板旧账里记的缺陷：设置入口指向不存在的 scenes/settings.tscn（现为 scenes/menu/settings.tscn，且由 Game.SCENES 统一登记）",
-        "line": 62
-      },
-      {
-        "id": "CHG-0047",
-        "summary": "补原型说明文档：怎么跑、怎么调、代码分层、内建物理与 H5 的数值对照关系、美术位图替换位置、自检命令，以及「书法字体不进版本库、首次运行需手动拷一次」的说明",
-        "line": 63
-      },
-      {
-        "id": "CHG-0048",
-        "summary": "看板接入 Godot 端自检：tools/board-gen.js 现场跑原型静态自检 / 界面冒烟 / 与 H5 的数据一致性并写进 generated.js，board.js 新增对应卡片；代码规模统计把原型脚本与场景分开计数",
-        "line": 64
-      }
-    ],
+    "unregistered": [],
+    "pending": [],
     "errors": [],
-    "warnings": [
-      {
-        "line": 64,
-        "message": "CHG-0048 引用的契约条款「P-1」在 README 中找不到"
-      },
-      {
-        "line": 64,
-        "message": "CHG-0048 引用的契约条款「P-4」在 README 中找不到"
-      },
-      {
-        "line": 57,
-        "message": "CHG-0041 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 58,
-        "message": "CHG-0042 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 59,
-        "message": "CHG-0043 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 60,
-        "message": "CHG-0044 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 62,
-        "message": "CHG-0046 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 63,
-        "message": "CHG-0047 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 64,
-        "message": "CHG-0048 尚未提交（commit=pending）：提交后请回填 sha"
-      }
-    ]
+    "warnings": []
   },
   "code": {
     "h5": {
