@@ -10,8 +10,8 @@
 | 目录 | 是什么 | 当前状态（详见看板） |
 |------|--------|----------------------|
 | `cipher-1958/` | Godot 主工程（GDScript），**正式交付目标** | 仅有工程骨架，未开工 |
-| `cipher-1958-demo/` | Godot 可运行原型（早期界面脚手架） | 已落后于 v0.2 契约，需返工 |
-| `h5-demo/` | 零依赖 H5 可玩原型，玩法内核最完整 | 玩法可验证；UI 流程待按 v0.2 返工 |
+| `cipher-1958-demo/` | Godot 可运行原型（玩法 + 界面完整） | 已按 v0.2 返工完成：内建物理、书桌 / 信封三态 / 弹弓关卡 / 档案 / 设置齐全 |
+| `h5-demo/` | 零依赖 H5 可玩原型，玩法内核最完整 | 玩法与界面均已按 v0.2 就绪；与 Godot 端的数据由 `npm run godot:parity` 逐值守住 |
 | `board/` + `tools/` + `CHANGELOG.md` | 进度看板、校验脚本、功能改动台账 | 本次建立 |
 
 `README.md` 的契约**同时约束**上面三个工程：只改一端会让验收项「两工程行为一致」失守。
@@ -36,7 +36,8 @@
 
    ```bash
    npm run track:check                 # 台账校验：有没有功能改动没登记
-   npm --prefix h5-demo run verify     # 动了 H5 就跑：35 项单元测试 + 关卡可通关性
+   npm --prefix h5-demo run verify     # 动了 H5 就跑：48 项单元测试 + 关卡可通关性
+   npm run godot:verify                # 动了 Godot 原型就跑：静态检查 + 与 H5 逐值比对 + 5 关可通关性
    ```
 
 5. **刷新看板**：如果改动影响进度或契约达标判断，同步更新 [`board/status.js`](board/status.js) 里对应条目，然后：
@@ -81,6 +82,9 @@ docs: 补充旁白引入的写法约束
 | `npm run board` | 重跑自检并生成 `board/generated.js`，然后打开 `board/index.html` |
 | `npm run board:fast` | 只更新 git / 台账 / 代码规模，跳过自检（约 1 秒） |
 | `npm --prefix h5-demo run verify` | H5：单元测试 + 关卡可通关性验证 |
+| `npm run godot:check:demo` | Godot 原型：静态检查（逐脚本解析 + 带 autoload 的完整上下文加载） |
+| `npm run godot:parity` | 两工程数据一致性：材质 / 关卡布局 / 叙事文本 / 玩法常量逐值比对 |
+| `npm run godot:arena` | Godot 原型：无渲染自检 + 5 关可通关性（`--static` / `--level N` 可裁剪） |
 | `npm --prefix h5-demo start` | 本地预览 H5 原型（默认 8080） |
 
 ---
