@@ -1,32 +1,72 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-15T06:36:43.930Z",
-  "generatedAtLocal": "2026/10/15 14:36:43",
+  "generatedAt": "2026-10-15T12:55:00.824Z",
+  "generatedAtLocal": "2026/10/15 20:55:00",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 63,
+    "totalCommits": 71,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "5a210e1",
+      "sha": "8c84abd",
       "date": "2026-10-15",
-      "subject": "chore(tooling): 回填本轮 10 个提交号，并让条款校验认识 P-n"
+      "subject": "ui(cipher-1958-demo): 设置界面接长信纸位图，主题按钮全面纸条化"
     },
-    "branch": "main",
-    "dirty": 23,
-    "commitsLast7Days": 63,
+    "branch": "art/framework-ui",
+    "dirty": 2,
+    "commitsLast7Days": 71,
     "byType": {
+      "ui": 5,
+      "feat": 37,
+      "fix": 9,
       "chore": 10,
-      "feat": 34,
       "docs": 3,
       "refactor": 2,
-      "ui": 1,
-      "fix": 8,
       "docx": 1,
       "other": 3,
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "8c84abd",
+        "date": "2026-10-15",
+        "subject": "ui(cipher-1958-demo): 设置界面接长信纸位图，主题按钮全面纸条化"
+      },
+      {
+        "sha": "c7f183a",
+        "date": "2026-10-15",
+        "subject": "ui(cipher-1958-demo): 档案界面接皮革与信纸位图"
+      },
+      {
+        "sha": "871647e",
+        "date": "2026-10-15",
+        "subject": "ui(cipher-1958-demo): 信封界面接信纸与桌面的位图"
+      },
+      {
+        "sha": "e2743ec",
+        "date": "2026-10-15",
+        "subject": "ui(cipher-1958-demo): 主界面接书桌位图背景"
+      },
+      {
+        "sha": "e575008",
+        "date": "2026-10-15",
+        "subject": "feat(cipher-1958-demo): 加界面截图与控件状态隔离两个调试场景"
+      },
+      {
+        "sha": "561a00e",
+        "date": "2026-10-15",
+        "subject": "feat(cipher-1958-demo): 道具与书桌接入位图钩子"
+      },
+      {
+        "sha": "e7d4d7e",
+        "date": "2026-10-15",
+        "subject": "feat(art): 框架界面美术位图全套与抠图管线"
+      },
+      {
+        "sha": "e6c245d",
+        "date": "2026-10-15",
+        "subject": "fix: 修复信件显示/关卡内无法退出/投掷物路径显示问题"
+      },
       {
         "sha": "5a210e1",
         "date": "2026-10-15",
@@ -46,63 +86,150 @@ window.BOARD_GENERATED = {
         "sha": "3b5bd39",
         "date": "2026-10-15",
         "subject": "docs(cipher-1958-demo): 补原型说明文档与美术留位说明"
-      },
-      {
-        "sha": "c315959",
-        "date": "2026-10-15",
-        "subject": "feat(cipher-1958-demo): 加无渲染自检（静态检查 / 界面冒烟 / 自动打靶）"
-      },
-      {
-        "sha": "4cabaf9",
-        "date": "2026-10-15",
-        "subject": "chore(cipher-1958-demo): 清掉旧脚手架与关卡选择结构"
-      },
-      {
-        "sha": "b5fb28c",
-        "date": "2026-10-15",
-        "subject": "feat(cipher-1958-demo): 搭起书桌 / 信封三态 / 档案 / 设置四个界面"
-      },
-      {
-        "sha": "ac2525c",
-        "date": "2026-10-15",
-        "subject": "feat(cipher-1958-demo): 关卡与书桌的程序化美术（留位图替换接口）"
-      },
-      {
-        "sha": "59246f0",
-        "date": "2026-10-15",
-        "subject": "refactor(cipher-1958-demo): 玩法层改用 Godot 内建 2D 物理"
-      },
-      {
-        "sha": "24ded9c",
-        "date": "2026-10-15",
-        "subject": "refactor(cipher-1958-demo): 重建全局路由 / 存档 / 程序化音效三个 autoload"
-      },
-      {
-        "sha": "190d67b",
-        "date": "2026-10-15",
-        "subject": "ui(cipher-1958-demo): 接入郭沫若书法字体与统一主题"
-      },
-      {
-        "sha": "e959799",
-        "date": "2026-10-15",
-        "subject": "feat(tooling): 新增 Godot 端数据一致性与无渲染自检链"
       }
     ]
   },
   "changelog": {
     "available": true,
-    "ok": true,
+    "ok": false,
     "counts": {
-      "entries": 56,
+      "entries": 64,
       "exempt": 9,
-      "featureCommits": 44,
-      "registered": 44,
-      "unregistered": 0,
-      "pending": 5,
+      "featureCommits": 48,
+      "registered": 47,
+      "unregistered": 1,
+      "pending": 6,
       "errors": 0,
-      "warnings": 5
+      "warnings": 6
     },
     "entries": [
+      {
+        "id": "CHG-0063",
+        "date": "2026-10-15",
+        "type": "chore",
+        "area": "board",
+        "summary": "回填 CHG-0056~0062 提交号；看板同步框架界面美术位图落地（原型事实改为 33 脚本 / 12 场景，美术进度 40→60，M-8 / E-13 / G-5 说明按两端实况改写）",
+        "clauses": [],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "node tools/changelog-check.js + node tools/board-gen.js",
+        "pending": true
+      },
+      {
+        "id": "CHG-0062",
+        "date": "2026-10-15",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "设置界面接位图：回纹长信纸 + 铜钱 / 玉珠滑杆抓钮 + 「清空读信记录」右对齐避让兰草水墨；主题层按钮全换毛边纸条位图（Button 四态 + OptionButton + 确认框，滑杆轨道补 6px 可见高度、按下字体色压深）——毛边纸条预缩 320×96 后小高度按钮九宫格不再退化",
+        "clauses": [
+          "M-8",
+          "G-3",
+          "G-5"
+        ],
+        "commits": [
+          "8c84abd"
+        ],
+        "evidence": "07_settings.png + option_state_debug 四状态截图复核",
+        "pending": false
+      },
+      {
+        "id": "CHG-0061",
+        "date": "2026-10-15",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "档案界面接位图：桌面背景 + 皮革内衬 + 信纸剧情页；修掉「Button.flat=true 不绘制 normal 样式盒」导致档案夹卡片在皮革底上整体隐形的问题",
+        "clauses": [
+          "B-1",
+          "B-2",
+          "G-5"
+        ],
+        "commits": [
+          "c7f183a"
+        ],
+        "evidence": "05/06 截图复核：档案夹卡片在皮革上可见、剧情页可翻页",
+        "pending": false
+      },
+      {
+        "id": "CHG-0060",
+        "date": "2026-10-15",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "信封界面接位图：书桌背景 + 信纸面板换真信纸位图（撕裂边缘为位图本体，九宫格边距避开撕边，正文边距避开墨迹边框），返回按钮同走主题样式",
+        "clauses": [
+          "E-3",
+          "E-13"
+        ],
+        "commits": [
+          "871647e"
+        ],
+        "evidence": "02/03/04 三态截图复核：拾起 / 旁白 / 密信三段式均落在信纸位图上",
+        "pending": false
+      },
+      {
+        "id": "CHG-0059",
+        "date": "2026-10-15",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "主界面接 AI 书桌位图背景（Desk.desk_texture），设置 / 退出按钮改走主题统一的毛边纸条样式（删除场景内局部 stylebox 覆写）",
+        "clauses": [
+          "M-1",
+          "M-2",
+          "M-4"
+        ],
+        "commits": [
+          "e2743ec"
+        ],
+        "evidence": "01_main_menu.png 对照 vibe_images/main_menu.png：构图 / 双道具 / 书法标题 / 右下双按钮一致",
+        "pending": false
+      },
+      {
+        "id": "CHG-0058",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "新增两个调试场景：screen_shot.tscn（主界面 / 信封拾起 / 旁白 / 密信 / 档案 / 档案剧情 / 设置共七张现场截图，落 user://screen_shots/，供美术复核）与 option_state_debug.tscn（OptionButton 常态 / 悬停 / 按下 / 聚焦四状态隔离渲染，排查主题样式盒退化用）",
+        "clauses": [],
+        "commits": [
+          "e575008"
+        ],
+        "evidence": "七张截图人工逐屏复核；隔离场景复现并验证了「撕边毛边超出九宫格边距导致小按钮退化成一条线」",
+        "pending": false
+      },
+      {
+        "id": "CHG-0057",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "道具与书桌接位图钩子：prop.gd 新增 figure_texture 出口（等比 contain、底边对齐锚点；碰撞盒推迟到 setup() 之后按最终 figure_size 建造；位图道具的落地影改用径向渐变椭圆 GradientTexture2D，替代程序化时代的同心圆 + 色块），envelope_prop 绑火漆 / 空信封两态位图，briefcase_prop 绑公文包位图，desk.gd 的 desk_texture 分支保留指针视差",
+        "clauses": [
+          "M-2",
+          "M-5",
+          "E-3"
+        ],
+        "commits": [
+          "561a00e"
+        ],
+        "evidence": "npm run godot:verify → 33 脚本 0 失败 + 357 项逐值一致 + SMOKE_OK 49 + NAV_OK 7 + 5/5 关可通关；位图道具阴影经 01/02/03 截图复核",
+        "pending": false
+      },
+      {
+        "id": "CHG-0056",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "art",
+        "summary": "框架界面美术位图全套（AI 生成 + tools/asset_prep.py 处理管线）入 cipher-1958-demo/assets/art：书桌背景、火漆信封 / 空信封、压印「档案」公文包、撕裂信纸、回纹长信纸、皮革内衬、毛边纸条按钮（预缩 320×96 供九宫格）、铜钱与玉珠滑杆抓钮共 10 张；管线负责去右下角水印、白底 / 品红底抠透明（角落采样背景色 + 距离渐变 + 去溢色）、按 alpha 包围盒自动裁剪与预缩",
+        "clauses": [
+          "G-2",
+          "G-3",
+          "G-5"
+        ],
+        "commits": [
+          "e7d4d7e"
+        ],
+        "evidence": "scenes/debug/screen_shot.tscn 现场截图七张逐屏复核（user://screen_shots/）",
+        "pending": false
+      },
       {
         "id": "CHG-0055",
         "date": "2026-10-15",
@@ -982,7 +1109,13 @@ window.BOARD_GENERATED = {
         "pending": false
       }
     ],
-    "unregistered": [],
+    "unregistered": [
+      {
+        "sha": "e6c245d",
+        "date": "2026-10-15",
+        "subject": "fix: 修复信件显示/关卡内无法退出/投掷物路径显示问题"
+      }
+    ],
     "pending": [
       {
         "id": "CHG-0051",
@@ -1008,6 +1141,11 @@ window.BOARD_GENERATED = {
         "id": "CHG-0055",
         "summary": "与 CHG-0054 同一钢材改动的 H5 端：materials.js 钢密度 0.00160 → 0.00780（两端材质表逐值一致的硬性要求），docs/LEVEL_DESIGN.md 材质表同步；钢材变重后第 5 关旧参考路径 [[42.5,0.936]×2]（靠掀翻钢板）失效，束搜（33 角度 × 12 力度 × 束宽 5）找到新路径 55°/1 → 35°/1 → 57.5°/1 并更新 tests/levels.test.js 的 REFERENCE_PATHS",
         "line": 79
+      },
+      {
+        "id": "CHG-0063",
+        "summary": "回填 CHG-0056~0062 提交号；看板同步框架界面美术位图落地（原型事实改为 33 脚本 / 12 场景，美术进度 40→60，M-8 / E-13 / G-5 说明按两端实况改写）",
+        "line": 87
       }
     ],
     "errors": [],
@@ -1031,6 +1169,10 @@ window.BOARD_GENERATED = {
       {
         "line": 79,
         "message": "CHG-0055 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 87,
+        "message": "CHG-0063 尚未提交（commit=pending）：提交后请回填 sha"
       }
     ]
   },
@@ -1044,8 +1186,8 @@ window.BOARD_GENERATED = {
         "lines": 717
       },
       "tools": {
-        "files": 9,
-        "lines": 2774
+        "files": 8,
+        "lines": 2749
       },
       "css": {
         "files": 2,
@@ -1055,12 +1197,12 @@ window.BOARD_GENERATED = {
     "godotDemo": {
       "label": "cipher-1958-demo",
       "scripts": {
-        "files": 31,
-        "lines": 4900
+        "files": 33,
+        "lines": 5096
       },
       "scenes": {
-        "files": 10,
-        "lines": 1283
+        "files": 12,
+        "lines": 1240
       }
     },
     "godotMain": {
@@ -1076,7 +1218,7 @@ window.BOARD_GENERATED = {
     },
     "board": {
       "files": 4,
-      "lines": 1330
+      "lines": 1331
     }
   },
   "checks": {
@@ -1139,15 +1281,11 @@ window.BOARD_GENERATED = {
   "godotChecks": {
     "ran": true,
     "static": {
-      "ok": false,
-      "count": 66,
+      "ok": true,
+      "count": 68,
       "total": 68,
-      "failures": [
-        "✗ 书法字体未能加载（G-4 标题必须用书法体）",
-        "✗ 主题里的 Calligraphy 变体不是书法体"
-      ],
-      "errors": 4,
-      "note": "Command failed: D:/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64.exe --headless --path D:\\self information\\practice\\homework\\Cipher1958\\cipher-1958-demo res://scenes/debug/test_runner.tscn\nE"
+      "failures": [],
+      "errors": 0
     },
     "smoke": {
       "ok": true,
