@@ -17,11 +17,13 @@ const { Simulation, Levels, Materials, I18n } = NS;
 /** 网格搜索得到的参考通关路径（角度°, 力度 0~1） */
 const REFERENCE_PATHS = {
     1: [[27.5, 0.873]],
-    2: [[35, 0.873], [15, 1]],
-    3: [[27.5, 1]],
-    4: [[40, 1], [35, 1]],
-    // 钢材加重（0.0078）后钢板不再被掀翻：第一发高吊越过钢板，后续两发补射右侧靶标
-    5: [[55, 1], [35, 1], [57.5, 1]]
+    // 木头变脆 + 校徽减重后，高吊一发即可砸穿木柱间上沿、整根横梁塌下
+    2: [[65, 1]],
+    3: [[27.5, 1], [40, 1]],
+    4: [[27.5, 1], [40, 1]],
+    // 钢材加重（0.0078）后钢板不再被掀翻：高吊越过钢板后逐发补射右侧靶标
+    // （木头变脆 + 校徽减重后束搜得到的三发改四发）
+    5: [[55, 1], [50, 0.873], [70, 1], [37.5, 0.936]]
 };
 
 test('关卡数据：五关齐全且结构合法（无初始重叠、不越界、有目标）', () => {
@@ -124,6 +126,18 @@ test('可通关性：参考路径能在限定发射次数内通关', () => {
         assert.equal(sim.targetsRemaining(), 0);
         assert.ok(sim.stars() >= 1, '通关后至少一星');
     });
+});
+
+test('结算时序：目标在 ready 阶段被余波摧毁也应立即判胜', () => {
+    const sim = new Simulation(Levels.get(1), { seed: 1 });
+    for (let i = 0; i < 90; i++) sim.update(1 / 60);
+    assert.equal(sim.phase, 'ready');
+    // 模拟「回到 ready 后结构继续坍塌压碎最后的目标」：直接摧毁全部目标，不再出手
+    sim.world.bodies.filter(b => b.material === 'target').forEach(b => sim.destroyBody(b, false));
+    sim.update(1 / 60);
+    assert.equal(sim.phase, 'won', '目标清空后应立即结算为 won，不应等下一发');
+    assert.ok(sim.result.won);
+    assert.equal(sim.result.shotsUsed, 0, '未出手也应判胜');
 });
 
 test('文案渲染：中英切换后取到对应语言', () => {

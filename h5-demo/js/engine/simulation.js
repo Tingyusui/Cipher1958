@@ -231,6 +231,12 @@
         this.world.step(dt);
         this.processImpacts();
         this.sweepProjectiles(dt);
+        // 胜利不等下一发：上一发的余波可能在回到 ready 后才压碎最后一个目标
+        // （结构失稳是持续过程），目标清空即结算，不要求玩家再投一发。
+        if (this.phase !== 'won' && this.phase !== 'lost' && this.targetsRemaining() === 0) {
+            this.win();
+            return;
+        }
         this.checkSettled(dt);
     };
 

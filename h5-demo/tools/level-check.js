@@ -27,7 +27,8 @@ function arg(name, def) {
     return v === undefined || v.startsWith('--') ? true : v;
 }
 const ONLY_LEVEL = arg('level', null);
-const BEAM = Number(arg('beam', 3));
+// 默认束宽 12：木头变脆后第 5 关的通关分支在早期得分上不占优，束宽 3~8 会把它剪掉
+const BEAM = Number(arg('beam', 12));
 const ANGLE_N = Number(arg('angles', 33));
 const POWER_N = Number(arg('powers', 12));
 const SETTLE = Number(arg('settle', 1.5));

@@ -30,6 +30,11 @@ func run(level: Node, script_shots: Array, tries: int = 1, quiet: bool = false) 
 
 	for attempt in rounds:
 		level.restart()
+		# 重开后先让世界安静一会儿再出手：旧构件 queue_free 帧末才生效，
+		# 新结构的堆叠也需要时间进入休眠；帧数不够时同一路径在不同尝试里会走出两种结果
+		# （刚体堆叠对初始微扰敏感）。12 帧 = 0.1 秒，实测足以让各次尝试逐分一致。
+		for i in 12:
+			await get_tree().physics_frame
 		var snapshots: Array = []
 		for shot in shots:
 			if level.phase == "won" or level.phase == "lost":

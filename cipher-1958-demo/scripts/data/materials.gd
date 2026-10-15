@@ -44,9 +44,10 @@ const MATERIALS := {
 		"density": 0.00060,
 		"restitution": 0.16,
 		"friction": 0.62,
-		"hp": 620.0,
-		"threshold": 120.0,
-		"damageScale": 0.24,
+		# 低耐久 + 低阈值：木头是「常见承重结构」，直接命中应能打断、坍塌余波也应能压断
+		"hp": 400.0,
+		"threshold": 100.0,
+		"damageScale": 0.30,
 		"score": 90,
 		"destructible": true,
 		"texture": "",
@@ -94,7 +95,8 @@ const MATERIALS := {
 	"projectile": {
 		"id": "projectile",
 		"label": {"zh": "校徽", "en": "Emblem"},
-		"density": 0.00750,
+		# 减重（0.0075 → 0.0050）：远投命中木结构时的手感更利落；仍重于木件、远轻于钢板
+		"density": 0.00500,
 		"restitution": 0.34,
 		"friction": 0.50,
 		"hp": INF,

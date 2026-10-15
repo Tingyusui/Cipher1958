@@ -23,6 +23,7 @@ func _ready() -> void:
 	_check_materials()
 	await _check_physics_behavior()
 	await _check_scenes()
+	await _check_immediate_win()
 
 	print("--------------------------------------------------")
 	if _failures.is_empty():
@@ -98,7 +99,7 @@ func _check_materials() -> void:
 	# 伤害公式：低于阈值不掉血，超过阈值按 √ 质量比放大
 	_expect(C1958Materials.damage_of(2.0, 1.0, "wood", 100.0) == 0.0, "伤害阈值失效")
 	var damage := C1958Materials.damage_of(2.0, 1.0, "wood", 220.0)
-	_expect(is_equal_approx(damage, 100.0 * 0.24 * 2.0), "伤害公式不对：%.3f" % damage)
+	_expect(is_equal_approx(damage, 120.0 * 0.30 * 2.0), "伤害公式不对：%.3f" % damage)
 	_expect(C1958Materials.damage_of(2.0, 1.0, "steel", 900.0) == 0.0, "钢材不应受伤")
 
 
@@ -198,4 +199,31 @@ func _check_scenes() -> void:
 	_expect(level_instance.shots_left == 3, "第 1 封密信的投掷机会应为 3")
 	_expect(level_instance.phase == "ready", "关卡初始状态应为 ready")
 	level_instance.queue_free()
+	await get_tree().process_frame
+
+
+# ============================================================ 结算时序（E-16）
+
+## 目标全碎必须立刻结算：上一发的余波可能在回到 ready 之后才压碎最后一处设施，
+## 不能让玩家为此再投一发。直接销毁全部目标物，验证不出手也判胜。
+## _win 会走 Save.record_result 落盘，探针前后快照 / 恢复存档，不污染真实进度。
+func _check_immediate_win() -> void:
+	Game.level_id = 1
+	var scene: PackedScene = load("res://scenes/game/level.tscn")
+	var instance := scene.instantiate()
+	add_child(instance)
+	await get_tree().process_frame
+	_expect(instance.phase == "ready", "立即结算探针：开局应为 ready，实际 %s" % instance.phase)
+
+	var saved := Save.data.duplicate(true)
+	for block in instance.blocks.alive():
+		if block.material_id == "target":
+			block.destroy_block(false)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	_expect(instance.phase == "won", "目标清空后应立即结算为 won，实际 %s" % instance.phase)
+	Save.data = saved
+	Save.save_data()
+
+	instance.queue_free()
 	await get_tree().process_frame

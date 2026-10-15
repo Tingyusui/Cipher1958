@@ -26,16 +26,16 @@
             score: 60,
             destructible: true
         },
-        // 木板：中等强度，常见承重结构
+        // 木板：中等强度，常见承重结构；低耐久 + 低阈值，直接命中应能打断、坍塌余波也应能压断
         wood: {
             id: 'wood',
             label: { zh: '木板', en: 'Wood' },
             density: 0.00060,
             restitution: 0.16,
             friction: 0.62,
-            hp: 620,
-            threshold: 120,
-            damageScale: 0.24,
+            hp: 400,
+            threshold: 100,
+            damageScale: 0.30,
             score: 90,
             destructible: true
         },
@@ -78,11 +78,11 @@
             score: 500,
             destructible: true
         },
-        // 投掷物：科大校徽
+        // 投掷物：科大校徽；减重（0.0075 → 0.0050）让远投命中木结构的手感更利落，仍重于木件、远轻于钢板
         projectile: {
             id: 'projectile',
             label: { zh: '校徽', en: 'Emblem' },
-            density: 0.00750,
+            density: 0.00500,
             restitution: 0.34,
             friction: 0.50,
             hp: Infinity,

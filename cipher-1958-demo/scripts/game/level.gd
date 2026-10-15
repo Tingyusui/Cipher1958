@@ -106,6 +106,15 @@ func restart() -> void:
 			projectile.queue_free()
 	_projectiles.clear()
 	particles.call("clear_all")
+	# 只有「重开」才需要隔帧：旧构件 queue_free 帧末才真正离开物理世界，
+	# 立刻生成会让新旧刚体叠一个物理步互相推挤（实测会让同一参考路径走出两种结果）。
+	# 首次装载时 blocks 为空，同步生成即可——自检探针靠这个保证装完即可断言。
+	var had_blocks := not blocks.blocks.is_empty()
+	blocks.clear()
+	# 隔帧空窗期先把 targets_total 清零：不让「目标全碎即胜」的即时结算误触发。
+	targets_total = 0
+	if had_blocks:
+		await get_tree().physics_frame
 	blocks.spawn(level.get("bodies", []))
 
 	shots_total = int(level.get("shots", 3))
@@ -233,6 +242,13 @@ func _physics_process(delta: float) -> void:
 	if _sound_timer > C1958Constants.IMPACT_SOUND_WINDOW:
 		_sound_timer = 0.0
 		_sound_budget = C1958Constants.IMPACT_SOUND_BUDGET
+
+	# 胜利不等下一发：上一发的余波可能在回到 ready 后才压碎最后一处设施
+	# （结构失稳是持续过程），目标清空即结算，不要求玩家再投一发。
+	if not _ended and targets_total > 0 and blocks.targets_left() == 0:
+		dragging = false
+		_win()
+		return
 
 	if phase == "flying" or phase == "settling":
 		flight_time += delta

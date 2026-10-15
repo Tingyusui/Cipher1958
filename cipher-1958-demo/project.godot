@@ -1,10 +1,10 @@
-; 《密信·1958》Godot 可玩原型
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
 ;
-; 与 H5 原型（h5-demo/）实现同一份 README v0.2 契约：
-;   - 逻辑分辨率 1280×720，canvas_items 拉伸；
-;   - 物理：**用 Godot 内建 2D 物理**（RigidBody2D / StaticBody2D），不再自研求解器；
-;     120 Hz 与 h5-demo 的固定步长一致，重力 980 × gravity_scale(≈1.5918) = 1560 px/s²。
-; 这是「配置」文件，不是逻辑；改动请连同 CHANGELOG 一起登记。
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
 config_version=5
 
@@ -38,16 +38,18 @@ theme/custom="res://ui/theme.tres"
 
 pause={
 "deadzone": 0.5,
-"events": [Object(InputEventKey,"physical_keycode":4194305), Object(InputEventKey,"physical_keycode":80,"unicode":112)]
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":80,"key_label":0,"unicode":112,"location":0,"echo":false,"script":null)
+]
 }
 restart={
 "deadzone": 0.5,
-"events": [Object(InputEventKey,"physical_keycode":82,"unicode":114)]
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":82,"key_label":0,"unicode":114,"location":0,"echo":false,"script":null)
+]
 }
 
 [physics]
 
-2d/default_gravity=980.0
 common/physics_ticks_per_second=120
 
 [rendering]
