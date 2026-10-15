@@ -1,76 +1,145 @@
-[gd_resource type="Theme" load_steps=7 format=3]
+[gd_resource type="Theme" load_steps=9 format=3]
 
-[ext_resource type="Font" path="res://ui/system_font.tres" id="1_font"]
+; 《密信·1958》主题（控件层）
+;
+; 只放颜色与样式盒；**字体不写在这里** —— 字体由 scripts/core/fonts.gd 在启动时
+; 按「书法体 / 正文体」两档注入（scripts/core/theme_setup.gd），
+; 这样换字体不需要重新导入资源，也不需要手改这个文件。
+;
+; 色板来自 UI_DESIGN_BOARD.md：纸 #F5E6D3 / 墨 #3E2723 / 皮革 #8B4513 /
+; 悬停 #D4A574 / 阴影 #5D4037。字号按 1280×720 逻辑分辨率设计。
 
-[sub_resource type="StyleBoxFlat" id="btn_normal"]
-bg_color = Color(0.961, 0.902, 0.827, 1)
+[sub_resource type="StyleBoxFlat" id="ink_button_normal"]
+bg_color = Color(0.961, 0.902, 0.827, 0.92)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.831, 0.647, 0.455, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+border_color = Color(0.545, 0.271, 0.075, 0.75)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
 
-[sub_resource type="StyleBoxFlat" id="btn_hover"]
-bg_color = Color(0.831, 0.647, 0.455, 0.4)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.831, 0.647, 0.455, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="btn_pressed"]
-bg_color = Color(0.545, 0.271, 0.075, 0.6)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
+[sub_resource type="StyleBoxFlat" id="ink_button_hover"]
+bg_color = Color(0.831, 0.647, 0.455, 0.95)
 border_color = Color(0.545, 0.271, 0.075, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
 
-[sub_resource type="StyleBoxFlat" id="btn_disabled"]
-bg_color = Color(0.910, 0.831, 0.722, 0.5)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
+[sub_resource type="StyleBoxFlat" id="ink_button_pressed"]
+bg_color = Color(0.545, 0.271, 0.075, 1)
+border_color = Color(0.243, 0.153, 0.137, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="ink_button_disabled"]
+bg_color = Color(0.91, 0.831, 0.722, 0.35)
 border_color = Color(0.365, 0.251, 0.216, 0.3)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
 
-[sub_resource type="StyleBoxFlat" id="btn_focus"]
-bg_color = Color(0.961, 0.902, 0.827, 0)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.243, 0.153, 0.137, 0.5)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="StyleBoxFlat" id="paper_panel"]
+bg_color = Color(0.961, 0.902, 0.827, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.545, 0.271, 0.075, 0.5)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0.365, 0.251, 0.216, 0.45)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="hair_line"]
+bg_color = Color(0.961, 0.902, 0.827, 0.08)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.831, 0.647, 0.455, 0.55)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="slider_grabber"]
+bg_color = Color(0.243, 0.153, 0.137, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="slider_rail"]
+bg_color = Color(0.545, 0.271, 0.075, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [resource]
-default_font = ExtResource("1_font")
-default_font_size = 22
+default_font_size = 20
 Button/colors/font_color = Color(0.243, 0.153, 0.137, 1)
-Button/colors/font_hover_color = Color(0.243, 0.153, 0.137, 1)
+Button/colors/font_hover_color = Color(0.173, 0.094, 0.063, 1)
 Button/colors/font_pressed_color = Color(0.961, 0.902, 0.827, 1)
-Button/colors/font_disabled_color = Color(0.365, 0.251, 0.216, 0.5)
-Button/styles/normal = SubResource("btn_normal")
-Button/styles/hover = SubResource("btn_hover")
-Button/styles/pressed = SubResource("btn_pressed")
-Button/styles/disabled = SubResource("btn_disabled")
-Button/styles/focus = SubResource("btn_focus")
+Button/colors/font_disabled_color = Color(0.365, 0.251, 0.216, 0.45)
+Button/font_sizes/font_size = 22
+Button/styles/normal = SubResource("ink_button_normal")
+Button/styles/hover = SubResource("ink_button_hover")
+Button/styles/pressed = SubResource("ink_button_pressed")
+Button/styles/disabled = SubResource("ink_button_disabled")
+Button/styles/focus = SubResource("ink_button_hover")
+Label/colors/font_color = Color(0.243, 0.153, 0.137, 1)
+PanelContainer/styles/panel = SubResource("paper_panel")
+Panel/styles/panel = SubResource("paper_panel")
+RichTextLabel/colors/default_color = Color(0.243, 0.153, 0.137, 1)
+RichTextLabel/font_sizes/normal_font_size = 20
+HScrollBar/styles/scroll = SubResource("slider_rail")
+HScrollBar/styles/grabber = SubResource("slider_grabber")
+HScrollBar/styles/grabber_highlight = SubResource("slider_grabber")
+VScrollBar/styles/scroll = SubResource("slider_rail")
+VScrollBar/styles/grabber = SubResource("slider_grabber")
+VScrollBar/styles/grabber_highlight = SubResource("slider_grabber")
+HSlider/styles/slider = SubResource("slider_rail")
+HSlider/styles/grabber_area = SubResource("slider_grabber")
+HSlider/styles/grabber_area_highlight = SubResource("slider_grabber")
+OptionButton/styles/normal = SubResource("hair_line")
+OptionButton/styles/hover = SubResource("ink_button_hover")
+OptionButton/styles/pressed = SubResource("ink_button_pressed")
+OptionButton/styles/focus = SubResource("ink_button_hover")
+OptionButton/colors/font_color = Color(0.243, 0.153, 0.137, 1)
+OptionButton/colors/font_hover_color = Color(0.173, 0.094, 0.063, 1)
+CheckBox/colors/font_color = Color(0.243, 0.153, 0.137, 1)
