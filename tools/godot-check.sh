@@ -96,6 +96,13 @@ VERSION="$("$GODOT_BIN" --version 2>/dev/null | head -1)"
 echo "Godot 静态检查 · $VERSION"
 echo "工程：${PROJECT_DIR#$ROOT/}    脚本数：${#FILES[@]}"
 
+# ---- 本工程登记了哪些 autoload 单例 ----
+# 第一轮是「裸上下文」：autoload 单例名（Game / Save / Sfx / ...）必然解析不到，
+# 这类报错交给第二轮（带完整工程上下文）复核，避免误报成缺陷。
+AUTOLOADS="$(sed -n '/^\[autoload\]/,/^\[/p' "$PROJECT_DIR/project.godot" \
+    | grep -E '^[A-Za-z_][A-Za-z0-9_]*=' | cut -d= -f1 | tr '\n' '|' | sed 's/|$//')"
+[ -z "$AUTOLOADS" ] && AUTOLOADS='__no_autoload__'
+
 # ---- class_name 全局类缓存 ----
 # 第一轮的 `--check-only --script` 依赖 `.godot/global_script_class_cache.cfg`。
 # 用「全部 .gd 的路径 + 修改时间」做指纹，指纹变了才补跑一次 --import（约 1.5 秒）。
@@ -130,10 +137,14 @@ for abs in "${FILES[@]}"; do
     fi
 
     if printf '%s' "$out" | grep -qE 'SCRIPT ERROR|Parse Error|Failed to load script|Compile Error'; then
-        # 只报 autoload 单例名、且没有别的错误 → 交给第二轮判定
-        errs="$(printf '%s' "$out" | grep -cE 'SCRIPT ERROR|Parse Error|Compile Error')"
-        unknown="$(printf '%s' "$out" | grep -c 'Identifier not found:')"
-        if [ "$unknown" -gt 0 ] && [ "$errs" -eq "$unknown" ]; then
+        # 报出来的全是本工程的 autoload 单例名 → 交给第二轮判定
+        unknown="$(printf '%s' "$out" | grep -oE 'Identifier not found: [A-Za-z_][A-Za-z0-9_]*' \
+            | sed 's/Identifier not found: //' | sort -u)"
+        others="$(printf '%s' "$out" | grep -E 'SCRIPT ERROR|Parse Error|Compile Error' \
+            | grep -vE "Identifier not found: ($AUTOLOADS)" \
+            | grep -v 'Failed to compile depended scripts' | grep -c . || true)"
+        if [ -n "$unknown" ] && [ "$others" -eq 0 ] \
+            && [ -z "$(printf '%s\n' "$unknown" | grep -vE "^($AUTOLOADS)$")" ]; then
             DEFERRED+=("$res")
             continue
         fi

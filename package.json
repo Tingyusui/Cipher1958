@@ -15,6 +15,9 @@
     "track:strict": "node tools/changelog-check.js --strict",
     "h5": "npm --prefix h5-demo run verify",
     "godot:check": "tools/godot-check.sh",
-    "godot:check:demo": "tools/godot-check.sh --project cipher-1958-demo"
+    "godot:check:demo": "tools/godot-check.sh --project cipher-1958-demo",
+    "godot:parity": "node tools/godot-parity.js",
+    "godot:arena": "tools/godot-arena.sh",
+    "godot:verify": "tools/godot-check.sh --project cipher-1958-demo && node tools/godot-parity.js && tools/godot-arena.sh"
   }
 }
