@@ -1,0 +1,210 @@
+# 《密信·1958》Godot 原型 —— 界面冒烟（逐屏走一遍交互，无渲染）
+#
+# 与 test_runner.gd 的分工：
+#   · test_runner.gd 查「数据与装配」——字体、关卡数据、材质公式、场景能否实例化；
+#   · 本脚本查「交互链路」——真的点一下道具 / 切三态 / 翻档案 / 拉滑块 / 暂停 / 结算，
+#     再看有没有引擎报错、状态有没有按契约走。
+#
+# 两个坑（都踩过，写在代码里免得下次再踩）：
+#   1）`get_tree()` 在 change_scene_to_file() 之后会变成 null —— 凡是会切场景的动作
+#      （点「开始行动」、点「回书桌」），后面就不要再 await 了；
+#   2）`get_tree().paused = true` 之后 process_frame / physics_frame 都不再推进 ——
+#      暂停状态下 await 帧会永远挂住。
+extends Node
+
+var _failures: PackedStringArray = []
+var _checks := 0
+
+
+func _ready() -> void:
+	print("======== 《密信·1958》Godot 原型 · 界面冒烟 ========")
+	Save.data["levels"] = {}
+	Game.letter_id = 2
+	await _smoke_menu()
+	await _smoke_envelope()
+	await _smoke_archive()
+	await _smoke_settings()
+	await _smoke_level()
+
+	print("--------------------------------------------------")
+	if _failures.is_empty():
+		print("SMOKE_OK %d 项交互检查全部通过" % _checks)
+		get_tree().quit(0)
+		return
+	print("SMOKE_FAIL %d/%d 项未通过：" % [_failures.size(), _checks])
+	for failure in _failures:
+		print("  ✗ %s" % failure)
+	get_tree().quit(1)
+
+
+func _expect(condition: bool, what: String) -> void:
+	_checks += 1
+	if not condition:
+		_failures.append(what)
+
+
+func _frames(count: int = 3) -> void:
+	for i in count:
+		await get_tree().process_frame
+
+
+# ============================================================ 主界面
+
+func _smoke_menu() -> void:
+	var menu: Node = load("res://scenes/menu/main_menu.tscn").instantiate()
+	add_child(menu)
+	await _frames(4)
+	_expect(str(menu.get_node("%TitleLabel").text) == "密信·1958", "主界面标题不对")
+	_expect(not (menu.envelope as C1958Prop).is_empty, "存档无进度时信封不应是空信封态（M-5）")
+	_expect((menu.briefcase as C1958Prop).has_files == false, "无归档时公文包不应显示为有档案（M-6）")
+	# 指针视差：位置应随指针移动
+	menu._pointer = Vector2(0.2, 0.25)
+	await _frames(8)
+	var first: Vector2 = (menu.envelope as Node2D).position
+	menu._pointer = Vector2(0.85, 0.8)
+	await _frames(8)
+	_expect((menu.envelope as Node2D).position.distance_to(first) > 1.0, "主界面道具没有跟随指针视差（M-1）")
+	# 悬停提示与墨线
+	(menu.envelope as C1958Prop).hovered = true
+	menu.queue_redraw()
+	await _frames(2)
+	_expect(not str((menu.envelope as C1958Prop).hint).is_empty(), "信封悬停提示为空（M-9）")
+	# 空信封提示：伪造全部通关
+	for id in range(1, C1958Levels.count() + 1):
+		Save.record_result(id, {"won": true, "score": 500, "stars": 1})
+	_expect(Save.all_delivered(), "全部通关后 all_delivered 应为真")
+	menu.queue_free()
+
+
+# ============================================================ 信封界面三态
+
+func _smoke_envelope() -> void:
+	var envelope: Node = load("res://scenes/menu/envelope.tscn").instantiate()
+	add_child(envelope)
+	await _frames(4)
+	_expect(str(envelope.get("state")) == "pickup", "信封界面初始态应为拾起（E-3）")
+	_expect(envelope.pickup_stage.visible and not envelope.letter_stage.visible, "拾起态的互斥显示不对（E-3）")
+
+	envelope._on_envelope_clicked()
+	await _frames(8)
+	_expect(str(envelope.get("state")) == "narration", "点击信封后应进入旁白态（E-6）")
+	_expect(envelope.narration_box.get_child_count() >= 3, "旁白至少 3 行（E-6）")
+	_expect(not envelope.letter_stage.visible, "旁白态不应显示密信正文（E-5）")
+
+	envelope._open_letter()
+	await _frames(20)
+	_expect(str(envelope.get("state")) == "letter", "拆封后应进入密信态")
+	_expect(envelope.letter_body.visible_ratio > 0.0 and envelope.letter_body.visible_ratio <= 1.0, "密信正文应逐行显现（E-14）")
+	envelope._reveal_all()
+	_expect(is_equal_approx(envelope.letter_body.visible_ratio, 1.0), "点击信纸应立即显示全文（E-14）")
+	var body := str(envelope.letter_body.text)
+	for keyword in ["历史背景", "任务", "行动建议"]:
+		_expect(body.contains(keyword), "密信三段式缺少「%s」（E-11）" % keyword)
+
+	# E-18：离开时要撤净
+	envelope._leave()
+	_expect(str(envelope.get("state")) == "pickup", "离开信封界面后应回到拾起态（E-18）")
+	_expect(envelope.narration_box.get_child_count() == 0, "离开后旁白应撤净（E-18）")
+	envelope.queue_free()
+
+
+# ============================================================ 档案
+
+func _smoke_archive() -> void:
+	# 只留第 1 封已通关，其余未通关
+	Save.data["levels"] = {}
+	Save.record_result(1, {"won": true, "score": 1120, "stars": 3, "shots_used": 1})
+	var archive: Node = load("res://scenes/menu/archive.tscn").instantiate()
+	add_child(archive)
+	await _frames(4)
+	_expect(archive.files_box.get_child_count() == 1, "档案只应出现已归档的那一封（B-3）")
+	_expect(not archive.blank_page.visible, "有归档时不应显示空白档案页（M-6）")
+
+	archive._open_story(1)
+	await _frames(2)
+	_expect(archive.story_overlay.visible, "点击档案应展开剧情（B-2）")
+	_expect(archive._pages.size() >= 3, "剧情页数应含剧情与结语（B-2）")
+	var pages: int = archive._pages.size()
+	for i in pages:
+		archive._next_page()
+	await _frames(2)
+	_expect(not archive.story_overlay.visible, "翻到最后一页应合上浮层（B-5）")
+
+	# 无归档时：空白页 + 说明（M-6）
+	Save.data["levels"] = {}
+	archive._build_files()
+	await _frames(2)
+	_expect(archive.blank_page.visible, "无归档时应显示空白档案页（M-6）")
+	archive.queue_free()
+
+
+# ============================================================ 设置
+
+func _smoke_settings() -> void:
+	var settings: Node = load("res://scenes/menu/settings.tscn").instantiate()
+	add_child(settings)
+	await _frames(4)
+	_expect(settings.quality_option.item_count == 3, "画面质量应有三个档位")
+	_expect(settings.language_option.item_count == 2, "语言应有两个选项")
+	settings.sfx_slider.value = 35
+	await _frames(2)
+	_expect(int(Save.settings()["sfx_volume"]) == 35, "音效音量应写进存档")
+	settings.quality_option.item_selected.emit(2)
+	_expect(int(Save.settings()["quality"]) == 2, "画面质量应写进存档")
+	settings._reset_progress()
+	await _frames(2)
+	_expect(int(Save.cleared_count()) == 0, "清空读信记录后不应还有归档")
+	_expect(int(Save.settings()["sfx_volume"]) == 35, "清空进度不应清掉设置")
+	settings.queue_free()
+
+
+# ============================================================ 关卡内
+
+func _smoke_level() -> void:
+	Game.level_id = 3
+	Save.data["levels"] = {}
+	var level: Node = load("res://scenes/game/level.tscn").instantiate()
+	add_child(level)
+	await _frames(4)
+	_expect(level.phase == "ready", "关卡初始应为 ready")
+	_expect(level.blocks.targets_left() == 2, "第 3 封密信应有 2 处设施")
+
+	# 瞄准 → 力度环 → 轨迹预测
+	level.aim_with_angle(27.0, 0.8)
+	await _frames(2)
+	_expect(level.power() > 0.7 and level.power() < 0.9, "力度换算不对：%.2f" % level.power())
+	_expect(absf(level.launch_angle_deg() - 27.0) < 0.01, "角度换算不对：%.2f" % level.launch_angle_deg())
+	var trajectory: PackedVector2Array = level.predict_trajectory()
+	_expect(trajectory.size() > 3, "轨迹预测点太少：%d" % trajectory.size())
+	# 起点是皮兜（在锚点后方），所以要看整条弧线的最远处 —— 必须朝右前方飞出去
+	var farthest := 0.0
+	var highest := 0.0
+	for point in trajectory:
+		farthest = maxf(farthest, point.x)
+		highest = maxf(highest, level.anchor.y - point.y)
+	_expect(farthest > level.anchor.x + 200.0, "轨迹没有朝右前方：最远 x=%.0f" % farthest)
+	# 预测从皮兜出发（比锚点低 ~60px），所以弧高只需为正且可见
+	_expect(highest > 8.0, "27° 出手的弹道应有可见弧高：%.0f" % highest)
+	level.cancel_aim()
+	_expect(level.phase == "ready", "取消瞄准应回到 ready")
+
+	# 暂停菜单：暂停时树要停、菜单要可见
+	level.hud.toggle_pause()
+	_expect(get_tree().paused, "暂停后 SceneTree 应停住")
+	_expect(level.hud.pause_menu.visible, "暂停菜单应可见")
+	# 暂停状态下 await 帧会挂住，所以这里不 await，直接恢复
+	level.hud.toggle_pause(false)
+	await _frames(2)
+	_expect(not get_tree().paused, "恢复后 SceneTree 应继续")
+
+	# 结算面板
+	level.hud.shake(8.0)
+	level.hud.show_result({
+		"won": true, "score": 2080, "stars": 3, "is_new_best": true,
+		"unlocked_level": 4, "shots_used": 1, "targets_destroyed": 2, "blocks_destroyed": 5,
+	}, 3)
+	await _frames(2)
+	_expect(level.hud.result_menu.visible, "结算面板应可见")
+	_expect(str(level.hud.result_stars.text).contains("★"), "结算应显示星级")
+	_expect(str(level.hud.result_note.text).contains("回信已寄出"), "结算措辞应包装（T-1）")
+	level.queue_free()
