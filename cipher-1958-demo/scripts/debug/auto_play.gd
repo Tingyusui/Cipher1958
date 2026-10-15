@@ -12,11 +12,12 @@ extends Node
 signal finished(report: Dictionary)
 
 ## 等待物理推进的帧数上限（120 Hz 下 1 帧 = 1/120 秒）
-const FRAME_BUDGET := 4000
+## 最后一发最长可以结算 60 秒（LAST_SHOT_TIMEOUT），帧预算要留够
+const FRAME_BUDGET := 8000
 
 var shots: Array = []          # [{angle: float, power: float}, ...]
 var rounds := 1
-var max_seconds := 40.0
+var max_seconds := 65.0
 var verbose := false
 
 

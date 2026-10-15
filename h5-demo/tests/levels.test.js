@@ -140,6 +140,29 @@ test('结算时序：目标在 ready 阶段被余波摧毁也应立即判胜', (
     assert.equal(sim.result.shotsUsed, 0, '未出手也应判胜');
 });
 
+test('结算时序：最后一发要等全场静止才判负，超时强制兜底', () => {
+    const sim = new Simulation(Levels.get(1), { seed: 1 });
+    for (let i = 0; i < 90; i++) sim.update(1 / 60);
+    assert.equal(sim.phase, 'ready');
+    // 模拟「最后一发已投出、目标还在但结构仍在动」：shotsLeft=0、settling、让一个构件持续运动
+    // （挪到空旷半空并每步钉住位置，避免它真去撞塌结构干扰断言）
+    const restless = sim.world.bodies.find(b => !b.isStatic && b.material !== 'target');
+    sim.shotsLeft = 0;
+    sim.phase = 'settling';
+    for (let i = 0; i < 120; i++) {
+        restless.x = 100;
+        restless.y = 100;
+        restless.vx = 500;
+        restless.vy = 0;
+        sim.fixedStep(1 / 120);
+    }
+    assert.equal(sim.phase, 'settling', '最后一发：场上还有运动物体时不应判负');
+    // 超过 LAST_SHOT_TIMEOUT（60s）后强制结算
+    sim.flightTime = 61;
+    for (let i = 0; i < 200 && sim.phase === 'settling'; i++) sim.fixedStep(1 / 120);
+    assert.equal(sim.phase, 'lost', '最后一发：超时后应强制判负');
+});
+
 test('文案渲染：中英切换后取到对应语言', () => {
     const level = Levels.get(1);
     I18n.set('zh');

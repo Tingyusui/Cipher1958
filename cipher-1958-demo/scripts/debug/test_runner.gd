@@ -24,6 +24,7 @@ func _ready() -> void:
 	await _check_physics_behavior()
 	await _check_scenes()
 	await _check_immediate_win()
+	await _check_last_shot_settle()
 
 	print("--------------------------------------------------")
 	if _failures.is_empty():
@@ -222,6 +223,45 @@ func _check_immediate_win() -> void:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	_expect(instance.phase == "won", "目标清空后应立即结算为 won，实际 %s" % instance.phase)
+	Save.data = saved
+	Save.save_data()
+
+	instance.queue_free()
+	await get_tree().process_frame
+
+
+## 最后一发必须等全场静止才判负：投射物消失后余波仍可能把失稳结构慢慢压垮，
+## 慢半拍倒下的目标不该被误判成失败。在空旷半空钉一颗「永远静不下来」的投射物
+## （不用真构件：冻结刚体的速度会参与接触解算，会把碰到的邻居直接砸烂），
+## 验证 1 秒内不判负；再把 flight_time 抬过 LAST_SHOT_TIMEOUT，验证超时强制判负。
+## _lose 会走 _finish 落盘，探针前后同样快照 / 恢复存档。
+func _check_last_shot_settle() -> void:
+	Game.level_id = 1
+	var scene: PackedScene = load("res://scenes/game/level.tscn")
+	var instance := scene.instantiate()
+	add_child(instance)
+	await get_tree().process_frame
+	_expect(instance.phase == "ready", "最后一发探针：开局应为 ready，实际 %s" % instance.phase)
+
+	var saved := Save.data.duplicate(true)
+	var restless := C1958Projectile.new()
+	instance.add_child(restless)
+	restless.configure(Vector2(100.0, 100.0), Vector2.ZERO)
+	instance._projectiles.append(restless)
+	instance.shots_left = 0
+	instance.phase = "settling"
+	for i in 120:
+		restless.global_position = Vector2(100.0, 100.0)
+		restless.linear_velocity = Vector2(500.0, 0.0)
+		await get_tree().physics_frame
+	_expect(instance.phase == "settling", "最后一发：场上还有运动物体时不应判负，实际 %s" % instance.phase)
+
+	instance.flight_time = C1958Constants.LAST_SHOT_TIMEOUT + 1.0
+	for i in 150:
+		restless.global_position = Vector2(100.0, 100.0)
+		restless.linear_velocity = Vector2(500.0, 0.0)
+		await get_tree().physics_frame
+	_expect(instance.phase == "lost", "最后一发：超时后应强制判负，实际 %s" % instance.phase)
 	Save.data = saved
 	Save.save_data()
 

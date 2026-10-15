@@ -20,6 +20,7 @@
     var PROJECTILE_R = 16;
     var LEFT_SHOT_BONUS = 250;      // 每剩余一发的奖励分
     var SHOT_TIMEOUT = 8;           // 单发最长结算时间（秒）
+    var LAST_SHOT_TIMEOUT = 60;     // 最后一发最长结算时间（秒）：等全场静止才判负，永远运动的物体靠它兜底
     var REST_SPEED = 26;            // 判定静止的速度阈值
     var REST_TIME = 0.5;            // 连续静止多久算结算完成
 
@@ -318,12 +319,13 @@
         return this.projectiles.filter(function (p) { return !p.removed; });
     };
 
-    Simulation.prototype.isWorldQuiet = function () {
+    Simulation.prototype.isWorldQuiet = function (restSpeed) {
+        var threshold = restSpeed === undefined ? REST_SPEED : restSpeed;
         var bodies = this.world.bodies;
         for (var i = 0; i < bodies.length; i++) {
             var b = bodies[i];
             if (b.isStatic) continue;
-            if (b.speed() > REST_SPEED) return false;
+            if (b.speed() > threshold) return false;
         }
         return true;
     };
@@ -333,17 +335,23 @@
         this.phase = 'settling';
 
         var alive = this.aliveProjectiles();
-        var quiet = this.isWorldQuiet();
-        var timeout = this.flightTime > SHOT_TIMEOUT;
+        var lastShot = this.shotsLeft <= 0;
+        // 最后一发的「静止」按字面来（阈值 0）：缓慢倾塌的构件速度可能长期低于 REST_SPEED，
+        // 按 26 判定会把还在倒的结构误当静止、提前判负；H5 的 settle() 会把接触中
+        // 速度 <3.2 的刚体精确归零，所以阈值 0 能等到真静止，不会死等兜底。
+        var quiet = this.isWorldQuiet(lastShot ? 0 : REST_SPEED);
+        var timeout = this.flightTime > (lastShot ? LAST_SHOT_TIMEOUT : SHOT_TIMEOUT);
         var noProjectile = alive.length === 0;
 
-        if ((noProjectile || quiet || timeout)) {
+        // 最后一发不走「投射物消失即静息」捷径：余波可能还在慢慢压垮失稳的结构，
+        // 等全场真正静止（或超时兜底）才结算，否则慢半拍倒下的目标会被误判成失败。
+        if ((noProjectile && !lastShot) || quiet || timeout) {
             this.restTime += dt;
         } else {
             this.restTime = 0;
         }
 
-        var restNeeded = noProjectile ? 0.25 : REST_TIME;
+        var restNeeded = (noProjectile && !lastShot) ? 0.25 : REST_TIME;
         if (this.restTime >= restNeeded) {
             this.endShot();
         }
@@ -427,7 +435,7 @@
         this.aimWithAngle(angleDeg, power);
         this.launch();
         var t = 0;
-        var limit = maxSeconds || (SHOT_TIMEOUT + 2);
+        var limit = maxSeconds || ((this.shotsLeft <= 0 ? LAST_SHOT_TIMEOUT : SHOT_TIMEOUT) + 2);
         while (t < limit) {
             this.update(1 / 60);
             t += 1 / 60;

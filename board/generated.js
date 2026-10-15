@@ -1,22 +1,22 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-15T12:09:08.006Z",
-  "generatedAtLocal": "2026/10/15 20:09:08",
+  "generatedAt": "2026-10-15T12:56:44.508Z",
+  "generatedAtLocal": "2026/10/15 20:56:44",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 64,
+    "totalCommits": 65,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "e6c245d",
+      "sha": "2df3af5",
       "date": "2026-10-15",
-      "subject": "fix: 修复信件显示/关卡内无法退出/投掷物路径显示问题"
+      "subject": "fix: 修复结算/减轻球重/减轻木板强度"
     },
     "branch": "main",
-    "dirty": 12,
-    "commitsLast7Days": 64,
+    "dirty": 9,
+    "commitsLast7Days": 65,
     "byType": {
-      "fix": 9,
+      "fix": 10,
       "chore": 10,
       "feat": 34,
       "docs": 3,
@@ -27,6 +27,11 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "2df3af5",
+        "date": "2026-10-15",
+        "subject": "fix: 修复结算/减轻球重/减轻木板强度"
+      },
       {
         "sha": "e6c245d",
         "date": "2026-10-15",
@@ -81,11 +86,6 @@ window.BOARD_GENERATED = {
         "sha": "24ded9c",
         "date": "2026-10-15",
         "subject": "refactor(cipher-1958-demo): 重建全局路由 / 存档 / 程序化音效三个 autoload"
-      },
-      {
-        "sha": "190d67b",
-        "date": "2026-10-15",
-        "subject": "ui(cipher-1958-demo): 接入郭沫若书法字体与统一主题"
       }
     ]
   },
@@ -93,16 +93,42 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 60,
+      "entries": 62,
       "exempt": 9,
-      "featureCommits": 45,
-      "registered": 45,
+      "featureCommits": 46,
+      "registered": 46,
       "unregistered": 0,
-      "pending": 4,
+      "pending": 2,
       "errors": 0,
-      "warnings": 4
+      "warnings": 2
     },
     "entries": [
+      {
+        "id": "CHG-0061",
+        "date": "2026-10-15",
+        "type": "fix",
+        "area": "h5-demo",
+        "summary": "与 CHG-0060 同源的 H5 端：checkSettled 里最后一发（shotsLeft<=0）不走 noProjectile 捷径、等 isWorldQuiet(0) 才结算（阈值收严为 0；settle() 会把接触中速度 <3.2 的刚体精确归零，阈值 0 等得到真静止），LAST_SHOT_TIMEOUT=60 超时兜底；autoShot 默认等待上限按是否最后一发取 SHOT_TIMEOUT/LAST_SHOT_TIMEOUT+2",
+        "clauses": [],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "tests/levels.test.js 新增「最后一发等全场静止才判负」用例（钉住一个持续运动的构件：2 秒不判负、flightTime=61 后强制 lost）；h5 `--test` → 50 通过 0 失败；level-check 全量 → 5/5 可通关；godot-parity → 358 项逐值一致",
+        "pending": true
+      },
+      {
+        "id": "CHG-0060",
+        "date": "2026-10-15",
+        "type": "fix",
+        "area": "cipher-1958-demo",
+        "summary": "最后一发不再提前判负：原先投射物一消失（no_projectile）就走 0.25s 静息捷径结算，最后一发投出后若目标没碎但结构已失稳，会慢慢压垮却在慢半拍的目标倒下前先判负；现最后一发（shots_left==0）不走该捷径，且「静止」按字面判定：构件阈值 0（缓慢倾塌的构件线速度可能长期低于 REST_SPEED=26，按 26 判定会把还在倒的结构误当静止——首版修复仍漏判，故收严为 0，引擎确认 sleeping 或速度精确归零才算静止；投射物 can_sleep=false 永不睡着，仍按 26 判定，否则每次失败都要干等 60 秒兜底），并新增 LAST_SHOT_TIMEOUT=60s（两端常量，parity 已登记比对）——最后一发投出 1 分钟后仍有物体在运动则强制结算；连带把 auto_play 单发等待上限 40s→65s、帧预算 4000→8000（最后一发最长可结算 60 秒）",
+        "clauses": [],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "静态自检新增 2 项「最后一发」探针（钉一颗永远静不下来的投射物：1 秒内不判负、flight_time 抬过 60s 后强制判负；探针前后快照/恢复 Save.data）；tools/godot-arena.sh → SELFCHECK 70/72（未过 2 项仅缺未入库书法字体）+ SMOKE_OK 49 + NAV_OK 7 + 5/5 关可通关全部 tries:1（1120/1560/1840/2210/2930）；tools/godot-check.sh → 31 脚本 0 失败；阈值 0 下故意三发全丢的失败局 9 秒内完成结算（构件会正常睡着，不会死等 60 秒兜底）",
+        "pending": true
+      },
       {
         "id": "CHG-0059",
         "date": "2026-10-15",
@@ -111,10 +137,10 @@ window.BOARD_GENERATED = {
         "summary": "与 CHG-0058 同一调参的 H5 端：materials.js 木板 hp/threshold/damageScale 与校徽密度同步（0.0050），docs/LEVEL_DESIGN.md 材质表与手感描述同步；调参后第 2/3/4/5 关参考路径失效，束搜重搜：2 关 65°/1 一发、3 关加 40°/1 补射、4 关改 27.5°/1→40°/1、5 关 55°/1→50°/0.873→70°/1→37.5°/0.936 四发；level-check 默认束宽 3→12（木头变脆后第 5 关通关分支早期得分不占优，束宽 3~8 会把它剪掉）",
         "clauses": [],
         "commits": [
-          "pending"
+          "2df3af5"
         ],
         "evidence": "h5 `--test` → 49 通过 0 失败（含更新后的四关 REFERENCE_PATHS 通关断言）；level-check 全量（默认参数）→ 5/5 可通关；godot-parity → 357 项逐值一致",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0058",
@@ -124,10 +150,10 @@ window.BOARD_GENERATED = {
         "summary": "手感调参：木板更易碎（hp 620→400、阈值 120→100、伤害系数 0.24→0.30，满力直击可一发放倒木柱、坍塌余波也能压断木件），校徽减重（密度 0.0075→0.0050，远投命中木结构更利落）；连带把 auto_play 的「重开后等 12 个物理帧再出手」固化（不等待时同一参考路径在不同尝试里会走出两种结果——刚体堆叠对初始微扰敏感，实测开火瞬间结构存在 ~0.007px/0.0001rad 微差），并重搜三关参考路径：第 1 关 27°→30°/0.9、第 3 关 27°/1.0→30°/0.9（旧路径在新材质下只剩五成把握，新路径取邻域全绿的安全点）、第 5 关改 45°/0.9 一发（越过钢板顶端直击木架，梁塌四面靶标全落，2930 分 3 星，5 个新进程逐分一致；旧 42°/0.95 在新初始时序下失稳——同一发两次尝试 1770/1270，邻域 ±2°/±0.03 全变，弃用）",
         "clauses": [],
         "commits": [
-          "pending"
+          "2df3af5"
         ],
         "evidence": "tools/godot-arena.sh 连跑 → 5/5 关可通关且全部 tries:1（1120/1560/1840/2210/2930）；test_runner 材质公式断言同步为新阈值/系数；godot-parity → 357 项逐值一致",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0057",
@@ -137,10 +163,10 @@ window.BOARD_GENERATED = {
         "summary": "与 CHG-0056 同源的 H5 端：fixedStep 里 processImpacts 之后立即检查 targetsRemaining()==0 → win()，胜利不再等下一发（两端行为一致）",
         "clauses": [],
         "commits": [
-          "pending"
+          "2df3af5"
         ],
         "evidence": "tests/levels.test.js 新增「结算时序」用例（ready 阶段摧毁全部目标 → 立即 won、shotsUsed=0）；h5 `--test` → 49 通过 0 失败",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0056",
@@ -150,10 +176,10 @@ window.BOARD_GENERATED = {
         "summary": "目标全碎立即结算，不再等下一发：上一发的余波可能在回到 ready 之后才压碎最后一处设施（结构失稳是持续过程），原先胜负只在 _end_shot 判定，玩家必须再多投一发才结算；现 _physics_process 每帧检查 targets_left()==0 即 _win（targets_total>0 防止空关卡误判）；连带修 restart() 不干净：旧构件 queue_free 帧末才生效，新旧刚体曾在同一空间叠一个物理步互相推挤（HUD 手动重开也中招），现 clear 后隔一个物理帧再 spawn（仅重开时隔帧，首次装载同步生成、自检探针装完即可断言），空窗期先把 targets_total 清零防误触发",
         "clauses": [],
         "commits": [
-          "pending"
+          "2df3af5"
         ],
         "evidence": "静态自检新增 2 项立即结算探针（ready 阶段直接销毁全部目标物、不出手，断言 phase==won；探针前后快照/恢复 Save.data 不污染真实存档）；tools/godot-arena.sh → SELFCHECK 68/70（未过 2 项仅缺未入库书法字体）+ SMOKE_OK 49 + NAV_OK 7；tools/godot-check.sh → 31 脚本 0 失败",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0055",
@@ -1037,43 +1063,25 @@ window.BOARD_GENERATED = {
     "unregistered": [],
     "pending": [
       {
-        "id": "CHG-0056",
-        "summary": "目标全碎立即结算，不再等下一发：上一发的余波可能在回到 ready 之后才压碎最后一处设施（结构失稳是持续过程），原先胜负只在 _end_shot 判定，玩家必须再多投一发才结算；现 _physics_process 每帧检查 targets_left()==0 即 _win（targets_total>0 防止空关卡误判）；连带修 restart() 不干净：旧构件 queue_free 帧末才生效，新旧刚体曾在同一空间叠一个物理步互相推挤（HUD 手动重开也中招），现 clear 后隔一个物理帧再 spawn（仅重开时隔帧，首次装载同步生成、自检探针装完即可断言），空窗期先把 targets_total 清零防误触发",
-        "line": 80
+        "id": "CHG-0060",
+        "summary": "最后一发不再提前判负：原先投射物一消失（no_projectile）就走 0.25s 静息捷径结算，最后一发投出后若目标没碎但结构已失稳，会慢慢压垮却在慢半拍的目标倒下前先判负；现最后一发（shots_left==0）不走该捷径，且「静止」按字面判定：构件阈值 0（缓慢倾塌的构件线速度可能长期低于 REST_SPEED=26，按 26 判定会把还在倒的结构误当静止——首版修复仍漏判，故收严为 0，引擎确认 sleeping 或速度精确归零才算静止；投射物 can_sleep=false 永不睡着，仍按 26 判定，否则每次失败都要干等 60 秒兜底），并新增 LAST_SHOT_TIMEOUT=60s（两端常量，parity 已登记比对）——最后一发投出 1 分钟后仍有物体在运动则强制结算；连带把 auto_play 单发等待上限 40s→65s、帧预算 4000→8000（最后一发最长可结算 60 秒）",
+        "line": 84
       },
       {
-        "id": "CHG-0057",
-        "summary": "与 CHG-0056 同源的 H5 端：fixedStep 里 processImpacts 之后立即检查 targetsRemaining()==0 → win()，胜利不再等下一发（两端行为一致）",
-        "line": 81
-      },
-      {
-        "id": "CHG-0058",
-        "summary": "手感调参：木板更易碎（hp 620→400、阈值 120→100、伤害系数 0.24→0.30，满力直击可一发放倒木柱、坍塌余波也能压断木件），校徽减重（密度 0.0075→0.0050，远投命中木结构更利落）；连带把 auto_play 的「重开后等 12 个物理帧再出手」固化（不等待时同一参考路径在不同尝试里会走出两种结果——刚体堆叠对初始微扰敏感，实测开火瞬间结构存在 ~0.007px/0.0001rad 微差），并重搜三关参考路径：第 1 关 27°→30°/0.9、第 3 关 27°/1.0→30°/0.9（旧路径在新材质下只剩五成把握，新路径取邻域全绿的安全点）、第 5 关改 45°/0.9 一发（越过钢板顶端直击木架，梁塌四面靶标全落，2930 分 3 星，5 个新进程逐分一致；旧 42°/0.95 在新初始时序下失稳——同一发两次尝试 1770/1270，邻域 ±2°/±0.03 全变，弃用）",
-        "line": 82
-      },
-      {
-        "id": "CHG-0059",
-        "summary": "与 CHG-0058 同一调参的 H5 端：materials.js 木板 hp/threshold/damageScale 与校徽密度同步（0.0050），docs/LEVEL_DESIGN.md 材质表与手感描述同步；调参后第 2/3/4/5 关参考路径失效，束搜重搜：2 关 65°/1 一发、3 关加 40°/1 补射、4 关改 27.5°/1→40°/1、5 关 55°/1→50°/0.873→70°/1→37.5°/0.936 四发；level-check 默认束宽 3→12（木头变脆后第 5 关通关分支早期得分不占优，束宽 3~8 会把它剪掉）",
-        "line": 83
+        "id": "CHG-0061",
+        "summary": "与 CHG-0060 同源的 H5 端：checkSettled 里最后一发（shotsLeft<=0）不走 noProjectile 捷径、等 isWorldQuiet(0) 才结算（阈值收严为 0；settle() 会把接触中速度 <3.2 的刚体精确归零，阈值 0 等得到真静止），LAST_SHOT_TIMEOUT=60 超时兜底；autoShot 默认等待上限按是否最后一发取 SHOT_TIMEOUT/LAST_SHOT_TIMEOUT+2",
+        "line": 85
       }
     ],
     "errors": [],
     "warnings": [
       {
-        "line": 80,
-        "message": "CHG-0056 尚未提交（commit=pending）：提交后请回填 sha"
+        "line": 84,
+        "message": "CHG-0060 尚未提交（commit=pending）：提交后请回填 sha"
       },
       {
-        "line": 81,
-        "message": "CHG-0057 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 82,
-        "message": "CHG-0058 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 83,
-        "message": "CHG-0059 尚未提交（commit=pending）：提交后请回填 sha"
+        "line": 85,
+        "message": "CHG-0061 尚未提交（commit=pending）：提交后请回填 sha"
       }
     ]
   },
@@ -1081,10 +1089,10 @@ window.BOARD_GENERATED = {
     "h5": {
       "label": "h5-demo 源码与工具",
       "files": 12,
-      "lines": 4669,
+      "lines": 4677,
       "tests": {
         "files": 5,
-        "lines": 731
+        "lines": 754
       },
       "tools": {
         "files": 8,
@@ -1099,7 +1107,7 @@ window.BOARD_GENERATED = {
       "label": "cipher-1958-demo",
       "scripts": {
         "files": 31,
-        "lines": 4951
+        "lines": 5006
       },
       "scenes": {
         "files": 10,
@@ -1125,7 +1133,7 @@ window.BOARD_GENERATED = {
   "checks": {
     "ran": true,
     "tests": {
-      "pass": 49,
+      "pass": 50,
       "fail": 0,
       "ok": true
     },
@@ -1183,13 +1191,13 @@ window.BOARD_GENERATED = {
     "ran": true,
     "static": {
       "ok": false,
-      "count": 68,
-      "total": 70,
+      "count": 70,
+      "total": 72,
       "failures": [
         "✗ 书法字体未能加载（G-4 标题必须用书法体）",
         "✗ 主题里的 Calligraphy 变体不是书法体"
       ],
-      "errors": 4,
+      "errors": 5,
       "note": "Command failed: D:/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64.exe --headless --path D:\\self information\\practice\\homework\\Cipher1958\\cipher-1958-demo res://scenes/debug/test_runner.tscn\nE"
     },
     "smoke": {
@@ -1208,7 +1216,7 @@ window.BOARD_GENERATED = {
     },
     "parity": {
       "ok": true,
-      "count": 357
+      "count": 358
     },
     "error": null
   },

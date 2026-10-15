@@ -54,6 +54,9 @@ const PREDICT_STRIDE := 2
 const LEFT_SHOT_BONUS := 250
 ## 单发最长结算时间（秒）
 const SHOT_TIMEOUT := 8.0
+## 最后一发的最长结算时间（秒）：最后一发要等全场静止才判负（失稳结构可能慢塌），
+## 永远静不下来的刚体靠这个超时兜底强制结算
+const LAST_SHOT_TIMEOUT := 60.0
 ## 判定静止的速度阈值（像素 / 秒）
 const REST_SPEED := 26.0
 ## 连续静止多久算结算完成（秒）

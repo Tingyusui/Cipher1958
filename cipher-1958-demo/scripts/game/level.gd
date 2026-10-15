@@ -259,23 +259,34 @@ func _physics_process(delta: float) -> void:
 
 func _check_settled(delta: float) -> void:
 	phase = "settling"
-	var quiet := blocks.is_quiet(C1958Constants.REST_SPEED) and _projectiles_quiet()
-	var timeout := flight_time > C1958Constants.SHOT_TIMEOUT
+	var last_shot := shots_left <= 0
+	# 最后一发的「构件静止」按字面来（阈值 0）：缓慢倾塌的构件线速度可能长期低于
+	# REST_SPEED，按 26px/s 判定会把还在倒的结构误当静止、提前判负；
+	# 阈值 0 下只有引擎确认睡着（sleeping）或速度精确归零才算静止。
+	# 投射物不在此列：它 can_sleep=false 永远不会睡着，停在地上也会微抖，
+	# 仍按 REST_SPEED 判定，否则每次失败都要干等 60 秒兜底。
+	var block_speed: float = 0.0 if last_shot else C1958Constants.REST_SPEED
+	var quiet := blocks.is_quiet(block_speed) and _projectiles_quiet(C1958Constants.REST_SPEED)
+	var timeout := flight_time > (C1958Constants.LAST_SHOT_TIMEOUT if last_shot else C1958Constants.SHOT_TIMEOUT)
 	var no_projectile := _alive_projectiles().is_empty()
 
-	if no_projectile or quiet or timeout:
+	# 最后一发不走「投射物消失即静息」的捷径：余波可能还在把失稳的结构慢慢压垮，
+	# 必须等全场真正静止（或超时兜底）才结算，否则慢半拍倒下的目标会被误判成失败。
+	if (no_projectile and not last_shot) or quiet or timeout:
 		rest_time += delta
 	else:
 		rest_time = 0.0
 
-	var needed := C1958Constants.REST_TIME_NO_PROJECTILE if no_projectile else C1958Constants.REST_TIME
+	var needed := C1958Constants.REST_TIME_NO_PROJECTILE if (no_projectile and not last_shot) else C1958Constants.REST_TIME
 	if rest_time >= needed:
 		_end_shot()
 
 
-func _projectiles_quiet() -> bool:
+func _projectiles_quiet(rest_speed: float) -> bool:
 	for projectile in _alive_projectiles():
-		if projectile.linear_velocity.length() > C1958Constants.REST_SPEED:
+		if projectile.sleeping:
+			continue
+		if projectile.linear_velocity.length() > rest_speed:
 			return false
 	return true
 

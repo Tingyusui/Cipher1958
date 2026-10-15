@@ -96,8 +96,8 @@ window.BOARD_STATUS = {
       facts: [
         '31 个脚本 + 10 个场景：完整可玩流程（主界面书桌 → 信封三态 → 关卡弹弓玩法 → 公文包档案 → 设置 / 关卡内暂停菜单），自己就能从头玩到尾',
         '**物理改用 Godot 内建 2D 引擎**（RigidBody2D / StaticBody2D）：自研求解器已删除，密度→Mass、弹性 / 摩擦→PhysicsMaterial、120 Hz 与 H5 固定步长一致、重力 980×1.5918=1560；伤害仍在玩法层按「接触冲量 ÷ 质量 = 法向接近速度」结算',
-        '数据与 H5 逐值对齐：node tools/godot-parity.js → 357 项（六种材质、五关构件布局、中英双语叙事文本、玩法常量）完全一致',
-        '自带无渲染自检：tools/godot-arena.sh 跑静态自检（70 项：字体 / 关卡数据与 E-8 旁白红线 / 材质公式 / 逐场景实例化 / 物理行为探针（满力平射钢板验证重钢材不被掀翻且撞击反馈不被吞）/ 立即结算探针（ready 阶段目标全碎不出手也判胜））+ 界面冒烟（49 项：真的点一遍道具、切三态、翻档案、拉滑块、暂停与结算）+ 端到端导航（7 项：真实走 Game.goto 切场景，关卡 → 书桌 → 信封 → 书桌）+ 5 关可通关性（每关参考路径一次达成）',
+        '数据与 H5 逐值对齐：node tools/godot-parity.js → 358 项（六种材质、五关构件布局、中英双语叙事文本、玩法常量）完全一致',
+        '自带无渲染自检：tools/godot-arena.sh 跑静态自检（72 项：字体 / 关卡数据与 E-8 旁白红线 / 材质公式 / 逐场景实例化 / 物理行为探针（满力平射钢板验证重钢材不被掀翻且撞击反馈不被吞）/ 结算时序探针（目标全碎立即判胜；最后一发等全场静止才判负、60 秒超时兜底））+ 界面冒烟（49 项：真的点一遍道具、切三态、翻档案、拉滑块、暂停与结算）+ 端到端导航（7 项：真实走 Game.goto 切场景，关卡 → 书桌 → 信封 → 书桌）+ 5 关可通关性（每关参考路径一次达成）',
         '书法字体已接入（G-4）：本地字体 + 运行时注入主题的 Title / Calligraphy 变体，正文回落系统仿宋 / 楷体',
         '美术留位：背景、书桌、铺纸、木架、六种材质贴图都留了「填路径即替换」的开关，程序化配色集中在 scripts/art/theme_palette.gd',
         'GDScript 侧刻意保持短小：碰撞 / 堆叠 / 坍塌全部交给引擎，玩法层只写瞄准、结算、记分与胜负',
@@ -105,8 +105,8 @@ window.BOARD_STATUS = {
       ],
       evidence: [
         'macOS：tools/godot-arena.sh → SELFCHECK_OK 64 项 + SMOKE_OK 45 项 + 5/5 关可通关（level1 1120 / level2 1560 / level3 2080 / level4 2120 / level5 3020）',
-        'Windows + Godot 4.7.2（2026-10-15 复跑）：SMOKE_OK 49 项 + NAV_OK 7 项 + 5/5 关可通关且全部一次达成（level1 1120 / level2 1560 / level3 1840 / level4 2210 / level5 2930——木板变脆 + 校徽减重后第 5 关回到 1 发 3 星），第 5 关新路径 5 个新进程逐分一致；静态自检 68/70，未过的 2 项都是「书法字体未能加载」——字体 .ttf 被 .gitignore 排除，本机 assets/fonts/ 只剩 .import 侧车',
-        'node tools/godot-parity.js → 357 项逐值一致（两端同源数据，与操作系统无关）',
+        'Windows + Godot 4.7.2（2026-10-15 复跑）：SMOKE_OK 49 项 + NAV_OK 7 项 + 5/5 关可通关且全部一次达成（level1 1120 / level2 1560 / level3 1840 / level4 2210 / level5 2930——木板变脆 + 校徽减重后第 5 关回到 1 发 3 星），第 5 关新路径 5 个新进程逐分一致；静态自检 70/72，未过的 2 项都是「书法字体未能加载」——字体 .ttf 被 .gitignore 排除，本机 assets/fonts/ 只剩 .import 侧车',
+        'node tools/godot-parity.js → 358 项逐值一致（两端同源数据，与操作系统无关）',
         'tools/godot-check.sh → 31 个脚本 0 失败（第一轮 15 个只因裸上下文认不到 autoload 名，交第二轮带 autoload 复核通过）',
       ],
       next: [
@@ -164,7 +164,7 @@ window.BOARD_STATUS = {
         'Godot 校验工具链已跨平台：tools/godot-bin.sh 统一解析 Godot 位置（$GODOT_BIN → 仓库根 .godot-bin（不入库）→ PATH → macOS .app），godot-check.sh 去掉 BSD stat 与「退出码恒为 0」两条 macOS 假设，board-gen.js 不再用 shell 拼带空格的可执行路径',
         '尚无 CI：校验依赖本地手动运行，容易漂移',
       ],
-      evidence: ['node tools/changelog-check.js → 45 / 45 功能类提交全部已登记，待回填 4', 'Windows + Godot 4.7.2 复跑：godot-check 31 脚本 0 失败 / 冒烟 49 项 / 端到端导航 7 项 / 5 关可通关 / parity 357 项 / h5 单测 49 项'],
+      evidence: ['node tools/changelog-check.js → 46 / 46 功能类提交全部已登记，待回填 2', 'Windows + Godot 4.7.2 复跑：godot-check 31 脚本 0 失败 / 冒烟 49 项 / 端到端导航 7 项 / 5 关可通关 / parity 358 项 / h5 单测 50 项'],
       next: ['（可选）接入提交前钩子或 CI', '每次功能改动后重跑 node tools/board-gen.js 刷新本页'],
     },
   ],
@@ -243,7 +243,7 @@ window.BOARD_STATUS = {
         clauses: [
           { id: 'G-1', status: 'done', note: '1958 年与两弹一星贯穿文案；BGM 用中科大校歌《永恒的东风》' },
           { id: 'G-3', status: 'done', note: '米黄 / 棕 / 墨色暖色系，与 UI_DESIGN_BOARD.md 色彩规范一致' },
-          { id: 'G-4', status: 'partial', note: '两端代码路径都已达标（标题 / 旁白 / 标签走书法体，正文回落系统仿宋 / 楷体；Godot 侧由 C1958Fonts 运行时加载并注入主题）。但 6.5 MB 的 .ttf **有意不进版本库**，仓库里只有 .import 侧车：新机器必须按 cipher-1958-demo/README.md「字体（G-4，需要手动拷一次）」放一次文件，否则静态自检红 2 项并明确报「G-4 未达标」（Windows 本机实测 68/70）。代码没问题、交付包里缺资产，所以记部分达标而不是已达标' },
+          { id: 'G-4', status: 'partial', note: '两端代码路径都已达标（标题 / 旁白 / 标签走书法体，正文回落系统仿宋 / 楷体；Godot 侧由 C1958Fonts 运行时加载并注入主题）。但 6.5 MB 的 .ttf **有意不进版本库**，仓库里只有 .import 侧车：新机器必须按 cipher-1958-demo/README.md「字体（G-4，需要手动拷一次）」放一次文件，否则静态自检红 2 项并明确报「G-4 未达标」（Windows 本机实测 70/72）。代码没问题、交付包里缺资产，所以记部分达标而不是已达标' },
           { id: 'G-5', status: 'partial', note: '整体为纸质质感与旧纸纹理；个别控件的 hover 态仍需逐屏复核是否有现代扁平味' },
           { id: 'G-6', status: 'done', note: '信封 = 开始游戏逻辑的唯一入口（不再选关）；公文包 = 已归档叙事的唯一回顾入口' },
           { id: 'G-7', status: 'partial', note: 'H5 侧已有文本守卫（i18n 全量扫描 + 界面结构检查）；Godot 端与美术内文案未核' },

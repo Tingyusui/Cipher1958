@@ -337,6 +337,7 @@ compare('MAX_SPEED', h5Const('MAX_SPEED'), constValue('MAX_SPEED'));
 compare('PROJECTILE_R', h5Const('PROJECTILE_R'), constValue('PROJECTILE_R'));
 compare('LEFT_SHOT_BONUS', h5Const('LEFT_SHOT_BONUS'), constValue('LEFT_SHOT_BONUS'));
 compare('SHOT_TIMEOUT', h5Const('SHOT_TIMEOUT'), constValue('SHOT_TIMEOUT'));
+compare('LAST_SHOT_TIMEOUT', h5Const('LAST_SHOT_TIMEOUT'), constValue('LAST_SHOT_TIMEOUT'));
 compare('REST_SPEED', h5Const('REST_SPEED'), constValue('REST_SPEED'));
 compare('REST_TIME', h5Const('REST_TIME'), constValue('REST_TIME'));
 compare('MIN_DRAG', h5Const('MIN_DRAG'), constValue('MIN_DRAG'));
