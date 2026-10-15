@@ -1,0 +1,81 @@
+# 《密信·1958》Godot 原型 —— 设置界面
+#
+# README §4.2：以**长信纸**的形式呈现，可滚动；控件风格与主题统一。
+# 措辞按 T-1 包装：不出现「系统 / 设置项 / 进度条」这类工程词。
+#
+# 音量改变立即生效（Sfx 直接读存档里的数值），其余选项写档即可。
+extends Node2D
+
+@onready var music_slider: HSlider = %MusicSlider
+@onready var music_value: Label = %MusicValue
+@onready var sfx_slider: HSlider = %SfxSlider
+@onready var sfx_value: Label = %SfxValue
+@onready var quality_option: OptionButton = %QualityOption
+@onready var language_option: OptionButton = %LanguageOption
+@onready var stats_label: Label = %StatsLabel
+@onready var confirm_panel: Control = %ConfirmPanel
+
+var _settings: Dictionary = {}
+
+
+func _ready() -> void:
+	get_tree().paused = false
+	_settings = Save.settings()
+	# 选项内容写在这里而不是场景里：文案属于「包装后的措辞」，集中一处便于复核（T-1）
+	quality_option.clear()
+	for label in ["素净", "适中", "精细"]:
+		quality_option.add_item(label)
+	language_option.clear()
+	for label in ["中文", "English"]:
+		language_option.add_item(label)
+	music_slider.value = float(_settings.get("music_volume", 60))
+	sfx_slider.value = float(_settings.get("sfx_volume", 80))
+	quality_option.selected = int(_settings.get("quality", 1))
+	language_option.selected = int(_settings.get("language", 0))
+	_refresh_labels()
+
+	music_slider.value_changed.connect(func(value: float) -> void:
+		Save.set_setting("music_volume", int(value))
+		_refresh_labels())
+	sfx_slider.value_changed.connect(func(value: float) -> void:
+		Save.set_setting("sfx_volume", int(value))
+		Sfx.set_volume(int(value))
+		_refresh_labels()
+		Sfx.click())
+	quality_option.item_selected.connect(func(index: int) -> void:
+		Save.set_setting("quality", index)
+		Sfx.click())
+	language_option.item_selected.connect(func(index: int) -> void:
+		Save.set_setting("language", index)
+		Sfx.click())
+	%ResetButton.pressed.connect(func() -> void:
+		Sfx.click()
+		confirm_panel.visible = true)
+	%ConfirmNo.pressed.connect(func() -> void:
+		confirm_panel.visible = false)
+	%ConfirmYes.pressed.connect(_reset_progress)
+	%BackButton.pressed.connect(func() -> void:
+		Sfx.click()
+		Game.goto(Game.return_to))
+	confirm_panel.visible = false
+
+
+func _refresh_labels() -> void:
+	music_value.text = "%d%%" % int(music_slider.value)
+	sfx_value.text = "%d%%" % int(sfx_slider.value)
+	var stats: Dictionary = Save.data.get("stats", {"shots": 0, "destroyed": 0})
+	stats_label.text = "已投掷 %d 次 · 已摧毁 %d 处设施" % [
+		int(stats.get("shots", 0)), int(stats.get("destroyed", 0))
+	]
+
+
+func _reset_progress() -> void:
+	confirm_panel.visible = false
+	Save.reset()
+	_settings = Save.settings()
+	Sfx.set_volume(int(_settings.get("sfx_volume", 80)))
+	_refresh_labels()
+	%Toast.modulate.a = 1.0
+	var tween := create_tween()
+	tween.tween_interval(2.0)
+	tween.tween_property(%Toast, "modulate:a", 0.0, 0.4)

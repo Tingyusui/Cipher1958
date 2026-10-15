@@ -1,0 +1,259 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/settings_screen.gd" id="1_settings"]
+
+[sub_resource type="StyleBoxFlat" id="long_paper"]
+bg_color = Color(0.965, 0.925, 0.855, 0.985)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.545, 0.271, 0.075, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 16
+content_margin_left = 64.0
+content_margin_top = 48.0
+content_margin_right = 64.0
+content_margin_bottom = 48.0
+
+[sub_resource type="StyleBoxFlat" id="dim"]
+bg_color = Color(0.06, 0.03, 0.02, 0.62)
+
+[sub_resource type="StyleBoxFlat" id="rule"]
+bg_color = Color(0.545, 0.271, 0.075, 0.35)
+
+[node name="Settings" type="Node2D"]
+script = ExtResource("1_settings")
+
+[node name="Ui" type="CanvasLayer" parent="."]
+
+[node name="Backdrop" type="ColorRect" parent="Ui"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.102, 0.055, 0.027, 1)
+
+[node name="Paper" type="PanelContainer" parent="Ui"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 240.0
+offset_top = 40.0
+offset_right = -240.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("long_paper")
+
+[node name="Scroll" type="ScrollContainer" parent="Ui/Paper"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Box" type="VBoxContainer" parent="Ui/Paper/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Ui/Paper/Scroll/Box"]
+layout_mode = 2
+theme_type_variation = &"Calligraphy"
+theme_override_font_sizes/font_size = 42
+text = "设 置"
+horizontal_alignment = 1
+
+[node name="Rule" type="HSeparator" parent="Ui/Paper/Scroll/Box"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("rule")
+
+[node name="MusicRow" type="HBoxContainer" parent="Ui/Paper/Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Caption" type="Label" parent="Ui/Paper/Scroll/Box/MusicRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "背景音量"
+
+[node name="MusicSlider" type="HSlider" parent="Ui/Paper/Scroll/Box/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 28)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 100.0
+value = 60.0
+
+[node name="MusicValue" type="Label" parent="Ui/Paper/Scroll/Box/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "60%"
+
+[node name="SfxRow" type="HBoxContainer" parent="Ui/Paper/Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Caption" type="Label" parent="Ui/Paper/Scroll/Box/SfxRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "音效音量"
+
+[node name="SfxSlider" type="HSlider" parent="Ui/Paper/Scroll/Box/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 28)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 100.0
+value = 80.0
+
+[node name="SfxValue" type="Label" parent="Ui/Paper/Scroll/Box/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "80%"
+
+[node name="QualityRow" type="HBoxContainer" parent="Ui/Paper/Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Caption" type="Label" parent="Ui/Paper/Scroll/Box/QualityRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "画面质量"
+
+[node name="QualityOption" type="OptionButton" parent="Ui/Paper/Scroll/Box/QualityRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+
+[node name="LanguageRow" type="HBoxContainer" parent="Ui/Paper/Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Caption" type="Label" parent="Ui/Paper/Scroll/Box/LanguageRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "文字语言"
+
+[node name="LanguageOption" type="OptionButton" parent="Ui/Paper/Scroll/Box/LanguageRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+
+[node name="Rule2" type="HSeparator" parent="Ui/Paper/Scroll/Box"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("rule")
+
+[node name="StatsLabel" type="Label" parent="Ui/Paper/Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.365, 0.251, 0.216, 0.95)
+theme_override_font_sizes/font_size = 19
+text = "已投掷 0 次 · 已摧毁 0 处设施"
+
+[node name="ResetButton" type="Button" parent="Ui/Paper/Scroll/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "清空读信记录"
+
+[node name="Toast" type="Label" parent="Ui/Paper/Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.545, 0.271, 0.075, 1)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+
+[node name="ConfirmPanel" type="Control" parent="Ui"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="Panel" parent="Ui/ConfirmPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("dim")
+
+[node name="Center" type="CenterContainer" parent="Ui/ConfirmPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Paper" type="PanelContainer" parent="Ui/ConfirmPanel/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("long_paper")
+
+[node name="Box" type="VBoxContainer" parent="Ui/ConfirmPanel/Center/Paper"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Question" type="Label" parent="Ui/ConfirmPanel/Center/Paper/Box"]
+layout_mode = 2
+theme_type_variation = &"Calligraphy"
+theme_override_font_sizes/font_size = 28
+text = "清空读信记录？"
+horizontal_alignment = 1
+
+[node name="Tip" type="Label" parent="Ui/ConfirmPanel/Center/Paper/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.365, 0.251, 0.216, 0.9)
+theme_override_font_sizes/font_size = 18
+text = "档案会重新变成空白页，桌面信封也会退回第一封。"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Ui/ConfirmPanel/Center/Paper/Box"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="ConfirmYes" type="Button" parent="Ui/ConfirmPanel/Center/Paper/Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 46)
+layout_mode = 2
+text = "清 空"
+
+[node name="ConfirmNo" type="Button" parent="Ui/ConfirmPanel/Center/Paper/Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 46)
+layout_mode = 2
+text = "再想想"
+
+[node name="BackButton" type="Button" parent="Ui"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = -70.0
+offset_right = 156.0
+offset_bottom = -26.0
+grow_vertical = 0
+text = "返 回"

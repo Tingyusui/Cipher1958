@@ -1,0 +1,182 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/art/desk.gd" id="2_desk"]
+[ext_resource type="Script" path="res://scripts/ui/envelope_prop.gd" id="3_envelope"]
+[ext_resource type="Script" path="res://scripts/ui/briefcase_prop.gd" id="4_briefcase"]
+
+[sub_resource type="StyleBoxFlat" id="scrap"]
+bg_color = Color(0.961, 0.902, 0.827, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.545, 0.271, 0.075, 0.65)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="scrap_hover"]
+bg_color = Color(0.831, 0.647, 0.455, 0.95)
+border_color = Color(0.545, 0.271, 0.075, 0.95)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+; 主界面是「书桌的一个裁剪区域」：桌面与铺纸由 main_menu.gd 的 _draw 画，
+; 道具是两件 Area2D（信封 / 公文包），文字控件浮在最上层。
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_menu")
+
+[node name="Desk" type="Node2D" parent="."]
+script = ExtResource("2_desk")
+
+[node name="Envelope" type="Area2D" parent="."]
+position = Vector2(400, 540)
+script = ExtResource("3_envelope")
+
+[node name="Briefcase" type="Area2D" parent="."]
+position = Vector2(880, 540)
+script = ExtResource("4_briefcase")
+
+[node name="Ui" type="CanvasLayer" parent="."]
+
+[node name="Root" type="Control" parent="Ui"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="Ui/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -420.0
+offset_top = 62.0
+offset_right = 420.0
+offset_bottom = 150.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"Title"
+theme_override_colors/font_color = Color(0.22, 0.133, 0.059, 1)
+theme_override_colors/font_shadow_color = Color(0.35, 0.24, 0.12, 0.32)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 8
+theme_override_font_sizes/font_size = 62
+text = "密信·1958"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Ui/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_top = 148.0
+offset_right = 360.0
+offset_bottom = 184.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"Calligraphy"
+theme_override_colors/font_color = Color(0.353, 0.235, 0.118, 0.62)
+theme_override_font_sizes/font_size = 20
+text = "A Secret Letter from the Gobi"
+horizontal_alignment = 1
+
+[node name="EnvelopeLabel" type="Label" parent="Ui/Root"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 628.0
+offset_right = -60.0
+offset_bottom = 676.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"Calligraphy"
+theme_override_colors/font_color = Color(0.263, 0.161, 0.059, 1)
+theme_override_font_sizes/font_size = 32
+text = "信  件"
+horizontal_alignment = 1
+
+[node name="BriefcaseLabel" type="Label" parent="Ui/Root"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 60.0
+offset_top = 628.0
+offset_right = 260.0
+offset_bottom = 676.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"Calligraphy"
+theme_override_colors/font_color = Color(0.263, 0.161, 0.059, 1)
+theme_override_font_sizes/font_size = 32
+text = "档  案"
+horizontal_alignment = 1
+
+[node name="Toast" type="Label" parent="Ui/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 210.0
+offset_right = 300.0
+offset_bottom = 252.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.898, 0.827, 0.722, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="System" type="VBoxContainer" parent="Ui/Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -186.0
+offset_top = -150.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 14
+
+[node name="SettingsButton" type="Button" parent="Ui/Root/System"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(154, 46)
+layout_mode = 2
+theme_override_styles/normal = SubResource("scrap")
+theme_override_styles/hover = SubResource("scrap_hover")
+theme_override_styles/pressed = SubResource("scrap_hover")
+text = "设 置"
+
+[node name="QuitButton" type="Button" parent="Ui/Root/System"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(154, 46)
+layout_mode = 2
+theme_override_styles/normal = SubResource("scrap")
+theme_override_styles/hover = SubResource("scrap_hover")
+theme_override_styles/pressed = SubResource("scrap_hover")
+text = "退 出"

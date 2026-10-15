@@ -1,0 +1,260 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/envelope_screen.gd" id="1_screen"]
+[ext_resource type="Script" path="res://scripts/art/desk.gd" id="2_desk"]
+[ext_resource type="Script" path="res://scripts/ui/envelope_prop.gd" id="3_envelope"]
+
+[sub_resource type="StyleBoxFlat" id="letter_paper"]
+bg_color = Color(0.965, 0.925, 0.855, 0.985)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.545, 0.271, 0.075, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 18
+shadow_offset = Vector2(0, 6)
+content_margin_left = 54.0
+content_margin_top = 44.0
+content_margin_right = 54.0
+content_margin_bottom = 36.0
+
+[sub_resource type="StyleBoxFlat" id="narration_paper"]
+bg_color = Color(0.949, 0.898, 0.804, 0.14)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.831, 0.647, 0.455, 0.5)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 34.0
+content_margin_top = 30.0
+content_margin_right = 34.0
+content_margin_bottom = 30.0
+
+[sub_resource type="StyleBoxFlat" id="scrap"]
+bg_color = Color(0.961, 0.902, 0.827, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.545, 0.271, 0.075, 0.65)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="scrap_hover"]
+bg_color = Color(0.831, 0.647, 0.455, 0.95)
+border_color = Color(0.545, 0.271, 0.075, 0.95)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[node name="EnvelopeScreen" type="Node2D"]
+script = ExtResource("1_screen")
+
+[node name="Desk" type="Node2D" parent="."]
+script = ExtResource("2_desk")
+paper_scale = 1.12
+
+[node name="Envelope" type="Area2D" parent="."]
+position = Vector2(640, 470)
+script = ExtResource("3_envelope")
+
+[node name="Ui" type="CanvasLayer" parent="."]
+
+[node name="Root" type="Control" parent="Ui"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PickupStage" type="Control" parent="Ui/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NarrationHint" type="Label" parent="Ui/Root/PickupStage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -420.0
+offset_top = 606.0
+offset_right = 420.0
+offset_bottom = 648.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"Calligraphy"
+theme_override_colors/font_color = Color(0.243, 0.153, 0.137, 0.9)
+theme_override_font_sizes/font_size = 24
+text = "点击信封，把它拿起来"
+horizontal_alignment = 1
+
+[node name="NarrationStage" type="Control" parent="Ui/Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="NarrationPaper" type="PanelContainer" parent="Ui/Root/NarrationStage"]
+layout_mode = 1
+offset_left = 606.0
+offset_top = 196.0
+offset_right = 1214.0
+offset_bottom = 566.0
+theme_override_styles/panel = SubResource("narration_paper")
+
+[node name="NarrationBox" type="VBoxContainer" parent="Ui/Root/NarrationStage/NarrationPaper"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="UnsealButton" type="Button" parent="Ui/Root/NarrationStage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 54)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1130.0
+offset_top = 610.0
+offset_right = -940.0
+offset_bottom = 664.0
+grow_horizontal = 0
+text = "拆 封"
+
+[node name="LetterStage" type="Control" parent="Ui/Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LetterPaper" type="PanelContainer" parent="Ui/Root/LetterStage"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -430.0
+offset_top = 40.0
+offset_right = 430.0
+offset_bottom = 640.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("letter_paper")
+
+[node name="Margin" type="VBoxContainer" parent="Ui/Root/LetterStage/LetterPaper"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LetterTitle" type="Label" parent="Ui/Root/LetterStage/LetterPaper/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Calligraphy"
+theme_override_colors/font_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+
+[node name="LetterMission" type="Label" parent="Ui/Root/LetterStage/LetterPaper/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.545, 0.271, 0.075, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="LetterScroll" type="ScrollContainer" parent="Ui/Root/LetterStage/LetterPaper/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="LetterBody" type="RichTextLabel" parent="Ui/Root/LetterStage/LetterPaper/Margin/LetterScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+theme_override_colors/default_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_constants/line_separation = 8
+theme_override_font_sizes/normal_font_size = 19
+
+[node name="StartButton" type="Button" parent="Ui/Root/LetterStage"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 56)
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -110.0
+offset_top = 652.0
+offset_right = 110.0
+offset_bottom = 708.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
+text = "开始行动"
+
+[node name="BackButton" type="Button" parent="Ui/Root"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = -70.0
+offset_right = 156.0
+offset_bottom = -26.0
+grow_vertical = 0
+theme_override_styles/normal = SubResource("scrap")
+theme_override_styles/hover = SubResource("scrap_hover")
+theme_override_styles/pressed = SubResource("scrap_hover")
+text = "回书桌"
+
+[node name="Toast" type="Label" parent="Ui/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 24.0
+offset_right = 300.0
+offset_bottom = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
