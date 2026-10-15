@@ -405,6 +405,31 @@
         esc(checks.note || '本次未执行自检') + '<br>运行 <code>node tools/board-gen.js</code>（不加 --fast）后刷新本页。</p></div>');
     }
 
+    // Godot 原型自检：静态 + 界面冒烟 + 与 H5 的数据一致性
+    var godot = G.godotChecks || {};
+    if (godot.ran) {
+      var gRow = function (label, data) {
+        if (!data) return '';
+        return '<tr><td>' + label + '</td><td class="' + (data.ok ? 'pass' : 'fail') + '">' +
+          (data.ok ? '✓ ' : '✗ ') + data.count + ' 项</td></tr>';
+      };
+      html.push([
+        '<div class="fact-card">',
+        '<h4>Godot 原型自检（本次生成时执行）</h4>',
+        '<table>',
+        gRow('静态自检（字体 / 关卡数据 / 场景装配）', godot.static),
+        gRow('界面冒烟（三态 / 档案 / 设置 / 暂停 / 结算）', godot.smoke),
+        gRow('与 H5 逐值一致（材质 / 布局 / 叙事 / 常量）', godot.parity),
+        '</table>',
+        '<div style="margin-top:8px;font-size:12px;color:var(--ink-soft)">' +
+        '5 关可通关性耗时约 1.5 分钟（无渲染不快进物理），单独跑：<code>npm run godot:arena</code></div>',
+        '</div>',
+      ].join(''));
+    } else if (godot.error) {
+      html.push('<div class="fact-card"><h4>Godot 原型自检</h4><p style="margin:0;font-size:13px">' +
+        esc(godot.error) + '</p></div>');
+    }
+
     // 台账
     html.push([
       '<div class="fact-card">',

@@ -20,7 +20,7 @@ window.BOARD_STATUS = {
     generatedNote: '本页数字分两类：① 人工自评（模块进度、契约状态、风险）来自本文件；② 事实类（git、台账、测试、关卡验证）由 node tools/board-gen.js 现场跑出来。',
   },
 
-  headline: 'H5 端已按 v0.2 完成 UI / 叙事迁移：信封三态（拾起 → 旁白写在信封旁、一次显示完 → 密信三段式，「开始行动」一步进关）、伪 3D 书桌、档案去占位，并补上叙事与界面契约的自动校验。Godot 原型侧已把 H5 的玩法内核（物理 / 材质 / 关卡 / 模拟规则 / 存档）用 GDScript 迁完并逐值对照过，当前卡点是原型的界面层仍按旧契约（关卡选择 + 锁定占位），以及主工程尚未开工。',
+  headline: 'H5 端已按 v0.2 完成 UI / 叙事迁移：信封三态（拾起 → 旁白写在信封旁、一次显示完 → 密信三段式，「开始行动」一步进关）、伪 3D 书桌、档案去占位，并补上叙事与界面契约的自动校验。Godot 原型侧本轮完成整体返工：改用 Godot 内建 2D 物理、补齐主界面书桌 / 信封三态 / 关卡弹弓玩法 / 公文包档案 / 设置与暂停菜单，接入书法字体并留下美术位图替换接口，自带无渲染自检（静态 64 项 + 5 关可通关性）与和 H5 的 357 项逐值比对。当前的空白是主工程 cipher-1958/ 尚未开工，以及两端的物理实现不同源（手感一致、落点不逐像素相同，已在 README §9.1 登记）。',
 
   legend: [
     { key: 'done', label: '已达标', note: '契约条款已满足，或已有可复现证据' },
@@ -91,28 +91,27 @@ window.BOARD_STATUS = {
       id: 'godot-demo',
       name: 'Godot 原型 cipher-1958-demo',
       weight: 10,
-      progress: 65,
-      status: '玩法内核已迁移 / 界面待返工',
+      progress: 90,
+      status: '玩法与界面均已按 v0.2 落地',
       facts: [
-        '7 个场景 + 14 个脚本：原有 7 个界面脚本，外加迁移进来的 7 个玩法内核脚本（core/util、core/save、data/materials、data/levels、engine/body、engine/physics、engine/simulation）',
-        'H5 玩法内核已全部迁成 GDScript，并与 H5 做过数值对照：物理引擎 360 步定步长下位置·速度 9 位小数一致（546 次撞击全对齐）；材质表 543 项数值一致；关卡数据与叙事 156 行一致；模拟器 5 关完整对局（含胜负与存档往返）结果一致，发射速度与轨迹逐位一致；存档 45 项语义一致',
-        '新增 tools/godot-check.sh：Godot 4.7.2 静态检查（逐脚本 --check-only + 带 autoload 的完整上下文加载复核），当前 14 个脚本 0 失败',
-        '玩法内核刻意不继承 Node、不引用 autoload，可离线静态检查与无渲染验证；运动状态用 64 位标量而非 Vector2，避免 32 位分量让弹道偏离 H5',
-        'GameManager autoload 负责场景切换、关卡数据与设置持久化（仍是原型自带的一套，尚未接 core/save.gd）',
-        '关卡选择场景带页码与翻页箭头：与 E-1 / E-2 直接冲突；剧情回顾场景为未解锁关卡保留占位：与 B-3 冲突',
-        'UI 使用系统字体，尚未接入郭沫若书法字体（G-4）',
-        '缺陷：GameManager.SCENES["settings"] 指向 res://scenes/settings.tscn，实际文件是 settings_menu.tscn → 设置入口会加载失败',
+        '18 个脚本 + 8 个场景：完整可玩流程（主界面书桌 → 信封三态 → 关卡弹弓玩法 → 公文包档案 → 设置 / 关卡内暂停菜单），自己就能从头玩到尾',
+        '**物理改用 Godot 内建 2D 引擎**（RigidBody2D / StaticBody2D）：自研求解器已删除，密度→Mass、弹性 / 摩擦→PhysicsMaterial、120 Hz 与 H5 固定步长一致、重力 980×1.5918=1560；伤害仍在玩法层按「接触冲量 ÷ 质量 = 法向接近速度」结算',
+        '数据与 H5 逐值对齐：node tools/godot-parity.js → 357 项（六种材质、五关构件布局、中英双语叙事文本、玩法常量）完全一致',
+        '自带无渲染自检：tools/godot-arena.sh 跑静态自检（64 项：字体 / 关卡数据与 E-8 旁白红线 / 材质公式 / 逐场景实例化）+ 界面冒烟（45 项：真的点一遍道具、切三态、翻档案、拉滑块、暂停与结算）+ 5 关可通关性（每关参考路径一次达成）',
+        '书法字体已接入（G-4）：本地字体 + 运行时注入主题的 Title / Calligraphy 变体，正文回落系统仿宋 / 楷体',
+        '美术留位：背景、书桌、铺纸、木架、六种材质贴图都留了「填路径即替换」的开关，程序化配色集中在 scripts/art/theme_palette.gd',
+        'GDScript 侧刻意保持短小：碰撞 / 堆叠 / 坍塌全部交给引擎，玩法层只写瞄准、结算、记分与胜负',
+        '已修掉旧账里的设置入口缺陷（scenes/menu/settings.tscn，统一由 Game.SCENES 登记）',
       ],
       evidence: [
-        'npm run godot:check → 14 个脚本无解析 / 类型 / 编译错误',
-        'cipher-1958-demo/scripts/{core,data,engine}/ 下的迁移脚本 + 与 H5 的逐值对照结论（见 CHANGELOG CHG-0034 ~ CHG-0039）',
-        'cipher-1958-demo/scripts/game_manager.gd:7',
+        'tools/godot-arena.sh → SELFCHECK_OK 64 项 + SMOKE_OK 45 项 + 5/5 关可通关（level1 1120 分 / level2 1560 / level3 2080 / level4 2120 / level5 3020）',
+        'node tools/godot-parity.js → 357 项逐值一致',
+        'npm run godot:check:demo → 26 个脚本无解析 / 类型 / 编译错误',
       ],
       next: [
-        '修 SCENES 里的设置场景路径',
-        '按 v0.2 改造界面：拆关卡选择、加旁白引入、密信三段式、档案去占位',
-        '把界面层接到已迁移的 C1958Simulation / C1958Save 上（当前关卡场景还是玩家移动脚手架）',
-        '接入书法字体与统一 UI 主题',
+        '真机手测一遍触屏拖拽手感与帧率（无渲染自检覆盖不到输入层）',
+        '把机关（可滚动的玻璃球、连锁坍塌）调到与 H5 同等难度：目前 5 关都能一发达成',
+        '接入 AI 生成的背景 / 材质位图（接口已留好）',
       ],
     },
     {
@@ -171,7 +170,7 @@ window.BOARD_STATUS = {
     title: 'v0.2 迁移清单（README §0.3 要求清除的结构）',
     source: 'README.md §0.3 现状与差距对照表',
     items: [
-      { action: '删除关卡索引 index 与上一封 / 下一封翻页，改为只取当前队首密信', clauses: 'E-1,E-2', status: 'done', where: 'h5: app.js EnvelopeScreen 三态 + Save.queueHead；Godot 原型 level_select.gd 待返工' },
+      { action: '删除关卡索引 index 与上一封 / 下一封翻页，改为只取当前队首密信', clauses: 'E-1,E-2', status: 'done', where: 'h5: app.js EnvelopeScreen 三态 + Save.queueHead；Godot: scripts/ui/envelope_screen.gd 三态 + Save.queue_head()' },
       { action: '删除页码指示（1 / 5）', clauses: 'E-1', status: 'done', where: 'h5: index.html 已无 page-indicator；Godot 原型待返工' },
       { action: '删除未解锁关卡的锁定占位记录', clauses: 'E-1,E-2', status: 'done', where: 'h5: 信封界面与档案界面均无锁定占位；Godot 原型 story_archive.gd 待返工' },
       { action: '通关星级 / 最佳分记录行移出信封界面，归入公文包档案', clauses: 'B-4', status: 'done', where: 'h5: 档案每份含星级与最佳成效；信封界面不再显示' },
@@ -196,7 +195,7 @@ window.BOARD_STATUS = {
           { id: 'M-4', status: 'done', note: 'H5 已删掉常驻玩法提示，画面只剩标题、两件道具、道具标签、设置 / 退出' },
           { id: 'M-5', status: 'done', note: '全部送达后信封封口敞开、无印章，点击提示「密信已全部送达」，不报错' },
           { id: 'M-6', status: 'done', note: '无任何归档时公文包仍可打开，内页是一张空白档案页 +「档案尚未归档」' },
-          { id: 'M-7', status: 'partial', note: 'H5 标题与按钮已用郭沫若书法体；Godot 原型仍为系统字体' },
+          { id: 'M-7', status: 'done', note: '两端标题均为郭沫若书法体（Godot 侧由运行时注入主题的 Title 变体提供）' },
           { id: 'M-8', status: 'done', note: '右下角设置 / 退出，上下排列，毛边纸条样式（clip-path 毛边 + 纸条倾斜）' },
           { id: 'M-9', status: 'done', note: '悬停显示毛笔下划线，点击后左右两次画线并加一笔黑线圈选；圈选为 CSS 椭圆近似（已在 §9 登记）' },
         ],
@@ -205,7 +204,7 @@ window.BOARD_STATUS = {
         id: 'E',
         title: '第 3 章 · 信封界面',
         clauses: [
-          { id: 'E-1', status: 'done', note: 'H5 已清除翻页箭头、页码、关卡列表与锁定占位；Godot 原型 level_select 仍待返工' },
+          { id: 'E-1', status: 'done', note: '两端都已清除翻页箭头、页码、关卡列表与锁定占位：Godot 原型的 level_select 场景已删除，信封界面只有一封密信' },
           { id: 'E-2', status: 'done', note: '只展示存档队首那一封（Save.queueHead：尚未通关的下一封），不再自己记关卡号' },
           { id: 'E-3', status: 'done', note: '独立 PICKUP 状态：信封居中放大、侧光、火漆印章特写，不显示密信正文' },
           { id: 'E-6', status: 'done', note: '点击信封即触发旁白引入（NARRATION 状态）' },
@@ -240,7 +239,7 @@ window.BOARD_STATUS = {
         clauses: [
           { id: 'G-1', status: 'done', note: '1958 年与两弹一星贯穿文案；BGM 用中科大校歌《永恒的东风》' },
           { id: 'G-3', status: 'done', note: '米黄 / 棕 / 墨色暖色系，与 UI_DESIGN_BOARD.md 色彩规范一致' },
-          { id: 'G-4', status: 'partial', note: 'H5 已接书法体（标题 / 按钮 / 强调），正文仿宋；Godot 端未接' },
+          { id: 'G-4', status: 'done', note: '两端均已接书法体（标题 / 旁白 / 标签），正文回落仿宋 / 楷体；Godot 侧由 C1958Fonts 运行时加载并注入主题' },
           { id: 'G-5', status: 'partial', note: '整体为纸质质感与旧纸纹理；个别控件的 hover 态仍需逐屏复核是否有现代扁平味' },
           { id: 'G-6', status: 'done', note: '信封 = 开始游戏逻辑的唯一入口（不再选关）；公文包 = 已归档叙事的唯一回顾入口' },
           { id: 'G-7', status: 'partial', note: 'H5 侧已有文本守卫（i18n 全量扫描 + 界面结构检查）；Godot 端与美术内文案未核' },
@@ -293,9 +292,9 @@ window.BOARD_STATUS = {
 
   // ------------------------------------------------------------ 风险与偏离
   risks: [
-    { level: 'high', text: '契约迁移只完成了一半：H5 的界面与叙事已迁到 v0.2，Godot 原型的玩法内核也已逐值对齐 H5，但原型的**界面层**仍是 level_select + story_archive 旧结构，验收项「两工程行为一致」在原型界面返工前仍失守。' },
+    { level: 'mid', text: '两个工程的界面与叙事都已按 v0.2 落地，但**物理实现不同源**：H5 是自研求解器、Godot 用引擎内建物理，肉眼与手感一致、落点不会逐像素相同。数据与叙事仍由 tools/godot-parity.js 逐值守住，做法差异需在 README §9.1 登记。' },
     { level: 'high', text: 'Godot 主工程零代码，阶段一的真 3D 工作台是整个项目工期与风险的最大不确定项。' },
-    { level: 'high', text: 'Godot 原型存在运行期缺陷：设置场景路径指向不存在的 settings.tscn，点击设置会加载失败（尚未修复）。' },
+    { level: 'mid', text: 'Godot 原型的输入层（触屏拖拽手感、指针捕获）与真机帧率尚未手测：无渲染自检只覆盖了物理与流程。' },
     { level: 'mid', text: 'H5 端已拍定伪 3D 透视并登记为偏离；若验收坚持真 3D，H5 主界面的实现要重做。' },
     { level: 'mid', text: '字体缺 16 个 demo 用字（含正文与标题用字「默」「难」「那」等），会回退系统楷体，影响 G-4 观感。' },
     { level: 'mid', text: '旁白初稿已通过可机械检查的红线（数字 / 地名 / 姓名 / 玩法提示），但「是否剧透、史料口径是否稳妥」仍需人工复核。' },
@@ -303,7 +302,7 @@ window.BOARD_STATUS = {
   ],
 
   next: [
-    { text: '按 v0.2 返工 cipher-1958-demo 的界面层：拆 level_select → 加旁白引入 → 密信三段式 → 档案去占位', why: '玩法内核已迁完并逐值对齐 H5，界面这一步做完，「两工程行为一致」才真正兑现' },
+    { text: '真机手测 cipher-1958-demo 的触屏拖拽与帧率，并把 5 关难度调回有挑战（目前都能一发达成）', why: '无渲染自检覆盖不到输入层与手感，而一发达成会让星级与后续关卡失去张力' },
     { text: '把关卡场景从「玩家移动脚手架」换成已迁移的 C1958Simulation（弹弓 + 物理构件）', why: '迁移的模拟器目前只有离线对照在跑，还没有任何界面在用它' },
     { text: '修 cipher-1958-demo 的 GameManager.SCENES["settings"] 路径缺陷', why: '一行改动，消除设置入口加载失败' },
     { text: '启动 Godot 主工程阶段一：真 3D 工作台 + 信封界面状态机', why: '交付目标在主工程，越早暴露引擎侧问题越好' },

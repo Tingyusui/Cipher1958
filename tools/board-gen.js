@@ -282,6 +282,49 @@ function collectFont() {
   }
 }
 
+
+// ---------------------------------------------------------------- Godot 端自检
+/**
+ * 跑 Godot 原型的静态自检 + 界面冒烟 + 与 H5 的数据一致性比对。
+ * 不跑 5 关可通关性（那是 1.5 分钟的真实时间），要看那部分用 `npm run godot:arena`。
+ */
+function runGodotChecks() {
+  const demo = path.join(ROOT, 'cipher-1958-demo');
+  const result = { ran: false, static: null, smoke: null, parity: null, error: null };
+  if (!fs.existsSync(path.join(demo, 'project.godot'))) {
+    result.error = 'cipher-1958-demo 不存在，跳过自检';
+    return result;
+  }
+  const godot = process.env.GODOT_BIN || '/Applications/Godot_mono.app/Contents/MacOS/Godot';
+  if (!fs.existsSync(godot)) {
+    result.error = `找不到 Godot：${godot}（可用 GODOT_BIN 覆盖）`;
+    return result;
+  }
+  const env = { ...process.env, HOME: process.env.GODOT_CHECK_HOME || '/tmp/godot-check-home' };
+  result.ran = true;
+  for (const [key, scene] of [['static', 'test_runner'], ['smoke', 'screen_smoke']]) {
+    try {
+      const out = execFileSync(godot, ['--headless', '--path', demo, `res://scenes/debug/${scene}.tscn`], {
+        encoding: 'utf8', env, timeout: 120000, stdio: ['ignore', 'pipe', 'pipe'],
+      });
+      const ok = key === 'static' ? /SELFCHECK_OK (\d+)/.exec(out) : /SMOKE_OK (\d+)/.exec(out);
+      result[key] = { ok: Boolean(ok), count: ok ? Number(ok[1]) : 0, errors: (out.match(/^SCRIPT ERROR|^ERROR/gm) || []).length };
+    } catch (error) {
+      const out = `${error.stdout || ''}${error.stderr || ''}`;
+      const ok = key === 'static' ? /SELFCHECK_OK (\d+)/.exec(out) : /SMOKE_OK (\d+)/.exec(out);
+      result[key] = { ok: Boolean(ok), count: ok ? Number(ok[1]) : 0, errors: 0, note: String(error.message).slice(0, 200) };
+    }
+  }
+  try {
+    const out = execFileSync(process.execPath, [path.join(ROOT, 'tools', 'godot-parity.js')], { encoding: 'utf8', timeout: 60000 });
+    const matched = /(\d+) 项逐值比对/.exec(out);
+    result.parity = { ok: /数据一致/.test(out), count: matched ? Number(matched[1]) : 0 };
+  } catch (error) {
+    result.parity = { ok: false, count: 0, note: String(error.message).slice(0, 200) };
+  }
+  return result;
+}
+
 // ---------------------------------------------------------------- 输出
 
 function main() {
@@ -293,6 +336,7 @@ function main() {
     changelog: collectChangelog(),
     code: collectCode(),
     checks: opts.fast ? { ran: false, note: '本次使用 --fast，未执行自检' } : runH5Checks(),
+    godotChecks: opts.fast ? { ran: false, note: '本次使用 --fast，未执行自检' } : runGodotChecks(),
     font: collectFont(),
   };
 
@@ -321,6 +365,16 @@ function main() {
     console.log(`关卡验证   : ${l ? `${l.passCount}/${l.total} 可通关` : '未取得结果'}`);
   } else {
     console.log('自检       : 已跳过（--fast）');
+  }
+  const g = generated.godotChecks || {};
+  if (g.ran) {
+    const parts = [];
+    if (g.static) parts.push(`静态 ${g.static.count} 项${g.static.ok ? '' : '（未通过）'}`);
+    if (g.smoke) parts.push(`冒烟 ${g.smoke.count} 项${g.smoke.ok ? '' : '（未通过）'}`);
+    if (g.parity) parts.push(`与 H5 逐值一致 ${g.parity.count} 项${g.parity.ok ? '' : '（不一致）'}`);
+    console.log(`Godot 自检 : ${parts.join(' · ') || '未取得结果'}`);
+  } else if (g.error) {
+    console.log(`Godot 自检 : ${g.error}`);
   }
   console.log('─'.repeat(60));
   console.log('打开看板   : open board/index.html');
