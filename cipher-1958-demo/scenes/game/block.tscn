@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/block.gd" id="1_block"]
+
+; 构件的碰撞形状在 configure() 里按关卡定义现建（圆 / 矩形），
+; 所以这里不写 shape 资源，避免多个实例共享同一份可变资源。
+
+[node name="Block" type="RigidBody2D"]
+script = ExtResource("1_block")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]

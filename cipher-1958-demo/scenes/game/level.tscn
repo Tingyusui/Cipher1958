@@ -1,0 +1,332 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/level.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/art/backdrop.gd" id="2_backdrop"]
+[ext_resource type="Script" path="res://scripts/game/blocks.gd" id="3_blocks"]
+[ext_resource type="Script" path="res://scripts/game/aim_guide.gd" id="4_aim"]
+[ext_resource type="Script" path="res://scripts/game/particles.gd" id="5_particles"]
+[ext_resource type="Script" path="res://scripts/ui/level_hud.gd" id="6_hud"]
+
+[sub_resource type="RectangleShape2D" id="ground_shape"]
+size = Vector2(3840, 400)
+
+[sub_resource type="RectangleShape2D" id="base_shape"]
+size = Vector2(26, 90)
+
+[sub_resource type="StyleBoxFlat" id="hud_scrap"]
+bg_color = Color(0.961, 0.902, 0.827, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.545, 0.271, 0.075, 0.55)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="menu_paper"]
+bg_color = Color(0.961, 0.902, 0.827, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.545, 0.271, 0.075, 0.7)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 14
+content_margin_left = 46.0
+content_margin_top = 32.0
+content_margin_right = 46.0
+content_margin_bottom = 32.0
+
+[sub_resource type="StyleBoxFlat" id="menu_dim"]
+bg_color = Color(0.06, 0.03, 0.02, 0.62)
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="Backdrop" type="Node2D" parent="."]
+script = ExtResource("2_backdrop")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("ground_shape")
+
+[node name="SlingshotBase" type="StaticBody2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlingshotBase"]
+shape = SubResource("base_shape")
+
+[node name="Blocks" type="Node2D" parent="."]
+script = ExtResource("3_blocks")
+
+[node name="Particles" type="Node2D" parent="."]
+script = ExtResource("5_particles")
+
+[node name="AimGuide" type="Node2D" parent="."]
+script = ExtResource("4_aim")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("6_hud")
+
+[node name="Root" type="Control" parent="Hud"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="PanelContainer" parent="Hud/Root"]
+layout_mode = 1
+offset_left = 18.0
+offset_top = 14.0
+offset_right = 210.0
+offset_bottom = 96.0
+theme_override_styles/panel = SubResource("hud_scrap")
+
+[node name="Box" type="VBoxContainer" parent="Hud/Root/TopLeft"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="LetterLabel" type="Label" parent="Hud/Root/TopLeft/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Calligraphy"
+theme_override_colors/font_color = Color(0.243, 0.153, 0.137, 0.85)
+theme_override_font_sizes/font_size = 16
+text = "第一封密信"
+
+[node name="ScoreValue" type="Label" parent="Hud/Root/TopLeft/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_font_sizes/font_size = 30
+text = "0"
+
+[node name="TargetValue" type="Label" parent="Hud/Root/TopLeft/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.365, 0.251, 0.216, 0.9)
+theme_override_font_sizes/font_size = 15
+text = "待摧毁设施 0"
+
+[node name="TopRight" type="PanelContainer" parent="Hud/Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -196.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = 74.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("hud_scrap")
+
+[node name="Box" type="VBoxContainer" parent="Hud/Root/TopRight"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Caption" type="Label" parent="Hud/Root/TopRight/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.243, 0.153, 0.137, 0.85)
+theme_override_font_sizes/font_size = 15
+text = "投掷机会"
+horizontal_alignment = 2
+
+[node name="ShotsBox" type="HBoxContainer" parent="Hud/Root/TopRight/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 6
+
+[node name="PauseButton" type="Button" parent="Hud/Root"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 44)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -70.0
+offset_top = -60.0
+offset_right = -18.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "☰"
+
+[node name="Toast" type="Label" parent="Hud/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_top = 92.0
+offset_right = 240.0
+offset_bottom = 128.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="PauseMenu" type="Control" parent="Hud"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="Panel" parent="Hud/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("menu_dim")
+
+[node name="Center" type="CenterContainer" parent="Hud/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Paper" type="PanelContainer" parent="Hud/PauseMenu/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("menu_paper")
+
+[node name="Box" type="VBoxContainer" parent="Hud/PauseMenu/Center/Paper"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Hud/PauseMenu/Center/Paper/Box"]
+layout_mode = 2
+theme_type_variation = &"Calligraphy"
+theme_override_font_sizes/font_size = 34
+text = "暂 停"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Hud/PauseMenu/Center/Paper/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+text = "继续"
+
+[node name="RestartButton" type="Button" parent="Hud/PauseMenu/Center/Paper/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+text = "重新开始"
+
+[node name="QuitButton" type="Button" parent="Hud/PauseMenu/Center/Paper/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+text = "回到书桌"
+
+[node name="ResultMenu" type="Control" parent="Hud"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="Panel" parent="Hud/ResultMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("menu_dim")
+
+[node name="Center" type="CenterContainer" parent="Hud/ResultMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Paper" type="PanelContainer" parent="Hud/ResultMenu/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("menu_paper")
+
+[node name="Box" type="VBoxContainer" parent="Hud/ResultMenu/Center/Paper"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResultTitle" type="Label" parent="Hud/ResultMenu/Center/Paper/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Calligraphy"
+theme_override_font_sizes/font_size = 38
+text = "任务达成"
+horizontal_alignment = 1
+
+[node name="ResultStars" type="Label" parent="Hud/ResultMenu/Center/Paper/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.831, 0.647, 0.455, 1)
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+
+[node name="ResultScore" type="Label" parent="Hud/ResultMenu/Center/Paper/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "战果 0"
+horizontal_alignment = 1
+
+[node name="ResultNote" type="Label" parent="Hud/ResultMenu/Center/Paper/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.365, 0.251, 0.216, 0.95)
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Hud/ResultMenu/Center/Paper/Box"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="RetryButton" type="Button" parent="Hud/ResultMenu/Center/Paper/Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "再来一次"
+
+[node name="DeskButton" type="Button" parent="Hud/ResultMenu/Center/Paper/Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "回到书桌"
