@@ -64,7 +64,6 @@ func _make_folder(level_id: int) -> Control:
 	var record := Save.record(level_id)
 	var button := Button.new()
 	button.custom_minimum_size = Vector2(196, 260)
-	button.flat = true
 	button.focus_mode = Control.FOCUS_ALL
 	button.tooltip_text = "展开这一封的剧情"
 	button.add_theme_stylebox_override("normal", _folder_style(false))
