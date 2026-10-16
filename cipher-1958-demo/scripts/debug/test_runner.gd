@@ -25,6 +25,7 @@ func _ready() -> void:
 	await _check_scenes()
 	await _check_immediate_win()
 	await _check_last_shot_settle()
+	await _check_walls()
 
 	print("--------------------------------------------------")
 	if _failures.is_empty():
@@ -268,6 +269,38 @@ func _check_last_shot_settle() -> void:
 	_expect(instance.phase == "lost", "最后一发：超时后应强制判负，实际 %s" % instance.phase)
 	Save.data = saved
 	Save.save_data()
+
+	instance.queue_free()
+	await get_tree().process_frame
+
+
+# ============================================================ 世界边界
+
+## 左右墙 + 天花板必须把投射物拦在摄像机范围（1280×720）内：
+## 满力斜上方打一颗，逐帧记录位置，不得越过任何一条边（出界回收是兜底层，不该被用到）。
+func _check_walls() -> void:
+	Game.level_id = 1
+	var scene: PackedScene = load("res://scenes/game/level.tscn")
+	var instance := scene.instantiate()
+	add_child(instance)
+	await get_tree().process_frame
+
+	var ball := C1958Projectile.new()
+	instance.add_child(ball)
+	ball.configure(Vector2(640.0, 300.0), Vector2(900.0, -1100.0))
+	instance._projectiles.append(ball)
+	var min_y := INF
+	var min_x := INF
+	var max_x := -INF
+	for i in 240:
+		if is_instance_valid(ball):
+			min_y = minf(min_y, ball.global_position.y)
+			min_x = minf(min_x, ball.global_position.x)
+			max_x = maxf(max_x, ball.global_position.x)
+		await get_tree().physics_frame
+	_expect(min_y >= 0.0, "边界：投射物不应飞出上边界，最低 y=%.1f" % min_y)
+	_expect(min_x >= 0.0 and max_x <= C1958Constants.WORLD.x,
+		"边界：投射物不应飞出左右边界，x ∈ [%.1f, %.1f]" % [min_x, max_x])
 
 	instance.queue_free()
 	await get_tree().process_frame

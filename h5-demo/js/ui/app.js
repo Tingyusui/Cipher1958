@@ -736,6 +736,12 @@
                     case 'story-next':
                         StoryOverlay.next(self);
                         break;
+                    case 'story-replay':
+                        // 档案重读界面的「任务回忆」：重进这一封对应的关卡（B-6）。
+                        // 档案只收已通关的密信（B-3），走到这里的一定已通关；
+                        // beginLevel 会按 E-18 把浮层清场。
+                        if (StoryOverlay.level) self.beginLevel(StoryOverlay.level);
+                        break;
                     case 'story-skip':
                         StoryOverlay.close(self);
                         break;

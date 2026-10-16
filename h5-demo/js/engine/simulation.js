@@ -77,6 +77,30 @@
         world.add(this.ground);
         this.registry.push(this.ground);
 
+        // 世界边界：左右墙 + 天花板，把构件 / 投射物 / 目标都拦在摄像机范围（1280×720）内。
+        // 出界回收（sweepProjectiles 等）仍然保留，作为墙没拦住的兜底。
+        var walls = [
+            { id: 'wall-left', x: -50, y: Levels.WORLD.h / 2 - 1000, w: 100, h: 4000 },
+            { id: 'wall-right', x: Levels.WORLD.w + 50, y: Levels.WORLD.h / 2 - 1000, w: 100, h: 4000 },
+            { id: 'wall-top', x: Levels.WORLD.w / 2, y: -50, w: Levels.WORLD.w * 3, h: 100 }
+        ];
+        walls.forEach(function (def) {
+            var wall = new Physics.Body({
+                id: def.id,
+                shape: 'box',
+                x: def.x,
+                y: def.y,
+                w: def.w,
+                h: def.h,
+                isStatic: true,
+                material: 'steel',
+                restitution: 0.05,
+                friction: 0.85
+            });
+            world.add(wall);
+            this.registry.push(wall);
+        }, this);
+
         // 关卡构件
         for (var i = 0; i < level.bodies.length; i++) {
             var def = level.bodies[i];

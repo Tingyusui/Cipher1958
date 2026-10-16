@@ -30,6 +30,7 @@ func _ready() -> void:
 		Game.goto("menu"))
 	%StoryClose.pressed.connect(_close_story)
 	story_next.pressed.connect(_next_page)
+	%StoryReplay.pressed.connect(_replay_level)
 	story_overlay.visible = false
 	_build_files()
 
@@ -158,6 +159,15 @@ func _next_page() -> void:
 func _close_story() -> void:
 	story_overlay.visible = false
 	_build_files()
+
+
+## 「任务回忆」：重进这一封对应的关卡（B-6）。
+## 档案只收已通关的密信（B-3），所以走到这里的一定是已通关关卡。
+func _replay_level() -> void:
+	if _playing_level <= 0:
+		return
+	Sfx.click()
+	Game.start_level(_playing_level)
 
 
 func _lines(source: Variant) -> Array:

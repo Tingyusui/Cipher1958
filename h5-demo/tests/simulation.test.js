@@ -17,13 +17,30 @@ function fresh(levelId, settleSeconds) {
     return sim;
 }
 
-test('装载：刚体数量 = 地面 1 + 关卡构件', () => {
+test('装载：刚体数量 = 地面 1 + 边界墙 3 + 关卡构件', () => {
     const level = Levels.get(1);
     const sim = new Simulation(level, { seed: 1 });
-    assert.equal(sim.world.bodies.length, 1 + level.bodies.length);
+    assert.equal(sim.world.bodies.length, 1 + 3 + level.bodies.length);
     assert.equal(sim.shotsLeft, level.shots);
     assert.equal(sim.phase, 'ready');
     assert.equal(sim.score, 0);
+});
+
+test('边界：满力斜射的投射物不会飞出摄像机范围', () => {
+    const sim = new Simulation(Levels.get(1), { seed: 1 });
+    sim.aimWithAngle(80, 1);   // 高吊满力：没有天花板时会飞出 y<0
+    sim.launch();
+    let minY = Infinity, minX = Infinity, maxX = -Infinity;
+    for (let i = 0; i < 600; i++) {
+        sim.update(1 / 60);
+        for (const p of sim.aliveProjectiles()) {
+            minY = Math.min(minY, p.y);
+            minX = Math.min(minX, p.x);
+            maxX = Math.max(maxX, p.x);
+        }
+    }
+    assert.ok(minY >= 0, `投射物不应飞出上边界，最低 y=${minY.toFixed(1)}`);
+    assert.ok(minX >= 0 && maxX <= 1280, `投射物不应飞出左右边界，x ∈ [${minX.toFixed(1)}, ${maxX.toFixed(1)}]`);
 });
 
 test('开局静置：结构不自行崩塌，也不产生伤害', () => {

@@ -44,6 +44,7 @@ var flight_time := 0.0
 var result: Dictionary = {}
 
 var _projectiles: Array[C1958Projectile] = []
+var _walls: Array[StaticBody2D] = []
 var _sound_budget := 0
 var _sound_timer := 0.0
 var _rng := RandomNumberGenerator.new()
@@ -96,6 +97,34 @@ func _setup_ground() -> void:
 	base_shape.size = Vector2(26.0, 40.0)
 	($SlingshotBase/CollisionShape2D as CollisionShape2D).shape = base_shape
 	slingshot_base.position = Vector2(anchor.x, ground_y + 18.0)
+	_setup_walls()
+
+
+## 世界边界：左右墙 + 天花板，把构件 / 投射物 / 目标都拦在摄像机范围（1280×720）内。
+## 出界回收（_recycle_out_of_bounds）仍然保留，作为墙没拦住的兜底。
+func _setup_walls() -> void:
+	for old in _walls:
+		if is_instance_valid(old):
+			old.queue_free()
+	_walls.clear()
+	var world := C1958Constants.WORLD
+	# 左右墙：厚 100，从天花板以上一路插到地面以下，贴在世界外沿
+	for x in [-50.0, world.x + 50.0]:
+		_walls.append(_make_wall(Vector2(100.0, 4000.0), Vector2(x, world.y / 2.0 - 1000.0)))
+	# 天花板：与地面同宽，贴在世界顶沿
+	_walls.append(_make_wall(Vector2(world.x * 3.0, 100.0), Vector2(world.x / 2.0, -50.0)))
+
+
+func _make_wall(size: Vector2, center: Vector2) -> StaticBody2D:
+	var wall := StaticBody2D.new()
+	var box := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = size
+	box.shape = rect
+	wall.add_child(box)
+	wall.position = center
+	add_child(wall)
+	return wall
 
 
 # ============================================================ 装载 / 重开

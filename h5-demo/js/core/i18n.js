@@ -79,6 +79,8 @@
         // 剧情浮层只服务公文包的档案重读（B-2 / E-18）
         'story.skip': { zh: '跳过', en: 'Skip' },
         'story.next': { zh: '继续', en: 'Continue' },
+        // 档案重读界面的「任务回忆」：重进这一封对应的关卡（B-6）
+        'story.replay': { zh: '任务回忆', en: 'Relive the mission' },
 
         'result.win': { zh: '任务达成', en: 'Mission accomplished' },
         'result.lose': { zh: '还差一点', en: 'Not quite' },

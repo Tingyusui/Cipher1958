@@ -205,3 +205,13 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 46)
 layout_mode = 2
 text = "合上"
+
+[node name="ReplayRow" type="HBoxContainer" parent="Ui/StoryOverlay/Center/Paper/Box"]
+layout_mode = 2
+alignment = 1
+
+[node name="StoryReplay" type="Button" parent="Ui/StoryOverlay/Center/Paper/Box/ReplayRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 46)
+layout_mode = 2
+text = "任务回忆"

@@ -130,6 +130,20 @@
     padding: 10px 34px;
 }
 
+/* 「任务回忆」按钮：放在翻页 / 合上一排的下方正中（B-6） */
+.story-replay-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.story-replay-row .start-btn {
+    font-size: 1rem;
+    padding: 8px 28px;
+}
+
 /* ===== 结算面板 ===== */
 .result-paper {
     width: min(520px, 86%);

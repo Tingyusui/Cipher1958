@@ -75,6 +75,26 @@ class _Driver extends Node:
 			var back := await _wait_scene("res://scenes/menu/main_menu.tscn")
 			_expect(back != null, "信封界面「回书桌」应返回主界面")
 
+		# ④ 档案 → 任务回忆：已通关密信的剧情浮层里点「任务回忆」要真进对应关卡（B-6）
+		Save.data["levels"] = {"2": {"cleared": true, "stars": 2, "best": 1500}}
+		Game.level_id = 0
+		Game.goto("archive")
+		var archive := await _wait_scene("res://scenes/menu/archive.tscn")
+		_expect(archive != null, "Game.goto(\"archive\") 没有切到档案场景")
+		if archive != null:
+			var files_box := archive.get_node("%FilesBox") as HBoxContainer
+			_expect(files_box.get_child_count() == 1, "只归档了第 2 封，档案应恰好一份")
+			if files_box.get_child_count() == 1:
+				(files_box.get_child(0) as Button).pressed.emit()
+				await get_tree().process_frame
+				var overlay := archive.get_node("%StoryOverlay") as Control
+				_expect(overlay.visible, "点开档案后剧情浮层应可见")
+				var replay := archive.get_node("%StoryReplay") as Button
+				_expect(replay != null and replay.visible, "剧情浮层里应有「任务回忆」按钮")
+				replay.pressed.emit()
+				var replayed := await _wait_scene("res://scenes/game/level.tscn")
+				_expect(replayed != null and Game.level_id == 2, "任务回忆应进入第 2 封对应的关卡")
+
 		print("--------------------------------------------------")
 		if _failures.is_empty():
 			print("NAV_OK %d 项端到端导航检查全部通过" % _checks)
