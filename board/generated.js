@@ -1,36 +1,81 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-15T13:28:06.715Z",
-  "generatedAtLocal": "2026/10/15 21:28:06",
+  "generatedAt": "2026-10-16T06:38:10.653Z",
+  "generatedAtLocal": "2026/10/16 14:38:10",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 66,
+    "totalCommits": 75,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "cb8f575",
+      "sha": "fac5f82",
       "date": "2026-10-15",
-      "subject": "fix: 修复最后一发的结算问题"
+      "subject": "Merge branch 'art/framework-ui'"
     },
     "branch": "main",
-    "dirty": 40,
-    "commitsLast7Days": 66,
+    "dirty": 14,
+    "commitsLast7Days": 75,
     "byType": {
+      "other": 4,
       "fix": 11,
-      "chore": 10,
-      "feat": 34,
+      "chore": 11,
+      "ui": 5,
+      "feat": 37,
       "docs": 3,
       "refactor": 2,
-      "ui": 1,
       "docx": 1,
-      "other": 3,
       "delete": 1
     },
     "recent": [
       {
+        "sha": "fac5f82",
+        "date": "2026-10-15",
+        "subject": "Merge branch 'art/framework-ui'"
+      },
+      {
         "sha": "cb8f575",
         "date": "2026-10-15",
         "subject": "fix: 修复最后一发的结算问题"
+      },
+      {
+        "sha": "5ba11e6",
+        "date": "2026-10-15",
+        "subject": "chore(tooling): 回填 CHG-0051~0062 提交号并同步看板"
+      },
+      {
+        "sha": "8c84abd",
+        "date": "2026-10-15",
+        "subject": "ui(cipher-1958-demo): 设置界面接长信纸位图，主题按钮全面纸条化"
+      },
+      {
+        "sha": "c7f183a",
+        "date": "2026-10-15",
+        "subject": "ui(cipher-1958-demo): 档案界面接皮革与信纸位图"
+      },
+      {
+        "sha": "871647e",
+        "date": "2026-10-15",
+        "subject": "ui(cipher-1958-demo): 信封界面接信纸与桌面的位图"
+      },
+      {
+        "sha": "e2743ec",
+        "date": "2026-10-15",
+        "subject": "ui(cipher-1958-demo): 主界面接书桌位图背景"
+      },
+      {
+        "sha": "e575008",
+        "date": "2026-10-15",
+        "subject": "feat(cipher-1958-demo): 加界面截图与控件状态隔离两个调试场景"
+      },
+      {
+        "sha": "561a00e",
+        "date": "2026-10-15",
+        "subject": "feat(cipher-1958-demo): 道具与书桌接入位图钩子"
+      },
+      {
+        "sha": "e7d4d7e",
+        "date": "2026-10-15",
+        "subject": "feat(art): 框架界面美术位图全套与抠图管线"
       },
       {
         "sha": "2df3af5",
@@ -41,51 +86,6 @@ window.BOARD_GENERATED = {
         "sha": "e6c245d",
         "date": "2026-10-15",
         "subject": "fix: 修复信件显示/关卡内无法退出/投掷物路径显示问题"
-      },
-      {
-        "sha": "5a210e1",
-        "date": "2026-10-15",
-        "subject": "chore(tooling): 回填本轮 10 个提交号，并让条款校验认识 P-n"
-      },
-      {
-        "sha": "f67e59e",
-        "date": "2026-10-15",
-        "subject": "feat(board): 看板接入 Godot 端现场自检"
-      },
-      {
-        "sha": "f5c32da",
-        "date": "2026-10-15",
-        "subject": "docs: 更新契约现状、登记物理实现偏离、补自检命令"
-      },
-      {
-        "sha": "3b5bd39",
-        "date": "2026-10-15",
-        "subject": "docs(cipher-1958-demo): 补原型说明文档与美术留位说明"
-      },
-      {
-        "sha": "c315959",
-        "date": "2026-10-15",
-        "subject": "feat(cipher-1958-demo): 加无渲染自检（静态检查 / 界面冒烟 / 自动打靶）"
-      },
-      {
-        "sha": "4cabaf9",
-        "date": "2026-10-15",
-        "subject": "chore(cipher-1958-demo): 清掉旧脚手架与关卡选择结构"
-      },
-      {
-        "sha": "b5fb28c",
-        "date": "2026-10-15",
-        "subject": "feat(cipher-1958-demo): 搭起书桌 / 信封三态 / 档案 / 设置四个界面"
-      },
-      {
-        "sha": "ac2525c",
-        "date": "2026-10-15",
-        "subject": "feat(cipher-1958-demo): 关卡与书桌的程序化美术（留位图替换接口）"
-      },
-      {
-        "sha": "59246f0",
-        "date": "2026-10-15",
-        "subject": "refactor(cipher-1958-demo): 玩法层改用 Godot 内建 2D 物理"
       }
     ]
   },
@@ -93,16 +93,61 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 71,
+      "entries": 76,
       "exempt": 9,
-      "featureCommits": 47,
-      "registered": 47,
+      "featureCommits": 50,
+      "registered": 50,
       "unregistered": 0,
-      "pending": 1,
+      "pending": 5,
       "errors": 0,
-      "warnings": 1
+      "warnings": 5
     },
     "entries": [
+      {
+        "id": "CHG-0075",
+        "date": "2026-10-15",
+        "type": "docs",
+        "area": "docs",
+        "summary": "README §4.1 新增 B-6：剧情重读界面提供「任务回忆」入口、位置在「下一页 / 合上」一排下方正中、只服务已通关关卡",
+        "clauses": [
+          "B-6"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "两端实现（CHG-0073 / CHG-0074）按该条款落地",
+        "pending": true
+      },
+      {
+        "id": "CHG-0074",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "h5-demo",
+        "summary": "与 CHG-0073 同源的 H5 端：剧情浮层 story-foot 下方加居中「任务回忆」按钮（data-action=story-replay，i18n 中英：任务回忆 / Relive the mission），点击 beginLevel(StoryOverlay.level) 重进对应关卡（beginLevel 按 E-18 清场）",
+        "clauses": [
+          "B-6"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "h5 `--test` → 51 通过 0 失败（含 i18n 双语键完整性校验）；浏览器实测：归档两封 → 档案点开第 2 封 → 浮层出现「任务回忆」（位于翻页排下方正中）→ 点击真进第 2 关且浮层按 E-18 撤净",
+        "pending": true
+      },
+      {
+        "id": "CHG-0073",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "档案「任务回忆」：剧情重读浮层在「下一页 / 合上」一排下方正中新增「任务回忆」按钮（archive.tscn ReplayRow>StoryReplay），点击经 Game.start_level 重进该封对应关卡——档案只收已通关密信（B-3），入口天然只服务已通关关卡",
+        "clauses": [
+          "B-6"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "端到端导航新增 5 项（只归档第 2 封时档案恰好一份 → 点开浮层可见 → 任务回忆按钮存在且可见 → 点击后真进第 2 关）：NAV_OK 12 项；tools/godot-arena.sh 全量复跑无回归",
+        "pending": true
+      },
       {
         "id": "CHG-0072",
         "date": "2026-10-15",
@@ -111,10 +156,10 @@ window.BOARD_GENERATED = {
         "summary": "「最后一发」探针在判负后仍继续钉投射物：phase 翻成 lost 后 _finish 的清场会释放 restless，循环剩余迭代对已释放对象赋 global_position，自检日志带引擎报错（在装字体的机器上做合并验证时暴露）；现两个循环在 phase 离开 settling 即跳出，探针断言语义不变",
         "clauses": [],
         "commits": [
-          "pending"
+          "fac5f82"
         ],
         "evidence": "tools/godot-arena.sh → SELFCHECK_OK 72 项且 selfcheck.log 无 SCRIPT ERROR",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0071",
@@ -242,6 +287,32 @@ window.BOARD_GENERATED = {
         ],
         "evidence": "scenes/debug/screen_shot.tscn 现场截图七张逐屏复核（user://screen_shots/）",
         "pending": false
+      },
+      {
+        "id": "CHG-0063",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "h5-demo",
+        "summary": "与 CHG-0062 同源的 H5 端：Simulation.reset 加三面静态墙（与地面同参数：钢材质、restitution 0.05、friction 0.85），sweepProjectiles 出界回收保留作兜底",
+        "clauses": [],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "tests 新增「满力斜射不飞出边界」用例（逐帧跟踪 0≤x≤1280、y≥0），「装载刚体数量」断言同步为 地面 1 + 墙 3 + 构件；h5 `--test` → 51 通过 0 失败；level-check 全量 → 5/5 可通关",
+        "pending": true
+      },
+      {
+        "id": "CHG-0062",
+        "date": "2026-10-15",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "世界边界：level.gd 新增 _setup_walls——左右墙（100 厚、贴世界外沿、纵贯 -2000~2720）+ 天花板（与地面同宽、贴 y=0），构件 / 投射物 / 目标不再飞出摄像机范围（1280×720）；_recycle_out_of_bounds 保留作兜底",
+        "clauses": [],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "静态自检新增 2 项边界探针（满力斜上打一颗投射物，逐帧断言 0≤x≤1280 且 y≥0）；tools/godot-arena.sh → SELFCHECK 72/74（未过 2 项仅缺未入库书法字体）+ SMOKE_OK 49 + NAV_OK 12 + 5/5 关可通关全部 tries:1（1120/1560/1840/2210/2930，加墙前后逐分一致）；tools/godot-check.sh → 31 脚本 0 失败",
+        "pending": true
       },
       {
         "id": "CHG-0061",
@@ -1203,16 +1274,52 @@ window.BOARD_GENERATED = {
     "unregistered": [],
     "pending": [
       {
-        "id": "CHG-0072",
-        "summary": "「最后一发」探针在判负后仍继续钉投射物：phase 翻成 lost 后 _finish 的清场会释放 restless，循环剩余迭代对已释放对象赋 global_position，自检日志带引擎报错（在装字体的机器上做合并验证时暴露）；现两个循环在 phase 离开 settling 即跳出，探针断言语义不变",
-        "line": 94
+        "id": "CHG-0062",
+        "summary": "世界边界：level.gd 新增 _setup_walls——左右墙（100 厚、贴世界外沿、纵贯 -2000~2720）+ 天花板（与地面同宽、贴 y=0），构件 / 投射物 / 目标不再飞出摄像机范围（1280×720）；_recycle_out_of_bounds 保留作兜底",
+        "line": 86
+      },
+      {
+        "id": "CHG-0063",
+        "summary": "与 CHG-0062 同源的 H5 端：Simulation.reset 加三面静态墙（与地面同参数：钢材质、restitution 0.05、friction 0.85），sweepProjectiles 出界回收保留作兜底",
+        "line": 87
+      },
+      {
+        "id": "CHG-0073",
+        "summary": "档案「任务回忆」：剧情重读浮层在「下一页 / 合上」一排下方正中新增「任务回忆」按钮（archive.tscn ReplayRow>StoryReplay），点击经 Game.start_level 重进该封对应关卡——档案只收已通关密信（B-3），入口天然只服务已通关关卡",
+        "line": 97
+      },
+      {
+        "id": "CHG-0074",
+        "summary": "与 CHG-0073 同源的 H5 端：剧情浮层 story-foot 下方加居中「任务回忆」按钮（data-action=story-replay，i18n 中英：任务回忆 / Relive the mission），点击 beginLevel(StoryOverlay.level) 重进对应关卡（beginLevel 按 E-18 清场）",
+        "line": 98
+      },
+      {
+        "id": "CHG-0075",
+        "summary": "README §4.1 新增 B-6：剧情重读界面提供「任务回忆」入口、位置在「下一页 / 合上」一排下方正中、只服务已通关关卡",
+        "line": 99
       }
     ],
     "errors": [],
     "warnings": [
       {
-        "line": 94,
-        "message": "CHG-0072 尚未提交（commit=pending）：提交后请回填 sha"
+        "line": 86,
+        "message": "CHG-0062 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 87,
+        "message": "CHG-0063 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 97,
+        "message": "CHG-0073 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 98,
+        "message": "CHG-0074 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 99,
+        "message": "CHG-0075 尚未提交（commit=pending）：提交后请回填 sha"
       }
     ]
   },
@@ -1220,10 +1327,10 @@ window.BOARD_GENERATED = {
     "h5": {
       "label": "h5-demo 源码与工具",
       "files": 12,
-      "lines": 4677,
+      "lines": 4709,
       "tests": {
         "files": 5,
-        "lines": 754
+        "lines": 771
       },
       "tools": {
         "files": 8,
@@ -1231,18 +1338,18 @@ window.BOARD_GENERATED = {
       },
       "css": {
         "files": 2,
-        "lines": 2016
+        "lines": 2030
       }
     },
     "godotDemo": {
       "label": "cipher-1958-demo",
       "scripts": {
         "files": 33,
-        "lines": 5206
+        "lines": 5298
       },
       "scenes": {
         "files": 12,
-        "lines": 1240
+        "lines": 1250
       }
     },
     "godotMain": {
@@ -1258,13 +1365,13 @@ window.BOARD_GENERATED = {
     },
     "board": {
       "files": 4,
-      "lines": 1331
+      "lines": 1332
     }
   },
   "checks": {
     "ran": true,
     "tests": {
-      "pass": 50,
+      "pass": 51,
       "fail": 0,
       "ok": true
     },
@@ -1321,11 +1428,15 @@ window.BOARD_GENERATED = {
   "godotChecks": {
     "ran": true,
     "static": {
-      "ok": true,
+      "ok": false,
       "count": 73,
-      "total": 73,
-      "failures": [],
-      "errors": 0
+      "total": 75,
+      "failures": [
+        "✗ 书法字体未能加载（G-4 标题必须用书法体）",
+        "✗ 主题里的 Calligraphy 变体不是书法体"
+      ],
+      "errors": 4,
+      "note": "Command failed: D:/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64.exe --headless --path D:\\self information\\practice\\homework\\Cipher1958\\cipher-1958-demo res://scenes/debug/test_runner.tscn\nE"
     },
     "smoke": {
       "ok": true,
@@ -1336,8 +1447,8 @@ window.BOARD_GENERATED = {
     },
     "nav": {
       "ok": true,
-      "count": 7,
-      "total": 7,
+      "count": 12,
+      "total": 12,
       "failures": [],
       "errors": 0
     },
