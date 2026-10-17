@@ -54,9 +54,9 @@
 
 ### 2026-10-17
 
-- CHG-0076 | fix | h5-demo | font-subset.js 解析 simple glyph 时 y 坐标的 same/positive 标志位误用 0x10（那是 x 的位），正确是 0x20：此前带符号短 y 增量全部解码反号，「密」字解析出 yMax=440113（头部声明 201）；修复后逐字形与头部 bbox 一致 | clauses=— | commit=pending | evidence=hexdump 独立核对「密」字形头（00 1f 00 25 ff f8 00 db 00 c9）+ 修复后 font:check 通过
-- CHG-0077 | feat | h5-demo | 拼字补字工具链 font-compose.js：从郭沫若书法字体自身提取部件（整字形 / 按轮廓索引 / 矩形与任意凸多边形裁切，二次曲线压平后沿笔画缝隙裁剪）拼出 demo 用到的 16 个缺字（你内哪年拿捏木泥目磨能蘑那陌难☰，规格在 font-compose.spec.js），生成「郭沫若书法字体-comp.ttf」（追加 16 字形，重建 glyf/loca/hmtx/cmap/maxp/head，自检含整文件校验和）；配套零依赖 PNG 预览渲染器 font-preview.js（不经过浏览器，所见即字体数据）；font:all 改为 repair→compose→subset→manifest | clauses=G-4 | commit=pending | evidence=npm run font:check → 5839 码点、demo 用字 742/742 全覆盖；npm run verify 全绿；font-preview.js 逐字截图复核（捏的扌竖裁切痕已定位，多边形裁切迭代进行中）
-- CHG-0078 | feat | cipher-1958-demo | 书法体候选首位换成「郭沫若书法字体-comp.ttf」（fonts.gd），同步 comp.ttf 的 .import 侧车入库（字体二进制按惯例不入库，手动拷贝） | clauses=G-4 | commit=pending | evidence=npm run godot:verify 全绿（静态 + 358 项逐值比对 + 5/5 关可通关）
+- CHG-0076 | fix | h5-demo | font-subset.js 解析 simple glyph 时 y 坐标的 same/positive 标志位误用 0x10（那是 x 的位），正确是 0x20：此前带符号短 y 增量全部解码反号，「密」字解析出 yMax=440113（头部声明 201）；修复后逐字形与头部 bbox 一致 | clauses=— | commit=596e47f | evidence=hexdump 独立核对「密」字形头（00 1f 00 25 ff f8 00 db 00 c9）+ 修复后 font:check 通过
+- CHG-0077 | feat | h5-demo | 拼字补字工具链 font-compose.js：从郭沫若书法字体自身提取部件（整字形 / 按轮廓索引 / 矩形与任意凸多边形裁切，二次曲线压平后沿笔画缝隙裁剪）拼出 demo 用到的 16 个缺字（你内哪年拿捏木泥目磨能蘑那陌难☰，规格在 font-compose.spec.js），生成「郭沫若书法字体-comp.ttf」（追加 16 字形，重建 glyf/loca/hmtx/cmap/maxp/head，自检含整文件校验和）；配套零依赖 PNG 预览渲染器 font-preview.js（不经过浏览器，所见即字体数据）；font:all 改为 repair→compose→subset→manifest | clauses=G-4 | commit=4d5d951 | evidence=npm run font:check → 5839 码点、demo 用字 742/742 全覆盖；npm run verify 全绿；font-preview.js 逐字截图复核（捏的扌竖裁切痕已定位，多边形裁切迭代进行中）
+- CHG-0078 | feat | cipher-1958-demo | 书法体候选首位换成「郭沫若书法字体-comp.ttf」（fonts.gd），同步 comp.ttf 的 .import 侧车入库（字体二进制按惯例不入库，手动拷贝） | clauses=G-4 | commit=4d5d951 | evidence=npm run godot:verify 全绿（静态 + 358 项逐值比对 + 5/5 关可通关）
 
 ### 2026-10-15
 
@@ -169,6 +169,7 @@
 | `7d65f47` | 2026-10-13 | chore: 同步编辑器写回的 project.godot | 编辑器回写 |
 | `ca10422` | 2026-10-13 | chore: 忽略会话工作目录 | 忽略规则 |
 | `5f67e64` | 2026-10-14 | chore: 会话目录改由 .git/info/exclude 忽略 | 忽略规则 |
+| `9084206` | 2026-10-17 | chore: 忽略拼字补字产物（郭沫若书法字体-comp/-max.ttf） | 忽略规则 |
 
 ---
 
