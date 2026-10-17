@@ -325,8 +325,10 @@ function parseSimplePoints(buf, glyfOff, absOff) {
     const ys = [];
     let y = 0;
     for (const f of flags) {
-        if (f & 0x04) { const d = buf[p++]; y += (f & 0x10) ? d : -d; }
-        else if (!(f & 0x10)) { y += buf.readInt16BE(p); p += 2; }
+        // y 的 same/positive 标志是 0x20（0x10 是 x 的）；此前误用 0x10，
+        // 因果肉复制不经过点位解析而未暴露，复合字形包围盒复核会受影响
+        if (f & 0x04) { const d = buf[p++]; y += (f & 0x20) ? d : -d; }
+        else if (!(f & 0x20)) { y += buf.readInt16BE(p); p += 2; }
         ys.push(y);
     }
     const contours = [];

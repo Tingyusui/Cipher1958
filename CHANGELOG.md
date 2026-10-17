@@ -52,6 +52,12 @@
 
 ## [未发布]
 
+### 2026-10-17
+
+- CHG-0076 | fix | h5-demo | font-subset.js 解析 simple glyph 时 y 坐标的 same/positive 标志位误用 0x10（那是 x 的位），正确是 0x20：此前带符号短 y 增量全部解码反号，「密」字解析出 yMax=440113（头部声明 201）；修复后逐字形与头部 bbox 一致 | clauses=— | commit=pending | evidence=hexdump 独立核对「密」字形头（00 1f 00 25 ff f8 00 db 00 c9）+ 修复后 font:check 通过
+- CHG-0077 | feat | h5-demo | 拼字补字工具链 font-compose.js：从郭沫若书法字体自身提取部件（整字形 / 按轮廓索引 / 矩形与任意凸多边形裁切，二次曲线压平后沿笔画缝隙裁剪）拼出 demo 用到的 16 个缺字（你内哪年拿捏木泥目磨能蘑那陌难☰，规格在 font-compose.spec.js），生成「郭沫若书法字体-comp.ttf」（追加 16 字形，重建 glyf/loca/hmtx/cmap/maxp/head，自检含整文件校验和）；配套零依赖 PNG 预览渲染器 font-preview.js（不经过浏览器，所见即字体数据）；font:all 改为 repair→compose→subset→manifest | clauses=G-4 | commit=pending | evidence=npm run font:check → 5839 码点、demo 用字 742/742 全覆盖；npm run verify 全绿；font-preview.js 逐字截图复核（捏的扌竖裁切痕已定位，多边形裁切迭代进行中）
+- CHG-0078 | feat | cipher-1958-demo | 书法体候选首位换成「郭沫若书法字体-comp.ttf」（fonts.gd），同步 comp.ttf 的 .import 侧车入库（字体二进制按惯例不入库，手动拷贝） | clauses=G-4 | commit=pending | evidence=npm run godot:verify 全绿（静态 + 358 项逐值比对 + 5/5 关可通关）
+
 ### 2026-10-15
 
 - CHG-0041 | refactor | cipher-1958-demo | 玩法层改用 **Godot 内建 2D 物理**：删除自研求解器（engine/body.gd + physics.gd + simulation.gd），构件与投射物改为 RigidBody2D（密度→Mass、弹性/摩擦→PhysicsMaterial、120 Hz 与 H5 固定步长一致、重力 980×1.5918=1560），伤害仍在玩法层按「接触冲量÷质量 = 法向接近速度」结算 | clauses=— | commit=59246f0 | evidence=tools/godot-arena.sh → 静态自检 64 项 + 5 关可通关性全部通过；修复了自研引擎迁移时没有的缺陷（投射物缺 CollisionShape2D 会穿模、弹弓底座挡住小仰角出弹、物理回调里改 freeze 触发 "flushing queries"）
