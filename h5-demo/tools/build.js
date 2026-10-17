@@ -29,11 +29,11 @@ const EXCLUDE = [/\.DS_Store$/, /\.map$/, /\.md\.bak$/];
 /**
  * 字体不进版本库（体积大，见根目录 .gitignore），但发布包必须自带，
  * 否则 dist/ 打开后 @font-face 取不到文件会静默回退成楷体。
- * 优先级：子集体积最小 -> 修复版 -> 原版，取第一个存在的。
+ * 优先级：子集体积最小 -> 补全版 -> 原版，取第一个存在的。
  */
 const FONT_CANDIDATES = [
     'assets/fonts/郭沫若书法字体-subset.ttf',
-    'assets/fonts/郭沫若书法字体-fixed.ttf',
+    'assets/fonts/郭沫若书法字体-comp.ttf',
     'assets/fonts/郭沫若书法字体.ttf'
 ];
 

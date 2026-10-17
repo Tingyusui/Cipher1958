@@ -35,7 +35,7 @@ const OUT = path.join(ROOT, OUT_REL);
 /** 字体栈（与 css/style.css 的 --font-calligraphy 一致，按优先级） */
 const FONT_CHAIN = [
     { family: 'GuoMoruoSubset', file: 'assets/fonts/郭沫若书法字体-subset.ttf', label: '子集（首选，实际下载的就是它）' },
-    { family: 'GuoMoruo', file: 'assets/fonts/郭沫若书法字体-fixed.ttf', label: '修复版（子集缺失时兜底）' },
+    { family: 'GuoMoruo', file: 'assets/fonts/郭沫若书法字体-comp.ttf', label: '补全版（子集缺失时兜底，含拼合补字）' },
     { family: 'GuoMoruoRaw', file: 'assets/fonts/郭沫若书法字体.ttf', label: '原始版（前两者都缺失时兜底）' }
 ];
 

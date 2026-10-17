@@ -1,7 +1,8 @@
 # 《密信·1958》Godot 原型 —— 字体（美术留位）
 #
 # `Fonts` 是**所有绘制与控件字体的唯一出口**，分两档（G-4）：
-#   1）书法体：郭沫若书法字体（assets/fonts/郭沫若书法字体-fixed.ttf）
+#   1）书法体：郭沫若书法字体（assets/fonts/郭沫若书法字体-comp.ttf，
+#      补字版：原字体缺的 16 个 demo 用字已用原字体部件拼合补入）
 #      —— 标题、道具标签、旁白、密信标题；
 #   2）正文体：先在系统里找仿宋 / 楷体（G-4 允许「手写体或仿宋」），
 #      一个都找不到时退回书法体（书法体读长句偏累，但比缺字好）。
@@ -15,8 +16,9 @@
 class_name C1958Fonts
 extends RefCounted
 
-## 书法体候选（按顺序取第一个存在的）
+## 书法体候选（按顺序取第一个存在的；comp 为补字版，见 h5-demo/tools/font-compose.js）
 const CALLIGRAPHY_CANDIDATES := [
+	"res://assets/fonts/郭沫若书法字体-comp.ttf",
 	"res://assets/fonts/郭沫若书法字体-fixed.ttf",
 	"res://assets/fonts/郭沫若书法字体.ttf",
 	"res://assets/fonts/calligraphy.ttf",
