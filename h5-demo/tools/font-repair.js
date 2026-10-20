@@ -31,7 +31,9 @@
  *                                 值，但按 12 字节布局读取即可正确解析。）
  *   6. head.fontRevision         0.0 -> 2.001（可辨识的已修复副本版本号）。
  *   7. head.created/modified     原值为 1904 年（LongDateTime 0/接近 0），
- *                                部分工具会判定字体文件损坏 —— 改为真实时间戳。
+ *                                部分工具会判定字体文件损坏 —— 改为固定时间戳
+ *                                （2026-10-18），保证重复生成逐字节一致；否则每次
+ *                                font:all 都会改子集字节，Godot 的 .import 侧车跟着失效。
  *
  * 字形数据、cmap、GSUB、hmtx、vhea/vmtx 原样保留（GSUB 为合法的 vert 竖排特性）。
  */
@@ -433,11 +435,14 @@ function main() {
     /* ---- head ---- */
     const head = out.get('head');
     head.writeUInt32BE(0x00020001, 4);          // fontRevision 2.001 (16.16)
-    const now = Math.floor(Date.now() / 1000) + 2082844800; // 1904-01-01 起算的秒数
-    head.writeUInt32BE(now, 20);
-    head.writeUInt32BE(now, 24);
+    // 固定为 2026-10-18 00:00:00 UTC（1904-01-01 起算的秒数）。不能用 Date.now()：
+    // 否则每次 font:all 都会改 fixed/comp/subset 的字节，Godot 的 .import 侧车与
+    // 「两端子集逐字节一致」测试都会无谓地失效。
+    const REPAIR_TIME = 3875126400;
+    head.writeUInt32BE(REPAIR_TIME, 20);
+    head.writeUInt32BE(REPAIR_TIME, 24);
     out.set('head', head);
-    console.log('  head: fontRevision 0.0 -> 2.001；created/modified 由 1904 年改为当前时间');
+    console.log('  head: fontRevision 0.0 -> 2.001；created/modified 由 1904 年改为固定时间戳 2026-10-18（可复现）');
 
     /* ---- 写出 ---- */
     const tableList = [];
