@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * 字体子集化工具（零依赖，纯 Node 内置模块）：把「郭沫若书法字体.ttf」裁剪成只含 H5 实际用字的副本。
+ * 字体子集化工具（零依赖，纯 Node 内置模块）：把「郭沫若书法字体.ttf」裁剪成只含
+ * H5 与 Godot 原型实际用字的副本——两端共用同一份子集，避免一端缺字。
  *
  *   node tools/font-subset.js <输入.ttf> <输出.ttf> [字符集文件或字符串]
  *   node tools/font-subset.js assets/fonts/郭沫若书法字体-fixed.ttf assets/fonts/郭沫若书法字体-subset.ttf
@@ -47,6 +48,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { collectGodotChars } = require('./font-audit.js');
 
 const SFNT_CHECKSUM_MAGIC = 0xb1b0afba;
 const HEAD_MAGIC = 0x5f0f3cf5;
@@ -452,7 +454,23 @@ function collectFromSources(root) {
             if (cp > 0x7e) codepoints.add(cp);
         }
     }
-    return { codepoints, files: files.map(f => path.relative(root, f).split(path.sep).join('/')) };
+
+    // Godot 原型也共用这份子集：只收「会渲染」的字符（跳过注释与调试输出），
+    // 这样 archive_screen.gd 的「成绩」、settings_screen.gd 的「素净」等
+    // Godot 独有文案不会在子集里缺字。
+    const godotRoot = path.resolve(root, '../cipher-1958-demo');
+    let godotFiles = 0;
+    if (fs.existsSync(godotRoot)) {
+        const godot = collectGodotChars(godotRoot);
+        for (const cp of godot.chars) codepoints.add(cp);
+        godotFiles = godot.files.length;
+    }
+
+    return {
+        codepoints,
+        files: files.map(f => path.relative(root, f).split(path.sep).join('/')),
+        godotFiles
+    };
 }
 
 /* ------------------------------------------------------------------ *
@@ -792,7 +810,9 @@ function main() {
     if (charsetArg === undefined) {
         const collected = collectFromSources(root);
         wanted = collected.codepoints;
-        sourceDesc = `自动扫描 ${collected.files.length} 个源码文件（${collected.files.join(', ')}）`;
+        sourceDesc = `自动扫描 H5 的 ${collected.files.length} 个源码文件`
+            + (collected.godotFiles ? ` + Godot 原型 ${collected.godotFiles} 个脚本/场景` : '')
+            + `（${collected.files.join(', ')}）`;
     } else if (fs.existsSync(charsetArg) && fs.statSync(charsetArg).isFile()) {
         const text = fs.readFileSync(charsetArg, 'utf8');
         wanted = new Set([...text].map(ch => ch.codePointAt(0)));

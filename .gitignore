@@ -14,14 +14,16 @@ $RECYCLE.BIN/
 # 正式发布包由 h5-demo 的 npm run build 生成到 h5-demo/dist/（已忽略）。
 /h5-demo.zip
 
-# 字体（体积大，不提交）
+# 字体：完整 6.5 MB 原体/修复体/补字体不进版本库（体积大）；
+# 只提交裁剪后的子集（约 1.2 MB，H5 与 Godot 两端共用），
+# 保证新机器 clone 下来就有书法体，不会静默回退楷体。
 # 根目录：原始字体
 郭沫若书法字体.ttf
 郭沫若书法字体-fixed.ttf
-# 拼字补字产物（由 h5-demo/tools/font-compose.js 生成，手动拷入 Godot 端）
+# 拼字补字产物（由 h5-demo/tools/font-compose.js 生成）
 郭沫若书法字体-comp.ttf
 郭沫若书法字体-max.ttf
-# h5-demo 内的字体文件与子集（由 tools/font-*.js 生成）
-# 注意只忽略字体二进制；同目录下的 assets/font-charset.json 是字表清单，
-# 体积小且需要进版本库（团队与 agent 靠它判断某个字能不能用书法字体）。
-h5-demo/assets/fonts/
+# h5-demo 内的字体：默认忽略，只放行运行时首选的子集。
+# 同目录下的 assets/font-charset.json 是字表清单，体积小且必须进版本库。
+h5-demo/assets/fonts/*
+!h5-demo/assets/fonts/郭沫若书法字体-subset.ttf

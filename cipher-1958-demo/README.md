@@ -24,16 +24,23 @@
 | `Esc` / `P` | 暂停（信纸样式的子菜单：继续 / 重新开始 / 回到书桌） |
 | `R` | 重新开始本封密信 |
 
-### 字体（G-4，**需要手动拷一次**）
+### 字体（G-4，开箱可用）
 
-书法字体体积 6.5 MB，**不进版本库**（根 `.gitignore` 已忽略）。首次运行前请执行：
+Godot 端首选 `assets/fonts/郭沫若书法字体-subset.ttf`（1.20 MB，**进版本库**）。
+它是 H5 与 Godot 两端「会渲染」用字的并集子集，含原字体缺的 16 个拼合补字；
+新机器 clone 下来直接运行即可，**不再需要手动拷字体**。
+
+完整版 `郭沫若书法字体-comp.ttf` / `-fixed.ttf` / 原始 `.ttf` 体积大，仍然不进库；
+本地放了就会作为后置兜底。子集更新流程：
 
 ```bash
-cp "郭沫若书法字体-fixed.ttf" cipher-1958-demo/assets/fonts/
+cd h5-demo
+npm run font:all                 # 修元数据 → 补字 → 抽两端子集 → 清单 → 审计
+cp assets/fonts/郭沫若书法字体-subset.ttf ../cipher-1958-demo/assets/fonts/
 ```
 
-没有这份字体时程序**不会崩**：`scripts/core/fonts.gd` 会回落到系统仿宋 / 楷体，
-只是标题与旁白不是书法体（`npm run godot:arena --static` 会明确报「G-4 未达标」）。
+两端子集必须逐字节相同（Git 对相同内容只存一份 blob）。没有子集时程序**不会崩**：
+`scripts/core/fonts.gd` 会回落到系统仿宋 / 楷体，静态自检会明确报「G-4 未达标」。
 
 ---
 
