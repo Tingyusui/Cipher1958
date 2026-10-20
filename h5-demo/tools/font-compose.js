@@ -549,12 +549,105 @@ function polygonBBox(poly) {
 }
 
 /**
+ * 点是否在折线多边形内（射线法，even-odd）。
+ * 仅用于 cleanup：判断裁切后的轮廓是不是主轮廓内部的孔/细节。
+ */
+function pointInPolygon(x, y, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const a = poly[i], b = poly[j];
+        if (((a.y > y) !== (b.y > y)) &&
+            (x < (b.x - a.x) * (y - a.y) / ((b.y - a.y) || 1e-9) + a.x)) {
+            inside = !inside;
+        }
+    }
+    return inside;
+}
+
+/**
+ * 裁切清理：只保留主轮廓及其内部的孔/细节，丢掉被裁切线带出来的碎屑。
+ * 为什么需要：沿曲线切「挪」时，扌的上下钩可能被切下一小段，它们与「那」不相连，
+ * 但会一起被 dst 缩放，落到新字边缘变成孤立墨点。主轮廓内部的孔（如阝的圈）
+ * 必须保留，所以不能简单地「只留最大轮廓」。
+ */
+function cleanupCutContours(contours) {
+    if (contours.length < 2) return contours;
+    const info = contours.map(c => {
+        const bb = polygonBBox(c.points);
+        return { c, bb, area: (bb.x1 - bb.x0) * (bb.y1 - bb.y0), cx: (bb.x0 + bb.x1) / 2, cy: (bb.y0 + bb.y1) / 2 };
+    });
+    let main = 0;
+    for (let i = 1; i < info.length; i++) {
+        if (info[i].area > info[main].area) main = i;
+    }
+    return info.filter((it, i) => {
+        if (i === main) return true;
+        // 被任一更大的轮廓包住 => 孔/内部细节，保留；否则是断口碎屑，丢弃
+        return info.some((other, j) => j !== i && other.area > it.area
+            && pointInPolygon(it.cx, it.cy, other.c.points));
+    }).map(it => it.c);
+}
+
+/**
+ * 把 [[x,y],...] 的曲线（bbox 分数，y 0 = 底）拆成若干凸梯形区域，供逐段裁剪。
+ * 相邻梯形在同一个 (x,y) 点衔接，切出来的片段边缘重合，不会留下缝。
+ * 曲线本身可以是凹的（S 形），这是单块 convex poly 做不到的。
+ */
+function curveToRegions(curve, bb, w, h, side) {
+    const pts = curve.map(([x, y]) => ({ x, y })).sort((a, b) => a.y - b.y);
+    const regions = [];
+    for (let i = 0; i + 1 < pts.length; i++) {
+        const a = pts[i], b = pts[i + 1];
+        const ax = bb.x0 + a.x * w, ay = bb.y0 + a.y * h;
+        const bx = bb.x0 + b.x * w, by = bb.y0 + b.y * h;
+        regions.push(side === 'left'
+            ? { poly: [[bb.x0, ay], [ax, ay], [bx, by], [bb.x0, by]] }
+            : { poly: [[ax, ay], [bb.x1, ay], [bb.x1, by], [bx, by]] });
+    }
+    return { regions, pts };
+}
+
+/** 曲线在 y（bbox 分数）处的 x 值 */
+function curveXAt(pts, y) {
+    if (y <= pts[0].y) return pts[0].x;
+    for (let i = 0; i + 1 < pts.length; i++) {
+        const a = pts[i], b = pts[i + 1];
+        if (y <= b.y) {
+            const t = (y - a.y) / ((b.y - a.y) || 1e-9);
+            return a.x + (b.x - a.x) * t;
+        }
+    }
+    return pts[pts.length - 1].x;
+}
+
+/**
+ * 只保留曲线右侧的片段：按每个片段的中心判断在曲线哪一侧。
+ * 为什么不能只用 cleanup：曲线切出来的主轮廓本身就是多段（每段在曲线两侧各有一个
+ * 中心），全局「最大轮廓」会把相邻段误删。按中心 x 与曲线比较，才能既丢掉扌的
+ * 碎钩、又保留那的每一段。
+ */
+function keepSideOfCurve(contours, pts, bb, w, h, side) {
+    return contours.filter(c => {
+        const b = polygonBBox(c.points);
+        const xf = ((b.x0 + b.x1) / 2 - bb.x0) / w;
+        const yf = ((b.y0 + b.y1) / 2 - bb.y0) / h;
+        const cut = curveXAt(pts, yf);
+        return side === 'left' ? xf <= cut + 0.015 : xf >= cut - 0.015;
+    });
+}
+
+/**
  * 从供体字形里按 pick 取件，返回 {contours:[{points:...}], bbox}（未变换）。
  * pick 缺省或只给 contours 时保留原始二次曲线（保真）；给区域时压平后裁剪
  * （输出全 on-curve 折线）。区域形式：
  *   x/y   分数矩形，等价于一个凸四边形；
- *   poly  凸多边形 [[fx,fy],...]，顶点顺序不限——沿笔缝走斜刀用；
- *   union [区域, ...] 多个区域的并集——L 形/阶梯形边界拆成凸块拼接。
+ *   poly  凸多边形 [[fx,fy],...]，顶点顺序不限——沿笔缝走斜刀/曲线用；
+ *   union [区域, ...] 多个区域的并集——L 形/阶梯形边界拆成凸块拼接；
+ *   curve [[fx,fy],...] 高分辨率折线，默认只保留折线右侧——沿笔缝描曲线用；
+ *         内部拆成逐段凸梯形，曲线可以是凹的（S 形），比单块 poly 更贴合笔缝。
+ *   side  'left' 时保留曲线左侧（cut 左耳刀等左侧偏旁用），默认 'right'。
+ *   cleanup true 时丢弃区域裁切带出的、不在主轮廓内部的碎屑（见 cleanupCutContours）；
+ *           curve 模式按曲线侧别清理（见 keepSideOfCurve），不再重复 cleanup。
  * contours = [i...] 可叠加：先按轮廓序号筛，再裁剪。
  */
 function extractPart(path, pick) {
@@ -565,7 +658,13 @@ function extractPart(path, pick) {
 
     // 规范化出区域列表（bbox 分数 -> 字体单位）；无区域 = 不裁剪
     let regions = null;
-    if (pick && (pick.x || pick.y || pick.poly || pick.union)) {
+    let curvePts = null;
+    if (pick && pick.curve && pick.curve.length >= 2) {
+        const side = pick.side === 'left' ? 'left' : 'right';
+        const cr = curveToRegions(pick.curve, bb, w, h, side);
+        regions = cr.regions;
+        curvePts = cr.pts;
+    } else if (pick && (pick.x || pick.y || pick.poly || pick.union)) {
         const toRect = (p) => ({
             x0: p.x ? bb.x0 + p.x[0] * w : bb.x0,
             x1: p.x ? bb.x0 + p.x[1] * w : bb.x1,
@@ -597,7 +696,6 @@ function extractPart(path, pick) {
     }
 
     const contours = [];
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     const pushClipped = (polys) => {
         for (const clipped of polys) {
             if (clipped.length < 3) continue;
@@ -605,10 +703,6 @@ function extractPart(path, pick) {
             // 丢弃自动描摹的噪点碎屑（宽高都极小）
             if (cb.x1 - cb.x0 < 2 && cb.y1 - cb.y0 < 2) continue;
             contours.push({ points: clipped.map(q => ({ x: q.x, y: q.y, on: true })) });
-            if (cb.x0 < x0) x0 = cb.x0;
-            if (cb.y0 < y0) y0 = cb.y0;
-            if (cb.x1 > x1) x1 = cb.x1;
-            if (cb.y1 > y1) y1 = cb.y1;
         }
     };
     path.contours.forEach((c, i) => {
@@ -618,11 +712,21 @@ function extractPart(path, pick) {
             pushClipped([r.poly ? clipConvex(poly, r.poly) : clipPolygon(poly, r.rect)]);
         }
     });
-    return { contours, bbox: { x0, y0, x1, y1 } };
+    let kept = contours;
+    if (curvePts) kept = keepSideOfCurve(kept, curvePts, bb, w, h, pick.side === 'left' ? 'left' : 'right');
+    else if (pick && pick.cleanup) kept = cleanupCutContours(kept);
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const c of kept) for (const p of c.points) {
+        if (p.x < x0) x0 = p.x;
+        if (p.y < y0) y0 = p.y;
+        if (p.x > x1) x1 = p.x;
+        if (p.y > y1) y1 = p.y;
+    }
+    return { contours: kept, bbox: { x0, y0, x1, y1 } };
 }
 
 /** 把部件仿射映射到排版框内的目标矩形（dst 为框分数 [x0,y0,x1,y1]，y 0 = 框底） */
-function placePart(part, dst, frame) {
+function placePart(part, dst, frame, opts) {
     const fx = frame.x1 - frame.x0;
     const fy = frame.y1 - frame.y0;
     const tx0 = frame.x0 + dst[0] * fx;
@@ -633,12 +737,15 @@ function placePart(part, dst, frame) {
     const sh = part.bbox.y1 - part.bbox.y0 || 1;
     const sx = (tx1 - tx0) / sw;
     const sy = (ty1 - ty0) / sh;
+    // shearY：竖向错切，y += k*(x-中心)，用来把倾斜的横画压平（竖画仍保持竖直）。
+    const k = (opts && opts.shearY) || 0;
+    const cx = (tx0 + tx1) / 2;
     return part.contours.map(c => ({
-        points: c.points.map(p => ({
-            x: Math.round(tx0 + (p.x - part.bbox.x0) * sx),
-            y: Math.round(ty0 + (p.y - part.bbox.y0) * sy),
-            on: p.on
-        }))
+        points: c.points.map(p => {
+            const x = Math.round(tx0 + (p.x - part.bbox.x0) * sx);
+            const y = Math.round(ty0 + (p.y - part.bbox.y0) * sy + k * (x - cx));
+            return { x, y, on: p.on };
+        })
     }));
 }
 
@@ -708,7 +815,7 @@ function compose(src, spec) {
                 ok = false;
                 break;
             }
-            contours.push(...placePart(extracted, part.dst, frame));
+            contours.push(...placePart(extracted, part.dst, frame, part));
         }
         if (!ok) continue;
         const enc = encodeSimpleGlyph(contours);
@@ -1000,5 +1107,5 @@ if (require.main === module) main();
 
 module.exports = {
     readTables, readLoca, readCmapMap, collectRawPoints, flattenContour,
-    glyphBBox, buildCmapFormat4, lookupFormat4
+    glyphBBox, buildCmapFormat4, lookupFormat4, compose, verifyFont
 };
