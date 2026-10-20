@@ -1,32 +1,68 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-16T06:38:10.653Z",
-  "generatedAtLocal": "2026/10/16 14:38:10",
+  "generatedAt": "2026-10-18T06:28:33.261Z",
+  "generatedAtLocal": "2026/10/18 14:28:33",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 75,
+    "totalCommits": 82,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "fac5f82",
-      "date": "2026-10-15",
-      "subject": "Merge branch 'art/framework-ui'"
+      "sha": "ed2a4ff",
+      "date": "2026-10-17",
+      "subject": "chore(tooling): 回填 CHG-0062/0063/0073/0074/0075 提交号（93c702b）"
     },
     "branch": "main",
-    "dirty": 14,
-    "commitsLast7Days": 75,
+    "dirty": 23,
+    "commitsLast7Days": 74,
     "byType": {
+      "chore": 14,
+      "feat": 39,
+      "fix": 12,
+      "merge": 1,
       "other": 4,
-      "fix": 11,
-      "chore": 11,
       "ui": 5,
-      "feat": 37,
       "docs": 3,
       "refactor": 2,
       "docx": 1,
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "ed2a4ff",
+        "date": "2026-10-17",
+        "subject": "chore(tooling): 回填 CHG-0062/0063/0073/0074/0075 提交号（93c702b）"
+      },
+      {
+        "sha": "8335570",
+        "date": "2026-10-17",
+        "subject": "chore(tooling): 回填 CHG-0076~0078 提交号并登记免注册忽略提交"
+      },
+      {
+        "sha": "9084206",
+        "date": "2026-10-17",
+        "subject": "chore: 忽略拼字补字产物（郭沫若书法字体-comp/-max.ttf）"
+      },
+      {
+        "sha": "4d5d951",
+        "date": "2026-10-17",
+        "subject": "feat(h5-demo): 拼字补字工具链 font-compose，补齐书法体缺的 16 字（-comp.ttf）"
+      },
+      {
+        "sha": "596e47f",
+        "date": "2026-10-17",
+        "subject": "fix(h5-demo): 修正 font-subset 解析 simple glyph 的 y 标志位（0x10→0x20）"
+      },
+      {
+        "sha": "de19d9c",
+        "date": "2026-10-16",
+        "subject": "merge: 合并ui"
+      },
+      {
+        "sha": "93c702b",
+        "date": "2026-10-16",
+        "subject": "feat: 增添边界/增添关卡回顾"
+      },
       {
         "sha": "fac5f82",
         "date": "2026-10-15",
@@ -51,41 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "c7f183a",
         "date": "2026-10-15",
         "subject": "ui(cipher-1958-demo): 档案界面接皮革与信纸位图"
-      },
-      {
-        "sha": "871647e",
-        "date": "2026-10-15",
-        "subject": "ui(cipher-1958-demo): 信封界面接信纸与桌面的位图"
-      },
-      {
-        "sha": "e2743ec",
-        "date": "2026-10-15",
-        "subject": "ui(cipher-1958-demo): 主界面接书桌位图背景"
-      },
-      {
-        "sha": "e575008",
-        "date": "2026-10-15",
-        "subject": "feat(cipher-1958-demo): 加界面截图与控件状态隔离两个调试场景"
-      },
-      {
-        "sha": "561a00e",
-        "date": "2026-10-15",
-        "subject": "feat(cipher-1958-demo): 道具与书桌接入位图钩子"
-      },
-      {
-        "sha": "e7d4d7e",
-        "date": "2026-10-15",
-        "subject": "feat(art): 框架界面美术位图全套与抠图管线"
-      },
-      {
-        "sha": "2df3af5",
-        "date": "2026-10-15",
-        "subject": "fix: 修复结算/减轻球重/减轻木板强度"
-      },
-      {
-        "sha": "e6c245d",
-        "date": "2026-10-15",
-        "subject": "fix: 修复信件显示/关卡内无法退出/投掷物路径显示问题"
       }
     ]
   },
@@ -93,16 +94,149 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 76,
-      "exempt": 9,
-      "featureCommits": 50,
-      "registered": 50,
+      "entries": 85,
+      "exempt": 10,
+      "featureCommits": 53,
+      "registered": 53,
       "unregistered": 0,
-      "pending": 5,
+      "pending": 6,
       "errors": 0,
-      "warnings": 5
+      "warnings": 6
     },
     "entries": [
+      {
+        "id": "CHG-0084",
+        "date": "2026-10-18",
+        "type": "fix",
+        "area": "h5-demo",
+        "summary": "那/哪/难 保留曲线与错切，「内/陌」按用户要求回退：font-compose 新增 pick.curve（41 点折线拆逐段凸梯形）、pick.side:left（保留曲线左侧）与 shearY（竖向错切压平横画）；「那」从「挪」沿扌与那之间的白缝切出，仅在连笔处穿过黑色；「哪」= 口 + 那；「难」= 又 + 焦隹 0.62 + shearY 0.10；「内」回退到 冂 + 人；「陌」回退到 邝 #0/#2 + 百（左耳刀切法保留未启用）",
+        "clauses": [
+          "G-4"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "node --test tests/font.test.js → 14/14；npm test → 65 通过；npm run font:audit → H5 647/647 + Godot 628/628；font-preview 420px 与 22px 混排逐字复核；npm run godot:verify 全绿",
+        "pending": true
+      },
+      {
+        "id": "CHG-0083",
+        "date": "2026-10-18",
+        "type": "fix",
+        "area": "h5-demo",
+        "summary": "font-repair 把 head.created/modified 从 Date.now() 改为固定时间戳（2026-10-18）：否则每次 font:all 都会改 fixed/comp/subset 字节，Godot .import 与「两端子集逐字节一致」测试无谓失效；现在连续两次 font:all 的 fixed/comp/subset sha256 完全相同",
+        "clauses": [
+          "G-4"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "连跑两次 npm run font:all → 三个 sha256 逐项 diff 无差异；npm test → 65 通过；npm run font:check / font:audit 全绿",
+        "pending": true
+      },
+      {
+        "id": "CHG-0082",
+        "date": "2026-10-18",
+        "type": "docs",
+        "area": "docs",
+        "summary": "字体文档与看板同步：重写 h5-demo/docs/FONT.md（v2 补字方案、1.20 MB 子集、font:audit、两端共用、排错表）、更新 H5/Godot 两份 README 与 css/style.css 头注释；board/status.js 的 G-4 由 partial 改为 done，字体风险/下一步/测试数字改为现场结果",
+        "clauses": [
+          "G-4"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "node tools/board-gen.js + npm run track:check；文档数字逐条对照 font:audit / godot:verify / npm test 输出",
+        "pending": true
+      },
+      {
+        "id": "CHG-0081",
+        "date": "2026-10-18",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "书法体改为「子集入库、开箱可用」：把 H5+Godot 共用的 1.20 MB subset.ttf 与 .import 侧车放进 cipher-1958-demo/assets/fonts（完整 comp/fixed/raw 仍不入库），fonts.gd 候选表首选 subset；新机器 clone 后不再需要手动拷 6.5 MB 字体，G-4 不再因缺资产失败",
+        "clauses": [
+          "G-4"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "临时移走 comp/fixed/raw、只留 subset → tools/godot-arena.sh --static → SELFCHECK_OK 75 项 + SMOKE_OK 49 + NAV_OK 12；恢复完整字体后 npm run godot:verify 全绿（静态 75 + 358 项逐值一致 + 5/5 关）",
+        "pending": true
+      },
+      {
+        "id": "CHG-0080",
+        "date": "2026-10-18",
+        "type": "feat",
+        "area": "tooling",
+        "summary": "新增字体覆盖审计 font-audit.js：扫描 H5（复用 font-manifest 的 visibleText）与 Godot 原型 .gd/.tscn 里**真正会渲染**的字符串（跳过注释、print/push_*/assert、RegEx.create_from_string、资源路径），逐码点核对字体；font-subset.js 改为把 Godot 可见字一并纳入子集（archive 的「成绩」、settings 的「素净」不再缺），font:all 末尾自动跑 audit，新增 font:audit / font:verify / tests/font.test.js",
+        "clauses": [
+          "G-4"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "npm run font:all → 子集 1129 字形 / 1.20 MB、audit 两端 0 缺字；npm test → 65 通过；node tools/font-audit.js --godot-only 在 debug 目录被排除后 628/628",
+        "pending": true
+      },
+      {
+        "id": "CHG-0079",
+        "date": "2026-10-18",
+        "type": "fix",
+        "area": "h5-demo",
+        "summary": "font-compose v2：16 个缺字改为优先取同款字体的**独立部件**，修掉 v1 的裁切痕与结构错误——捏 = 提 #0 的独立扌 + 独立字呈（v1 是打上斜切的扌 + 日/土，右半结构也错）、能 = 熊去四点底、难 = 又 + 焦去四点底的隹、你 = 什 #8 的独立亻 + 尔、内 = 冂 + 人、陌 = 阳 #1/#5 的阝 + 百；补字规格注释写明「优先整轮廓，区域裁切只作最后手段」",
+        "clauses": [
+          "G-4"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "node --test tests/font.test.js → 14/14；npm run font:audit → H5 647/647 + Godot 628/628；font-preview --grid 逐字复核，捏/能/难/你/内/陌均无断口；npm run godot:verify → 静态 75/75 + 冒烟 49 + 导航 12 + 5/5 关可通关",
+        "pending": true
+      },
+      {
+        "id": "CHG-0078",
+        "date": "2026-10-17",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "书法体候选首位换成「郭沫若书法字体-comp.ttf」（fonts.gd），同步 comp.ttf 的 .import 侧车入库（字体二进制按惯例不入库，手动拷贝）",
+        "clauses": [
+          "G-4"
+        ],
+        "commits": [
+          "4d5d951"
+        ],
+        "evidence": "npm run godot:verify 全绿（静态 + 358 项逐值比对 + 5/5 关可通关）",
+        "pending": false
+      },
+      {
+        "id": "CHG-0077",
+        "date": "2026-10-17",
+        "type": "feat",
+        "area": "h5-demo",
+        "summary": "拼字补字工具链 font-compose.js：从郭沫若书法字体自身提取部件（整字形 / 按轮廓索引 / 矩形与任意凸多边形裁切，二次曲线压平后沿笔画缝隙裁剪）拼出 demo 用到的 16 个缺字（你内哪年拿捏木泥目磨能蘑那陌难☰，规格在 font-compose.spec.js），生成「郭沫若书法字体-comp.ttf」（追加 16 字形，重建 glyf/loca/hmtx/cmap/maxp/head，自检含整文件校验和）；配套零依赖 PNG 预览渲染器 font-preview.js（不经过浏览器，所见即字体数据）；font:all 改为 repair→compose→subset→manifest",
+        "clauses": [
+          "G-4"
+        ],
+        "commits": [
+          "4d5d951"
+        ],
+        "evidence": "npm run font:check → 5839 码点、demo 用字 742/742 全覆盖；npm run verify 全绿；font-preview.js 逐字截图复核（捏的扌竖裁切痕已定位，多边形裁切迭代进行中）",
+        "pending": false
+      },
+      {
+        "id": "CHG-0076",
+        "date": "2026-10-17",
+        "type": "fix",
+        "area": "h5-demo",
+        "summary": "font-subset.js 解析 simple glyph 时 y 坐标的 same/positive 标志位误用 0x10（那是 x 的位），正确是 0x20：此前带符号短 y 增量全部解码反号，「密」字解析出 yMax=440113（头部声明 201）；修复后逐字形与头部 bbox 一致",
+        "clauses": [],
+        "commits": [
+          "596e47f"
+        ],
+        "evidence": "hexdump 独立核对「密」字形头（00 1f 00 25 ff f8 00 db 00 c9）+ 修复后 font:check 通过",
+        "pending": false
+      },
       {
         "id": "CHG-0075",
         "date": "2026-10-15",
@@ -113,10 +247,10 @@ window.BOARD_GENERATED = {
           "B-6"
         ],
         "commits": [
-          "pending"
+          "93c702b"
         ],
         "evidence": "两端实现（CHG-0073 / CHG-0074）按该条款落地",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0074",
@@ -128,10 +262,10 @@ window.BOARD_GENERATED = {
           "B-6"
         ],
         "commits": [
-          "pending"
+          "93c702b"
         ],
         "evidence": "h5 `--test` → 51 通过 0 失败（含 i18n 双语键完整性校验）；浏览器实测：归档两封 → 档案点开第 2 封 → 浮层出现「任务回忆」（位于翻页排下方正中）→ 点击真进第 2 关且浮层按 E-18 撤净",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0073",
@@ -143,10 +277,10 @@ window.BOARD_GENERATED = {
           "B-6"
         ],
         "commits": [
-          "pending"
+          "93c702b"
         ],
         "evidence": "端到端导航新增 5 项（只归档第 2 封时档案恰好一份 → 点开浮层可见 → 任务回忆按钮存在且可见 → 点击后真进第 2 关）：NAV_OK 12 项；tools/godot-arena.sh 全量复跑无回归",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0072",
@@ -296,10 +430,10 @@ window.BOARD_GENERATED = {
         "summary": "与 CHG-0062 同源的 H5 端：Simulation.reset 加三面静态墙（与地面同参数：钢材质、restitution 0.05、friction 0.85），sweepProjectiles 出界回收保留作兜底",
         "clauses": [],
         "commits": [
-          "pending"
+          "93c702b"
         ],
         "evidence": "tests 新增「满力斜射不飞出边界」用例（逐帧跟踪 0≤x≤1280、y≥0），「装载刚体数量」断言同步为 地面 1 + 墙 3 + 构件；h5 `--test` → 51 通过 0 失败；level-check 全量 → 5/5 可通关",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0062",
@@ -309,10 +443,10 @@ window.BOARD_GENERATED = {
         "summary": "世界边界：level.gd 新增 _setup_walls——左右墙（100 厚、贴世界外沿、纵贯 -2000~2720）+ 天花板（与地面同宽、贴 y=0），构件 / 投射物 / 目标不再飞出摄像机范围（1280×720）；_recycle_out_of_bounds 保留作兜底",
         "clauses": [],
         "commits": [
-          "pending"
+          "93c702b"
         ],
         "evidence": "静态自检新增 2 项边界探针（满力斜上打一颗投射物，逐帧断言 0≤x≤1280 且 y≥0）；tools/godot-arena.sh → SELFCHECK 72/74（未过 2 项仅缺未入库书法字体）+ SMOKE_OK 49 + NAV_OK 12 + 5/5 关可通关全部 tries:1（1120/1560/1840/2210/2930，加墙前后逐分一致）；tools/godot-check.sh → 31 脚本 0 失败",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0061",
@@ -440,14 +574,14 @@ window.BOARD_GENERATED = {
         "date": "2026-10-15",
         "type": "chore",
         "area": "board",
-        "summary": "静态自检未通过时不再只报「0 项」：board-gen.js 解析 `SELFCHECK_FAIL 2/64` 并带出具体未过项，board.js 渲染成「62/64 项 + 逐条 ✗」；同时校正 status.js 中与仓库实况不符的条目——Godot 原型 18 脚本/8 场景改为 30/9，删除「关卡场景仍待换成 C1958Simulation」「settings 路径缺陷待修」「Godot 两端仍无旁白与三段式」等已完成项，G-4 由「已达标」记为「部分达标」（6.5 MB 字体有意不入库、代码路径两端均已就绪，但不放字体的机器上静态自检红 2 项且标题退回楷体，取回步骤见 cipher-1958-demo/README.md），风险与下一步补入「交付包需带字体」与「本机无 Node 运行时」两项；第 5 封在 Windows 上比 macOS 少 90 分（2930 vs 3020）记为待复核",
+        "summary": "静态自检未通过时不再只报「0 项」：board-gen.js 解析 `SELFCHECK_FAIL 2/64` 并带出具体未过项，board.js 渲染成「62/65 项 + 逐条 ✗」；同时校正 status.js 中与仓库实况不符的条目——Godot 原型 18 脚本/8 场景改为 30/9，删除「关卡场景仍待换成 C1958Simulation」「settings 路径缺陷待修」「Godot 两端仍无旁白与三段式」等已完成项，G-4 由「已达标」记为「部分达标」（6.5 MB 字体有意不入库、代码路径两端均已就绪，但不放字体的机器上静态自检红 2 项且标题退回楷体，取回步骤见 cipher-1958-demo/README.md），风险与下一步补入「交付包需带字体」与「本机无 Node 运行时」两项；第 5 封在 Windows 上比 macOS 少 90 分（2930 vs 3020）记为待复核",
         "clauses": [
           "G-4"
         ],
         "commits": [
           "e6c245d"
         ],
-        "evidence": "node tools/board-gen.js → 终端显示「静态 62/64 项通过，未通过：✗ 书法字体未能加载（G-4 标题必须用书法体）；✗ 主题里的 Calligraphy 变体不是书法体」；浏览器复核 board/index.html → 契约达标率随之变化、事实卡显示「✗ 62/64 项」并列出两条未过项；node --check board/status.js 通过",
+        "evidence": "node tools/board-gen.js → 终端显示「静态 62/65 项通过，未通过：✗ 书法字体未能加载（G-4 标题必须用书法体）；✗ 主题里的 Calligraphy 变体不是书法体」；浏览器复核 board/index.html → 契约达标率随之变化、事实卡显示「✗ 62/65 项」并列出两条未过项；node --check board/status.js 通过",
         "pending": false
       },
       {
@@ -468,7 +602,7 @@ window.BOARD_GENERATED = {
         "date": "2026-10-15",
         "type": "feat",
         "area": "cipher-1958-demo",
-        "summary": "加无渲染自检：test_runner.gd（静态 64 项：书法字体能否排汉字、五封密信数据与 E-8 旁白红线、材质三公式、逐场景实例化）、screen_smoke.gd（界面冒烟 45 项：点道具 / 切三态 / 翻档案 / 拉滑块 / 暂停 / 结算，并守住 E-18「离开要撤净」）、auto_play{,_scene}.gd（按脚本发射推到结算，走与玩家手打相同的公开接口）与 selfcheck/arena.json 参考路径",
+        "summary": "加无渲染自检：test_runner.gd（静态 65 项：书法字体能否排汉字、五封密信数据与 E-8 旁白红线、材质三公式、逐场景实例化）、screen_smoke.gd（界面冒烟 45 项：点道具 / 切三态 / 翻档案 / 拉滑块 / 暂停 / 结算，并守住 E-18「离开要撤净」）、auto_play{,_scene}.gd（按脚本发射推到结算，走与玩家手打相同的公开接口）与 selfcheck/arena.json 参考路径",
         "clauses": [
           "E-18",
           "B-5",
@@ -479,7 +613,7 @@ window.BOARD_GENERATED = {
         "commits": [
           "c315959"
         ],
-        "evidence": "tools/godot-arena.sh --static → SELFCHECK_OK 64 项 + SMOKE_OK 45 项；五关可通关性 5/5",
+        "evidence": "tools/godot-arena.sh --static → SELFCHECK_OK 65 项 + SMOKE_OK 45 项；五关可通关性 5/5",
         "pending": false
       },
       {
@@ -515,7 +649,7 @@ window.BOARD_GENERATED = {
         "commits": [
           "f67e59e"
         ],
-        "evidence": "node tools/board-gen.js → 终端多出一行「Godot 自检 : 静态 64 项 · 冒烟 45 项 · 与 H5 逐值一致 357 项」，board/generated.js 的 godotChecks 字段齐全",
+        "evidence": "node tools/board-gen.js → 终端多出一行「Godot 自检 : 静态 65 项 · 冒烟 45 项 · 与 H5 逐值一致 357 项」，board/generated.js 的 godotChecks 字段齐全",
         "pending": false
       },
       {
@@ -556,7 +690,7 @@ window.BOARD_GENERATED = {
         "commits": [
           "e959799"
         ],
-        "evidence": "node tools/godot-parity.js → 357 项逐值一致；tools/godot-arena.sh → SELFCHECK_OK 64 项 + SMOKE_OK 45 项交互 + 5/5 可通关；tools/godot-check.sh --project cipher-1958-demo → 26 脚本 0 失败",
+        "evidence": "node tools/godot-parity.js → 357 项逐值一致；tools/godot-arena.sh → SELFCHECK_OK 65 项 + SMOKE_OK 45 项交互 + 5/5 可通关；tools/godot-check.sh --project cipher-1958-demo → 26 脚本 0 失败",
         "pending": false
       },
       {
@@ -638,7 +772,7 @@ window.BOARD_GENERATED = {
         "commits": [
           "59246f0"
         ],
-        "evidence": "tools/godot-arena.sh → 静态自检 64 项 + 5 关可通关性全部通过；修复了自研引擎迁移时没有的缺陷（投射物缺 CollisionShape2D 会穿模、弹弓底座挡住小仰角出弹、物理回调里改 freeze 触发 \"flushing queries\"）",
+        "evidence": "tools/godot-arena.sh → 静态自检 65 项 + 5 关可通关性全部通过；修复了自研引擎迁移时没有的缺陷（投射物缺 CollisionShape2D 会穿模、弹弓底座挡住小仰角出弹、物理回调里改 freeze 触发 \"flushing queries\"）",
         "pending": false
       },
       {
@@ -1274,52 +1408,61 @@ window.BOARD_GENERATED = {
     "unregistered": [],
     "pending": [
       {
-        "id": "CHG-0062",
-        "summary": "世界边界：level.gd 新增 _setup_walls——左右墙（100 厚、贴世界外沿、纵贯 -2000~2720）+ 天花板（与地面同宽、贴 y=0），构件 / 投射物 / 目标不再飞出摄像机范围（1280×720）；_recycle_out_of_bounds 保留作兜底",
-        "line": 86
+        "id": "CHG-0079",
+        "summary": "font-compose v2：16 个缺字改为优先取同款字体的**独立部件**，修掉 v1 的裁切痕与结构错误——捏 = 提 #0 的独立扌 + 独立字呈（v1 是打上斜切的扌 + 日/土，右半结构也错）、能 = 熊去四点底、难 = 又 + 焦去四点底的隹、你 = 什 #8 的独立亻 + 尔、内 = 冂 + 人、陌 = 阳 #1/#5 的阝 + 百；补字规格注释写明「优先整轮廓，区域裁切只作最后手段」",
+        "line": 57
       },
       {
-        "id": "CHG-0063",
-        "summary": "与 CHG-0062 同源的 H5 端：Simulation.reset 加三面静态墙（与地面同参数：钢材质、restitution 0.05、friction 0.85），sweepProjectiles 出界回收保留作兜底",
-        "line": 87
+        "id": "CHG-0080",
+        "summary": "新增字体覆盖审计 font-audit.js：扫描 H5（复用 font-manifest 的 visibleText）与 Godot 原型 .gd/.tscn 里**真正会渲染**的字符串（跳过注释、print/push_*/assert、RegEx.create_from_string、资源路径），逐码点核对字体；font-subset.js 改为把 Godot 可见字一并纳入子集（archive 的「成绩」、settings 的「素净」不再缺），font:all 末尾自动跑 audit，新增 font:audit / font:verify / tests/font.test.js",
+        "line": 58
       },
       {
-        "id": "CHG-0073",
-        "summary": "档案「任务回忆」：剧情重读浮层在「下一页 / 合上」一排下方正中新增「任务回忆」按钮（archive.tscn ReplayRow>StoryReplay），点击经 Game.start_level 重进该封对应关卡——档案只收已通关密信（B-3），入口天然只服务已通关关卡",
-        "line": 97
+        "id": "CHG-0081",
+        "summary": "书法体改为「子集入库、开箱可用」：把 H5+Godot 共用的 1.20 MB subset.ttf 与 .import 侧车放进 cipher-1958-demo/assets/fonts（完整 comp/fixed/raw 仍不入库），fonts.gd 候选表首选 subset；新机器 clone 后不再需要手动拷 6.5 MB 字体，G-4 不再因缺资产失败",
+        "line": 59
       },
       {
-        "id": "CHG-0074",
-        "summary": "与 CHG-0073 同源的 H5 端：剧情浮层 story-foot 下方加居中「任务回忆」按钮（data-action=story-replay，i18n 中英：任务回忆 / Relive the mission），点击 beginLevel(StoryOverlay.level) 重进对应关卡（beginLevel 按 E-18 清场）",
-        "line": 98
+        "id": "CHG-0082",
+        "summary": "字体文档与看板同步：重写 h5-demo/docs/FONT.md（v2 补字方案、1.20 MB 子集、font:audit、两端共用、排错表）、更新 H5/Godot 两份 README 与 css/style.css 头注释；board/status.js 的 G-4 由 partial 改为 done，字体风险/下一步/测试数字改为现场结果",
+        "line": 60
       },
       {
-        "id": "CHG-0075",
-        "summary": "README §4.1 新增 B-6：剧情重读界面提供「任务回忆」入口、位置在「下一页 / 合上」一排下方正中、只服务已通关关卡",
-        "line": 99
+        "id": "CHG-0083",
+        "summary": "font-repair 把 head.created/modified 从 Date.now() 改为固定时间戳（2026-10-18）：否则每次 font:all 都会改 fixed/comp/subset 字节，Godot .import 与「两端子集逐字节一致」测试无谓失效；现在连续两次 font:all 的 fixed/comp/subset sha256 完全相同",
+        "line": 61
+      },
+      {
+        "id": "CHG-0084",
+        "summary": "那/哪/难 保留曲线与错切，「内/陌」按用户要求回退：font-compose 新增 pick.curve（41 点折线拆逐段凸梯形）、pick.side:left（保留曲线左侧）与 shearY（竖向错切压平横画）；「那」从「挪」沿扌与那之间的白缝切出，仅在连笔处穿过黑色；「哪」= 口 + 那；「难」= 又 + 焦隹 0.62 + shearY 0.10；「内」回退到 冂 + 人；「陌」回退到 邝 #0/#2 + 百（左耳刀切法保留未启用）",
+        "line": 62
       }
     ],
     "errors": [],
     "warnings": [
       {
-        "line": 86,
-        "message": "CHG-0062 尚未提交（commit=pending）：提交后请回填 sha"
+        "line": 57,
+        "message": "CHG-0079 尚未提交（commit=pending）：提交后请回填 sha"
       },
       {
-        "line": 87,
-        "message": "CHG-0063 尚未提交（commit=pending）：提交后请回填 sha"
+        "line": 58,
+        "message": "CHG-0080 尚未提交（commit=pending）：提交后请回填 sha"
       },
       {
-        "line": 97,
-        "message": "CHG-0073 尚未提交（commit=pending）：提交后请回填 sha"
+        "line": 59,
+        "message": "CHG-0081 尚未提交（commit=pending）：提交后请回填 sha"
       },
       {
-        "line": 98,
-        "message": "CHG-0074 尚未提交（commit=pending）：提交后请回填 sha"
+        "line": 60,
+        "message": "CHG-0082 尚未提交（commit=pending）：提交后请回填 sha"
       },
       {
-        "line": 99,
-        "message": "CHG-0075 尚未提交（commit=pending）：提交后请回填 sha"
+        "line": 61,
+        "message": "CHG-0083 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 62,
+        "message": "CHG-0084 尚未提交（commit=pending）：提交后请回填 sha"
       }
     ]
   },
@@ -1329,23 +1472,23 @@ window.BOARD_GENERATED = {
       "files": 12,
       "lines": 4709,
       "tests": {
-        "files": 5,
-        "lines": 771
+        "files": 6,
+        "lines": 974
       },
       "tools": {
-        "files": 8,
-        "lines": 2750
+        "files": 12,
+        "lines": 4777
       },
       "css": {
         "files": 2,
-        "lines": 2030
+        "lines": 2032
       }
     },
     "godotDemo": {
       "label": "cipher-1958-demo",
       "scripts": {
         "files": 33,
-        "lines": 5298
+        "lines": 5306
       },
       "scenes": {
         "files": 12,
@@ -1371,7 +1514,7 @@ window.BOARD_GENERATED = {
   "checks": {
     "ran": true,
     "tests": {
-      "pass": 51,
+      "pass": 65,
       "fail": 0,
       "ok": true
     },
@@ -1428,15 +1571,11 @@ window.BOARD_GENERATED = {
   "godotChecks": {
     "ran": true,
     "static": {
-      "ok": false,
-      "count": 73,
+      "ok": true,
+      "count": 75,
       "total": 75,
-      "failures": [
-        "✗ 书法字体未能加载（G-4 标题必须用书法体）",
-        "✗ 主题里的 Calligraphy 变体不是书法体"
-      ],
-      "errors": 4,
-      "note": "Command failed: D:/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64.exe --headless --path D:\\self information\\practice\\homework\\Cipher1958\\cipher-1958-demo res://scenes/debug/test_runner.tscn\nE"
+      "failures": [],
+      "errors": 0
     },
     "smoke": {
       "ok": true,
@@ -1459,93 +1598,12 @@ window.BOARD_GENERATED = {
     "error": null
   },
   "font": {
-    "codepointsAvailable": 5823,
-    "cjk": 4883,
+    "codepointsAvailable": 5839,
+    "cjk": 4898,
     "charsUsed": 742,
-    "charsCovered": 726,
-    "missingCount": 16,
-    "missingList": [
-      {
-        "cp": 9776,
-        "char": "☰",
-        "name": null
-      },
-      {
-        "cp": 20320,
-        "char": "你",
-        "name": null
-      },
-      {
-        "cp": 20869,
-        "char": "内",
-        "name": null
-      },
-      {
-        "cp": 21738,
-        "char": "哪",
-        "name": null
-      },
-      {
-        "cp": 24180,
-        "char": "年",
-        "name": null
-      },
-      {
-        "cp": 25343,
-        "char": "拿",
-        "name": null
-      },
-      {
-        "cp": 25423,
-        "char": "捏",
-        "name": null
-      },
-      {
-        "cp": 26408,
-        "char": "木",
-        "name": null
-      },
-      {
-        "cp": 27877,
-        "char": "泥",
-        "name": null
-      },
-      {
-        "cp": 30446,
-        "char": "目",
-        "name": null
-      },
-      {
-        "cp": 30952,
-        "char": "磨",
-        "name": null
-      },
-      {
-        "cp": 33021,
-        "char": "能",
-        "name": null
-      },
-      {
-        "cp": 34321,
-        "char": "蘑",
-        "name": null
-      },
-      {
-        "cp": 37027,
-        "char": "那",
-        "name": null
-      },
-      {
-        "cp": 38476,
-        "char": "陌",
-        "name": null
-      },
-      {
-        "cp": 38590,
-        "char": "难",
-        "name": null
-      }
-    ],
-    "generatedAt": "2026-10-14T15:27:01.109Z"
+    "charsCovered": 742,
+    "missingCount": 0,
+    "missingList": [],
+    "generatedAt": "2026-10-18T06:23:44.364Z"
   }
 };

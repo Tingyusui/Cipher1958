@@ -44,13 +44,15 @@ npx serve .
 | 命令 | 作用 |
 |------|------|
 | `npm start` / `npm run dev` | 启动本地预览服务器（`tools/serve.js`，零依赖） |
-| `npm test` | 运行 35 个单元测试（物理 / 模拟 / 关卡 / 存档） |
+| `npm test` | 运行 65 个单元测试（物理 / 模拟 / 关卡 / 存档 / 字体补字与覆盖） |
 | `npm run check:levels` | 网格搜索验证 5 个关卡**都能在限定发射次数内通关** |
 | `npm run check:levels:quick` | 上述检查的快速版（约 1 秒） |
 | `npm run build` | 打包到 `dist/`，生成 SHA-256 清单与 zip 压缩包 |
 | `npm run verify` | `npm test` + 关卡验证，一条命令跑完全部自检 |
-| `npm run font:all` | 由根目录原字体生成修复副本 + 子集 + 字表清单 |
+| `npm run font:all` | 修元数据 → 补 16 个缺字 → 抽两端子集 → 出清单 → 缺字审计 |
 | `npm run font:check` | 校验字表清单与字体是否一致 |
+| `npm run font:audit` | 审计 H5 + Godot 两端「会渲染」的字是否都被字体收录 |
+| `npm run font:verify` | `font:check` + `font:audit` |
 | `npm run font:manifest -- --query 字串` | 查某个字能不能用书法字体 |
 
 > 本项目**运行时零依赖**：不需要 `npm install`，仓库里也没有第三方 JS/CSS/图片/音频文件。
@@ -138,13 +140,17 @@ h5-demo/
 ├── tests/                    # Node 内置测试运行器（node --test）
 ├── assets/
 │   ├── font-charset.json     # 字表清单：字体收录了哪些字（进版本库）
-│   └── fonts/                # 书法字体二进制（.gitignore 忽略，见 docs/FONT.md）
+│   └── fonts/                # 完整字体忽略；只提交 1.20 MB 的 subset.ttf（见 docs/FONT.md）
 ├── tools/
 │   ├── serve.js              # 零依赖静态服务器
 │   ├── level-check.js        # 关卡可通关性网格搜索（调参神器）
 │   ├── font-repair.js        # 修复书法字体元数据缺陷
-│   ├── font-subset.js        # 按实际用字抽取字体子集
+│   ├── font-compose.js       # 从同款字体部件拼合补 16 个缺字
+│   ├── font-compose.spec.js  # 补字规格（v2：优先独立轮廓）
+│   ├── font-subset.js        # 按 H5+Godot 实际用字抽取字体子集
 │   ├── font-manifest.js      # 生成/校验/查询字表清单
+│   ├── font-audit.js         # 两端「会渲染」用字的缺字审计
+│   ├── font-preview.js       # 零依赖 TTF→PNG 预览
 │   ├── os2-ranges.js         # OS/2 位域定义（取自 OpenType 规范）
 │   └── build.js              # 打包 dist/ + SHA-256 清单 + zip
 └── docs/
@@ -240,35 +246,40 @@ npm run build       # 产物在 dist/
 
 ### 字体
 
-标题 / 按钮 / 强调文字使用「郭沫若书法字体」（书体坊）。**项目不内嵌任何字体数据**，
-只用 `url()` 外链引用；字体二进制体积大、不进版本库，需要时由工具链从根目录的
-`郭沫若书法字体.ttf` 生成：
+标题 / 按钮 / 强调文字使用「郭沫若书法字体」（书体坊）。运行时不内嵌字体数据，
+只用 `url()` 外链引用；完整字体 6.5 MB 不进版本库，但**裁剪后的 1.2 MB 子集进库**，
+所以新机器 clone 下来就有书法体。子集由工具链从根目录的 `郭沫若书法字体.ttf` 生成：
 
 ```bash
 npm run font:all
 #   ../郭沫若书法字体.ttf
 #     └─ tools/font-repair.js    → assets/fonts/郭沫若书法字体-fixed.ttf    (6.21 MB，修元数据)
-#          └─ tools/font-subset.js → assets/fonts/郭沫若书法字体-subset.ttf  (931 KB，仅实际用字)
+#          └─ tools/font-compose.js → assets/fonts/郭沫若书法字体-comp.ttf   (6.26 MB，补 16 个缺字)
+#               └─ tools/font-subset.js → assets/fonts/郭沫若书法字体-subset.ttf (1.20 MB，H5+Godot 用字，进库)
 #     tools/font-manifest.js       → assets/font-charset.json              (字表清单，进版本库)
+#     tools/font-audit.js          → 两端缺字审计（缺字退出码 1）
 ```
 
-`css/style.css` 用三条 `@font-face` + 字体栈按「子集 → 修复版 → 原版 → 楷体」逐级回退，
-正常只会下载 931 KB 的子集。注意三条**必须用不同的 family 名**：同名时浏览器只认最后一条，
+`css/style.css` 用三条 `@font-face` + 字体栈按「子集 → 补字版 → 原版 → 楷体」逐级回退，
+正常只会下载 1.20 MB 的子集。注意三条**必须用不同的 family 名**：同名时浏览器只认最后一条，
 不会在下载失败时回退。**字体栈只在该文件定义一次**，Canvas 内文字由 JS 运行时读取
 （`NS.Util.canvasFont()`），换字体不需要改 JS。
+
+原字体缺的 16 个字（你内哪年拿捏木泥目磨能蘑那陌难☰）由 `font-compose` 从同款字体
+的部件拼合补入；v2 规格优先取完整轮廓（如 捏 = 独立扌 + 呈、能 = 熊去四点底），
+不再靠裁切硬切。补字规格、审计口径与换字体步骤见 **[docs/FONT.md](docs/FONT.md)**。
 
 `npm run build` 会自动把优先级最高的那个字体文件与字表清单复制进 `dist/`，发布包开箱可用；
 若字体文件都不存在，构建会给出警告，页面文字静默回退到系统楷体（不会报错、功能不受影响）。
 
-**查某个字能不能用书法字体**（字体共收录 5823 个码点、其中 4883 个汉字；demo 里就有 16 个字没有）：
+**查字 / 查缺字**（字体共收录 5839 个码点、其中 4898 个汉字；H5 demo 742/742 全覆盖）：
 
 ```bash
 node tools/font-manifest.js --query 密信档案柜     # 有/没有
 node tools/font-manifest.js --explain              # 缺字出现在源码哪里
-jq '.demoUsage.missing' assets/font-charset.json   # 机器可读
+npm run font:audit                                 # H5 + Godot 两端缺字审计
+jq '.demoUsage.missing' assets/font-charset.json   # 机器可读（当前为空）
 ```
-
-接入方式、换字体步骤、字表字段说明与排查表见 **[docs/FONT.md](docs/FONT.md)**。
 
 ---
 

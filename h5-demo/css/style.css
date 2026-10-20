@@ -1,8 +1,8 @@
 /* ==========================================================================
    书法字体：换字体只需要改这一节 + 替换字体文件
    ==========================================================================
-   本文件**不内嵌任何字体数据**，只用 url() 外链引用 assets/fonts/ 下的字体文件，
-   字体文件也不进版本库（见根目录 .gitignore）。
+   本文件**不内嵌任何字体数据**，只用 url() 外链引用 assets/fonts/ 下的字体文件。
+   完整字体（6.5 MB）不进版本库；裁剪后的 subset.ttf（1.2 MB）进库，新机器开箱可用。
 
    【怎么换字体】
      1) 把新字体放进 assets/fonts/
@@ -19,12 +19,14 @@
      来源：仓库根目录的「郭沫若书法字体.ttf」，加工链路：
        原字体
          └─ node tools/font-repair.js   修元数据 -> 郭沫若书法字体-fixed.ttf
-              └─ node tools/font-subset.js 抽子集 -> 郭沫若书法字体-subset.ttf
+              └─ node tools/font-compose.js 补 16 个缺字 -> 郭沫若书法字体-comp.ttf
+                   └─ node tools/font-subset.js 抽 H5+Godot 子集 -> 郭沫若书法字体-subset.ttf
+     补字规格见 tools/font-compose.spec.js；缺字审计：npm run font:audit。
 
    【为什么有三条 @font-face（按字体栈顺序尝试，前一个能加载就不下载后面的）】
-     GuoMoruoSubset  931 KB，只含 demo 用到的字形，渲染与完整版逐像素相同（首选）
-     GuoMoruo        6.2 MB，修复版（修好了 OS/2 的 Unicode 覆盖位）；子集缺失时兜底
-     GuoMoruoRaw     6.2 MB，未改动的原文件；前两者都缺失时兜底
+     GuoMoruoSubset  1.20 MB，H5+Godot 会渲染的字都在里面，含 16 个拼合补字（首选）
+     GuoMoruo        6.26 MB，补字完整版；子集缺失时兜底
+     GuoMoruoRaw     6.35 MB，未改动的原文件；前两者都缺失时兜底
    三条**必须用不同的 family 名**：若都叫同一个名字，浏览器只会选中最后一条，
    并不会在下载失败时回退（实测会直接去拉 6.5 MB 的原文件）。
 
