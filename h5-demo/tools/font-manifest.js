@@ -694,4 +694,11 @@ function main() {
     console.log('\n提示：换字体后请重跑本脚本，并用 node tools/font-manifest.js --check 校验。');
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = {
+    ROOT,
+    walkFiles,
+    visibleText,
+    collectDemoChars
+};

@@ -21,8 +21,10 @@
     "font:subset": "node tools/font-subset.js \"assets/fonts/郭沫若书法字体-comp.ttf\" \"assets/fonts/郭沫若书法字体-subset.ttf\"",
     "font:manifest": "node tools/font-manifest.js",
     "font:check": "node tools/font-manifest.js --check",
+    "font:audit": "node tools/font-audit.js",
+    "font:verify": "npm run font:check && npm run font:audit",
     "font:preview": "node tools/font-preview.js",
-    "font:all": "npm run font:repair && npm run font:compose && npm run font:subset && npm run font:manifest"
+    "font:all": "npm run font:repair && npm run font:compose && npm run font:subset && npm run font:manifest && npm run font:audit"
   },
   "files": [
     "index.html",
