@@ -1,33 +1,68 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-18T06:28:33.261Z",
-  "generatedAtLocal": "2026/10/18 14:28:33",
+  "generatedAt": "2026-10-20T13:12:15.828Z",
+  "generatedAtLocal": "2026/10/20 21:12:15",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 82,
+    "totalCommits": 89,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "ed2a4ff",
-      "date": "2026-10-17",
-      "subject": "chore(tooling): 回填 CHG-0062/0063/0073/0074/0075 提交号（93c702b）"
+      "sha": "3094eee",
+      "date": "2026-10-20",
+      "subject": "chore: 回填 CHG-0079~0084 提交号"
     },
     "branch": "main",
-    "dirty": 23,
-    "commitsLast7Days": 74,
+    "dirty": 0,
+    "commitsLast7Days": 79,
     "byType": {
-      "chore": 14,
-      "feat": 39,
-      "fix": 12,
+      "chore": 16,
+      "docs": 4,
+      "feat": 42,
+      "fix": 13,
       "merge": 1,
       "other": 4,
       "ui": 5,
-      "docs": 3,
       "refactor": 2,
       "docx": 1,
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "3094eee",
+        "date": "2026-10-20",
+        "subject": "chore: 回填 CHG-0079~0084 提交号"
+      },
+      {
+        "sha": "936b255",
+        "date": "2026-10-20",
+        "subject": "docs: 书法体补字 v3 规格、审计与 16 字效果图"
+      },
+      {
+        "sha": "253080d",
+        "date": "2026-10-20",
+        "subject": "chore(h5-demo): 补 14 项补字/审计/两端子集回归测试"
+      },
+      {
+        "sha": "1c6420f",
+        "date": "2026-10-20",
+        "subject": "feat(cipher-1958-demo): 提交两端共用字体子集，开箱即有书法体"
+      },
+      {
+        "sha": "bdef947",
+        "date": "2026-10-20",
+        "subject": "feat(h5-demo): 新增 H5+Godot 两端缺字审计"
+      },
+      {
+        "sha": "ea82e69",
+        "date": "2026-10-20",
+        "subject": "feat(h5-demo): font-compose 补字规格与曲线/错切能力"
+      },
+      {
+        "sha": "d874b84",
+        "date": "2026-10-20",
+        "subject": "fix(h5-demo): 固定字体修复时间戳，font:all 可复现"
+      },
       {
         "sha": "ed2a4ff",
         "date": "2026-10-17",
@@ -52,41 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "596e47f",
         "date": "2026-10-17",
         "subject": "fix(h5-demo): 修正 font-subset 解析 simple glyph 的 y 标志位（0x10→0x20）"
-      },
-      {
-        "sha": "de19d9c",
-        "date": "2026-10-16",
-        "subject": "merge: 合并ui"
-      },
-      {
-        "sha": "93c702b",
-        "date": "2026-10-16",
-        "subject": "feat: 增添边界/增添关卡回顾"
-      },
-      {
-        "sha": "fac5f82",
-        "date": "2026-10-15",
-        "subject": "Merge branch 'art/framework-ui'"
-      },
-      {
-        "sha": "cb8f575",
-        "date": "2026-10-15",
-        "subject": "fix: 修复最后一发的结算问题"
-      },
-      {
-        "sha": "5ba11e6",
-        "date": "2026-10-15",
-        "subject": "chore(tooling): 回填 CHG-0051~0062 提交号并同步看板"
-      },
-      {
-        "sha": "8c84abd",
-        "date": "2026-10-15",
-        "subject": "ui(cipher-1958-demo): 设置界面接长信纸位图，主题按钮全面纸条化"
-      },
-      {
-        "sha": "c7f183a",
-        "date": "2026-10-15",
-        "subject": "ui(cipher-1958-demo): 档案界面接皮革与信纸位图"
       }
     ]
   },
@@ -96,12 +96,12 @@ window.BOARD_GENERATED = {
     "counts": {
       "entries": 85,
       "exempt": 10,
-      "featureCommits": 53,
-      "registered": 53,
+      "featureCommits": 57,
+      "registered": 57,
       "unregistered": 0,
-      "pending": 6,
+      "pending": 0,
       "errors": 0,
-      "warnings": 6
+      "warnings": 0
     },
     "entries": [
       {
@@ -114,10 +114,10 @@ window.BOARD_GENERATED = {
           "G-4"
         ],
         "commits": [
-          "pending"
+          "ea82e69"
         ],
         "evidence": "node --test tests/font.test.js → 14/14；npm test → 65 通过；npm run font:audit → H5 647/647 + Godot 628/628；font-preview 420px 与 22px 混排逐字复核；npm run godot:verify 全绿",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0083",
@@ -129,10 +129,10 @@ window.BOARD_GENERATED = {
           "G-4"
         ],
         "commits": [
-          "pending"
+          "d874b84"
         ],
         "evidence": "连跑两次 npm run font:all → 三个 sha256 逐项 diff 无差异；npm test → 65 通过；npm run font:check / font:audit 全绿",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0082",
@@ -144,10 +144,10 @@ window.BOARD_GENERATED = {
           "G-4"
         ],
         "commits": [
-          "pending"
+          "936b255"
         ],
         "evidence": "node tools/board-gen.js + npm run track:check；文档数字逐条对照 font:audit / godot:verify / npm test 输出",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0081",
@@ -159,10 +159,10 @@ window.BOARD_GENERATED = {
           "G-4"
         ],
         "commits": [
-          "pending"
+          "1c6420f"
         ],
         "evidence": "临时移走 comp/fixed/raw、只留 subset → tools/godot-arena.sh --static → SELFCHECK_OK 75 项 + SMOKE_OK 49 + NAV_OK 12；恢复完整字体后 npm run godot:verify 全绿（静态 75 + 358 项逐值一致 + 5/5 关）",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0080",
@@ -174,10 +174,10 @@ window.BOARD_GENERATED = {
           "G-4"
         ],
         "commits": [
-          "pending"
+          "bdef947"
         ],
         "evidence": "npm run font:all → 子集 1129 字形 / 1.20 MB、audit 两端 0 缺字；npm test → 65 通过；node tools/font-audit.js --godot-only 在 debug 目录被排除后 628/628",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0079",
@@ -189,10 +189,10 @@ window.BOARD_GENERATED = {
           "G-4"
         ],
         "commits": [
-          "pending"
+          "ea82e69"
         ],
         "evidence": "node --test tests/font.test.js → 14/14；npm run font:audit → H5 647/647 + Godot 628/628；font-preview --grid 逐字复核，捏/能/难/你/内/陌均无断口；npm run godot:verify → 静态 75/75 + 冒烟 49 + 导航 12 + 5/5 关可通关",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0078",
@@ -1406,65 +1406,9 @@ window.BOARD_GENERATED = {
       }
     ],
     "unregistered": [],
-    "pending": [
-      {
-        "id": "CHG-0079",
-        "summary": "font-compose v2：16 个缺字改为优先取同款字体的**独立部件**，修掉 v1 的裁切痕与结构错误——捏 = 提 #0 的独立扌 + 独立字呈（v1 是打上斜切的扌 + 日/土，右半结构也错）、能 = 熊去四点底、难 = 又 + 焦去四点底的隹、你 = 什 #8 的独立亻 + 尔、内 = 冂 + 人、陌 = 阳 #1/#5 的阝 + 百；补字规格注释写明「优先整轮廓，区域裁切只作最后手段」",
-        "line": 57
-      },
-      {
-        "id": "CHG-0080",
-        "summary": "新增字体覆盖审计 font-audit.js：扫描 H5（复用 font-manifest 的 visibleText）与 Godot 原型 .gd/.tscn 里**真正会渲染**的字符串（跳过注释、print/push_*/assert、RegEx.create_from_string、资源路径），逐码点核对字体；font-subset.js 改为把 Godot 可见字一并纳入子集（archive 的「成绩」、settings 的「素净」不再缺），font:all 末尾自动跑 audit，新增 font:audit / font:verify / tests/font.test.js",
-        "line": 58
-      },
-      {
-        "id": "CHG-0081",
-        "summary": "书法体改为「子集入库、开箱可用」：把 H5+Godot 共用的 1.20 MB subset.ttf 与 .import 侧车放进 cipher-1958-demo/assets/fonts（完整 comp/fixed/raw 仍不入库），fonts.gd 候选表首选 subset；新机器 clone 后不再需要手动拷 6.5 MB 字体，G-4 不再因缺资产失败",
-        "line": 59
-      },
-      {
-        "id": "CHG-0082",
-        "summary": "字体文档与看板同步：重写 h5-demo/docs/FONT.md（v2 补字方案、1.20 MB 子集、font:audit、两端共用、排错表）、更新 H5/Godot 两份 README 与 css/style.css 头注释；board/status.js 的 G-4 由 partial 改为 done，字体风险/下一步/测试数字改为现场结果",
-        "line": 60
-      },
-      {
-        "id": "CHG-0083",
-        "summary": "font-repair 把 head.created/modified 从 Date.now() 改为固定时间戳（2026-10-18）：否则每次 font:all 都会改 fixed/comp/subset 字节，Godot .import 与「两端子集逐字节一致」测试无谓失效；现在连续两次 font:all 的 fixed/comp/subset sha256 完全相同",
-        "line": 61
-      },
-      {
-        "id": "CHG-0084",
-        "summary": "那/哪/难 保留曲线与错切，「内/陌」按用户要求回退：font-compose 新增 pick.curve（41 点折线拆逐段凸梯形）、pick.side:left（保留曲线左侧）与 shearY（竖向错切压平横画）；「那」从「挪」沿扌与那之间的白缝切出，仅在连笔处穿过黑色；「哪」= 口 + 那；「难」= 又 + 焦隹 0.62 + shearY 0.10；「内」回退到 冂 + 人；「陌」回退到 邝 #0/#2 + 百（左耳刀切法保留未启用）",
-        "line": 62
-      }
-    ],
+    "pending": [],
     "errors": [],
-    "warnings": [
-      {
-        "line": 57,
-        "message": "CHG-0079 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 58,
-        "message": "CHG-0080 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 59,
-        "message": "CHG-0081 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 60,
-        "message": "CHG-0082 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 61,
-        "message": "CHG-0083 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 62,
-        "message": "CHG-0084 尚未提交（commit=pending）：提交后请回填 sha"
-      }
-    ]
+    "warnings": []
   },
   "code": {
     "h5": {
