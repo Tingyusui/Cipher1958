@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://0y6jcrmelkfp" path="res://scripts/ui/menu_hotspot.gd" id="4_hotspot"]
 [ext_resource type="Script" uid="uid://be6lptrcduael" path="res://scripts/ui/menu_gear.gd" id="5_gear"]
 [ext_resource type="Texture2D" uid="uid://cxg1ur4vv6ja" path="res://assets/art/menu_gear_overlay.png" id="6_gear_art"]
+[ext_resource type="Script" uid="uid://bpnfsgofp2fmk" path="res://scripts/ui/menu_prop.gd" id="7_prop"]
 
 [node name="MainMenu" type="Node2D" unique_id=538796983]
 script = ExtResource("1_menu")
@@ -18,10 +19,10 @@ texture = ExtResource("3_art")
 
 [node name="Envelope" type="Area2D" parent="World" unique_id=1046453469]
 position = Vector2(426, 361)
-script = ExtResource("4_hotspot")
+script = ExtResource("7_prop")
 element_name = "envelope"
 hint = "拾起这封信"
-hit_polygon = PackedVector2Array(-241.7, -82.4, 172.6, -150.3, 214, 59, -176, 172.6)
+hit_polygon = PackedVector2Array(-238, -83, 166, -149, 237, 84, -182, 179)
 
 [node name="Briefcase" type="Area2D" parent="World" unique_id=1926943781]
 position = Vector2(934, 330)

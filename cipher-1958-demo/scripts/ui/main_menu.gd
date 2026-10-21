@@ -7,11 +7,14 @@
 #   · 信封 = 开始游戏逻辑的唯一入口（M-5 全通关时只提示，不跳转）；
 #   · 公文包 = 档案入口（M-6 无归档也允许进入）；
 #   · 齿轮 = 设置入口。
-# 指针移动时整个 World（美术 + 热区）做几像素的镜头平移，保留 M-1 的空间感。
+# 指针移动时整个 World（美术 + 热区）做几像素的镜头平移，保留 M-1 的空间感；
+# 点信封时镜头以信封为中心推近再切场景，让「从桌上拿起信」有一次空间过渡。
 extends Node2D
 
 const ROOM_SIZE := Vector2(1280, 720)
 const PARALLAX := Vector2(3.0, 2.0)
+const PUSH_SCALE := 1.12
+const PUSH_TIME := 0.30
 
 @onready var world: Node2D = $World
 @onready var backdrop: Node2D = $World/Backdrop
@@ -22,6 +25,7 @@ const PARALLAX := Vector2(3.0, 2.0)
 
 var _pointer := Vector2(0.5, 0.5)
 var _toast_timer := 0.0
+var _transitioning := false
 
 
 func _ready() -> void:
@@ -36,8 +40,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var want := (_pointer - Vector2(0.5, 0.5)) * 2.0
-	world.position = world.position.lerp(want * PARALLAX, clampf(delta * 4.0, 0.0, 1.0))
+	if not _transitioning:
+		var want := (_pointer - Vector2(0.5, 0.5)) * 2.0
+		world.position = world.position.lerp(want * PARALLAX, clampf(delta * 4.0, 0.0, 1.0))
 
 	if _toast_timer > 0.0:
 		_toast_timer -= delta
@@ -61,11 +66,28 @@ func _input(event: InputEvent) -> void:
 # ============================================================ 交互
 
 func _on_envelope() -> void:
+	if _transitioning:
+		return
 	if Save.all_delivered():
 		show_toast("密信已全部送达")
 		return
 	Sfx.open()
+	await _push_in(envelope.position)
 	Game.open_envelope()
+
+
+## 镜头向道具推近：缩放以道具为中心（World 位置按焦点反向补偿），结束后再切场景。
+func _push_in(focus: Vector2) -> void:
+	_transitioning = true
+	for prop: C1958MenuHotspot in [envelope, briefcase, gear]:
+		prop.enabled = false
+		prop.hovered = false
+	DisplayServer.cursor_set_shape(DisplayServer.CURSOR_ARROW)
+	var tween := create_tween().set_parallel()
+	tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tween.tween_property(world, "scale", Vector2.ONE * PUSH_SCALE, PUSH_TIME)
+	tween.tween_property(world, "position", focus * (1.0 - PUSH_SCALE), PUSH_TIME)
+	await tween.finished
 
 
 func _on_briefcase() -> void:

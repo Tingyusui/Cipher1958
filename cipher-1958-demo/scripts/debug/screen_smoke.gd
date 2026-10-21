@@ -84,6 +84,14 @@ func _smoke_menu() -> void:
 	_expect(clicked[0], "齿轮左键没有发出 activated")
 	menu.gear.activated.disconnect(probe)
 	menu.gear.activated.connect(menu._on_gear)
+	# 信封悬停：轮廓暖光淡入、移出熄灭；点击链路要挂到真实跳转
+	_expect(menu.envelope.activated.is_connected(menu._on_envelope), "信封跳转没有挂上 activated")
+	menu.envelope.mouse_entered.emit()
+	menu.envelope._process(0.2)
+	_expect(float(menu.envelope.get("_hover")) > 0.5, "信封悬停没有暖光淡入")
+	menu.envelope.mouse_exited.emit()
+	menu.envelope._process(0.5)
+	_expect(float(menu.envelope.get("_hover")) <= 0.0, "信封移出后暖光没有熄灭")
 	# 指针视差：整张美术应随指针平移（无渲染下帧率很高，多等几帧让 lerp 走出来）
 	menu._pointer = Vector2(0.2, 0.25)
 	await _frames(60)
@@ -98,6 +106,14 @@ func _smoke_menu() -> void:
 	menu.envelope.activated.emit()
 	await _frames(1)
 	_expect(str(menu.get_node("%Toast").text) == "密信已全部送达", "全通关点信封没有给出提示（M-5）")
+	_expect(not menu._transitioning, "全通关点信封不应触发推近过渡（M-5）")
+	# 推近过渡：直接调用，不接 _on_envelope，免得无渲染下真的切场景
+	Save.data["levels"] = {}
+	menu._push_in(menu.envelope.position)
+	await get_tree().create_timer(0.15).timeout
+	_expect(menu._transitioning, "点信封没有进入推近过渡")
+	_expect(menu.world.scale.x > 1.0, "推近过渡没有放大镜头")
+	_expect(not menu.gear.enabled and not menu.briefcase.enabled, "推近过渡中没有锁住其他热区")
 	menu.queue_free()
 
 

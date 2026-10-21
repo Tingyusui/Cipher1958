@@ -30,6 +30,8 @@ func _frames(count: int) -> void:
 
 
 func _save(name: String) -> void:
+	# 后台窗口会被系统降频、不再自动出帧；强制画一帧再取图，保证截到当前状态
+	RenderingServer.force_draw()
 	var image := get_viewport().get_texture().get_image()
 	image.save_png("%s/%s.png" % [_out, name])
 	print("shot: %s" % name)
@@ -47,6 +49,20 @@ func _shot_menu() -> void:
 	await _save("01b_main_menu_gear_hover")
 	menu.gear.mouse_exited.emit()
 	await _frames(6)
+	# 截图窗口里真实指针不在信封上，引擎随时可能补发 mouse_exited；先摘掉自动复位，
+	# 让暗相/亮相两张截图都稳定停在 hover 状态，拍完再接回。
+	menu.envelope.mouse_exited.disconnect(menu.envelope._on_mouse_exited)
+	menu.envelope.mouse_entered.emit()
+	await _frames(24)
+	await _save("01c_main_menu_envelope_hover")
+	await get_tree().create_timer(1.55).timeout
+	await _save("01c2_main_menu_envelope_breath")
+	menu.envelope.mouse_exited.connect(menu.envelope._on_mouse_exited)
+	menu.envelope.mouse_exited.emit()
+	await _frames(6)
+	menu._push_in(menu.envelope.position)
+	await get_tree().create_timer(0.27).timeout
+	await _save("01d_main_menu_envelope_push")
 	menu.queue_free()
 	await _frames(2)
 
