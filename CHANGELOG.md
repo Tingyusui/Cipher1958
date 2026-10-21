@@ -56,7 +56,7 @@
 
 - CHG-0085 | ui | cipher-1958-demo | 首页按定稿摄影稿重绘：`p1-desk-final` 去水印后作为全幅美术 `menu_desk_final.png`，删除旧的程序化书桌 / 信封 / 公文包绘制与标题、设置/退出常驻控件；改为贴合信封、公文包、齿轮轮廓的三个 Area2D 热区，保留点信封进信封界面、点公文包进档案、点齿轮进设置与全通关提示；`World` 整体承担指针微视差 | clauses=M-1,M-2,M-7,M-8,M-9 | commit=303a6dd | evidence=tools/godot-arena.sh --static → SELFCHECK_OK 75 + SMOKE_OK 53 + NAV_OK 12；screen_shot 的 01_main_menu 实机截图与定稿逐项比对（构图 / 标题 / 齿轮 / 道具 / 钢笔位置一致）
 - CHG-0086 | ui | cipher-1958-demo | 首页齿轮设置入口可交互：从定稿美术按实图中心裁出羽化同心叠层 `menu_gear_overlay.png`（静止态与底图逐像素重合），悬停时齿轮 ±2.9° 往复微转、暖光淡入并叠 12 段缓转刻度环，移出复位；叠层为 160×160（内容整体上移 3px 使圆心落到贴图中心，齿尖外留 13–20px），热区同步校正为中心 (1182.1, 53.6)、半径 50；左键仍进设置 | clauses=M-8,M-9 | commit=a787b88 | evidence=tools/godot-arena.sh --static → SMOKE_OK 60 + NAV_OK 12；screen_shot 01b 悬停截图；静止态与无叠层底图逐像素对比 max=1（screen_shot 固定机位后拍摄）
-- CHG-0087 | ui | cipher-1958-demo | 首页信封可交互：热区按实图边缘梯度重新拟合（四角 188,278 / 592,212 / 663,445 / 244,540），新增道具热区脚本 `menu_prop.gd` —— 悬停时轮廓叠三层加色柔光并贴合纸边，纸面以四层内填做约 3.6s 一次的亮度呼吸（与边缘光同相，光晕整体提亮约三成），移出熄灭；左键点击后镜头以信封为中心推近（1.12× / 0.30s）再进入信封界面，过渡期间锁住三个热区与手型光标；全通关仍只提示、不推近（M-5） | clauses=M-1,M-4,M-5,M-9 | commit=pending | evidence=tools/godot-arena.sh --static → SELFCHECK_OK 75 + SMOKE_OK 67 + NAV_OK 12；screen_shot 01c 悬停暗相 / 01c2 亮相 / 01d 推近中；纸面平均亮度 R 150→169（暗相→亮相）
+- CHG-0087 | ui | cipher-1958-demo | 首页信封可交互：热区按实图边缘梯度重新拟合（四角 188,278 / 592,212 / 663,445 / 244,540），新增道具热区脚本 `menu_prop.gd` —— 悬停时轮廓叠三层加色柔光并贴合纸边，纸面以四层内填做约 3.6s 一次的亮度呼吸（与边缘光同相，光晕整体提亮约三成），移出熄灭；左键点击后镜头以信封为中心推近（1.12× / 0.30s）再进入信封界面，过渡期间锁住三个热区与手型光标；全通关仍只提示、不推近（M-5） | clauses=M-1,M-4,M-5,M-9 | commit=0c1c9d2 | evidence=tools/godot-arena.sh --static → SELFCHECK_OK 75 + SMOKE_OK 67 + NAV_OK 12；screen_shot 01c 悬停暗相 / 01c2 亮相 / 01d 推近中；纸面平均亮度 R 150→169（暗相→亮相）
 
 ### 2026-10-18
 
