@@ -1,53 +1,54 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://d12b0w73cw1gb"]
 
-[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
-[ext_resource type="Script" path="res://scripts/ui/menu_backdrop.gd" id="2_backdrop"]
-[ext_resource type="Texture2D" path="res://assets/art/menu_desk_final.png" id="3_art"]
-[ext_resource type="Script" path="res://scripts/ui/menu_hotspot.gd" id="4_hotspot"]
+[ext_resource type="Script" uid="uid://cfb64iilfbp45" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://bgnbwskhqy5rn" path="res://scripts/ui/menu_backdrop.gd" id="2_backdrop"]
+[ext_resource type="Texture2D" uid="uid://bp07en87fgfeh" path="res://assets/art/menu_desk_final.png" id="3_art"]
+[ext_resource type="Script" uid="uid://0y6jcrmelkfp" path="res://scripts/ui/menu_hotspot.gd" id="4_hotspot"]
+[ext_resource type="Script" uid="uid://be6lptrcduael" path="res://scripts/ui/menu_gear.gd" id="5_gear"]
+[ext_resource type="Texture2D" uid="uid://cxg1ur4vv6ja" path="res://assets/art/menu_gear_overlay.png" id="6_gear_art"]
 
-; 首页定稿：摄影稿铺底，道具不再单独绘制。
-; World 承载美术 + 三个热区，主界面脚本只对 World 做几像素的镜头平移（M-1 视差）。
-; 热区多边形 = 美术像素坐标 × 0.7143（1792×1024 → 1280×720），相对各自中心点。
-
-[node name="MainMenu" type="Node2D"]
+[node name="MainMenu" type="Node2D" unique_id=538796983]
 script = ExtResource("1_menu")
 
-[node name="World" type="Node2D" parent="."]
+[node name="World" type="Node2D" parent="." unique_id=278800759]
 
-[node name="Backdrop" type="Node2D" parent="World"]
+[node name="Backdrop" type="Node2D" parent="World" unique_id=800150821]
 script = ExtResource("2_backdrop")
 texture = ExtResource("3_art")
 
-[node name="Envelope" type="Area2D" parent="World"]
+[node name="Envelope" type="Area2D" parent="World" unique_id=1046453469]
 position = Vector2(426, 361)
 script = ExtResource("4_hotspot")
 element_name = "envelope"
 hint = "拾起这封信"
 hit_polygon = PackedVector2Array(-241.7, -82.4, 172.6, -150.3, 214, 59, -176, 172.6)
 
-[node name="Briefcase" type="Area2D" parent="World"]
+[node name="Briefcase" type="Area2D" parent="World" unique_id=1926943781]
 position = Vector2(934, 330)
 script = ExtResource("4_hotspot")
 element_name = "briefcase"
 hint = "翻看已归档的密信"
 hit_polygon = PackedVector2Array(-256.9, -185.7, -112.6, -270, 108.9, -255.7, 260.3, -144.3, 273.1, 201.4, 174.6, 255.7, -232.6, 212.9, -271.1, -1.4)
 
-[node name="Gear" type="Area2D" parent="World"]
-position = Vector2(1186, 57)
-script = ExtResource("4_hotspot")
+[node name="Gear" type="Area2D" parent="World" unique_id=115112702]
+position = Vector2(1182.143, 53.571)
+script = ExtResource("5_gear")
 element_name = "gear"
 hint = "设置"
-hit_polygon = PackedVector2Array(48, 0, 41.6, 24, 24, 41.6, 0, 48, -24, 41.6, -41.6, 24, -48, 0, -41.6, -24, -24, -41.6, 0, -48, 24, -41.6, 41.6, -24)
+hit_polygon = PackedVector2Array(50, 0, 43.3, 25, 25, 43.3, 0, 50, -25, 43.3, -43.3, 25, -50, 0, -43.3, -25, -25, -43.3, 0, -50, 25, -43.3, 43.3, -25)
 
-[node name="Ui" type="CanvasLayer" parent="."]
+[node name="Overlay" type="Sprite2D" parent="World/Gear" unique_id=1453449711]
+show_behind_parent = true
+texture = ExtResource("6_gear_art")
 
-[node name="Toast" type="Label" parent="Ui"]
+[node name="Ui" type="CanvasLayer" parent="." unique_id=1472496659]
+
+[node name="Toast" type="Label" parent="Ui" unique_id=1564147433]
 unique_name_in_owner = true
 offset_left = 440.0
 offset_top = 612.0
 offset_right = 840.0
 offset_bottom = 652.0
-mouse_filter = 2
 theme_type_variation = &"Calligraphy"
 theme_override_colors/font_color = Color(0.898, 0.827, 0.722, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)

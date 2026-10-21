@@ -39,8 +39,14 @@ func _shot_menu() -> void:
 	Save.data["levels"] = {}
 	var menu: Node = load("res://scenes/menu/main_menu.tscn").instantiate()
 	add_child(menu)
+	menu.set_process_input(false)   # 截图固定机位，避免真实指针带动视差让前后两版不可比
 	await _frames(12)
 	await _save("01_main_menu")
+	menu.gear.mouse_entered.emit()
+	await _frames(24)
+	await _save("01b_main_menu_gear_hover")
+	menu.gear.mouse_exited.emit()
+	await _frames(6)
 	menu.queue_free()
 	await _frames(2)
 

@@ -61,6 +61,29 @@ func _smoke_menu() -> void:
 	_expect((menu.envelope as C1958MenuHotspot).hit_polygon.size() >= 3, "信封热区没有轮廓")
 	_expect(not str(menu.envelope.hint).is_empty(), "信封悬停提示为空（M-9）")
 	_expect(not str(menu.briefcase.hint).is_empty(), "公文包悬停提示为空（M-9）")
+	_expect(str(menu.gear.hint) == "设置", "齿轮悬停提示应为「设置」（M-9）")
+	# 齿轮悬停：暖光淡入 + 微转；无渲染帧间隔极小，直接推进 _process 免得等几百帧
+	_expect(menu.gear.overlay.texture != null, "齿轮叠层贴图缺失")
+	menu.gear.mouse_entered.emit()
+	menu.gear._process(0.2)
+	_expect(float(menu.gear.get("_hover")) > 0.5, "齿轮悬停没有暖光淡入")
+	_expect(absf(menu.gear.overlay.rotation) > 0.0001, "齿轮悬停没有微转")
+	menu.gear.mouse_exited.emit()
+	menu.gear._process(0.5)
+	_expect(is_zero_approx(menu.gear.overlay.rotation), "齿轮移出后没有归位")
+	# 点击链路：暂时摘掉真实跳转，确认热区会发出 activated，之后原样接回
+	_expect(menu.gear.activated.is_connected(menu._on_gear), "齿轮跳转没有挂上 activated")
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	var clicked := [false]
+	var probe := func() -> void: clicked[0] = true
+	menu.gear.activated.connect(probe)
+	menu.gear.activated.disconnect(menu._on_gear)
+	menu.gear._on_input_event(null, click, 0)
+	_expect(clicked[0], "齿轮左键没有发出 activated")
+	menu.gear.activated.disconnect(probe)
+	menu.gear.activated.connect(menu._on_gear)
 	# 指针视差：整张美术应随指针平移（无渲染下帧率很高，多等几帧让 lerp 走出来）
 	menu._pointer = Vector2(0.2, 0.25)
 	await _frames(60)

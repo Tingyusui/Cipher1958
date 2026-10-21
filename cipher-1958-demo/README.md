@@ -87,6 +87,7 @@ H5 原型自带一套顺序冲量求解器；**本端不再自研物理**，构�
 | 六种构件贴图（玻璃 / 木板 / 石头 / 钢材 / 靶标 / 校徽） | `scripts/data/materials.gd` 里对应材质的 `texture` 字段，文件放 `assets/blocks/` |
 | 关卡背景（五套主题） | `scripts/art/theme_palette.gd` 里对应主题的 `bitmap` 字段，文件放 `assets/backgrounds/` |
 | 首页书桌 | `assets/art/menu_desk_final.png`（`MainMenu/World/Backdrop` 的 `texture`，定稿摄影稿） |
+| 首页齿轮悬停叠层 | `assets/art/menu_gear_overlay.png`（`MainMenu/World/Gear/Overlay` 的 `texture`；换定稿图后需按同一中心重裁，否则静止态会出现重影） |
 | 铺纸 / 信封界面书桌 | 信封界面场景里 `Desk` 节点的 `desk_texture` / `paper_texture` |
 | 弹弓木架 | `AimGuide` 节点的 `set_texture()` |
 | 字体 | `scripts/core/fonts.gd` 的候选表 |
