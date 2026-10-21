@@ -1,52 +1,52 @@
-# 《密信·1958》Godot 原型 —— 主界面（书桌的局部特写）
+# 《密信·1958》Godot 原型 —— 主界面（定稿摄影稿）
 #
-# 对应 README M-1 ~ M-9：
-#   · 画面是书桌的一个**裁剪区域**（桌面从四边伸出画框、带透视与视差，见 scripts/art/desk.gd）；
-#   · 前景只有两件道具：左信封（开始游戏逻辑的唯一入口）、右公文包（档案的唯一入口）；
-#   · 顶部居中标题「密信·1958」（书法体）；右下角「设置 / 退出」（毛边纸条样式）；
-#   · 悬停时道具微微抬起、投影变长，并在道具下方画一笔毛笔下划线（M-9）。
+# 视觉以 assets/art/menu_desk_final.png 为准：左上标题「密信·1958」、右上齿轮设置、
+# 左中信封、右侧公文包、下方钢笔与纸。道具已烘焙进摄影稿，不再单独绘制。
+#
+# 交互入口由三个贴合轮廓的 Area2D 热区承担（scripts/ui/menu_hotspot.gd）：
+#   · 信封 = 开始游戏逻辑的唯一入口（M-5 全通关时只提示，不跳转）；
+#   · 公文包 = 档案入口（M-6 无归档也允许进入）；
+#   · 齿轮 = 设置入口。
+# 指针移动时整个 World（美术 + 热区）做几像素的镜头平移，保留 M-1 的空间感。
 extends Node2D
 
 const ROOM_SIZE := Vector2(1280, 720)
+const PARALLAX := Vector2(3.0, 2.0)
 
-@onready var desk: Node2D = $Desk
-@onready var envelope: C1958Prop = $Envelope
-@onready var briefcase: C1958Prop = $Briefcase
+@onready var world: Node2D = $World
+@onready var backdrop: Node2D = $World/Backdrop
+@onready var envelope: C1958MenuHotspot = $World/Envelope
+@onready var briefcase: C1958MenuHotspot = $World/Briefcase
+@onready var gear: C1958MenuHotspot = $World/Gear
 @onready var toast: Label = %Toast
 
 var _pointer := Vector2(0.5, 0.5)
-var _parallax := Vector2.ZERO
 var _toast_timer := 0.0
 
 
 func _ready() -> void:
 	get_tree().paused = false
-	envelope.call("setup", Save.all_delivered())
-	briefcase.call("setup", Save.cleared_count() > 0)
+	envelope.hint = "密信已全部送达" if Save.all_delivered() else "拾起这封信"
+	briefcase.hint = "翻看已归档的密信" if Save.cleared_count() > 0 else "档案尚未归档"
 	envelope.activated.connect(_on_envelope)
 	briefcase.activated.connect(_on_briefcase)
-	%SettingsButton.pressed.connect(func() -> void:
-		Sfx.click()
-		Game.open_settings())
-	%QuitButton.pressed.connect(func() -> void:
-		Sfx.click()
-		get_tree().quit())
+	gear.activated.connect(_on_gear)
 	toast.modulate.a = 0.0
 	queue_redraw()
 
 
 func _process(delta: float) -> void:
-	var want := (_pointer - Vector2(0.5, 0.5)) * 2.0        # -1 ~ 1
-	_parallax = _parallax.lerp(want, clampf(delta * 6.0, 0.0, 1.0))
-	desk.call("set_parallax", _parallax)
-	var prop_offset := _parallax * Vector2(-6, -4)
-	envelope.position = envelope.base_position + prop_offset
-	briefcase.position = briefcase.base_position + prop_offset
-	queue_redraw()
+	var want := (_pointer - Vector2(0.5, 0.5)) * 2.0
+	world.position = world.position.lerp(want * PARALLAX, clampf(delta * 4.0, 0.0, 1.0))
 
 	if _toast_timer > 0.0:
 		_toast_timer -= delta
-		toast.modulate.a = clampf(minf(_toast_timer, 0.4) / 0.4, 0.0, 1.0)
+		toast.modulate.a = clampf(minf(_toast_timer, 0.35) / 0.35, 0.0, 1.0)
+
+
+func _draw() -> void:
+	# 摄影稿边缘本身就是暗角，视差/缩放露出的缝隙用同色黑画框兜住
+	draw_rect(Rect2(Vector2.ZERO, ROOM_SIZE), Color("0b0704"))
 
 
 func _input(event: InputEvent) -> void:
@@ -58,24 +58,6 @@ func _input(event: InputEvent) -> void:
 		)
 
 
-## M-9：文字类控件悬停时显示毛笔下划线
-func _draw() -> void:
-	for prop in [envelope, briefcase]:
-		if not prop.hovered:
-			continue
-		var font: Font = C1958Fonts.calligraphy()
-		var text: String = prop.hint
-		var size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22)
-		var origin: Vector2 = prop.base_position + Vector2(-size.x / 2.0, 112)
-		for i in 3:
-			draw_line(
-				Vector2(origin.x - 6, origin.y + i * 3.0),
-				Vector2(origin.x + size.x + 6, origin.y + i * 3.0 + (i - 1) * 2.0),
-				Color(0.16, 0.10, 0.06, 0.75 - i * 0.15), 3.0 - i * 0.6
-			)
-		MaterialArt.draw_text(self, font, text, origin, 22, C1958Theme.INK, Color(0.97, 0.93, 0.86, 0.8), 4)
-
-
 # ============================================================ 交互
 
 func _on_envelope() -> void:
@@ -83,12 +65,17 @@ func _on_envelope() -> void:
 		show_toast("密信已全部送达")
 		return
 	Sfx.open()
-	envelope.play_pickup(ROOM_SIZE / 2.0, func() -> void: Game.open_envelope())
+	Game.open_envelope()
 
 
 func _on_briefcase() -> void:
 	Sfx.open()
-	briefcase.play_pickup(ROOM_SIZE / 2.0, func() -> void: Game.goto("archive"))
+	Game.goto("archive")
+
+
+func _on_gear() -> void:
+	Sfx.click()
+	Game.open_settings()
 
 
 func show_toast(text: String) -> void:

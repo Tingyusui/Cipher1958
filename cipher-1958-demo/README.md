@@ -20,6 +20,7 @@
 |------|------|
 | 桌上**信封** | 唯一的开局入口：拾起 → 旁白 → 密信三段式 →「开始行动」直接进关 |
 | 桌上**公文包** | 档案：只收已归档的密信，点开可重读剧情（没有归档时是一张空白档案页） |
+| 右上**齿轮** | 打开设置（音量 / 画质 / 语言 / 清空进度） |
 | **拖拽皮兜** | 在弹弓附近按住往反方向拉，右下角显示力度与角度，松手发射；虚线是预测弹道 |
 | `Esc` / `P` | 暂停（信纸样式的子菜单：继续 / 重新开始 / 回到书桌） |
 | `R` | 重新开始本封密信 |
@@ -85,7 +86,8 @@ H5 原型自带一套顺序冲量求解器；**本端不再自研物理**，构�
 |--------|--------|
 | 六种构件贴图（玻璃 / 木板 / 石头 / 钢材 / 靶标 / 校徽） | `scripts/data/materials.gd` 里对应材质的 `texture` 字段，文件放 `assets/blocks/` |
 | 关卡背景（五套主题） | `scripts/art/theme_palette.gd` 里对应主题的 `bitmap` 字段，文件放 `assets/backgrounds/` |
-| 书桌 / 铺纸 | 主界面与信封界面场景里 `Desk` 节点的 `desk_texture` / `paper_texture` |
+| 首页书桌 | `assets/art/menu_desk_final.png`（`MainMenu/World/Backdrop` 的 `texture`，定稿摄影稿） |
+| 铺纸 / 信封界面书桌 | 信封界面场景里 `Desk` 节点的 `desk_texture` / `paper_texture` |
 | 弹弓木架 | `AimGuide` 节点的 `set_texture()` |
 | 字体 | `scripts/core/fonts.gd` 的候选表 |
 

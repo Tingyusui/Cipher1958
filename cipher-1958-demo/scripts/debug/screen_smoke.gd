@@ -54,25 +54,27 @@ func _smoke_menu() -> void:
 	var menu: Node = load("res://scenes/menu/main_menu.tscn").instantiate()
 	add_child(menu)
 	await _frames(4)
-	_expect(str(menu.get_node("%TitleLabel").text) == "密信·1958", "主界面标题不对")
-	_expect(not (menu.envelope as C1958Prop).is_empty, "存档无进度时信封不应是空信封态（M-5）")
-	_expect((menu.briefcase as C1958Prop).has_files == false, "无归档时公文包不应显示为有档案（M-6）")
-	# 指针视差：位置应随指针移动
+	_expect((menu.backdrop as Node2D).get("texture") != null, "主界面没有加载定稿美术")
+	_expect(menu.envelope is C1958MenuHotspot, "信封热区缺失")
+	_expect(menu.briefcase is C1958MenuHotspot, "公文包热区缺失")
+	_expect(menu.gear is C1958MenuHotspot, "设置齿轮热区缺失")
+	_expect((menu.envelope as C1958MenuHotspot).hit_polygon.size() >= 3, "信封热区没有轮廓")
+	_expect(not str(menu.envelope.hint).is_empty(), "信封悬停提示为空（M-9）")
+	_expect(not str(menu.briefcase.hint).is_empty(), "公文包悬停提示为空（M-9）")
+	# 指针视差：整张美术应随指针平移（无渲染下帧率很高，多等几帧让 lerp 走出来）
 	menu._pointer = Vector2(0.2, 0.25)
-	await _frames(8)
-	var first: Vector2 = (menu.envelope as Node2D).position
+	await _frames(60)
+	var first: Vector2 = menu.world.position
 	menu._pointer = Vector2(0.85, 0.8)
-	await _frames(8)
-	_expect((menu.envelope as Node2D).position.distance_to(first) > 1.0, "主界面道具没有跟随指针视差（M-1）")
-	# 悬停提示与墨线
-	(menu.envelope as C1958Prop).hovered = true
-	menu.queue_redraw()
-	await _frames(2)
-	_expect(not str((menu.envelope as C1958Prop).hint).is_empty(), "信封悬停提示为空（M-9）")
-	# 空信封提示：伪造全部通关
+	await _frames(60)
+	_expect(menu.world.position.distance_to(first) > 1.0, "主界面没有指针视差（M-1）")
+	# 全通关：信封只给提示，不跳转
 	for id in range(1, C1958Levels.count() + 1):
 		Save.record_result(id, {"won": true, "score": 500, "stars": 1})
 	_expect(Save.all_delivered(), "全部通关后 all_delivered 应为真")
+	menu.envelope.activated.emit()
+	await _frames(1)
+	_expect(str(menu.get_node("%Toast").text) == "密信已全部送达", "全通关点信封没有给出提示（M-5）")
 	menu.queue_free()
 
 

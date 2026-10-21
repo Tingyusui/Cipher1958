@@ -52,6 +52,10 @@
 
 ## [未发布]
 
+### 2026-10-21
+
+- CHG-0085 | ui | cipher-1958-demo | 首页按定稿摄影稿重绘：`p1-desk-final` 去水印后作为全幅美术 `menu_desk_final.png`，删除旧的程序化书桌 / 信封 / 公文包绘制与标题、设置/退出常驻控件；改为贴合信封、公文包、齿轮轮廓的三个 Area2D 热区，保留点信封进信封界面、点公文包进档案、点齿轮进设置与全通关提示；`World` 整体承担指针微视差 | clauses=M-1,M-2,M-7,M-8,M-9 | commit=pending | evidence=tools/godot-arena.sh --static → SELFCHECK_OK 75 + SMOKE_OK 53 + NAV_OK 12；screen_shot 的 01_main_menu 实机截图与定稿逐项比对（构图 / 标题 / 齿轮 / 道具 / 钢笔位置一致）
+
 ### 2026-10-18
 
 - CHG-0079 | fix | h5-demo | font-compose v2：16 个缺字改为优先取同款字体的**独立部件**，修掉 v1 的裁切痕与结构错误——捏 = 提 #0 的独立扌 + 独立字呈（v1 是打上斜切的扌 + 日/土，右半结构也错）、能 = 熊去四点底、难 = 又 + 焦去四点底的隹、你 = 什 #8 的独立亻 + 尔、内 = 冂 + 人、陌 = 阳 #1/#5 的阝 + 百；补字规格注释写明「优先整轮廓，区域裁切只作最后手段」 | clauses=G-4 | commit=ea82e69 | evidence=node --test tests/font.test.js → 14/14；npm run font:audit → H5 647/647 + Godot 628/628；font-preview --grid 逐字复核，捏/能/难/你/内/陌均无断口；npm run godot:verify → 静态 75/75 + 冒烟 49 + 导航 12 + 5/5 关可通关

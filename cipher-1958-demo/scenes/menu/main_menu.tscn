@@ -1,150 +1,57 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
-[ext_resource type="Script" path="res://scripts/art/desk.gd" id="2_desk"]
-[ext_resource type="Script" path="res://scripts/ui/envelope_prop.gd" id="3_envelope"]
-[ext_resource type="Script" path="res://scripts/ui/briefcase_prop.gd" id="4_briefcase"]
-[ext_resource type="Texture2D" path="res://assets/art/bg_desk_main.png" id="5_deskbg"]
+[ext_resource type="Script" path="res://scripts/ui/menu_backdrop.gd" id="2_backdrop"]
+[ext_resource type="Texture2D" path="res://assets/art/menu_desk_final.png" id="3_art"]
+[ext_resource type="Script" path="res://scripts/ui/menu_hotspot.gd" id="4_hotspot"]
 
-; 主界面是「书桌的一个裁剪区域」：桌面与铺纸是整张位图（desk_texture，视差保留在脚本里），
-; 道具是两件 Area2D（信封 / 公文包，位图在各自脚本里登记），文字控件浮在最上层。
+; 首页定稿：摄影稿铺底，道具不再单独绘制。
+; World 承载美术 + 三个热区，主界面脚本只对 World 做几像素的镜头平移（M-1 视差）。
+; 热区多边形 = 美术像素坐标 × 0.7143（1792×1024 → 1280×720），相对各自中心点。
 
 [node name="MainMenu" type="Node2D"]
 script = ExtResource("1_menu")
 
-[node name="Desk" type="Node2D" parent="."]
-script = ExtResource("2_desk")
-desk_texture = ExtResource("5_deskbg")
+[node name="World" type="Node2D" parent="."]
 
-[node name="Envelope" type="Area2D" parent="."]
-position = Vector2(400, 540)
-script = ExtResource("3_envelope")
+[node name="Backdrop" type="Node2D" parent="World"]
+script = ExtResource("2_backdrop")
+texture = ExtResource("3_art")
 
-[node name="Briefcase" type="Area2D" parent="."]
-position = Vector2(880, 540)
-script = ExtResource("4_briefcase")
+[node name="Envelope" type="Area2D" parent="World"]
+position = Vector2(426, 361)
+script = ExtResource("4_hotspot")
+element_name = "envelope"
+hint = "拾起这封信"
+hit_polygon = PackedVector2Array(-241.7, -82.4, 172.6, -150.3, 214, 59, -176, 172.6)
+
+[node name="Briefcase" type="Area2D" parent="World"]
+position = Vector2(934, 330)
+script = ExtResource("4_hotspot")
+element_name = "briefcase"
+hint = "翻看已归档的密信"
+hit_polygon = PackedVector2Array(-256.9, -185.7, -112.6, -270, 108.9, -255.7, 260.3, -144.3, 273.1, 201.4, 174.6, 255.7, -232.6, 212.9, -271.1, -1.4)
+
+[node name="Gear" type="Area2D" parent="World"]
+position = Vector2(1186, 57)
+script = ExtResource("4_hotspot")
+element_name = "gear"
+hint = "设置"
+hit_polygon = PackedVector2Array(48, 0, 41.6, 24, 24, 41.6, 0, 48, -24, 41.6, -41.6, 24, -48, 0, -41.6, -24, -24, -41.6, 0, -48, 24, -41.6, 41.6, -24)
 
 [node name="Ui" type="CanvasLayer" parent="."]
 
-[node name="Root" type="Control" parent="Ui"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="TitleLabel" type="Label" parent="Ui/Root"]
+[node name="Toast" type="Label" parent="Ui"]
 unique_name_in_owner = true
-layout_mode = 1
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -420.0
-offset_top = 62.0
-offset_right = 420.0
-offset_bottom = 150.0
-grow_horizontal = 2
-mouse_filter = 2
-theme_type_variation = &"Title"
-theme_override_colors/font_color = Color(0.22, 0.133, 0.059, 1)
-theme_override_colors/font_shadow_color = Color(0.35, 0.24, 0.12, 0.32)
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 8
-theme_override_font_sizes/font_size = 62
-text = "密信·1958"
-horizontal_alignment = 1
-
-[node name="SubtitleLabel" type="Label" parent="Ui/Root"]
-unique_name_in_owner = true
-layout_mode = 1
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -360.0
-offset_top = 148.0
-offset_right = 360.0
-offset_bottom = 184.0
-grow_horizontal = 2
+offset_left = 440.0
+offset_top = 612.0
+offset_right = 840.0
+offset_bottom = 652.0
 mouse_filter = 2
 theme_type_variation = &"Calligraphy"
-theme_override_colors/font_color = Color(0.353, 0.235, 0.118, 0.62)
-theme_override_font_sizes/font_size = 20
-text = "A Secret Letter from the Gobi"
-horizontal_alignment = 1
-
-[node name="EnvelopeLabel" type="Label" parent="Ui/Root"]
-layout_mode = 1
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -260.0
-offset_top = 628.0
-offset_right = -60.0
-offset_bottom = 676.0
-grow_horizontal = 2
-mouse_filter = 2
-theme_type_variation = &"Calligraphy"
-theme_override_colors/font_color = Color(0.263, 0.161, 0.059, 1)
-theme_override_font_sizes/font_size = 32
-text = "信  件"
-horizontal_alignment = 1
-
-[node name="BriefcaseLabel" type="Label" parent="Ui/Root"]
-layout_mode = 1
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 60.0
-offset_top = 628.0
-offset_right = 260.0
-offset_bottom = 676.0
-grow_horizontal = 2
-mouse_filter = 2
-theme_type_variation = &"Calligraphy"
-theme_override_colors/font_color = Color(0.263, 0.161, 0.059, 1)
-theme_override_font_sizes/font_size = 32
-text = "档  案"
-horizontal_alignment = 1
-
-[node name="Toast" type="Label" parent="Ui/Root"]
-unique_name_in_owner = true
-layout_mode = 1
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -300.0
-offset_top = 210.0
-offset_right = 300.0
-offset_bottom = 252.0
-grow_horizontal = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.898, 0.827, 0.722, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
-
-[node name="System" type="VBoxContainer" parent="Ui/Root"]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -186.0
-offset_top = -150.0
-offset_right = -32.0
-offset_bottom = -32.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_constants/separation = 14
-
-[node name="SettingsButton" type="Button" parent="Ui/Root/System"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(154, 46)
-layout_mode = 2
-text = "设 置"
-
-[node name="QuitButton" type="Button" parent="Ui/Root/System"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(154, 46)
-layout_mode = 2
-text = "退 出"
