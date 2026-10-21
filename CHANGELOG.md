@@ -55,7 +55,7 @@
 ### 2026-10-21
 
 - CHG-0085 | ui | cipher-1958-demo | 首页按定稿摄影稿重绘：`p1-desk-final` 去水印后作为全幅美术 `menu_desk_final.png`，删除旧的程序化书桌 / 信封 / 公文包绘制与标题、设置/退出常驻控件；改为贴合信封、公文包、齿轮轮廓的三个 Area2D 热区，保留点信封进信封界面、点公文包进档案、点齿轮进设置与全通关提示；`World` 整体承担指针微视差 | clauses=M-1,M-2,M-7,M-8,M-9 | commit=303a6dd | evidence=tools/godot-arena.sh --static → SELFCHECK_OK 75 + SMOKE_OK 53 + NAV_OK 12；screen_shot 的 01_main_menu 实机截图与定稿逐项比对（构图 / 标题 / 齿轮 / 道具 / 钢笔位置一致）
-- CHG-0086 | ui | cipher-1958-demo | 首页齿轮设置入口可交互：从定稿美术按实图中心裁出羽化同心叠层 `menu_gear_overlay.png`（静止态与底图逐像素重合），悬停时齿轮 ±2.9° 往复微转、暖光淡入并叠 12 段缓转刻度环，移出复位；叠层为 160×160（内容整体上移 3px 使圆心落到贴图中心，齿尖外留 13–20px），热区同步校正为中心 (1182.1, 53.6)、半径 50；左键仍进设置 | clauses=M-8,M-9 | commit=pending | evidence=tools/godot-arena.sh --static → SMOKE_OK 60 + NAV_OK 12；screen_shot 01b 悬停截图；静止态与无叠层底图逐像素对比 max=1（screen_shot 固定机位后拍摄）
+- CHG-0086 | ui | cipher-1958-demo | 首页齿轮设置入口可交互：从定稿美术按实图中心裁出羽化同心叠层 `menu_gear_overlay.png`（静止态与底图逐像素重合），悬停时齿轮 ±2.9° 往复微转、暖光淡入并叠 12 段缓转刻度环，移出复位；叠层为 160×160（内容整体上移 3px 使圆心落到贴图中心，齿尖外留 13–20px），热区同步校正为中心 (1182.1, 53.6)、半径 50；左键仍进设置 | clauses=M-8,M-9 | commit=a787b88 | evidence=tools/godot-arena.sh --static → SMOKE_OK 60 + NAV_OK 12；screen_shot 01b 悬停截图；静止态与无叠层底图逐像素对比 max=1（screen_shot 固定机位后拍摄）
 
 ### 2026-10-18
 
