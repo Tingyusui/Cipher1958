@@ -27,7 +27,7 @@
    | `commit=` | 是 | 短 sha，多个用英文逗号分隔；尚未提交时写 `pending` |
    | `evidence=` | 否 | 验证方式（命令 / 截图 / 手测结论）；**行为类改动建议必填** |
 
-3. **未提交的改动**先写 `commit=pending`，提交后回填 sha；校验脚本会把 `pending` 列出来提醒。
+3. **未提交的改动**先写 `commit=303a6dd`，提交后回填 sha；校验脚本会把 `pending` 列出来提醒。
 4. **免登记**：纯格式化、合并、忽略文件、空白测试提交，登记到文末「免登记提交」区并写明理由，避免校验噪音。
 5. 改完之后依次运行：
 
@@ -54,7 +54,7 @@
 
 ### 2026-10-21
 
-- CHG-0085 | ui | cipher-1958-demo | 首页按定稿摄影稿重绘：`p1-desk-final` 去水印后作为全幅美术 `menu_desk_final.png`，删除旧的程序化书桌 / 信封 / 公文包绘制与标题、设置/退出常驻控件；改为贴合信封、公文包、齿轮轮廓的三个 Area2D 热区，保留点信封进信封界面、点公文包进档案、点齿轮进设置与全通关提示；`World` 整体承担指针微视差 | clauses=M-1,M-2,M-7,M-8,M-9 | commit=pending | evidence=tools/godot-arena.sh --static → SELFCHECK_OK 75 + SMOKE_OK 53 + NAV_OK 12；screen_shot 的 01_main_menu 实机截图与定稿逐项比对（构图 / 标题 / 齿轮 / 道具 / 钢笔位置一致）
+- CHG-0085 | ui | cipher-1958-demo | 首页按定稿摄影稿重绘：`p1-desk-final` 去水印后作为全幅美术 `menu_desk_final.png`，删除旧的程序化书桌 / 信封 / 公文包绘制与标题、设置/退出常驻控件；改为贴合信封、公文包、齿轮轮廓的三个 Area2D 热区，保留点信封进信封界面、点公文包进档案、点齿轮进设置与全通关提示；`World` 整体承担指针微视差 | clauses=M-1,M-2,M-7,M-8,M-9 | commit=303a6dd | evidence=tools/godot-arena.sh --static → SELFCHECK_OK 75 + SMOKE_OK 53 + NAV_OK 12；screen_shot 的 01_main_menu 实机截图与定稿逐项比对（构图 / 标题 / 齿轮 / 道具 / 钢笔位置一致）
 
 ### 2026-10-18
 
