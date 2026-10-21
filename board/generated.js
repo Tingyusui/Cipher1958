@@ -1,24 +1,24 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-20T13:12:15.828Z",
-  "generatedAtLocal": "2026/10/20 21:12:15",
+  "generatedAt": "2026-10-21T15:53:00.006Z",
+  "generatedAtLocal": "2026/10/21 23:53:00",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 89,
+    "totalCommits": 98,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "3094eee",
-      "date": "2026-10-20",
-      "subject": "chore: 回填 CHG-0079~0084 提交号"
+      "sha": "2100fe9",
+      "date": "2026-10-21",
+      "subject": "chore: 回填 CHG-0088 提交号"
     },
     "branch": "main",
-    "dirty": 0,
-    "commitsLast7Days": 79,
+    "dirty": 4,
+    "commitsLast7Days": 61,
     "byType": {
-      "chore": 16,
+      "chore": 21,
+      "feat": 46,
       "docs": 4,
-      "feat": 42,
       "fix": 13,
       "merge": 1,
       "other": 4,
@@ -28,6 +28,51 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "2100fe9",
+        "date": "2026-10-21",
+        "subject": "chore: 回填 CHG-0088 提交号"
+      },
+      {
+        "sha": "b91c602",
+        "date": "2026-10-21",
+        "subject": "feat(cipher-1958-demo): 首页公文包接入悬停暖光与点击推近"
+      },
+      {
+        "sha": "4181eec",
+        "date": "2026-10-21",
+        "subject": "chore: 回填 CHG-0087 提交号"
+      },
+      {
+        "sha": "0c1c9d2",
+        "date": "2026-10-21",
+        "subject": "feat(cipher-1958-demo): 首页信封接入悬停暖光呼吸与点击推近"
+      },
+      {
+        "sha": "9b828a4",
+        "date": "2026-10-21",
+        "subject": "chore: 回填 CHG-0086 提交号"
+      },
+      {
+        "sha": "a787b88",
+        "date": "2026-10-21",
+        "subject": "feat(cipher-1958-demo): 首页齿轮接入悬停暖光与微转"
+      },
+      {
+        "sha": "8312833",
+        "date": "2026-10-21",
+        "subject": "chore: 回填 CHG-0085 提交号"
+      },
+      {
+        "sha": "303a6dd",
+        "date": "2026-10-21",
+        "subject": "feat(cipher-1958-demo): 首页按定稿摄影稿重绘并接入三处热区"
+      },
+      {
+        "sha": "a4e39f9",
+        "date": "2026-10-20",
+        "subject": "chore: 刷新看板数据（提交数与待回填归零）"
+      },
       {
         "sha": "3094eee",
         "date": "2026-10-20",
@@ -42,51 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "253080d",
         "date": "2026-10-20",
         "subject": "chore(h5-demo): 补 14 项补字/审计/两端子集回归测试"
-      },
-      {
-        "sha": "1c6420f",
-        "date": "2026-10-20",
-        "subject": "feat(cipher-1958-demo): 提交两端共用字体子集，开箱即有书法体"
-      },
-      {
-        "sha": "bdef947",
-        "date": "2026-10-20",
-        "subject": "feat(h5-demo): 新增 H5+Godot 两端缺字审计"
-      },
-      {
-        "sha": "ea82e69",
-        "date": "2026-10-20",
-        "subject": "feat(h5-demo): font-compose 补字规格与曲线/错切能力"
-      },
-      {
-        "sha": "d874b84",
-        "date": "2026-10-20",
-        "subject": "fix(h5-demo): 固定字体修复时间戳，font:all 可复现"
-      },
-      {
-        "sha": "ed2a4ff",
-        "date": "2026-10-17",
-        "subject": "chore(tooling): 回填 CHG-0062/0063/0073/0074/0075 提交号（93c702b）"
-      },
-      {
-        "sha": "8335570",
-        "date": "2026-10-17",
-        "subject": "chore(tooling): 回填 CHG-0076~0078 提交号并登记免注册忽略提交"
-      },
-      {
-        "sha": "9084206",
-        "date": "2026-10-17",
-        "subject": "chore: 忽略拼字补字产物（郭沫若书法字体-comp/-max.ttf）"
-      },
-      {
-        "sha": "4d5d951",
-        "date": "2026-10-17",
-        "subject": "feat(h5-demo): 拼字补字工具链 font-compose，补齐书法体缺的 16 字（-comp.ttf）"
-      },
-      {
-        "sha": "596e47f",
-        "date": "2026-10-17",
-        "subject": "fix(h5-demo): 修正 font-subset 解析 simple glyph 的 y 标志位（0x10→0x20）"
       }
     ]
   },
@@ -94,16 +94,87 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 85,
+      "entries": 89,
       "exempt": 10,
-      "featureCommits": 57,
-      "registered": 57,
+      "featureCommits": 61,
+      "registered": 61,
       "unregistered": 0,
       "pending": 0,
       "errors": 0,
       "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0088",
+        "date": "2026-10-21",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "首页公文包可交互：热区按定稿实图重新拟合（含提手与圆弧箱盖，19 点；视口范围 x 661–1174 / y 76–557），复用道具热区脚本 `menu_prop.gd`，悬停亮起同款加色暖光与约 3.6s 一次的亮度呼吸（`glow_strength` 0.85，比信封略收）；左键点击后镜头以公文包为中心推近（1.12× / 0.30s）再进档案，过渡期间锁住三个热区；无归档时提示「档案尚未归档」但仍允许进入（M-6）",
+        "clauses": [
+          "M-1",
+          "M-4",
+          "M-6",
+          "M-9"
+        ],
+        "commits": [
+          "b91c602"
+        ],
+        "evidence": "tools/godot-arena.sh --static → SELFCHECK_OK 75 + SMOKE_OK 71 + NAV_OK 12；screen_shot 01e 悬停暗相 / 01e2 亮相 / 01f 推近中；箱体平均亮度 26.6→35.0（暗相→亮相）",
+        "pending": false
+      },
+      {
+        "id": "CHG-0087",
+        "date": "2026-10-21",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "首页信封可交互：热区按实图边缘梯度重新拟合（四角 188,278 / 592,212 / 663,445 / 244,540），新增道具热区脚本 `menu_prop.gd` —— 悬停时轮廓叠三层加色柔光并贴合纸边，纸面以四层内填做约 3.6s 一次的亮度呼吸（与边缘光同相，光晕整体提亮约三成），移出熄灭；左键点击后镜头以信封为中心推近（1.12× / 0.30s）再进入信封界面，过渡期间锁住三个热区与手型光标；全通关仍只提示、不推近（M-5）",
+        "clauses": [
+          "M-1",
+          "M-4",
+          "M-5",
+          "M-9"
+        ],
+        "commits": [
+          "0c1c9d2"
+        ],
+        "evidence": "tools/godot-arena.sh --static → SELFCHECK_OK 75 + SMOKE_OK 67 + NAV_OK 12；screen_shot 01c 悬停暗相 / 01c2 亮相 / 01d 推近中；纸面平均亮度 R 150→169（暗相→亮相）",
+        "pending": false
+      },
+      {
+        "id": "CHG-0086",
+        "date": "2026-10-21",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "首页齿轮设置入口可交互：从定稿美术按实图中心裁出羽化同心叠层 `menu_gear_overlay.png`（静止态与底图逐像素重合），悬停时齿轮 ±2.9° 往复微转、暖光淡入并叠 12 段缓转刻度环，移出复位；叠层为 160×160（内容整体上移 3px 使圆心落到贴图中心，齿尖外留 13–20px），热区同步校正为中心 (1182.1, 53.6)、半径 50；左键仍进设置",
+        "clauses": [
+          "M-8",
+          "M-9"
+        ],
+        "commits": [
+          "a787b88"
+        ],
+        "evidence": "tools/godot-arena.sh --static → SMOKE_OK 60 + NAV_OK 12；screen_shot 01b 悬停截图；静止态与无叠层底图逐像素对比 max=1（screen_shot 固定机位后拍摄）",
+        "pending": false
+      },
+      {
+        "id": "CHG-0085",
+        "date": "2026-10-21",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "首页按定稿摄影稿重绘：`p1-desk-final` 去水印后作为全幅美术 `menu_desk_final.png`，删除旧的程序化书桌 / 信封 / 公文包绘制与标题、设置/退出常驻控件；改为贴合信封、公文包、齿轮轮廓的三个 Area2D 热区，保留点信封进信封界面、点公文包进档案、点齿轮进设置与全通关提示；`World` 整体承担指针微视差",
+        "clauses": [
+          "M-1",
+          "M-2",
+          "M-7",
+          "M-8",
+          "M-9"
+        ],
+        "commits": [
+          "303a6dd"
+        ],
+        "evidence": "tools/godot-arena.sh --static → SELFCHECK_OK 75 + SMOKE_OK 53 + NAV_OK 12；screen_shot 的 01_main_menu 实机截图与定稿逐项比对（构图 / 标题 / 齿轮 / 道具 / 钢笔位置一致）",
+        "pending": false
+      },
       {
         "id": "CHG-0084",
         "date": "2026-10-18",
@@ -1431,12 +1502,12 @@ window.BOARD_GENERATED = {
     "godotDemo": {
       "label": "cipher-1958-demo",
       "scripts": {
-        "files": 33,
-        "lines": 5306
+        "files": 37,
+        "lines": 5594
       },
       "scenes": {
         "files": 12,
-        "lines": 1250
+        "lines": 1160
       }
     },
     "godotMain": {
@@ -1523,8 +1594,8 @@ window.BOARD_GENERATED = {
     },
     "smoke": {
       "ok": true,
-      "count": 49,
-      "total": 49,
+      "count": 71,
+      "total": 71,
       "failures": [],
       "errors": 0
     },
