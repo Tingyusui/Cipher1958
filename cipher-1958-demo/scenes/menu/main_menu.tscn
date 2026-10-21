@@ -26,10 +26,11 @@ hit_polygon = PackedVector2Array(-238, -83, 166, -149, 237, 84, -182, 179)
 
 [node name="Briefcase" type="Area2D" parent="World" unique_id=1926943781]
 position = Vector2(934, 330)
-script = ExtResource("4_hotspot")
+script = ExtResource("7_prop")
 element_name = "briefcase"
 hint = "翻看已归档的密信"
-hit_polygon = PackedVector2Array(-256.9, -185.7, -112.6, -270, 108.9, -255.7, 260.3, -144.3, 273.1, 201.4, 174.6, 255.7, -232.6, 212.9, -271.1, -1.4)
+glow_strength = 0.85
+hit_polygon = PackedVector2Array(-226.9, -242.1, -155.4, -235, -137.6, -228.6, -121.1, -229.3, -101.9, -244.3, -41.1, -254.3, -5.4, -250, 23.1, -242.9, 51.7, -230, 98.1, -192.9, 121.7, -186.4, 146, -183.6, 234.6, -147.9, 239.6, -137.1, 217.4, -75.7, 158.9, 227.1, -184, 116.4, -259, 100, -254, -215.7)
 
 [node name="Gear" type="Area2D" parent="World" unique_id=115112702]
 position = Vector2(1182.143, 53.571)

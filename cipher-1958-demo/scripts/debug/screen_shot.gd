@@ -65,6 +65,25 @@ func _shot_menu() -> void:
 	await _save("01d_main_menu_envelope_push")
 	menu.queue_free()
 	await _frames(2)
+	# 公文包单独起一个未推近的主界面，拍悬停暗相 / 亮相 / 推近
+	var case_menu: Node = load("res://scenes/menu/main_menu.tscn").instantiate()
+	add_child(case_menu)
+	case_menu.set_process_input(false)
+	await _frames(12)
+	case_menu.briefcase.mouse_exited.disconnect(case_menu.briefcase._on_mouse_exited)
+	case_menu.briefcase.mouse_entered.emit()
+	await _frames(24)
+	await _save("01e_main_menu_briefcase_hover")
+	await get_tree().create_timer(1.55).timeout
+	await _save("01e2_main_menu_briefcase_breath")
+	case_menu.briefcase.mouse_exited.connect(case_menu.briefcase._on_mouse_exited)
+	case_menu.briefcase.mouse_exited.emit()
+	await _frames(6)
+	case_menu._push_in(case_menu.briefcase.position)
+	await get_tree().create_timer(0.27).timeout
+	await _save("01f_main_menu_briefcase_push")
+	case_menu.queue_free()
+	await _frames(2)
 
 
 func _shot_envelope() -> void:

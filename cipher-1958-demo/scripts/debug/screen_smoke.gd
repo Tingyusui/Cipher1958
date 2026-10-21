@@ -92,6 +92,15 @@ func _smoke_menu() -> void:
 	menu.envelope.mouse_exited.emit()
 	menu.envelope._process(0.5)
 	_expect(float(menu.envelope.get("_hover")) <= 0.0, "信封移出后暖光没有熄灭")
+	# 公文包：与信封共用道具热区脚本；无归档时提示说明，但仍允许进入（M-6）
+	_expect(menu.briefcase.activated.is_connected(menu._on_briefcase), "公文包跳转没有挂上 activated")
+	_expect(str(menu.briefcase.hint) == "档案尚未归档", "无归档时公文包提示应为「档案尚未归档」（M-6）")
+	menu.briefcase.mouse_entered.emit()
+	menu.briefcase._process(0.2)
+	_expect(float(menu.briefcase.get("_hover")) > 0.5, "公文包悬停没有暖光淡入")
+	menu.briefcase.mouse_exited.emit()
+	menu.briefcase._process(0.5)
+	_expect(float(menu.briefcase.get("_hover")) <= 0.0, "公文包移出后暖光没有熄灭")
 	# 指针视差：整张美术应随指针平移（无渲染下帧率很高，多等几帧让 lerp 走出来）
 	menu._pointer = Vector2(0.2, 0.25)
 	await _frames(60)

@@ -8,7 +8,7 @@
 #   · 公文包 = 档案入口（M-6 无归档也允许进入）；
 #   · 齿轮 = 设置入口。
 # 指针移动时整个 World（美术 + 热区）做几像素的镜头平移，保留 M-1 的空间感；
-# 点信封时镜头以信封为中心推近再切场景，让「从桌上拿起信」有一次空间过渡。
+# 点信封 / 公文包时镜头以道具为中心推近再切场景，让「伸手取物」有一次空间过渡。
 extends Node2D
 
 const ROOM_SIZE := Vector2(1280, 720)
@@ -91,7 +91,10 @@ func _push_in(focus: Vector2) -> void:
 
 
 func _on_briefcase() -> void:
+	if _transitioning:
+		return
 	Sfx.open()
+	await _push_in(briefcase.position)
 	Game.goto("archive")
 
 

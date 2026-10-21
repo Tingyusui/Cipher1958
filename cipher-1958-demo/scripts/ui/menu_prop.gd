@@ -46,7 +46,7 @@ func _draw() -> void:
 	for point in hit_polygon:
 		center += point
 	center /= float(hit_polygon.size())
-	# 纸面亮度呼吸：四层由外向内递进，整张纸随呼吸被暖光提亮
+	# 表面亮度呼吸：四层由外向内递进，整件道具随呼吸被暖光提亮
 	for i in 4:
 		var inset := 1.0 - 0.035 * float(i + 1)
 		var shape := PackedVector2Array()
@@ -54,7 +54,7 @@ func _draw() -> void:
 			shape.append(center + (point - center) * inset)
 		var alpha := (0.012 + 0.028 * breath) * (1.0 - 0.22 * float(i))
 		draw_colored_polygon(shape, Color(glow_color, alpha * glow_strength * _hover))
-	# 沿轮廓的三层柔光：宽而淡的溢出，亮度与纸面同呼吸，不画硬边
+	# 沿轮廓的三层柔光：宽而淡的溢出，亮度与表面同呼吸，不画硬边
 	var outline := hit_polygon.duplicate()
 	outline.append(hit_polygon[0])
 	draw_polyline(outline, Color(glow_color, 0.060 * glow_strength * _hover * swell), 26.0, true)
