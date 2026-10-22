@@ -1,22 +1,22 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-21T15:53:00.006Z",
-  "generatedAtLocal": "2026/10/21 23:53:00",
+  "generatedAt": "2026-10-22T09:44:23.772Z",
+  "generatedAtLocal": "2026/10/22 17:44:23",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 98,
+    "totalCommits": 99,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "2100fe9",
+      "sha": "b1191ba",
       "date": "2026-10-21",
-      "subject": "chore: 回填 CHG-0088 提交号"
+      "subject": "chore: 刷新看板（首页 M-1/M-8/M-9 现状）"
     },
     "branch": "main",
-    "dirty": 4,
-    "commitsLast7Days": 61,
+    "dirty": 22,
+    "commitsLast7Days": 57,
     "byType": {
-      "chore": 21,
+      "chore": 22,
       "feat": 46,
       "docs": 4,
       "fix": 13,
@@ -28,6 +28,11 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "b1191ba",
+        "date": "2026-10-21",
+        "subject": "chore: 刷新看板（首页 M-1/M-8/M-9 现状）"
+      },
       {
         "sha": "2100fe9",
         "date": "2026-10-21",
@@ -82,11 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "936b255",
         "date": "2026-10-20",
         "subject": "docs: 书法体补字 v3 规格、审计与 16 字效果图"
-      },
-      {
-        "sha": "253080d",
-        "date": "2026-10-20",
-        "subject": "chore(h5-demo): 补 14 项补字/审计/两端子集回归测试"
       }
     ]
   },
@@ -94,16 +94,39 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 89,
+      "entries": 90,
       "exempt": 10,
       "featureCommits": 61,
       "registered": 61,
       "unregistered": 0,
-      "pending": 0,
+      "pending": 1,
       "errors": 0,
-      "warnings": 0
+      "warnings": 1
     },
     "entries": [
+      {
+        "id": "CHG-0089",
+        "date": "2026-10-22",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "按 PDF 手稿接通 P1→P2 连续镜头并把 P2 重制为暗底信封特写：点信封后把 P1 烘焙信封从 `menu_desk_final.png` 原样裁出（`envelope_p1_crop.png`，按 P2 轮廓遮罩取形、桌面残片以纸色修补），与 P2 信封裁片（`envelope_p2_crop.png`）挂在同一抬升架上；首页底图同步拆为 `menu_desk_clean.png`（1792×1024，信封位置留透明孔，待美术补绘后替换同名文件）+ 独立信封层（静止态按抬升架起点姿态摆放、与原烘焙稿逐像素对齐，点击时隐藏并由 P1 裁片原样接管，抬起后不再有黑补片），原接触阴影补片与 `envelope_shadow.png` 删除；抬升架沿用原轨迹与节奏（0.66s cubic in-out）从桌面原位移到 P2 cover 构图，抬起途中 P2 裁片不透明度 0→1、P1 裁片随后淡出完成切换，最后 P2 全幅背景 0.16s 渐显接管，全程无中间关键帧、无跨图溶解、无黑场；旧三张 AI 过渡帧 / relight 补光图 / 轮廓遮罩 / reveal 着色器全部删除；P2 改用去水印 `envelope_closeup.png`（信封常亮呼吸 + 边缘微光），点击后压暗换 `envelope_open.png`（封口上掀、封泥碎裂），白屏起场落到信纸；旧「拾起 + 旁白 + 拆封按钮」UI 作废，`narration` 文案留作 P3 素材；P3 信纸仍为过渡版，下一步按手稿重制",
+        "clauses": [
+          "M-1",
+          "M-4",
+          "M-9",
+          "E-3",
+          "E-6",
+          "E-7",
+          "E-8",
+          "E-9",
+          "E-10"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "npm run godot:verify → 37 脚本 + 358 项数据一致 + SELFCHECK_OK 75 + SMOKE_OK 83 + NAV_OK 12 + 5/5 关可通关；静止态新装配与拆分前逐像素比对（全图均值差 0.29/0.22/0.15，差异仅信封轮廓 2px 留孔与底部补纸边）；60fps 逐帧录制检查点击前后帧差平滑（0.02 → 0.16 → 0.28 → 0.48 → …，无交接跳变）、抬起中段露出透明孔（待补绘、无烘焙信封残影）、P2 0.16s 渐显接管无黑场；screen_shot 02/03/03b/04 实机截图",
+        "pending": true
+      },
       {
         "id": "CHG-0088",
         "date": "2026-10-21",
@@ -1477,9 +1500,20 @@ window.BOARD_GENERATED = {
       }
     ],
     "unregistered": [],
-    "pending": [],
+    "pending": [
+      {
+        "id": "CHG-0089",
+        "summary": "按 PDF 手稿接通 P1→P2 连续镜头并把 P2 重制为暗底信封特写：点信封后把 P1 烘焙信封从 `menu_desk_final.png` 原样裁出（`envelope_p1_crop.png`，按 P2 轮廓遮罩取形、桌面残片以纸色修补），与 P2 信封裁片（`envelope_p2_crop.png`）挂在同一抬升架上；首页底图同步拆为 `menu_desk_clean.png`（1792×1024，信封位置留透明孔，待美术补绘后替换同名文件）+ 独立信封层（静止态按抬升架起点姿态摆放、与原烘焙稿逐像素对齐，点击时隐藏并由 P1 裁片原样接管，抬起后不再有黑补片），原接触阴影补片与 `envelope_shadow.png` 删除；抬升架沿用原轨迹与节奏（0.66s cubic in-out）从桌面原位移到 P2 cover 构图，抬起途中 P2 裁片不透明度 0→1、P1 裁片随后淡出完成切换，最后 P2 全幅背景 0.16s 渐显接管，全程无中间关键帧、无跨图溶解、无黑场；旧三张 AI 过渡帧 / relight 补光图 / 轮廓遮罩 / reveal 着色器全部删除；P2 改用去水印 `envelope_closeup.png`（信封常亮呼吸 + 边缘微光），点击后压暗换 `envelope_open.png`（封口上掀、封泥碎裂），白屏起场落到信纸；旧「拾起 + 旁白 + 拆封按钮」UI 作废，`narration` 文案留作 P3 素材；P3 信纸仍为过渡版，下一步按手稿重制",
+        "line": 57
+      }
+    ],
     "errors": [],
-    "warnings": []
+    "warnings": [
+      {
+        "line": 57,
+        "message": "CHG-0089 尚未提交（commit=pending）：提交后请回填 sha"
+      }
+    ]
   },
   "code": {
     "h5": {
@@ -1503,11 +1537,11 @@ window.BOARD_GENERATED = {
       "label": "cipher-1958-demo",
       "scripts": {
         "files": 37,
-        "lines": 5594
+        "lines": 5708
       },
       "scenes": {
         "files": 12,
-        "lines": 1160
+        "lines": 1122
       }
     },
     "godotMain": {
@@ -1594,8 +1628,8 @@ window.BOARD_GENERATED = {
     },
     "smoke": {
       "ok": true,
-      "count": 71,
-      "total": 71,
+      "count": 83,
+      "total": 83,
       "failures": [],
       "errors": 0
     },

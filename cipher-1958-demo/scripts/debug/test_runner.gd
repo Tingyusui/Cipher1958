@@ -187,7 +187,7 @@ func _check_scenes() -> void:
 	await get_tree().process_frame
 	_expect(envelope_instance.get("level") is Dictionary and not (envelope_instance.get("level") as Dictionary).is_empty(),
 		"信封界面没有装载密信（E-2 队首推导失败）")
-	_expect(str(envelope_instance.get("state")) == "pickup", "信封界面初始状态应为拾起（E-3）")
+	_expect(str(envelope_instance.get("state")) == "sealed", "信封界面初始状态应为信封特写（P2）")
 	envelope_instance.queue_free()
 	await get_tree().process_frame
 	# 关卡场景必须真的把构件与地面建出来

@@ -116,37 +116,61 @@ func _smoke_menu() -> void:
 	await _frames(1)
 	_expect(str(menu.get_node("%Toast").text) == "密信已全部送达", "全通关点信封没有给出提示（M-5）")
 	_expect(not menu._transitioning, "全通关点信封不应触发推近过渡（M-5）")
-	# 推近过渡：直接调用，不接 _on_envelope，免得无渲染下真的切场景
+	# 信封浮起：直接调用，不接 _on_envelope，免得无渲染下真的切场景
 	Save.data["levels"] = {}
-	menu._push_in(menu.envelope.position)
+	# 背景已拆为干净底板 + 独立信封层：静止态信封可见，点击后交给抬升架
+	_expect(menu.envelope_art.visible and menu.envelope_art.texture != null, "首页缺少独立信封层")
+	menu._lift_envelope()
 	await get_tree().create_timer(0.15).timeout
-	_expect(menu._transitioning, "点信封没有进入推近过渡")
-	_expect(menu.world.scale.x > 1.0, "推近过渡没有放大镜头")
-	_expect(not menu.gear.enabled and not menu.briefcase.enabled, "推近过渡中没有锁住其他热区")
+	_expect(menu._transitioning, "点信封没有进入浮起过渡")
+	var lift := menu.get_node_or_null("EnvelopeLift")
+	_expect(lift != null, "信封浮起过渡没有建立覆盖层")
+	if lift != null:
+		var rig := lift.get_node_or_null("EnvelopeRig") as Node2D
+		_expect(rig != null, "浮起过渡缺少信封抬升架")
+		if rig != null:
+			_expect(rig.scale.x > 0.40602, "浮起过渡没有放大信封")
+			var p1crop := rig.get_node_or_null("EnvelopeP1") as Sprite2D
+			var p2crop := rig.get_node_or_null("EnvelopeP2") as Sprite2D
+			_expect(p1crop != null and p1crop.texture != null, "浮起过渡缺少 P1 信封裁片")
+			_expect(p2crop != null and p2crop.texture != null, "浮起过渡缺少 P2 信封裁片")
+			_expect(p1crop != null and p1crop.modulate.a > 0.0, "P1 信封裁片不应中途消失")
+			_expect(p2crop != null and p2crop.modulate.a > 0.0, "抬起过程中没有淡入 P2 信封")
+		var backdrop := lift.get_node_or_null("BackdropP2") as Sprite2D
+		_expect(backdrop != null and backdrop.texture != null, "浮起过渡缺少 P2 背景层")
+		_expect(backdrop != null and backdrop.modulate.a < 0.01, "P2 背景不应过早盖住桌面")
+		var shadow := lift.get_node_or_null("Shadow")
+		_expect(shadow == null and not menu.envelope_art.visible, "浮起开始后不应残留补片或独立信封层")
+	_expect(not menu.gear.enabled and not menu.briefcase.enabled, "浮起过渡中没有锁住其他热区")
 	menu.queue_free()
 
 
-# ============================================================ 信封界面三态
+# ============================================================ 信封特写 P2
 
 func _smoke_envelope() -> void:
 	var envelope: Node = load("res://scenes/menu/envelope.tscn").instantiate()
 	add_child(envelope)
 	await _frames(4)
-	_expect(bool(envelope.get("visible")), "信封界面根节点应可见（不可见则打开后看不到信封与桌面）")
-	_expect((envelope.get_node("Envelope") as Node2D).visible, "信封界面里的信封道具应可见")
-	_expect(str(envelope.get("state")) == "pickup", "信封界面初始态应为拾起（E-3）")
-	_expect(envelope.pickup_stage.visible and not envelope.letter_stage.visible, "拾起态的互斥显示不对（E-3）")
+	_expect(bool(envelope.get("visible")), "信封界面根节点应可见")
+	_expect(str(envelope.get("state")) == "sealed", "信封界面初始态应为 sealed（P2）")
+	_expect(envelope.backdrop.visible and envelope.envelope.visible, "P2 应显示信封特写")
+	_expect(not envelope.letter_stage.visible and not envelope.open_backdrop.visible, "P2 不应提前显示信纸或开封画面")
 
-	envelope._on_envelope_clicked()
-	await _frames(8)
-	_expect(str(envelope.get("state")) == "narration", "点击信封后应进入旁白态（E-6）")
-	_expect(envelope.narration_box.get_child_count() >= 3, "旁白至少 3 行（E-6）")
-	_expect(not envelope.letter_stage.visible, "旁白态不应显示密信正文（E-5）")
+	# 常亮呼吸：即使未悬停也持续刷新，悬停再加强
+	_expect(float(envelope.envelope.idle_strength) > 0.0, "P2 信封缺少常亮呼吸微光")
+	_expect(envelope.envelope.is_processing(), "P2 呼吸微光没有持续刷新")
+	envelope.envelope.mouse_entered.emit()
+	envelope.envelope._process(0.2)
+	_expect(float(envelope.envelope.get("_hover")) > 0.5, "P2 信封悬停没有加强暖光")
+	envelope.envelope.mouse_exited.emit()
 
-	envelope._open_letter()
-	await _frames(20)
-	_expect(str(envelope.get("state")) == "letter", "拆封后应进入密信态")
-	_expect(envelope.letter_body.visible_ratio > 0.0 and envelope.letter_body.visible_ratio <= 1.0, "密信正文应逐行显现（E-14）")
+	envelope._play_open()
+	_expect(str(envelope.get("state")) == "opening", "点击信封后应进入开封态（P2）")
+	_expect(envelope.open_backdrop.visible, "开封态应显示封口上掀的画面")
+	envelope._show_letter()
+	_expect(str(envelope.get("state")) == "letter", "白屏后应进入密信态")
+	_expect(envelope.letter_stage.visible and envelope.letter_bg.visible, "密信态应显示信纸")
+	_expect(not envelope.backdrop.visible and not envelope.open_backdrop.visible, "密信态不应残留信封")
 	envelope._reveal_all()
 	_expect(is_equal_approx(envelope.letter_body.visible_ratio, 1.0), "点击信纸应立即显示全文（E-14）")
 	var body := str(envelope.letter_body.text)
@@ -155,8 +179,7 @@ func _smoke_envelope() -> void:
 
 	# E-18：离开时要撤净
 	envelope._leave()
-	_expect(str(envelope.get("state")) == "pickup", "离开信封界面后应回到拾起态（E-18）")
-	_expect(envelope.narration_box.get_child_count() == 0, "离开后旁白应撤净（E-18）")
+	_expect(str(envelope.get("state")) == "sealed", "离开信封界面后应回到 sealed（E-18）")
 	envelope.queue_free()
 
 

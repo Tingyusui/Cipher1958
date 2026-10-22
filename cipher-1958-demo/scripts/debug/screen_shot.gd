@@ -60,9 +60,11 @@ func _shot_menu() -> void:
 	menu.envelope.mouse_exited.connect(menu.envelope._on_mouse_exited)
 	menu.envelope.mouse_exited.emit()
 	await _frames(6)
-	menu._push_in(menu.envelope.position)
-	await get_tree().create_timer(0.27).timeout
-	await _save("01d_main_menu_envelope_push")
+	menu._lift_envelope()
+	await get_tree().create_timer(0.26).timeout
+	await _save("01d_main_menu_envelope_lift")
+	await get_tree().create_timer(0.36).timeout
+	await _save("01d2_main_menu_envelope_reveal")
 	menu.queue_free()
 	await _frames(2)
 	# 公文包单独起一个未推近的主界面，拍悬停暗相 / 亮相 / 推近
@@ -91,13 +93,15 @@ func _shot_envelope() -> void:
 	var envelope: Node = load("res://scenes/menu/envelope.tscn").instantiate()
 	add_child(envelope)
 	await _frames(12)
-	await _save("02_envelope_pickup")
+	await _save("02_envelope_closeup")
+	await get_tree().create_timer(1.55).timeout
+	await _save("02b_envelope_breath")
 	envelope._on_envelope_clicked()
-	await _frames(12)
-	await _save("03_envelope_narration")
-	envelope._open_letter()
-	envelope._reveal_all()
-	await _frames(12)
+	await get_tree().create_timer(0.30).timeout
+	await _save("03_envelope_opening")
+	await get_tree().create_timer(0.44).timeout
+	await _save("03b_envelope_white")
+	await get_tree().create_timer(0.90).timeout
 	await _save("04_envelope_letter")
 	envelope.queue_free()
 	await _frames(2)

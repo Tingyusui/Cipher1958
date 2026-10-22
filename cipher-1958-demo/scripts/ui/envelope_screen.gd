@@ -1,35 +1,26 @@
-# 《密信·1958》Godot 原型 —— 信封界面（单一密信 + 三态）
+# 《密信·1958》Godot 原型 —— 信封特写（P2）
 #
-# README 第 3 章的落地，三个互斥状态依次流转（E-1 ~ E-18）：
-#   拾起 PICKUP ──点击信封──▶ 旁白 NARRATION（写在信封旁、一次显示完）──拆封──▶ 密信 LETTER
-#        ▲                                                                        │
-#        └────────────── 「开始行动」一步进关，本界面内容同时撤净 ◀────────────────┘
-#
-# 关键约束（都写在代码注释里，便于逐条核验）：
-#   · E-1 / E-2：没有关卡列表、翻页箭头、页码、锁定占位；只展示存档队首那一封；
-#   · E-9 / E-10：旁白**不弹窗**、不逐行等待，信封保持未拆封留在画面里，只留「拆封」一个入口；
-#   · E-14：点「开始行动」直接进关卡，不再插居中剧情浮层；
-#   · E-18：离开时信纸、旁白、滚动位置全部归零，下次回来从「拾起」开始。
+# 视觉以 assets/art/envelope_closeup.png 为准：暗底整幅信封特写，火漆封口居中。
+# 交互按 PDF 手稿 P2：
+#   · 信封本体常亮呼吸 + 边缘微光，提示可点击；
+#   · 点击后封泥渐隐、封口向上揭开、画面短暂变暗，白屏起场后展示信纸（P3）。
+# P3 的信纸界面将在下一步按手稿重制，这里先把「白屏 → 信纸」的落点接通。
 extends Node2D
 
 const ROOM_SIZE := Vector2(1280, 720)
-const ENVELOPE_CENTER := Vector2(640, 470)
-const ENVELOPE_SIDE := Vector2(352, 468)
 
-@onready var desk: Node2D = $Desk
-@onready var envelope: C1958Prop = $Envelope
-@onready var pickup_stage: Control = %PickupStage
-@onready var narration_stage: Control = %NarrationStage
+@onready var backdrop: Node2D = $Backdrop
+@onready var envelope: C1958MenuHotspot = $Envelope
+@onready var open_backdrop: Node2D = $OpenBackdrop
+@onready var dimmer: ColorRect = %Dimmer
+@onready var letter_bg: ColorRect = %LetterBg
 @onready var letter_stage: Control = %LetterStage
-@onready var narration_box: VBoxContainer = %NarrationBox
+@onready var white_flash: ColorRect = %WhiteFlash
 @onready var letter_body: RichTextLabel = %LetterBody
 @onready var letter_scroll: ScrollContainer = %LetterScroll
-@onready var toast: Label = %Toast
 
 var level: Dictionary = {}
-var state := "pickup"
-var _pointer := Vector2(0.5, 0.5)
-var _parallax := Vector2.ZERO
+var state := "sealed"
 var _reveal_tween: Tween = null
 
 
@@ -41,68 +32,90 @@ func _ready() -> void:
 		Game.goto("menu")
 		return
 	level = Game.letter(id)
-	envelope.call("setup", false)
 	envelope.activated.connect(_on_envelope_clicked)
-	%UnsealButton.pressed.connect(func() -> void:
-		Sfx.paper()
-		_open_letter())
 	%StartButton.pressed.connect(_start_level)
 	%BackButton.pressed.connect(func() -> void:
 		Sfx.click()
 		Game.goto("menu"))
-	set_state("pickup")
+	open_backdrop.visible = false
+	open_backdrop.modulate.a = 0.0
+	dimmer.modulate.a = 0.0
+	letter_bg.visible = false
+	letter_stage.visible = false
+	white_flash.modulate.a = 0.0
+	state = "sealed"
 	_refresh_texts()
 	queue_redraw()
 
 
-func _process(delta: float) -> void:
-	var want := (_pointer - Vector2(0.5, 0.5)) * 2.0
-	_parallax = _parallax.lerp(want, clampf(delta * 6.0, 0.0, 1.0))
-	desk.call("set_parallax", _parallax)
-	envelope.position = envelope.base_position + _parallax * Vector2(-5, -3)
+func _draw() -> void:
+	# 摄影稿边缘有暗角，窗口比例不为 16:9 时露出的缝隙用同色黑兜住
+	draw_rect(Rect2(Vector2.ZERO, ROOM_SIZE), Color("0b0704"))
 
 
-func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
-		var motion := event as InputEventMouseMotion
-		_pointer = Vector2(
-			clampf(motion.position.x / ROOM_SIZE.x, 0.0, 1.0),
-			clampf(motion.position.y / ROOM_SIZE.y, 0.0, 1.0)
-		)
+# ============================================================ P2 → P3
 
-
-# ============================================================ 三态切换
-
-func set_state(new_state: String) -> void:
-	state = new_state
-	pickup_stage.visible = state == "pickup"
-	narration_stage.visible = state == "narration"
-	letter_stage.visible = state == "letter"
-	match state:
-		"pickup":
-			envelope.base_position = ENVELOPE_CENTER
-			envelope.position = ENVELOPE_CENTER
-			envelope.scale = Vector2(1.35, 1.35)
-			envelope.active = true
-		"narration":
-			envelope.base_position = ENVELOPE_SIDE
-			envelope.position = ENVELOPE_SIDE
-			envelope.scale = Vector2.ONE
-			envelope.active = false
-		_:
-			envelope.base_position = ENVELOPE_SIDE
-			envelope.scale = Vector2.ONE
-			envelope.active = false
-
-
-## 状态一 → 状态二：点击信封后触发旁白引入（E-6）
+## P2 手稿：封泥渐隐、封口向上揭开、短暂变暗，最后白屏起场。
 func _on_envelope_clicked() -> void:
-	if state != "pickup":
+	if state != "sealed":
 		return
 	Sfx.play("open")
 	Sfx.paper()
-	set_state("narration")
-	_render_narration()
+	_play_open()
+	_run_open()
+
+
+## 播放封口揭开的交叉与短暂压暗；状态与动画拆开，便于自检逐步断言。
+func _play_open() -> void:
+	state = "opening"
+	envelope.enabled = false
+	envelope.hovered = false
+	envelope.idle_strength = 0.0
+	envelope.set_process(false)
+	DisplayServer.cursor_set_shape(DisplayServer.CURSOR_ARROW)
+	open_backdrop.visible = true
+	open_backdrop.modulate.a = 0.0
+	# 先在暗处换掉封口画面，再提亮：避免两张摄影稿交叉成双影
+	var dim := create_tween()
+	dim.tween_property(dimmer, "modulate:a", 0.82, 0.15) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+
+
+func _run_open() -> void:
+	await get_tree().create_timer(0.15).timeout
+	open_backdrop.modulate.a = 1.0
+	Sfx.paper()
+	await get_tree().create_timer(0.08).timeout
+	var dim := create_tween()
+	dim.tween_property(dimmer, "modulate:a", 0.0, 0.35) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await dim.finished
+	var white := create_tween()
+	white.tween_property(white_flash, "modulate:a", 1.0, 0.22) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	await white.finished
+	_show_letter()
+
+
+## 白屏之下换场：撤下信封、显示信纸；随后白场退去，正文同时渐显。
+func _show_letter() -> void:
+	state = "letter"
+	open_backdrop.visible = false
+	open_backdrop.modulate.a = 0.0
+	dimmer.modulate.a = 0.0
+	backdrop.visible = false
+	envelope.visible = false
+	letter_bg.visible = true
+	letter_stage.visible = true
+	letter_scroll.scroll_vertical = 0
+	letter_body.visible_ratio = 0.0
+	var white := create_tween()
+	white.tween_property(white_flash, "modulate:a", 0.0, 0.55) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_reveal_tween = create_tween()
+	_reveal_tween.tween_interval(0.15)
+	_reveal_tween.tween_property(letter_body, "visible_ratio", 1.0, 1.6) \
+			.set_trans(Tween.TRANS_SINE)
 
 
 # ============================================================ 文案渲染
@@ -110,34 +123,12 @@ func _on_envelope_clicked() -> void:
 func _refresh_texts() -> void:
 	%LetterTitle.text = _text(level.get("title", {}))
 	%LetterMission.text = _text(level.get("mission", {}))
-	%NarrationHint.text = "这封信本不该被看到。读完它，或者把它烧掉。"
 	%LetterBody.bbcode_enabled = true
 	%LetterBody.text = _letter_bbcode()
 
 
-func _render_narration() -> void:
-	for child in narration_box.get_children():
-		child.queue_free()
-	var lines: Array = _lines(level.get("narration", {}))
-	for index in lines.size():
-		var label := Label.new()
-		label.text = str(lines[index])
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		label.custom_minimum_size = Vector2(520, 0)
-		label.add_theme_font_override("font", C1958Fonts.calligraphy())
-		label.add_theme_font_size_override("font_size", 26)
-		label.add_theme_color_override("font_color", C1958Theme.INK)
-		label.modulate.a = 0.0
-		narration_box.add_child(label)
-		var tween := create_tween()
-		tween.tween_interval(0.22 * index)
-		tween.tween_property(label, "modulate:a", 1.0, 0.5)
-
-
 func _letter_bbcode() -> String:
 	var parts := PackedStringArray()
-	parts.append("[center][font_size=34]%s[/font_size][/center]" % _text(level.get("title", {})))
-	parts.append("")
 	parts.append("[b]历史背景[/b]")
 	for line in _lines(level.get("background", {})):
 		parts.append(str(line))
@@ -167,20 +158,9 @@ func _lines(source: Variant) -> Array:
 	return []
 
 
-# ============================================================ 状态二 → 状态三
+# ============================================================ 信纸 → 关卡
 
-## E-11：密信必须依次包含历史背景 / 任务 / 行动建议三块；E-14：逐行显现，点击立即显示全文。
-func _open_letter() -> void:
-	set_state("letter")
-	letter_scroll.scroll_vertical = 0
-	letter_body.visible_ratio = 0.0
-	if _reveal_tween != null and _reveal_tween.is_valid():
-		_reveal_tween.kill()
-	_reveal_tween = create_tween()
-	_reveal_tween.tween_property(letter_body, "visible_ratio", 1.0, 1.6).set_trans(Tween.TRANS_SINE)
-
-
-## 点击信纸：立即显示全文（E-14）
+## 点击信纸立即显示全文（E-14）。
 func _reveal_all() -> void:
 	if _reveal_tween != null and _reveal_tween.is_valid():
 		_reveal_tween.kill()
@@ -192,31 +172,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		_reveal_all()
 
 
-# ============================================================ 状态三 → 关卡
-
-## E-14 / E-18：「开始行动」一步进关；信封界面的内容随场景切换一次性撤净。
+## E-14 / E-18：「开始行动」一步进关；本界面的临时状态随场景切换一次性撤净。
 func _start_level() -> void:
 	_leave()
 	Game.start_level(int(level.get("id", 1)))
 
 
-## 把本界面的临时状态清零（下次回来仍从「拾起」开始）。
 func _leave() -> void:
 	if _reveal_tween != null and _reveal_tween.is_valid():
 		_reveal_tween.kill()
 	letter_body.visible_ratio = 1.0
 	letter_scroll.scroll_vertical = 0
-	# 用 remove_child + queue_free：光 queue_free 要等帧末才真正摘掉节点，
-	# 期间「旁白是否已撤净」的检查会看到残留（E-18 要求一次性撤净）。
-	for child in narration_box.get_children():
-		narration_box.remove_child(child)
-		child.queue_free()
-	set_state("pickup")
-
-
-func show_toast(text: String) -> void:
-	toast.text = text
-	toast.modulate.a = 1.0
-	var tween := create_tween()
-	tween.tween_interval(2.0)
-	tween.tween_property(toast, "modulate:a", 0.0, 0.4)
+	state = "sealed"
