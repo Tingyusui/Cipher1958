@@ -1,7 +1,7 @@
 # 《密信·1958》Godot 原型 —— 公文包界面（档案）
 #
 # PDF 手稿 P4：
-#   · 侧视打开的公文包停在书桌右侧，横版档案夹从包里抽出、在桌面上斜向层叠，每一枚代表一关；
+#   · 3/4 侧视打开的公文包停在书桌右侧，横版档案夹插在包内斜向层叠，每一枚代表一关；
 #   · 鼠标悬停时沿夹子轮廓亮起暖光并呼吸（与信封 P2 同款），夹子从层叠中抽出；
 #   · 点击后信纸被拉出，压暗换场、白屏起落，进入 P3 式竖版信纸；
 #     信纸上有「已完成」印章，可逐页重读剧情 / 结语，也可「任务回忆」重进关卡。
@@ -18,9 +18,9 @@ signal story_opened
 signal story_closed
 
 const ROOM_SIZE := Vector2(1280, 720)
-const CARD_SIZE := Vector2(300, 245)
-const FAN_ANCHOR := Vector2(520, 542)
-const FAN_ROT := -7.0
+const CARD_SIZE := Vector2(210, 174)
+const FAN_ANCHOR := Vector2(978, 490)
+const FAN_ROT := 7.0
 const SHEET_SIZE := Vector2(496, 659)
 const SHEET_REST_POS := Vector2(392, 30.5)
 const SHEET_REST_ROT := -0.0174533
@@ -112,16 +112,17 @@ func _cleared_ids() -> Array[int]:
 	return out
 
 
-## 手稿 P4：横版夹子从包里抽出，在桌面往左上层叠；最上面一枚贴着包口，
-## 后一枚压住前一枚的下半页，只留出上缘的标签带。悬浮时整枚抬起，点击后抽出信纸。
+## 手稿 P4：横版夹子插在包里，从包口往包底斜向层叠；最上面一枚贴着包口右下，
+## 它压住下面一枚的右半页，每枚只露出左侧一条标题带。
+## 包口前沿由 CaseFront 前景层压住夹子下缘，夹子才像收在包里。悬浮时整枚抬起。
 func _layout_cards() -> void:
 	var count := _cards.size()
 	if count == 0:
 		return
-	var step := Vector2(90, 48) if count <= 3 else (Vector2(74, 42) if count == 4 else Vector2(62, 40))
+	var step := Vector2(86, 24) if count <= 3 else (Vector2(76, 20) if count == 4 else Vector2(68, 16))
 	for i in count:
 		var card_center := FAN_ANCHOR - step * float(count - 1 - i)
-		var rot := deg_to_rad(FAN_ROT + (float(i) - float(count - 1) * 0.5) * 0.7)
+		var rot := deg_to_rad(FAN_ROT + (float(i) - float(count - 1) * 0.5) * 0.6)
 		var card := _cards[i]
 		card.size = CARD_SIZE
 		card.set_rest(card_center - CARD_SIZE * 0.5, rot, 10 + i)
@@ -142,10 +143,10 @@ func _make_folder(level_id: int) -> C1958ArchiveFolder:
 
 
 func _add_card_text(card: C1958ArchiveFolder, level: Dictionary, record: Dictionary) -> void:
-	# 叠放时只有夹子上缘一条可见；标题与成绩都收在这条带子里，避免被下一枚压住
-	var title := _card_label(_short_title(level), 18, 1.0, C1958Fonts.calligraphy())
-	title.position = Vector2(18, 43)
-	title.size = Vector2(200, 24)
+	# 叠放时只露出左侧一条；标题与成绩都收在夹面左上角，避免被下一枚压住
+	var title := _card_label(_short_title(level), 15, 1.0, C1958Fonts.calligraphy())
+	title.position = Vector2(13, 29)
+	title.size = Vector2(160, 20)
 	title.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	card.add_child(title)
@@ -154,9 +155,9 @@ func _add_card_text(card: C1958ArchiveFolder, level: Dictionary, record: Diction
 		Game.stars_text(int(record.get("stars", 0))),
 		Game.format_number(float(record.get("best", 0))),
 	]
-	var stats := _card_label(record_text, 12, 0.74, C1958Fonts.body())
-	stats.position = Vector2(18, 69)
-	stats.size = Vector2(200, 16)
+	var stats := _card_label(record_text, 11, 0.8, C1958Fonts.body())
+	stats.position = Vector2(13, 50)
+	stats.size = Vector2(160, 15)
 	stats.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	stats.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	card.add_child(stats)

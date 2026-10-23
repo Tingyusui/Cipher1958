@@ -206,7 +206,10 @@ func _smoke_archive() -> void:
 	var card := archive.files_box.get_child(0) as C1958ArchiveFolder
 	_expect(card != null, "档案夹应使用 C1958ArchiveFolder（P4）")
 	if card != null:
-		_expect(card.rest_rotation < 0.0, "档案夹应沿包内斜向摆放（P4）")
+		_expect(card.rest_rotation > 0.0, "档案夹应沿包内斜向摆放（P4）")
+		var case_front := archive.get_node_or_null("Ui/Case/CaseFront") as TextureRect
+		_expect(case_front != null and case_front.z_index > card.z_index,
+				"包口前沿应压在夹子下缘之上（P4）")
 		card.mouse_entered.emit()
 		card._process(0.2)
 		_expect(float(card.get("_hover")) > 0.5, "档案夹悬停没有亮起轮廓暖光（P4）")
