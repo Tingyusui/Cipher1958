@@ -1,24 +1,24 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-23T04:08:15.547Z",
-  "generatedAtLocal": "2026/10/23 12:08:15",
+  "generatedAt": "2026-10-23T05:55:46.044Z",
+  "generatedAtLocal": "2026/10/23 13:55:46",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 105,
+    "totalCommits": 109,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "662fda1",
+      "sha": "a120c45",
       "date": "2026-10-23",
-      "subject": "ui(cipher-1958-demo): 按手稿重制 P3 信纸与火漆开始按钮"
+      "subject": "chore: 回填 CHG-0092 提交号"
     },
     "branch": "main",
-    "dirty": 3,
-    "commitsLast7Days": 30,
+    "dirty": 2,
+    "commitsLast7Days": 34,
     "byType": {
-      "ui": 6,
+      "chore": 27,
+      "ui": 7,
       "fix": 14,
-      "chore": 24,
       "feat": 47,
       "docs": 5,
       "merge": 1,
@@ -28,6 +28,26 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "a120c45",
+        "date": "2026-10-23",
+        "subject": "chore: 回填 CHG-0092 提交号"
+      },
+      {
+        "sha": "efb9790",
+        "date": "2026-10-23",
+        "subject": "ui(cipher-1958-demo): 按 P4 手稿重制公文包档案界面"
+      },
+      {
+        "sha": "6c96b79",
+        "date": "2026-10-23",
+        "subject": "chore: 刷新看板（P3 信纸重制与书法变体修复）"
+      },
+      {
+        "sha": "1265c7c",
+        "date": "2026-10-23",
+        "subject": "chore: 回填 CHG-0091 提交号"
+      },
       {
         "sha": "662fda1",
         "date": "2026-10-23",
@@ -67,26 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "2100fe9",
         "date": "2026-10-21",
         "subject": "chore: 回填 CHG-0088 提交号"
-      },
-      {
-        "sha": "b91c602",
-        "date": "2026-10-21",
-        "subject": "feat(cipher-1958-demo): 首页公文包接入悬停暖光与点击推近"
-      },
-      {
-        "sha": "4181eec",
-        "date": "2026-10-21",
-        "subject": "chore: 回填 CHG-0087 提交号"
-      },
-      {
-        "sha": "0c1c9d2",
-        "date": "2026-10-21",
-        "subject": "feat(cipher-1958-demo): 首页信封接入悬停暖光呼吸与点击推近"
-      },
-      {
-        "sha": "9b828a4",
-        "date": "2026-10-21",
-        "subject": "chore: 回填 CHG-0086 提交号"
       }
     ]
   },
@@ -94,7 +94,7 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 92,
+      "entries": 93,
       "exempt": 10,
       "featureCommits": 63,
       "registered": 63,
@@ -104,6 +104,28 @@ window.BOARD_GENERATED = {
       "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0092",
+        "date": "2026-10-23",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "按 PDF 手稿 P4 重制公文包档案界面：ImageGen 生成俯视打开的公文包底图（包盖翻右、右侧留空白档案垛）与单张档案夹（热粉底抠透明、裁水印、烘焙投影）入库 `archive_case_open.png` / `archive_folder.png`；新建 `archive_folder.gd`，夹子轮廓归一化后直接套用信封 `menu_prop.gd` 的暖光参数（HOVER_RATE 5 / BREATH_RATE 1.76 / 四层内亮 + 三层描边 / 加色混合），悬停沿轮廓亮起呼吸并抽出抬起、移出推回，选中后 `play_pull` 抽信、合上 `play_push` 推回；`archive.tscn` / `archive_screen.gd` 重写为手稿构图：176×229 夹子按 (112,-38) 扇形斜叠，标题 / 星级 / 最好成绩落在左侧可见条，重读页添加记录行与「已完成」印章；点击后沿用 P2→P3 节拍（压暗 0.15s → 换场 0.08s → 提亮 0.35s，信纸从夹子位置 0.30 倍抽出飞至中央 → 白屏 0.22s → 退白 0.55s → 正文 / 印章 / 按钮同时渐显 0.85s），白屏下撤下包内场景、合上时恢复并推回，ESC 可合上；修正夹子 `z_index` 穿透剧情浮层的层级（StoryOverlay z=50 / WhiteFlash z=100）；README §4.1 新增 B-7 / B-8、补公文包验收清单并更新 §0.3 现状；`screen_smoke` / `nav_probe` / `screen_shot` 同步（夹子类型与负角度 / 暖光、await 抽信与合上、信纸归位 / 印章 / 任务回忆、空态零夹子；截图新增悬停与抽信帧，并把窗口置前解决后台不出帧）",
+        "clauses": [
+          "B-1",
+          "B-2",
+          "B-3",
+          "B-4",
+          "B-5",
+          "B-6",
+          "B-7",
+          "B-8"
+        ],
+        "commits": [
+          "efb9790"
+        ],
+        "evidence": "npm run godot:verify → 39 个脚本 0 失败 + 358 项逐值一致 + SELFCHECK_OK 75 + SMOKE_OK 103 + NAV_OK 13 + 5/5 关可通关；screen_shot 05 / 05b / 05c / 06 实机截图：P4 俯视公文包与斜叠夹页、悬停抽出并亮起暖光、抽信后无夹子残留、重读页「已完成」印章与「任务回忆」",
+        "pending": false
+      },
       {
         "id": "CHG-0091",
         "date": "2026-10-23",
@@ -1560,12 +1582,12 @@ window.BOARD_GENERATED = {
     "godotDemo": {
       "label": "cipher-1958-demo",
       "scripts": {
-        "files": 38,
-        "lines": 5922
+        "files": 39,
+        "lines": 6429
       },
       "scenes": {
         "files": 12,
-        "lines": 1197
+        "lines": 1491
       }
     },
     "godotMain": {
@@ -1581,94 +1603,16 @@ window.BOARD_GENERATED = {
     },
     "board": {
       "files": 4,
-      "lines": 1333
+      "lines": 1336
     }
   },
   "checks": {
-    "ran": true,
-    "tests": {
-      "pass": 65,
-      "fail": 0,
-      "ok": true
-    },
-    "levels": {
-      "ok": true,
-      "passCount": 5,
-      "total": 5,
-      "grid": "试射 14652 次",
-      "levels": [
-        {
-          "name": "第一封密信 · 戈壁滩的呼唤",
-          "pass": true,
-          "shots": 1,
-          "score": 1210,
-          "stars": 3,
-          "path": "22.5°/1"
-        },
-        {
-          "name": "第二封密信 · 校园初建",
-          "pass": true,
-          "shots": 1,
-          "score": 1500,
-          "stars": 2,
-          "path": "65°/1"
-        },
-        {
-          "name": "第三封密信 · 实验室风云",
-          "pass": true,
-          "shots": 1,
-          "score": 1810,
-          "stars": 3,
-          "path": "30°/1"
-        },
-        {
-          "name": "第四封密信 · 蘑菇云升起",
-          "pass": true,
-          "shots": 2,
-          "score": 1960,
-          "stars": 2,
-          "path": "27.5°/1 → 40°/1"
-        },
-        {
-          "name": "第五封密信 · 密信传承",
-          "pass": true,
-          "shots": 4,
-          "score": 2090,
-          "stars": 1,
-          "path": "55°/1 → 50°/0.873 → 70°/1 → 37.5°/0.936"
-        }
-      ]
-    },
-    "error": null
+    "ran": false,
+    "note": "本次使用 --fast，未执行自检"
   },
   "godotChecks": {
-    "ran": true,
-    "static": {
-      "ok": true,
-      "count": 75,
-      "total": 75,
-      "failures": [],
-      "errors": 0
-    },
-    "smoke": {
-      "ok": true,
-      "count": 90,
-      "total": 90,
-      "failures": [],
-      "errors": 0
-    },
-    "nav": {
-      "ok": true,
-      "count": 12,
-      "total": 12,
-      "failures": [],
-      "errors": 0
-    },
-    "parity": {
-      "ok": true,
-      "count": 358
-    },
-    "error": null
+    "ran": false,
+    "note": "本次使用 --fast，未执行自检"
   },
   "font": {
     "codepointsAvailable": 5839,
