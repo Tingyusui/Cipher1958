@@ -1,23 +1,23 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-23T08:04:26.956Z",
-  "generatedAtLocal": "2026/10/23 16:04:26",
+  "generatedAt": "2026-10-23T08:31:06.943Z",
+  "generatedAtLocal": "2026/10/23 16:31:06",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 112,
+    "totalCommits": 115,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "80b1bfa",
+      "sha": "3ebc490",
       "date": "2026-10-23",
-      "subject": "chore: 回填 CHG-0093 提交号"
+      "subject": "chore: 回填 CHG-0094 提交号"
     },
     "branch": "main",
     "dirty": 4,
-    "commitsLast7Days": 37,
+    "commitsLast7Days": 40,
     "byType": {
-      "chore": 29,
-      "ui": 8,
+      "chore": 31,
+      "ui": 9,
       "fix": 14,
       "feat": 47,
       "docs": 5,
@@ -28,6 +28,21 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "3ebc490",
+        "date": "2026-10-23",
+        "subject": "chore: 回填 CHG-0094 提交号"
+      },
+      {
+        "sha": "53d865c",
+        "date": "2026-10-23",
+        "subject": "ui(cipher-1958-demo): 档案夹收进打开的公文包内斜叠"
+      },
+      {
+        "sha": "6f3a99b",
+        "date": "2026-10-23",
+        "subject": "chore: 刷新看板（侧视公文包与桌面夹页）"
+      },
       {
         "sha": "80b1bfa",
         "date": "2026-10-23",
@@ -72,21 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "9ea8941",
         "date": "2026-10-23",
         "subject": "fix(cipher-1958-demo): 注册主题字体变体，书法标题不再回退正文字体"
-      },
-      {
-        "sha": "e980ab3",
-        "date": "2026-10-22",
-        "subject": "chore: 刷新看板（信封开场改为 P1→P2）"
-      },
-      {
-        "sha": "fc3b222",
-        "date": "2026-10-22",
-        "subject": "chore: 回填 CHG-0089 提交号"
-      },
-      {
-        "sha": "bf17bf5",
-        "date": "2026-10-22",
-        "subject": "feat(cipher-1958-demo): 首页信封浮起接入 P2 特写并重制信封界面"
       }
     ]
   },
@@ -94,7 +94,7 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 94,
+      "entries": 95,
       "exempt": 10,
       "featureCommits": 63,
       "registered": 63,
@@ -104,6 +104,22 @@ window.BOARD_GENERATED = {
       "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0094",
+        "date": "2026-10-23",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "档案夹改回**收在打开的公文包内**：按参考图量出包口前沿，夹子缩到 210×174、以 (978,490) 为前沿锚点在包底斜向层叠（3 封步距 86/24、4 封 76/20、5 封 68/16，+7° 与包口同向）；新增 `archive_case_front.png` 包口前景层（z=45，只保留包口以下像素，alpha 1.2px 羽化、RGB 用底图渗色避免半透明黑边）压住夹子下缘，夹子才像插在包里；空白档案页同步移进包内并压在前沿之下；标题 / 成绩缩为 15px / 11px 落在每枚夹子的左上可见条；冒烟断言改为「夹子正向斜叠 + 包口前景压在夹子之上」",
+        "clauses": [
+          "B-5",
+          "B-7"
+        ],
+        "commits": [
+          "53d865c"
+        ],
+        "evidence": "npm run godot:verify → 39 脚本 0 失败 + 358 项逐值一致 + SELFCHECK_OK 75 + SMOKE_OK 104 + NAV_OK 13 + 5/5 关可通关；临时帧驱动截图 a_three / b_three_hover / c_three_pull / d_three_story / e_five / f_five_hover_back / g_five_hover_front / h_empty：3 封与 5 封包内斜叠、悬停抬起、抽信转场、空态空白档案页（截图脚本事后移除）",
+        "pending": false
+      },
       {
         "id": "CHG-0093",
         "date": "2026-10-23",
@@ -1599,11 +1615,11 @@ window.BOARD_GENERATED = {
       "label": "cipher-1958-demo",
       "scripts": {
         "files": 39,
-        "lines": 6432
+        "lines": 6436
       },
       "scenes": {
         "files": 12,
-        "lines": 1491
+        "lines": 1505
       }
     },
     "godotMain": {
@@ -1690,8 +1706,8 @@ window.BOARD_GENERATED = {
     },
     "smoke": {
       "ok": true,
-      "count": 103,
-      "total": 103,
+      "count": 104,
+      "total": 104,
       "failures": [],
       "errors": 0
     },
