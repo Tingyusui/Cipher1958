@@ -44,6 +44,17 @@ class _Driver extends Node:
 		return null
 
 
+	## 抽信转场约 2.2s，按真实时间等它走完
+	func _wait_story(archive: Node, max_seconds: float = 6.0) -> bool:
+		var elapsed := 0.0
+		while elapsed < max_seconds:
+			if str(archive.get("state")) == "story":
+				return true
+			await get_tree().create_timer(0.1).timeout
+			elapsed += 0.1
+		return false
+
+
 	func _run() -> void:
 		print("======== 《密信·1958》Godot 原型 · 端到端导航 ========")
 		# 不依赖磁盘存档：内存里清空，保证队首是第一封
@@ -82,15 +93,16 @@ class _Driver extends Node:
 		var archive := await _wait_scene("res://scenes/menu/archive.tscn")
 		_expect(archive != null, "Game.goto(\"archive\") 没有切到档案场景")
 		if archive != null:
-			var files_box := archive.get_node("%FilesBox") as HBoxContainer
+			var files_box := archive.get_node("%FilesBox") as Control
 			_expect(files_box.get_child_count() == 1, "只归档了第 2 封，档案应恰好一份")
 			if files_box.get_child_count() == 1:
 				(files_box.get_child(0) as Button).pressed.emit()
-				await get_tree().process_frame
+				_expect(await _wait_story(archive), "点开档案后重读页没有完成抽信转场")
 				var overlay := archive.get_node("%StoryOverlay") as Control
-				_expect(overlay.visible, "点开档案后剧情浮层应可见")
+				_expect(overlay.visible, "点开档案后重读页应可见")
 				var replay := archive.get_node("%StoryReplay") as Button
-				_expect(replay != null and replay.visible, "剧情浮层里应有「任务回忆」按钮")
+				_expect(replay != null and replay.visible and not replay.disabled,
+						"重读页里应有可用的「任务回忆」按钮")
 				replay.pressed.emit()
 				var replayed := await _wait_scene("res://scenes/game/level.tscn")
 				_expect(replayed != null and Game.level_id == 2, "任务回忆应进入第 2 封对应的关卡")

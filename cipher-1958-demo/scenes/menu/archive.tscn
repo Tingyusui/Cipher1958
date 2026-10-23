@@ -1,41 +1,111 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/archive_screen.gd" id="1_archive"]
-[ext_resource type="Texture2D" path="res://assets/art/bg_desk_main.png" id="2_deskbg"]
-[ext_resource type="Texture2D" path="res://assets/art/leather_texture.png" id="3_leather"]
-[ext_resource type="Texture2D" path="res://assets/art/panel_letter_paper.png" id="4_letterpaper"]
+[ext_resource type="Texture2D" path="res://assets/art/archive_case_open.png" id="2_case"]
+[ext_resource type="Texture2D" path="res://assets/art/archive_folder.png" id="3_folder"]
+[ext_resource type="Texture2D" path="res://assets/art/leather_texture.png" id="4_leather"]
+[ext_resource type="Texture2D" path="res://assets/art/letter_paper_p3.png" id="5_letter"]
 
-; 公文包内页：书桌位图打底 + 做旧皮革内衬 + 一排档案文件夹（文件夹由脚本按存档生成）
+; P4 公文包内页：俯视开着的包（包盖在右），已归档密信以斜向层叠的档案夹呈现；
+; 点击抽出信纸进入 P3 式重读页（竖版信纸 + 「已完成」印章 + 任务回忆）。
 
-[sub_resource type="StyleBoxTexture" id="leather"]
-texture = ExtResource("3_leather")
-modulate_color = Color(0.72, 0.64, 0.58, 1)
+[sub_resource type="Gradient" id="vignette_soft_gradient"]
+offsets = PackedFloat32Array(0, 0.55, 0.85, 1)
+colors = PackedColorArray(0.02, 0.012, 0.008, 0, 0.02, 0.012, 0.008, 0.08, 0.015, 0.009, 0.006, 0.28, 0.008, 0.004, 0.003, 0.58)
+
+[sub_resource type="GradientTexture2D" id="vignette_soft"]
+gradient = SubResource("vignette_soft_gradient")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1.04)
+
+[sub_resource type="Gradient" id="vignette_deep_gradient"]
+offsets = PackedFloat32Array(0, 0.5, 0.8, 1)
+colors = PackedColorArray(0.02, 0.012, 0.008, 0, 0.02, 0.012, 0.008, 0.16, 0.015, 0.009, 0.006, 0.52, 0.008, 0.004, 0.003, 0.88)
+
+[sub_resource type="GradientTexture2D" id="vignette_deep"]
+gradient = SubResource("vignette_deep_gradient")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.45)
+fill_to = Vector2(1, 1.05)
+
+[sub_resource type="StyleBoxEmpty" id="empty_button"]
+
+[sub_resource type="StyleBoxFlat" id="paper_button"]
 content_margin_left = 18.0
-content_margin_top = 18.0
+content_margin_top = 8.0
 content_margin_right = 18.0
-content_margin_bottom = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.36, 0.22, 0.12, 0.05)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.22, 0.12, 0.32)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxTexture" id="blank_paper"]
-texture = ExtResource("4_letterpaper")
-texture_margin_left = 120.0
-texture_margin_top = 96.0
-texture_margin_right = 120.0
-texture_margin_bottom = 96.0
-content_margin_left = 108.0
-content_margin_top = 80.0
-content_margin_right = 108.0
-content_margin_bottom = 72.0
+[sub_resource type="StyleBoxFlat" id="paper_button_hover"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.55, 0.31, 0.16, 0.13)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.28, 0.13, 0.52)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="dim"]
-bg_color = Color(0.06, 0.03, 0.02, 0.66)
+[sub_resource type="StyleBoxFlat" id="paper_button_pressed"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.44, 0.24, 0.12, 0.2)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.44, 0.22, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="stamp"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+bg_color = Color(0.62, 0.13, 0.09, 0.035)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62, 0.13, 0.09, 0.72)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="Archive" type="Node2D"]
 script = ExtResource("1_archive")
 
 [node name="Ui" type="CanvasLayer" parent="."]
 
-[node name="Backdrop" type="TextureRect" parent="Ui"]
-modulate = Color(0.6, 0.6, 0.6, 1)
+[node name="Case" type="Control" parent="Ui"]
+unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,82 +113,124 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("2_deskbg")
-stretch_mode = 5
 
-[node name="Root" type="Control" parent="Ui"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Case" type="PanelContainer" parent="Ui/Root"]
+[node name="Backdrop" type="TextureRect" parent="Ui/Case"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 60.0
-offset_top = 48.0
-offset_right = -60.0
-offset_bottom = -48.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("leather")
+mouse_filter = 2
+texture = ExtResource("2_case")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="Inner" type="VBoxContainer" parent="Ui/Root/Case"]
-layout_mode = 2
-theme_override_constants/separation = 18
+[node name="Vignette" type="TextureRect" parent="Ui/Case"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("vignette_soft")
+expand_mode = 1
+stretch_mode = 0
 
-[node name="Header" type="Label" parent="Ui/Root/Case/Inner"]
+[node name="Header" type="VBoxContainer" parent="Ui/Case"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 32.0
+offset_right = 470.0
+offset_bottom = 146.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="Ui/Case/Header"]
 layout_mode = 2
 theme_type_variation = &"Calligraphy"
-theme_override_colors/font_color = Color(0.961, 0.902, 0.827, 0.92)
-theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.949, 0.867, 0.725, 0.96)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 42
 text = "档 案"
-horizontal_alignment = 1
 
-[node name="FilesScroll" type="ScrollContainer" parent="Ui/Root/Case/Inner"]
-layout_mode = 2
-size_flags_vertical = 3
-horizontal_scroll_mode = 2
-vertical_scroll_mode = 1
-
-[node name="FilesBox" type="HBoxContainer" parent="Ui/Root/Case/Inner/FilesScroll"]
+[node name="HeaderCount" type="Label" parent="Ui/Case/Header"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 4
-theme_override_constants/separation = 22
+theme_override_colors/font_color = Color(0.878, 0.757, 0.596, 0.82)
+theme_override_font_sizes/font_size = 16
+text = "已归档 0 封"
 
-[node name="BlankPage" type="PanelContainer" parent="Ui/Root/Case/Inner"]
-unique_name_in_owner = true
+[node name="Hint" type="Label" parent="Ui/Case/Header"]
 layout_mode = 2
-size_flags_vertical = 4
-theme_override_styles/panel = SubResource("blank_paper")
+theme_override_colors/font_color = Color(0.847, 0.725, 0.569, 0.66)
+theme_override_font_sizes/font_size = 13
+text = "悬停抽出夹页 · 点击重读密信"
 
-[node name="Box" type="VBoxContainer" parent="Ui/Root/Case/Inner/BlankPage"]
-layout_mode = 2
-theme_override_constants/separation = 14
-
-[node name="BlankTitle" type="Label" parent="Ui/Root/Case/Inner/BlankPage/Box"]
+[node name="FilesBox" type="Control" parent="Ui/Case"]
 unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BlankPage" type="Control" parent="Ui/Case"]
+unique_name_in_owner = true
+visible = false
+rotation = -0.139626
+layout_mode = 0
+offset_left = 620.0
+offset_top = 260.0
+offset_right = 920.0
+offset_bottom = 650.0
+pivot_offset = Vector2(150, 195)
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Ui/Case/BlankPage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_folder")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Box" type="VBoxContainer" parent="Ui/Case/BlankPage"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 148.0
+offset_right = 258.0
+offset_bottom = 294.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="BlankTitle" type="Label" parent="Ui/Case/BlankPage/Box"]
 layout_mode = 2
 theme_type_variation = &"Calligraphy"
-theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.239, 0.129, 0.067, 0.92)
+theme_override_font_sizes/font_size = 28
 text = "档案尚未归档"
 horizontal_alignment = 1
 
-[node name="BlankTip" type="Label" parent="Ui/Root/Case/Inner/BlankPage/Box"]
-unique_name_in_owner = true
+[node name="BlankTip" type="Label" parent="Ui/Case/BlankPage/Box"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.365, 0.251, 0.216, 0.9)
-theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.239, 0.129, 0.067, 0.7)
+theme_override_font_sizes/font_size = 15
 text = "读过的密信会在这里留下记录。"
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="BackButton" type="Button" parent="Ui/Root"]
+[node name="BackButton" type="Button" parent="Ui/Case"]
 unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.9)
 custom_minimum_size = Vector2(130, 44)
 layout_mode = 1
 anchors_preset = 2
@@ -129,10 +241,20 @@ offset_top = -70.0
 offset_right = 156.0
 offset_bottom = -26.0
 grow_vertical = 0
+theme_type_variation = &"Calligraphy"
+theme_override_colors/font_color = Color(0.91, 0.81, 0.64, 1)
+theme_override_colors/font_hover_color = Color(1, 0.89, 0.68, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("empty_button")
+theme_override_styles/hover = SubResource("empty_button")
+theme_override_styles/pressed = SubResource("empty_button")
+theme_override_styles/focus = SubResource("empty_button")
+flat = true
 text = "回书桌"
 
 [node name="StoryOverlay" type="Control" parent="Ui"]
 unique_name_in_owner = true
+z_index = 50
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -140,78 +262,250 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 0
 
-[node name="Dim" type="Panel" parent="Ui/StoryOverlay"]
+[node name="LetterBg" type="Control" parent="Ui/StoryOverlay"]
+unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("dim")
+mouse_filter = 2
 
-[node name="Center" type="CenterContainer" parent="Ui/StoryOverlay"]
+[node name="Leather" type="TextureRect" parent="Ui/StoryOverlay/LetterBg"]
+modulate = Color(0.36, 0.3, 0.25, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_leather")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="Paper" type="PanelContainer" parent="Ui/StoryOverlay/Center"]
-layout_mode = 2
-theme_override_styles/panel = SubResource("blank_paper")
+[node name="Vignette" type="TextureRect" parent="Ui/StoryOverlay/LetterBg"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("vignette_deep")
+expand_mode = 1
+stretch_mode = 0
 
-[node name="Box" type="VBoxContainer" parent="Ui/StoryOverlay/Center/Paper"]
-layout_mode = 2
-theme_override_constants/separation = 16
+[node name="StoryStage" type="Control" parent="Ui/StoryOverlay"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="StoryTitle" type="Label" parent="Ui/StoryOverlay/Center/Paper/Box"]
+[node name="Sheet" type="Control" parent="Ui/StoryOverlay/StoryStage"]
+unique_name_in_owner = true
+rotation = -0.0174533
+layout_mode = 1
+anchors_preset = 0
+offset_left = 392.0
+offset_top = 30.5
+offset_right = 888.0
+offset_bottom = 689.5
+pivot_offset = Vector2(248, 329.5)
+mouse_filter = 2
+
+[node name="Paper" type="TextureRect" parent="Ui/StoryOverlay/StoryStage/Sheet"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_letter")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TextLayer" type="Control" parent="Ui/StoryOverlay/StoryStage/Sheet"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 54.0
+offset_top = 50.0
+offset_right = -58.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Column" type="VBoxContainer" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="StoryTitle" type="Label" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Calligraphy"
-theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.169, 0.102, 0.071, 1)
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StoryRecord" type="Label" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.365, 0.251, 0.216, 0.68)
+theme_override_font_sizes/font_size = 15
 horizontal_alignment = 1
 
-[node name="StoryBody" type="Label" parent="Ui/StoryOverlay/Center/Paper/Box"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(560, 150)
+[node name="Rule" type="ColorRect" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column"]
+custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
-theme_override_font_sizes/font_size = 21
+mouse_filter = 2
+color = Color(0.29, 0.16, 0.08, 0.22)
+
+[node name="StoryScroll" type="ScrollContainer" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+
+[node name="StoryBody" type="Label" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column/StoryScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.169, 0.102, 0.071, 1)
+theme_override_constants/line_spacing = 8
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="Footer" type="HBoxContainer" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="StoryProgress" type="Label" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.365, 0.251, 0.216, 0.6)
+theme_override_font_sizes/font_size = 15
+
+[node name="Stamp" type="PanelContainer" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column/Footer"]
+unique_name_in_owner = true
+rotation = -0.10472
+custom_minimum_size = Vector2(100, 38)
+layout_mode = 2
+size_flags_vertical = 4
+pivot_offset = Vector2(50, 19)
+theme_override_styles/panel = SubResource("stamp")
+
+[node name="StampLabel" type="Label" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column/Footer/Stamp"]
+layout_mode = 2
+theme_type_variation = &"Calligraphy"
+theme_override_colors/font_color = Color(0.62, 0.13, 0.09, 0.86)
+theme_override_font_sizes/font_size = 19
+text = "已完成"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StoryProgress" type="Label" parent="Ui/StoryOverlay/Center/Paper/Box"]
-unique_name_in_owner = true
+[node name="Buttons" type="HBoxContainer" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.365, 0.251, 0.216, 0.75)
-theme_override_font_sizes/font_size = 16
-horizontal_alignment = 1
-
-[node name="Buttons" type="HBoxContainer" parent="Ui/StoryOverlay/Center/Paper/Box"]
-layout_mode = 2
-alignment = 1
 theme_override_constants/separation = 16
+alignment = 1
 
-[node name="StoryNext" type="Button" parent="Ui/StoryOverlay/Center/Paper/Box/Buttons"]
+[node name="StoryNext" type="Button" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 46)
+custom_minimum_size = Vector2(140, 42)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_colors/font_hover_color = Color(0.435, 0.184, 0.106, 1)
+theme_override_colors/font_pressed_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("paper_button")
+theme_override_styles/hover = SubResource("paper_button_hover")
+theme_override_styles/pressed = SubResource("paper_button_pressed")
+theme_override_styles/focus = SubResource("paper_button_hover")
+theme_override_styles/disabled = SubResource("paper_button")
 text = "下一页"
 
-[node name="StoryClose" type="Button" parent="Ui/StoryOverlay/Center/Paper/Box/Buttons"]
+[node name="StoryClose" type="Button" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 46)
+custom_minimum_size = Vector2(140, 42)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_colors/font_hover_color = Color(0.435, 0.184, 0.106, 1)
+theme_override_colors/font_pressed_color = Color(0.243, 0.153, 0.137, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("paper_button")
+theme_override_styles/hover = SubResource("paper_button_hover")
+theme_override_styles/pressed = SubResource("paper_button_pressed")
+theme_override_styles/focus = SubResource("paper_button_hover")
+theme_override_styles/disabled = SubResource("paper_button")
 text = "合上"
 
-[node name="ReplayRow" type="HBoxContainer" parent="Ui/StoryOverlay/Center/Paper/Box"]
+[node name="ReplayRow" type="HBoxContainer" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column"]
 layout_mode = 2
 alignment = 1
 
-[node name="StoryReplay" type="Button" parent="Ui/StoryOverlay/Center/Paper/Box/ReplayRow"]
+[node name="StoryReplay" type="Button" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column/ReplayRow"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 46)
+custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.435, 0.184, 0.106, 1)
+theme_override_colors/font_hover_color = Color(0.545, 0.231, 0.125, 1)
+theme_override_colors/font_pressed_color = Color(0.435, 0.184, 0.106, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("paper_button")
+theme_override_styles/hover = SubResource("paper_button_hover")
+theme_override_styles/pressed = SubResource("paper_button_pressed")
+theme_override_styles/focus = SubResource("paper_button_hover")
+theme_override_styles/disabled = SubResource("paper_button")
 text = "任务回忆"
+
+[node name="Dimmer" type="ColorRect" parent="Ui/StoryOverlay"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.043, 0.027, 0.016, 1)
+
+[node name="WhiteFlash" type="ColorRect" parent="Ui"]
+unique_name_in_owner = true
+z_index = 100
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)

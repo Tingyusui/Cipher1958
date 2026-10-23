@@ -12,6 +12,9 @@ var _out := ""
 
 
 func _ready() -> void:
+	# 后台启动时窗口被终端盖住，macOS 会节流到不出帧，等 process_frame 就永远等不到
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, true)
+	DisplayServer.window_move_to_foreground()
 	_out = ProjectSettings.globalize_path("user://screen_shots")
 	DirAccess.make_dir_recursive_absolute(_out)
 	print("截图输出目录：%s" % _out)
@@ -35,6 +38,14 @@ func _save(name: String) -> void:
 	var image := get_viewport().get_texture().get_image()
 	image.save_png("%s/%s.png" % [_out, name])
 	print("shot: %s" % name)
+
+
+## 抽信转场有定时器节拍，截图按状态轮询，别用固定帧数撞时机
+func _wait_state(node: Node, want: String, max_seconds: float = 6.0) -> void:
+	var waited := 0.0
+	while waited < max_seconds and str(node.get("state")) != want:
+		await get_tree().create_timer(0.1).timeout
+		waited += 0.1
 
 
 func _shot_menu() -> void:
@@ -116,12 +127,26 @@ func _shot_archive() -> void:
 	Save.data["levels"] = {}
 	Save.record_result(1, {"won": true, "score": 1120, "stars": 3, "shots_used": 1})
 	Save.record_result(2, {"won": true, "score": 980, "stars": 2, "shots_used": 2})
+	Save.record_result(3, {"won": true, "score": 1240, "stars": 3, "shots_used": 2})
 	var archive: Node = load("res://scenes/menu/archive.tscn").instantiate()
 	add_child(archive)
 	await _frames(12)
 	await _save("05_archive")
-	archive._open_story(1)
-	await _frames(8)
+	# 悬停不靠真实指针：后台窗口的指针位置不可控，直接驱动夹子的悬停状态
+	var files := archive.get_node("%FilesBox") as Control
+	var card := files.get_child(1) as Button
+	card._mouse_inside = true
+	card._refresh_pose()
+	await get_tree().create_timer(0.35).timeout
+	await _save("05b_archive_hover")
+	card._mouse_inside = false
+	card._refresh_pose()
+	await get_tree().create_timer(0.25).timeout
+	card.pressed.emit()
+	await get_tree().create_timer(0.42).timeout
+	await _save("05c_archive_pull")
+	await _wait_state(archive, "story")
+	await get_tree().create_timer(0.9).timeout
 	await _save("06_archive_story")
 	archive.queue_free()
 	await _frames(2)

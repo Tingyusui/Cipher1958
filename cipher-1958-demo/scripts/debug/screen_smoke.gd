@@ -201,22 +201,42 @@ func _smoke_archive() -> void:
 	await _frames(4)
 	_expect(archive.files_box.get_child_count() == 1, "档案只应出现已归档的那一封（B-3）")
 	_expect(not archive.blank_page.visible, "有归档时不应显示空白档案页（M-6）")
+	_expect(str(archive.state) == "case", "档案初始应停在包内夹页态（P4）")
+
+	var card := archive.files_box.get_child(0) as C1958ArchiveFolder
+	_expect(card != null, "档案夹应使用 C1958ArchiveFolder（P4）")
+	if card != null:
+		_expect(card.rest_rotation < 0.0, "档案夹应沿包内斜向摆放（P4）")
+		card.mouse_entered.emit()
+		card._process(0.2)
+		_expect(float(card.get("_hover")) > 0.5, "档案夹悬停没有亮起轮廓暖光（P4）")
+		card.mouse_exited.emit()
+		card._process(0.5)
+		_expect(float(card.get("_hover")) <= 0.0, "档案夹移出后暖光没有熄灭")
 
 	archive._open_story(1)
-	await _frames(2)
+	await archive.story_opened
+	_expect(str(archive.state) == "story", "抽信动画结束后应进入重读页")
 	_expect(archive.story_overlay.visible, "点击档案应展开剧情（B-2）")
+	_expect(archive.letter_bg.visible and archive.sheet.visible, "重读页应显示皮革底与信纸（P4）")
+	_expect(archive.sheet.position.is_equal_approx(archive.SHEET_REST_POS), "信纸应停在画面中央")
+	_expect(archive.text_layer.modulate.a > 0.99, "白屏退去后正文应已渐显完（E-14）")
+	_expect((archive.get_node("%Stamp") as Control).visible, "重读页应盖「已完成」印章（P4）")
+	_expect(not archive.story_replay.disabled, "重读页的「任务回忆」应可点（B-6）")
 	_expect(archive._pages.size() >= 3, "剧情页数应含剧情与结语（B-2）")
 	var pages: int = archive._pages.size()
 	for i in pages:
 		archive._next_page()
-	await _frames(2)
-	_expect(not archive.story_overlay.visible, "翻到最后一页应合上浮层（B-5）")
+	await archive.story_closed
+	_expect(not archive.story_overlay.visible, "翻到最后一页应合上重读页（B-5）")
+	_expect(str(archive.state) == "case", "合上后应回到包内夹页态")
 
 	# 无归档时：空白页 + 说明（M-6）
 	Save.data["levels"] = {}
 	archive._build_files()
 	await _frames(2)
 	_expect(archive.blank_page.visible, "无归档时应显示空白档案页（M-6）")
+	_expect(archive.files_box.get_child_count() == 0, "无归档时不应残留档案夹（B-3）")
 	archive.queue_free()
 
 
