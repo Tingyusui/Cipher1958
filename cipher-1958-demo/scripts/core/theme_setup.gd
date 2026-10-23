@@ -25,6 +25,10 @@ func apply() -> void:
 	if theme == null:
 		return
 	theme.default_font = body
+	# 类型变体必须先登记基类型，控件上的 theme_type_variation 才会真正命中；
+	# 只 set_font 而不 set_type_variation 时，Godot 4.7 会静默回退到 Label 正文字体。
+	theme.set_type_variation("Title", "Label")
+	theme.set_type_variation("Calligraphy", "Label")
 	theme.set_font("font", "Title", calligraphy)
 	theme.set_font("font", "Calligraphy", calligraphy)
 	# 两档字号也一起登记，免得散落在各个场景文件里
