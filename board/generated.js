@@ -1,23 +1,23 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-23T05:55:46.044Z",
-  "generatedAtLocal": "2026/10/23 13:55:46",
+  "generatedAt": "2026-10-23T08:04:26.956Z",
+  "generatedAtLocal": "2026/10/23 16:04:26",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 109,
+    "totalCommits": 112,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "a120c45",
+      "sha": "80b1bfa",
       "date": "2026-10-23",
-      "subject": "chore: 回填 CHG-0092 提交号"
+      "subject": "chore: 回填 CHG-0093 提交号"
     },
     "branch": "main",
-    "dirty": 2,
-    "commitsLast7Days": 34,
+    "dirty": 4,
+    "commitsLast7Days": 37,
     "byType": {
-      "chore": 27,
-      "ui": 7,
+      "chore": 29,
+      "ui": 8,
       "fix": 14,
       "feat": 47,
       "docs": 5,
@@ -28,6 +28,21 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "80b1bfa",
+        "date": "2026-10-23",
+        "subject": "chore: 回填 CHG-0093 提交号"
+      },
+      {
+        "sha": "dc9c016",
+        "date": "2026-10-23",
+        "subject": "ui(cipher-1958-demo): 按侧视参考图替换打开的公文包并重排桌面夹页"
+      },
+      {
+        "sha": "971e63d",
+        "date": "2026-10-23",
+        "subject": "chore: 刷新看板（P4 档案重制）"
+      },
       {
         "sha": "a120c45",
         "date": "2026-10-23",
@@ -72,21 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "bf17bf5",
         "date": "2026-10-22",
         "subject": "feat(cipher-1958-demo): 首页信封浮起接入 P2 特写并重制信封界面"
-      },
-      {
-        "sha": "ddc1da5",
-        "date": "2026-10-22",
-        "subject": "docs: 按 PDF 手稿修订信封开场契约"
-      },
-      {
-        "sha": "b1191ba",
-        "date": "2026-10-21",
-        "subject": "chore: 刷新看板（首页 M-1/M-8/M-9 现状）"
-      },
-      {
-        "sha": "2100fe9",
-        "date": "2026-10-21",
-        "subject": "chore: 回填 CHG-0088 提交号"
       }
     ]
   },
@@ -94,7 +94,7 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 93,
+      "entries": 94,
       "exempt": 10,
       "featureCommits": 63,
       "registered": 63,
@@ -104,6 +104,22 @@ window.BOARD_GENERATED = {
       "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0093",
+        "date": "2026-10-23",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "按新增的 3/4 侧视参考图替换打开的公文包底图（裁掉水印并补底部桌沿后入库 `archive_case_open.png`），档案夹改为从包中抽出、在桌面斜向层叠：夹面重抠透明底、去品红边、烘焙暖调与柔和落影（`archive_folder.png`，692×572），`archive_folder.gd` 轮廓按新画布换算、待机辉光降到 0.12；`archive_screen.gd` 改为 300×245 夹子以 (520,542) 为前沿锚点、-7° 斜叠（4 封步距 74/42、5 封 62/40），标题 / 星级 / 最好成绩放大并落在左上可见区；`archive.tscn` 空白档案页移到桌面同一位置；README §4.1 B-7、§0.3 现状与验收清单改为「包停右侧、包盖立起、夹子在桌面斜叠」",
+        "clauses": [
+          "B-5",
+          "B-7"
+        ],
+        "commits": [
+          "dc9c016"
+        ],
+        "evidence": "npm run godot:verify → 39 脚本 0 失败 + 358 项逐值一致 + SELFCHECK_OK 75 + SMOKE_OK 103 + NAV_OK 13 + 5/5 关可通关；临时帧驱动截图 05 / 05b / 05c / 05d / 05e / 06：参考图公文包、3 封与 5 封层叠、空态空白档案页、悬停抬起与抽信转场（截图脚本事后移除）",
+        "pending": false
+      },
       {
         "id": "CHG-0092",
         "date": "2026-10-23",
@@ -1583,7 +1599,7 @@ window.BOARD_GENERATED = {
       "label": "cipher-1958-demo",
       "scripts": {
         "files": 39,
-        "lines": 6429
+        "lines": 6432
       },
       "scenes": {
         "files": 12,
@@ -1607,12 +1623,90 @@ window.BOARD_GENERATED = {
     }
   },
   "checks": {
-    "ran": false,
-    "note": "本次使用 --fast，未执行自检"
+    "ran": true,
+    "tests": {
+      "pass": 65,
+      "fail": 0,
+      "ok": true
+    },
+    "levels": {
+      "ok": true,
+      "passCount": 5,
+      "total": 5,
+      "grid": "试射 14652 次",
+      "levels": [
+        {
+          "name": "第一封密信 · 戈壁滩的呼唤",
+          "pass": true,
+          "shots": 1,
+          "score": 1210,
+          "stars": 3,
+          "path": "22.5°/1"
+        },
+        {
+          "name": "第二封密信 · 校园初建",
+          "pass": true,
+          "shots": 1,
+          "score": 1500,
+          "stars": 2,
+          "path": "65°/1"
+        },
+        {
+          "name": "第三封密信 · 实验室风云",
+          "pass": true,
+          "shots": 1,
+          "score": 1810,
+          "stars": 3,
+          "path": "30°/1"
+        },
+        {
+          "name": "第四封密信 · 蘑菇云升起",
+          "pass": true,
+          "shots": 2,
+          "score": 1960,
+          "stars": 2,
+          "path": "27.5°/1 → 40°/1"
+        },
+        {
+          "name": "第五封密信 · 密信传承",
+          "pass": true,
+          "shots": 4,
+          "score": 2090,
+          "stars": 1,
+          "path": "55°/1 → 50°/0.873 → 70°/1 → 37.5°/0.936"
+        }
+      ]
+    },
+    "error": null
   },
   "godotChecks": {
-    "ran": false,
-    "note": "本次使用 --fast，未执行自检"
+    "ran": true,
+    "static": {
+      "ok": true,
+      "count": 75,
+      "total": 75,
+      "failures": [],
+      "errors": 0
+    },
+    "smoke": {
+      "ok": true,
+      "count": 103,
+      "total": 103,
+      "failures": [],
+      "errors": 0
+    },
+    "nav": {
+      "ok": true,
+      "count": 13,
+      "total": 13,
+      "failures": [],
+      "errors": 0
+    },
+    "parity": {
+      "ok": true,
+      "count": 358
+    },
+    "error": null
   },
   "font": {
     "codepointsAvailable": 5839,
