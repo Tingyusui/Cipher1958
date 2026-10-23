@@ -1,33 +1,48 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-22T11:20:01.681Z",
-  "generatedAtLocal": "2026/10/22 19:20:01",
+  "generatedAt": "2026-10-23T04:08:15.547Z",
+  "generatedAtLocal": "2026/10/23 12:08:15",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 102,
+    "totalCommits": 105,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "fc3b222",
-      "date": "2026-10-22",
-      "subject": "chore: 回填 CHG-0089 提交号"
+      "sha": "662fda1",
+      "date": "2026-10-23",
+      "subject": "ui(cipher-1958-demo): 按手稿重制 P3 信纸与火漆开始按钮"
     },
     "branch": "main",
-    "dirty": 1,
-    "commitsLast7Days": 60,
+    "dirty": 3,
+    "commitsLast7Days": 30,
     "byType": {
-      "chore": 23,
+      "ui": 6,
+      "fix": 14,
+      "chore": 24,
       "feat": 47,
       "docs": 5,
-      "fix": 13,
       "merge": 1,
       "other": 4,
-      "ui": 5,
       "refactor": 2,
       "docx": 1,
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "662fda1",
+        "date": "2026-10-23",
+        "subject": "ui(cipher-1958-demo): 按手稿重制 P3 信纸与火漆开始按钮"
+      },
+      {
+        "sha": "9ea8941",
+        "date": "2026-10-23",
+        "subject": "fix(cipher-1958-demo): 注册主题字体变体，书法标题不再回退正文字体"
+      },
+      {
+        "sha": "e980ab3",
+        "date": "2026-10-22",
+        "subject": "chore: 刷新看板（信封开场改为 P1→P2）"
+      },
       {
         "sha": "fc3b222",
         "date": "2026-10-22",
@@ -72,21 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "9b828a4",
         "date": "2026-10-21",
         "subject": "chore: 回填 CHG-0086 提交号"
-      },
-      {
-        "sha": "a787b88",
-        "date": "2026-10-21",
-        "subject": "feat(cipher-1958-demo): 首页齿轮接入悬停暖光与微转"
-      },
-      {
-        "sha": "8312833",
-        "date": "2026-10-21",
-        "subject": "chore: 回填 CHG-0085 提交号"
-      },
-      {
-        "sha": "303a6dd",
-        "date": "2026-10-21",
-        "subject": "feat(cipher-1958-demo): 首页按定稿摄影稿重绘并接入三处热区"
       }
     ]
   },
@@ -94,16 +94,51 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 90,
+      "entries": 92,
       "exempt": 10,
-      "featureCommits": 62,
-      "registered": 62,
+      "featureCommits": 63,
+      "registered": 63,
       "unregistered": 0,
       "pending": 0,
       "errors": 0,
       "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0091",
+        "date": "2026-10-23",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "按 PDF 手稿重制 P3 信纸：以手稿 P3 的纸张草图为样板生成无字信纸（原参考图 `p3-letter-crop.png` 仓库内并不存在，从 PDF 第 3 页旋转裁出后作图；生成稿抠成透明底并烘焙柔和投影，入库 `letter_paper_p3.png`），界面改为暗色皮革 + 径向暗角上竖放一张撕裂 / 卷角信纸（-1° 微倾），标题与三段正文在白屏退去后**同时渐显**、点击立即显示全文，正文在信纸内滚动且以留白分隔小标题 / 段落 / 策略条目；新增自绘火漆按钮 `wax_button.gd`（不规则蜡体 / 高光 / 内圈压印 / 悬停提亮与按压缩放），与信纸分层并压在信纸下缘，文案「开始行动」，点击一步进关；「回书桌」收进信纸层（P2 不再出现常驻文字），白屏、渐显与滚动位置在离场时全部复位；`envelope.tscn` / `envelope_screen.gd` / 冒烟与截图脚本同步，README §3.5 的 E-13 / E-14 先改为手稿要求",
+        "clauses": [
+          "E-7",
+          "E-8",
+          "E-13",
+          "E-14",
+          "E-15",
+          "E-18"
+        ],
+        "commits": [
+          "662fda1"
+        ],
+        "evidence": "npm run godot:verify → SELFCHECK_OK 75 + SMOKE_OK 90（含 P3 渐显前不可见 / 火漆禁用、`_reveal_all` 后全文可见且可点、P2 无常驻返回文字）+ NAV_OK 12 + 5/5 关可通关；screen_shot 04 / 04b 实机截图：竖版信纸、书法标题、细滚动条、三段留白、火漆按钮压住下缘；05 / 06 / 07 复检无字体溢出",
+        "pending": false
+      },
+      {
+        "id": "CHG-0090",
+        "date": "2026-10-23",
+        "type": "fix",
+        "area": "cipher-1958-demo",
+        "summary": "注册主题字体变体：`theme_setup.gd` 此前只 `set_font` 而未 `set_type_variation`，Godot 4.7 把 `Title` / `Calligraphy` 当未知类型静默丢回 Label 正文字体，导致档案、设置与 P3 的书法标题实际全是印刷宋体；补注册后标题、返回按钮恢复毛笔手写",
+        "clauses": [
+          "G-4"
+        ],
+        "commits": [
+          "9ea8941"
+        ],
+        "evidence": "npm run godot:verify → 38 脚本 0 失败 + 358 项数据一致 + SELFCHECK_OK 75 + SMOKE_OK 90 + NAV_OK 12 + 5/5 关可通关；screen_shot 实机复检 01 主菜单 / 04 P3 信纸 / 05 档案 / 06 剧情 / 07 设置，书法标题均生效且无溢出",
+        "pending": false
+      },
       {
         "id": "CHG-0089",
         "date": "2026-10-22",
@@ -1525,12 +1560,12 @@ window.BOARD_GENERATED = {
     "godotDemo": {
       "label": "cipher-1958-demo",
       "scripts": {
-        "files": 37,
-        "lines": 5708
+        "files": 38,
+        "lines": 5922
       },
       "scenes": {
         "files": 12,
-        "lines": 1127
+        "lines": 1197
       }
     },
     "godotMain": {
@@ -1546,16 +1581,94 @@ window.BOARD_GENERATED = {
     },
     "board": {
       "files": 4,
-      "lines": 1332
+      "lines": 1333
     }
   },
   "checks": {
-    "ran": false,
-    "note": "本次使用 --fast，未执行自检"
+    "ran": true,
+    "tests": {
+      "pass": 65,
+      "fail": 0,
+      "ok": true
+    },
+    "levels": {
+      "ok": true,
+      "passCount": 5,
+      "total": 5,
+      "grid": "试射 14652 次",
+      "levels": [
+        {
+          "name": "第一封密信 · 戈壁滩的呼唤",
+          "pass": true,
+          "shots": 1,
+          "score": 1210,
+          "stars": 3,
+          "path": "22.5°/1"
+        },
+        {
+          "name": "第二封密信 · 校园初建",
+          "pass": true,
+          "shots": 1,
+          "score": 1500,
+          "stars": 2,
+          "path": "65°/1"
+        },
+        {
+          "name": "第三封密信 · 实验室风云",
+          "pass": true,
+          "shots": 1,
+          "score": 1810,
+          "stars": 3,
+          "path": "30°/1"
+        },
+        {
+          "name": "第四封密信 · 蘑菇云升起",
+          "pass": true,
+          "shots": 2,
+          "score": 1960,
+          "stars": 2,
+          "path": "27.5°/1 → 40°/1"
+        },
+        {
+          "name": "第五封密信 · 密信传承",
+          "pass": true,
+          "shots": 4,
+          "score": 2090,
+          "stars": 1,
+          "path": "55°/1 → 50°/0.873 → 70°/1 → 37.5°/0.936"
+        }
+      ]
+    },
+    "error": null
   },
   "godotChecks": {
-    "ran": false,
-    "note": "本次使用 --fast，未执行自检"
+    "ran": true,
+    "static": {
+      "ok": true,
+      "count": 75,
+      "total": 75,
+      "failures": [],
+      "errors": 0
+    },
+    "smoke": {
+      "ok": true,
+      "count": 90,
+      "total": 90,
+      "failures": [],
+      "errors": 0
+    },
+    "nav": {
+      "ok": true,
+      "count": 12,
+      "total": 12,
+      "failures": [],
+      "errors": 0
+    },
+    "parity": {
+      "ok": true,
+      "count": 358
+    },
+    "error": null
   },
   "font": {
     "codepointsAvailable": 5839,
