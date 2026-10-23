@@ -1,7 +1,7 @@
 # 《密信·1958》Godot 原型 —— 公文包界面（档案）
 #
 # PDF 手稿 P4：
-#   · 俯视打开的公文包，包盖翻在右侧；已归档密信沿包内斜向层叠，每一枚档案夹代表一关；
+#   · 侧视打开的公文包停在书桌右侧，横版档案夹从包里抽出、在桌面上斜向层叠，每一枚代表一关；
 #   · 鼠标悬停时沿夹子轮廓亮起暖光并呼吸（与信封 P2 同款），夹子从层叠中抽出；
 #   · 点击后信纸被拉出，压暗换场、白屏起落，进入 P3 式竖版信纸；
 #     信纸上有「已完成」印章，可逐页重读剧情 / 结语，也可「任务回忆」重进关卡。
@@ -18,9 +18,9 @@ signal story_opened
 signal story_closed
 
 const ROOM_SIZE := Vector2(1280, 720)
-const CARD_SIZE := Vector2(176, 229)
-const CARD_STEP := Vector2(112, -38)
-const FAN_CENTER := Vector2(770, 455)
+const CARD_SIZE := Vector2(300, 245)
+const FAN_ANCHOR := Vector2(520, 542)
+const FAN_ROT := -7.0
 const SHEET_SIZE := Vector2(496, 659)
 const SHEET_REST_POS := Vector2(392, 30.5)
 const SHEET_REST_ROT := -0.0174533
@@ -112,18 +112,19 @@ func _cleared_ids() -> Array[int]:
 	return out
 
 
-## 手稿 P4：夹子沿包内斜向排开，越靠右越靠上，略作扇形；悬浮时再从中抽出。
+## 手稿 P4：横版夹子从包里抽出，在桌面往左上层叠；最上面一枚贴着包口，
+## 后一枚压住前一枚的下半页，只留出上缘的标签带。悬浮时整枚抬起，点击后抽出信纸。
 func _layout_cards() -> void:
 	var count := _cards.size()
 	if count == 0:
 		return
-	var start := FAN_CENTER - Vector2((count - 1) * CARD_STEP.x, (count - 1) * CARD_STEP.y) * 0.5
+	var step := Vector2(90, 48) if count <= 3 else (Vector2(74, 42) if count == 4 else Vector2(62, 40))
 	for i in count:
-		var center := start + CARD_STEP * float(i)
-		var rot := deg_to_rad(-13.0 + (float(i) - float(count - 1) * 0.5) * 1.6)
+		var card_center := FAN_ANCHOR - step * float(count - 1 - i)
+		var rot := deg_to_rad(FAN_ROT + (float(i) - float(count - 1) * 0.5) * 0.7)
 		var card := _cards[i]
 		card.size = CARD_SIZE
-		card.set_rest(center - CARD_SIZE * 0.5, rot, 10 + i)
+		card.set_rest(card_center - CARD_SIZE * 0.5, rot, 10 + i)
 
 
 func _make_folder(level_id: int) -> C1958ArchiveFolder:
@@ -141,24 +142,24 @@ func _make_folder(level_id: int) -> C1958ArchiveFolder:
 
 
 func _add_card_text(card: C1958ArchiveFolder, level: Dictionary, record: Dictionary) -> void:
-	# 夹子的折角压在标签区，深色小字在那里读不出来；只在可见的正面写标题与记录
-	var title := _card_label(_short_title(level), 16, 1.0, C1958Fonts.calligraphy())
-	title.position = Vector2(16, 34)
-	title.size = Vector2(90, 62)
-	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title.max_lines_visible = 2
+	# 叠放时只有夹子上缘一条可见；标题与成绩都收在这条带子里，避免被下一枚压住
+	var title := _card_label(_short_title(level), 18, 1.0, C1958Fonts.calligraphy())
+	title.position = Vector2(18, 43)
+	title.size = Vector2(200, 24)
+	title.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	card.add_child(title)
 
-	var stars := _card_label(Game.stars_text(int(record.get("stars", 0))), 14, 0.9, C1958Fonts.body())
-	stars.position = Vector2(16, 104)
-	stars.size = Vector2(90, 20)
-	card.add_child(stars)
-
-	var best := _card_label("最好 %s" % Game.format_number(float(record.get("best", 0))), 11, 0.6, C1958Fonts.body())
-	best.position = Vector2(16, 126)
-	best.size = Vector2(90, 18)
-	card.add_child(best)
+	var record_text := "%s · 最好 %s" % [
+		Game.stars_text(int(record.get("stars", 0))),
+		Game.format_number(float(record.get("best", 0))),
+	]
+	var stats := _card_label(record_text, 12, 0.74, C1958Fonts.body())
+	stats.position = Vector2(18, 69)
+	stats.size = Vector2(200, 16)
+	stats.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	stats.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	card.add_child(stats)
 
 
 func _card_label(text: String, font_size: int, alpha: float, font: Font) -> Label:

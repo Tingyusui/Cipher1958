@@ -1,6 +1,6 @@
 # 《密信·1958》Godot 原型 —— 公文包内的一枚档案夹
 #
-# PDF 手稿 P4：档案夹沿包内斜向层叠，每一枚代表一关；悬停时沿真实轮廓亮起暖光并呼吸，
+# PDF 手稿 P4：档案夹从包中抽出，在桌面斜向层叠，每一枚代表一关；悬停时沿真实轮廓亮起暖光并呼吸，
 # 选中后由档案界面把信纸从夹中抽出（转场见 archive_screen.gd）。
 # 呼吸与辉光的频率、层数、透明度沿用信封道具（menu_prop.gd），保证两个入口同款。
 class_name C1958ArchiveFolder
@@ -10,16 +10,18 @@ const HOVER_RATE := 5.0
 const BREATH_RATE := 1.76
 const FOLDER_ART := preload("res://assets/art/archive_folder.png")
 
-# 文件夹轮廓（归一化）：左上标签 + 右下切角，贴着位图剪影走
+# 文件夹轮廓（归一化）：横版夹面 + 顶边中央偏右的窄标签，贴着位图剪影走
+# 位图四周留了投影像素（左/上 10px，右/下 42px），轮廓按 692×572 换算
 const CONTOUR: Array[Vector2] = [
-	Vector2(0.035, 0.095), Vector2(0.105, 0.095), Vector2(0.115, 0.025),
-	Vector2(0.375, 0.025), Vector2(0.395, 0.095), Vector2(0.960, 0.095),
-	Vector2(0.960, 0.920), Vector2(0.885, 0.965), Vector2(0.035, 0.965),
+	Vector2(0.0200, 0.1705), Vector2(0.4880, 0.1705), Vector2(0.4880, 0.0266),
+	Vector2(0.6332, 0.0266), Vector2(0.6332, 0.1705), Vector2(0.9319, 0.1705),
+	Vector2(0.9319, 0.8646), Vector2(0.8931, 0.9147), Vector2(0.0422, 0.9147),
+	Vector2(0.0200, 0.8646),
 ]
 
 @export var glow_color := Color(1.0, 0.76, 0.42)
 @export var glow_strength := 1.15
-@export_range(0.0, 1.0) var idle_strength := 0.22
+@export_range(0.0, 1.0) var idle_strength := 0.12
 @export var glow_scale := 0.7
 
 var level_id := 0

@@ -182,13 +182,13 @@ mouse_filter = 2
 [node name="BlankPage" type="Control" parent="Ui/Case"]
 unique_name_in_owner = true
 visible = false
-rotation = -0.139626
+rotation = -0.122173
 layout_mode = 0
-offset_left = 620.0
-offset_top = 260.0
-offset_right = 920.0
-offset_bottom = 650.0
-pivot_offset = Vector2(150, 195)
+offset_left = 350.0
+offset_top = 332.0
+offset_right = 690.0
+offset_bottom = 609.0
+pivot_offset = Vector2(170, 138.5)
 mouse_filter = 2
 
 [node name="Art" type="TextureRect" parent="Ui/Case/BlankPage"]
@@ -205,10 +205,10 @@ stretch_mode = 5
 
 [node name="Box" type="VBoxContainer" parent="Ui/Case/BlankPage"]
 layout_mode = 0
-offset_left = 42.0
-offset_top = 148.0
-offset_right = 258.0
-offset_bottom = 294.0
+offset_left = 38.0
+offset_top = 104.0
+offset_right = 302.0
+offset_bottom = 244.0
 mouse_filter = 2
 theme_override_constants/separation = 12
 
