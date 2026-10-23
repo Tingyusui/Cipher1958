@@ -54,7 +54,8 @@
 
 ### 2026-10-23
 
-- CHG-0090 | fix | cipher-1958-demo | 注册主题字体变体：`theme_setup.gd` 此前只 `set_font` 而未 `set_type_variation`，Godot 4.7 把 `Title` / `Calligraphy` 当未知类型静默丢回 Label 正文字体，导致档案、设置与 P3 的书法标题实际全是印刷宋体；补注册后标题、返回按钮恢复毛笔手写 | clauses=G-4 | commit=pending | evidence=npm run godot:verify → 38 脚本 0 失败 + 358 项数据一致 + SELFCHECK_OK 75 + SMOKE_OK 90 + NAV_OK 12 + 5/5 关可通关；screen_shot 实机复检 01 主菜单 / 04 P3 信纸 / 05 档案 / 06 剧情 / 07 设置，书法标题均生效且无溢出
+- CHG-0090 | fix | cipher-1958-demo | 注册主题字体变体：`theme_setup.gd` 此前只 `set_font` 而未 `set_type_variation`，Godot 4.7 把 `Title` / `Calligraphy` 当未知类型静默丢回 Label 正文字体，导致档案、设置与 P3 的书法标题实际全是印刷宋体；补注册后标题、返回按钮恢复毛笔手写 | clauses=G-4 | commit=9ea8941 | evidence=npm run godot:verify → 38 脚本 0 失败 + 358 项数据一致 + SELFCHECK_OK 75 + SMOKE_OK 90 + NAV_OK 12 + 5/5 关可通关；screen_shot 实机复检 01 主菜单 / 04 P3 信纸 / 05 档案 / 06 剧情 / 07 设置，书法标题均生效且无溢出
+- CHG-0091 | ui | cipher-1958-demo | 按 PDF 手稿重制 P3 信纸：以手稿 P3 的纸张草图为样板生成无字信纸（原参考图 `p3-letter-crop.png` 仓库内并不存在，从 PDF 第 3 页旋转裁出后作图；生成稿抠成透明底并烘焙柔和投影，入库 `letter_paper_p3.png`），界面改为暗色皮革 + 径向暗角上竖放一张撕裂 / 卷角信纸（-1° 微倾），标题与三段正文在白屏退去后**同时渐显**、点击立即显示全文，正文在信纸内滚动且以留白分隔小标题 / 段落 / 策略条目；新增自绘火漆按钮 `wax_button.gd`（不规则蜡体 / 高光 / 内圈压印 / 悬停提亮与按压缩放），与信纸分层并压在信纸下缘，文案「开始行动」，点击一步进关；「回书桌」收进信纸层（P2 不再出现常驻文字），白屏、渐显与滚动位置在离场时全部复位；`envelope.tscn` / `envelope_screen.gd` / 冒烟与截图脚本同步，README §3.5 的 E-13 / E-14 先改为手稿要求 | clauses=E-7,E-8,E-13,E-14,E-15,E-18 | commit=pending | evidence=npm run godot:verify → SELFCHECK_OK 75 + SMOKE_OK 90（含 P3 渐显前不可见 / 火漆禁用、`_reveal_all` 后全文可见且可点、P2 无常驻返回文字）+ NAV_OK 12 + 5/5 关可通关；screen_shot 04 / 04b 实机截图：竖版信纸、书法标题、细滚动条、三段留白、火漆按钮压住下缘；05 / 06 / 07 复检无字体溢出
 
 ### 2026-10-22
 

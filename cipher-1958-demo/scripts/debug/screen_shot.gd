@@ -101,8 +101,13 @@ func _shot_envelope() -> void:
 	await _save("03_envelope_opening")
 	await get_tree().create_timer(0.44).timeout
 	await _save("03b_envelope_white")
-	await get_tree().create_timer(0.90).timeout
+	await get_tree().create_timer(1.55).timeout
 	await _save("04_envelope_letter")
+	envelope.letter_scroll.scroll_vertical = 9999
+	await _frames(6)
+	await _save("04b_envelope_letter_scrolled")
+	envelope._reveal_all()
+	await _frames(6)
 	envelope.queue_free()
 	await _frames(2)
 

@@ -155,6 +155,7 @@ func _smoke_envelope() -> void:
 	_expect(str(envelope.get("state")) == "sealed", "信封界面初始态应为 sealed（P2）")
 	_expect(envelope.backdrop.visible and envelope.envelope.visible, "P2 应显示信封特写")
 	_expect(not envelope.letter_stage.visible and not envelope.open_backdrop.visible, "P2 不应提前显示信纸或开封画面")
+	_expect(not envelope.back_button.visible, "P2 不应出现常驻返回文字（E-8）")
 
 	# 常亮呼吸：即使未悬停也持续刷新，悬停再加强
 	_expect(float(envelope.envelope.idle_strength) > 0.0, "P2 信封缺少常亮呼吸微光")
@@ -169,10 +170,16 @@ func _smoke_envelope() -> void:
 	_expect(envelope.open_backdrop.visible, "开封态应显示封口上掀的画面")
 	envelope._show_letter()
 	_expect(str(envelope.get("state")) == "letter", "白屏后应进入密信态")
-	_expect(envelope.letter_stage.visible and envelope.letter_bg.visible, "密信态应显示信纸")
+	_expect(envelope.letter_stage.visible and envelope.letter_bg.visible, "密信态应显示皮革底与信纸")
 	_expect(not envelope.backdrop.visible and not envelope.open_backdrop.visible, "密信态不应残留信封")
+	_expect(envelope.letter_paper.texture != null, "P3 信纸缺少竖版撕裂信纸位图（E-13）")
+	_expect(envelope.back_button.visible, "P3 应出现返回书桌入口")
+	_expect(envelope.letter_text.modulate.a < 0.01, "白屏退去前正文不应提前露出（E-7 / E-14）")
+	_expect(envelope.start_wax.visible and envelope.start_wax.disabled, "P3 火漆按钮应存在且等正文渐显后才可点")
+	_expect(str(envelope.start_wax.label_text) == "开始行动", "P3 火漆按钮应写「开始行动」（E-14）")
 	envelope._reveal_all()
-	_expect(is_equal_approx(envelope.letter_body.visible_ratio, 1.0), "点击信纸应立即显示全文（E-14）")
+	_expect(is_equal_approx(envelope.letter_text.modulate.a, 1.0), "点击信纸应立即显示全文（E-14）")
+	_expect(not envelope.start_wax.disabled, "显示全文后火漆按钮应可用")
 	var body := str(envelope.letter_body.text)
 	for keyword in ["历史背景", "任务", "行动建议"]:
 		_expect(body.contains(keyword), "密信三段式缺少「%s」（E-11）" % keyword)

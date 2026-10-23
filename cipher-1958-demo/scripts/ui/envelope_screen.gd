@@ -1,10 +1,13 @@
-# 《密信·1958》Godot 原型 —— 信封特写（P2）
+# 《密信·1958》Godot 原型 —— 信封特写（P2）与密信（P3）
 #
-# 视觉以 assets/art/envelope_closeup.png 为准：暗底整幅信封特写，火漆封口居中。
-# 交互按 PDF 手稿 P2：
-#   · 信封本体常亮呼吸 + 边缘微光，提示可点击；
-#   · 点击后封泥渐隐、封口向上揭开、画面短暂变暗，白屏起场后展示信纸（P3）。
-# P3 的信纸界面将在下一步按手稿重制，这里先把「白屏 → 信纸」的落点接通。
+# 视觉以 PDF 手稿 P2 / P3 为准：
+#   · P2 = 暗底整幅信封特写（envelope_closeup.png），火漆封口居中；
+#   · P3 = 暗色皮革垫上的竖版撕裂信纸（letter_paper_p3.png），
+#          火漆「开始行动」按钮与信纸分层、压在信纸下缘。
+# 交互：
+#   · P2 信封本体常亮呼吸 + 边缘微光，提示可点击；
+#   · 点击后封泥渐隐、封口向上揭开、画面短暂变暗，白屏起场后展示信纸；
+#   · 白屏退去后，标题与三段正文同时渐显；点击信纸可立即显示全文。
 extends Node2D
 
 const ROOM_SIZE := Vector2(1280, 720)
@@ -13,8 +16,12 @@ const ROOM_SIZE := Vector2(1280, 720)
 @onready var envelope: C1958MenuHotspot = $Envelope
 @onready var open_backdrop: Node2D = $OpenBackdrop
 @onready var dimmer: ColorRect = %Dimmer
-@onready var letter_bg: ColorRect = %LetterBg
+@onready var letter_bg: Control = %LetterBg
 @onready var letter_stage: Control = %LetterStage
+@onready var letter_paper: TextureRect = %Paper
+@onready var letter_text: Control = %TextLayer
+@onready var start_wax: C1958WaxButton = %StartWax
+@onready var back_button: Button = %BackButton
 @onready var white_flash: ColorRect = %WhiteFlash
 @onready var letter_body: RichTextLabel = %LetterBody
 @onready var letter_scroll: ScrollContainer = %LetterScroll
@@ -22,6 +29,7 @@ const ROOM_SIZE := Vector2(1280, 720)
 var level: Dictionary = {}
 var state := "sealed"
 var _reveal_tween: Tween = null
+var _white_tween: Tween = null
 
 
 func _ready() -> void:
@@ -33,15 +41,21 @@ func _ready() -> void:
 		return
 	level = Game.letter(id)
 	envelope.activated.connect(_on_envelope_clicked)
-	%StartButton.pressed.connect(_start_level)
-	%BackButton.pressed.connect(func() -> void:
+	start_wax.pressed.connect(_start_level)
+	# Calligraphy 变体只登记在 Label 上；Button 需要显式注入书法体
+	back_button.add_theme_font_override("font", C1958Fonts.calligraphy())
+	back_button.pressed.connect(func() -> void:
 		Sfx.click()
 		Game.goto("menu"))
+	var scroll_bar := letter_scroll.get_v_scroll_bar()
+	scroll_bar.custom_minimum_size = Vector2(5, 0)
+	scroll_bar.modulate = Color(0.45, 0.28, 0.18, 0.55)
 	open_backdrop.visible = false
 	open_backdrop.modulate.a = 0.0
 	dimmer.modulate.a = 0.0
 	letter_bg.visible = false
 	letter_stage.visible = false
+	back_button.visible = false
 	white_flash.modulate.a = 0.0
 	state = "sealed"
 	_refresh_texts()
@@ -97,7 +111,7 @@ func _run_open() -> void:
 	_show_letter()
 
 
-## 白屏之下换场：撤下信封、显示信纸；随后白场退去，正文同时渐显。
+## 白屏之下换场：撤下信封、显示皮革与信纸；白屏退去后标题与正文同时渐显。
 func _show_letter() -> void:
 	state = "letter"
 	open_backdrop.visible = false
@@ -107,38 +121,63 @@ func _show_letter() -> void:
 	envelope.visible = false
 	letter_bg.visible = true
 	letter_stage.visible = true
+	back_button.visible = true
 	letter_scroll.scroll_vertical = 0
-	letter_body.visible_ratio = 0.0
+	letter_text.modulate.a = 0.0
+	start_wax.modulate.a = 0.0
+	start_wax.disabled = true
+	start_wax.scale = Vector2.ONE
 	var white := create_tween()
+	_white_tween = white
 	white.tween_property(white_flash, "modulate:a", 0.0, 0.55) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	_reveal_tween = create_tween()
-	_reveal_tween.tween_interval(0.15)
-	_reveal_tween.tween_property(letter_body, "visible_ratio", 1.0, 1.6) \
-			.set_trans(Tween.TRANS_SINE)
+	await white.finished
+	_fade_letter_in()
+
+
+## E-14：标题与三段正文同时渐显（不逐字逐行），火漆按钮随正文一起出现。
+func _fade_letter_in() -> void:
+	if state != "letter":
+		return
+	_reveal_tween = create_tween().set_parallel(true)
+	_reveal_tween.tween_property(letter_text, "modulate:a", 1.0, 0.85) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_reveal_tween.tween_property(start_wax, "modulate:a", 1.0, 0.85) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_reveal_tween.finished.connect(func() -> void:
+		if state == "letter":
+			start_wax.disabled = false)
 
 
 # ============================================================ 文案渲染
 
 func _refresh_texts() -> void:
 	%LetterTitle.text = _text(level.get("title", {}))
-	%LetterMission.text = _text(level.get("mission", {}))
 	%LetterBody.bbcode_enabled = true
 	%LetterBody.text = _letter_bbcode()
 
 
 func _letter_bbcode() -> String:
 	var parts := PackedStringArray()
-	parts.append("[b]历史背景[/b]")
-	for line in _lines(level.get("background", {})):
-		parts.append(str(line))
-		parts.append("")
-	parts.append("[b]任务[/b]")
+	parts.append("[font_size=20][b][color=#6f2f1b]历史背景[/color][/b][/font_size]")
+	parts.append("")
+	var background := _lines(level.get("background", {}))
+	for i in background.size():
+		parts.append(str(background[i]))
+		if i < background.size() - 1:
+			parts.append("")
+	parts.append("")
+	parts.append("[font_size=20][b][color=#6f2f1b]任务[/color][/b][/font_size]")
+	parts.append("")
 	parts.append(_text(level.get("mission", {})))
 	parts.append("")
-	parts.append("[b]行动建议[/b]")
-	for line in _lines(level.get("strategy", {})):
-		parts.append("· %s" % str(line))
+	parts.append("[font_size=20][b][color=#6f2f1b]行动建议[/color][/b][/font_size]")
+	parts.append("")
+	var strategy := _lines(level.get("strategy", {}))
+	for i in strategy.size():
+		parts.append("· %s" % str(strategy[i]))
+		if i < strategy.size() - 1:
+			parts.append("")
 	return "\n".join(parts)
 
 
@@ -164,16 +203,23 @@ func _lines(source: Variant) -> Array:
 func _reveal_all() -> void:
 	if _reveal_tween != null and _reveal_tween.is_valid():
 		_reveal_tween.kill()
-	letter_body.visible_ratio = 1.0
+	letter_text.modulate.a = 1.0
+	start_wax.modulate.a = 1.0
+	if state == "letter":
+		start_wax.disabled = false
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if state == "letter" and event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
+	if state != "letter":
+		return
+	if event is InputEventMouseButton and event.pressed \
+			and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 		_reveal_all()
 
 
 ## E-14 / E-18：「开始行动」一步进关；本界面的临时状态随场景切换一次性撤净。
 func _start_level() -> void:
+	Sfx.click()
 	_leave()
 	Game.start_level(int(level.get("id", 1)))
 
@@ -181,6 +227,15 @@ func _start_level() -> void:
 func _leave() -> void:
 	if _reveal_tween != null and _reveal_tween.is_valid():
 		_reveal_tween.kill()
-	letter_body.visible_ratio = 1.0
+	if _white_tween != null and _white_tween.is_valid():
+		_white_tween.kill()
+	white_flash.modulate.a = 0.0
+	letter_text.modulate.a = 0.0
+	start_wax.modulate.a = 0.0
+	start_wax.scale = Vector2.ONE
+	start_wax.disabled = true
 	letter_scroll.scroll_vertical = 0
+	letter_stage.visible = false
+	letter_bg.visible = false
+	back_button.visible = false
 	state = "sealed"

@@ -5,19 +5,25 @@
 [ext_resource type="Script" uid="uid://bpnfsgofp2fmk" path="res://scripts/ui/menu_prop.gd" id="3_prop"]
 [ext_resource type="Texture2D" path="res://assets/art/envelope_closeup.png" id="4_closeup"]
 [ext_resource type="Texture2D" path="res://assets/art/envelope_open.png" id="5_open"]
-[ext_resource type="Texture2D" path="res://assets/art/panel_letter_paper.png" id="6_letterpaper"]
+[ext_resource type="Texture2D" path="res://assets/art/letter_paper_p3.png" id="6_letterpaper"]
+[ext_resource type="Texture2D" path="res://assets/art/leather_texture.png" id="7_leather"]
+[ext_resource type="Script" path="res://scripts/ui/wax_button.gd" id="8_wax"]
 
-; 密信信纸：撕裂做旧信纸位图（E-13），九宫格拉伸，墨线边框留在不拉伸的边上
-[sub_resource type="StyleBoxTexture" id="letter_paper"]
-texture = ExtResource("6_letterpaper")
-texture_margin_left = 120.0
-texture_margin_top = 96.0
-texture_margin_right = 120.0
-texture_margin_bottom = 96.0
-content_margin_left = 108.0
-content_margin_top = 78.0
-content_margin_right = 108.0
-content_margin_bottom = 68.0
+; P3 信纸：暗色皮革垫 + 竖版撕裂信纸 + 压在下缘的火漆按钮（PDF 手稿 P3）
+
+[sub_resource type="Gradient" id="vignette_gradient"]
+offsets = PackedFloat32Array(0, 0.5, 0.8, 1)
+colors = PackedColorArray(0.02, 0.012, 0.008, 0, 0.02, 0.012, 0.008, 0.16, 0.015, 0.009, 0.006, 0.52, 0.008, 0.004, 0.003, 0.88)
+
+[sub_resource type="GradientTexture2D" id="vignette_texture"]
+gradient = SubResource("vignette_gradient")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.45)
+fill_to = Vector2(1, 1.05)
+
+[sub_resource type="StyleBoxEmpty" id="empty_button"]
 
 [node name="EnvelopeScreen" type="Node2D"]
 script = ExtResource("1_screen")
@@ -64,7 +70,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.043, 0.027, 0.016, 1)
 
-[node name="LetterBg" type="ColorRect" parent="Ui/Root"]
+[node name="LetterBg" type="Control" parent="Ui/Root"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -74,7 +80,23 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.075, 0.051, 0.031, 1)
+
+[node name="Leather" type="Node2D" parent="Ui/Root/LetterBg"]
+modulate = Color(0.36, 0.3, 0.25, 1)
+script = ExtResource("2_backdrop")
+texture = ExtResource("7_leather")
+
+[node name="Vignette" type="TextureRect" parent="Ui/Root/LetterBg"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("vignette_texture")
+expand_mode = 1
+stretch_mode = 0
 
 [node name="LetterStage" type="Control" parent="Ui/Root"]
 unique_name_in_owner = true
@@ -87,71 +109,115 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="LetterPaper" type="PanelContainer" parent="Ui/Root/LetterStage"]
+[node name="Sheet" type="Control" parent="Ui/Root/LetterStage"]
+rotation = -0.0174533
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 0
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = -430.0
-offset_top = 40.0
-offset_right = 430.0
-offset_bottom = 640.0
+anchor_bottom = 0.5
+offset_left = -248.0
+offset_top = -365.0
+offset_right = 248.0
+offset_bottom = 294.0
 grow_horizontal = 2
-theme_override_styles/panel = SubResource("letter_paper")
+grow_vertical = 2
+pivot_offset = Vector2(248, 329.5)
+mouse_filter = 2
 
-[node name="Margin" type="VBoxContainer" parent="Ui/Root/LetterStage/LetterPaper"]
-layout_mode = 2
-theme_override_constants/separation = 10
+[node name="Paper" type="TextureRect" parent="Ui/Root/LetterStage/Sheet"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_letterpaper")
+expand_mode = 1
+stretch_mode = 0
 
-[node name="LetterTitle" type="Label" parent="Ui/Root/LetterStage/LetterPaper/Margin"]
+[node name="TextLayer" type="Control" parent="Ui/Root/LetterStage/Sheet"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 52.0
+offset_top = 54.0
+offset_right = -52.0
+offset_bottom = -88.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Column" type="VBoxContainer" parent="Ui/Root/LetterStage/Sheet/TextLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="LetterTitle" type="Label" parent="Ui/Root/LetterStage/Sheet/TextLayer/Column"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Calligraphy"
-theme_override_colors/font_color = Color(0.243, 0.153, 0.137, 1)
-theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(0.169, 0.102, 0.063, 1)
+theme_override_font_sizes/font_size = 28
+text = "第一封密信 · 戈壁滩的呼唤"
 horizontal_alignment = 1
-
-[node name="LetterMission" type="Label" parent="Ui/Root/LetterStage/LetterPaper/Margin"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.545, 0.271, 0.075, 1)
-theme_override_font_sizes/font_size = 20
 autowrap_mode = 3
 
-[node name="LetterScroll" type="ScrollContainer" parent="Ui/Root/LetterStage/LetterPaper/Margin"]
+[node name="Rule" type="ColorRect" parent="Ui/Root/LetterStage/Sheet/TextLayer/Column"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.29, 0.16, 0.08, 0.26)
+
+[node name="LetterScroll" type="ScrollContainer" parent="Ui/Root/LetterStage/Sheet/TextLayer/Column"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
 
-[node name="LetterBody" type="RichTextLabel" parent="Ui/Root/LetterStage/LetterPaper/Margin/LetterScroll"]
+[node name="LetterBody" type="RichTextLabel" parent="Ui/Root/LetterStage/Sheet/TextLayer/Column/LetterScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_colors/default_color = Color(0.243, 0.153, 0.137, 1)
-theme_override_constants/line_separation = 8
-theme_override_font_sizes/normal_font_size = 19
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.169, 0.102, 0.071, 1)
+theme_override_constants/line_separation = 7
+theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
 fit_content = true
 scroll_active = false
 
-[node name="StartButton" type="Button" parent="Ui/Root/LetterStage"]
+[node name="StartWax" type="Button" parent="Ui/Root/LetterStage"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(220, 56)
+custom_minimum_size = Vector2(140, 140)
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 0
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = -110.0
-offset_top = 652.0
-offset_right = 110.0
-offset_bottom = 708.0
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = 208.0
+offset_right = 70.0
+offset_bottom = 348.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 24
-text = "开始行动"
+grow_vertical = 2
+script = ExtResource("8_wax")
+label_text = "开始行动"
 
-[node name="BackButton" type="Button" parent="Ui/Root"]
+[node name="BackButton" type="Button" parent="Ui/Root/LetterStage"]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.9)
 custom_minimum_size = Vector2(130, 44)
@@ -160,14 +226,18 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 26.0
-offset_top = -66.0
+offset_top = -70.0
 offset_right = 156.0
-offset_bottom = -30.0
+offset_bottom = -26.0
 grow_vertical = 0
 theme_type_variation = &"Calligraphy"
-theme_override_colors/font_color = Color(0.9, 0.79, 0.63, 1)
-theme_override_colors/font_hover_color = Color(0.98, 0.85, 0.62, 1)
+theme_override_colors/font_color = Color(0.91, 0.81, 0.64, 1)
+theme_override_colors/font_hover_color = Color(1, 0.89, 0.68, 1)
 theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("empty_button")
+theme_override_styles/hover = SubResource("empty_button")
+theme_override_styles/pressed = SubResource("empty_button")
+theme_override_styles/focus = SubResource("empty_button")
 flat = true
 text = "回书桌"
 
