@@ -7,7 +7,7 @@
  *      能/难必须来自「熊/焦」去四点底（轮廓数不再是碎片拼装的 10+ 条）；
  *   3. H5 与 Godot 原型里「会渲染」的字都能在字体里找到——缺字即失败。
  *
- * 字体完整版不入库；1.20 MB 子集入库。没生成 comp 时整组 skip，
+ * 字体完整版不入库；1.20 MB 子集入库。没生成 comp 时仅完整字体工艺测试 skip，
  * 不阻塞纯逻辑测试；子集与 Godot 副本不一致会单独报错。
  */
 'use strict';
@@ -153,7 +153,7 @@ test('覆盖审计：H5 与 Godot 原型会渲染的字都能在 comp 字体里�
     assert.ok(r.godot.chars > 600, `Godot 用字数量异常：${r.godot.chars}`);
 });
 
-test('覆盖审计：运行时子集也覆盖 H5 与 Godot 两端（不只是 comp 完整版）', { skip }, () => {
+test('覆盖审计：运行时子集也覆盖 H5 与 Godot 两端（不只是 comp 完整版）', () => {
     assert.ok(fs.existsSync(SUBSET), '子集不存在：先跑 npm run font:subset');
     const r = audit({ font: SUBSET, h5Only: false, godotOnly: false });
     assert.equal(r.ok, true, JSON.stringify({
@@ -164,7 +164,7 @@ test('覆盖审计：运行时子集也覆盖 H5 与 Godot 两端（不只是 co
     assert.equal(r.godot.missing.length, 0);
 });
 
-test('两端子集逐字节一致（H5 与 Godot 共用同一份，避免一边漏字）', { skip }, () => {
+test('两端子集逐字节一致（H5 与 Godot 共用同一份，避免一边漏字）', () => {
     assert.ok(fs.existsSync(SUBSET), 'H5 子集不存在');
     assert.ok(fs.existsSync(GODOT_SUBSET), 'Godot 子集不存在：更新后要一起拷贝');
     assert.equal(sha256(SUBSET), sha256(GODOT_SUBSET),
