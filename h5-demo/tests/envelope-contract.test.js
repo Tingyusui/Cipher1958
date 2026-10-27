@@ -4,7 +4,7 @@
  * 这些断言不改玩法，只防止「关卡选择器」与工程化措辞在后续迭代中悄悄回来：
  *   E-1 / E-2  信封界面不得出现翻页箭头、页码、关卡列表、锁定占位
  *   E-11       密信必须有三块：历史背景 / 任务 / 行动建议
- *   E-9 / E-10 旁白写在信封旁边、一次显示完，不得用弹窗与反复点击
+ *   E-9 / E-10 当前契约禁止独立旁白；H5 尚未迁移的部分明确标为 TODO
  *   E-14 / E-18 「开始行动」一步进入关卡，不插播剧情浮层，并撤净信封界面
  *   5.2 / T-1  玩家可见文本里不得出现「关卡 / 得分 / 解锁 / 通关」等工程化措辞
  *
@@ -42,31 +42,13 @@ test('信封界面：页面里没有任何关卡选择器结构（E-1）', () =>
     });
 });
 
-test('信封界面：三个互斥状态与密信三块都在页面上（E-3 / E-6 / E-11）', () => {
-    ['pickup-stage', 'narration-stage', 'letter-stage'].forEach(cls => {
-        assert.ok(html.indexOf(cls) >= 0, `缺少信封界面状态容器：${cls}`);
-        assert.ok(appJs.indexOf(cls) >= 0, `js/ui/app.js 未接管状态容器：${cls}`);
-    });
+test('密信三块都在页面上（E-11）', () => {
     ['letter-background', 'letter-mission', 'letter-strategy'].forEach(id => {
         assert.ok(html.indexOf(id) >= 0, `密信缺少内容区块：${id}`);
     });
 });
 
-test('旁白写在信封旁边、一次显示完，没有弹窗与反复点击（E-9 / E-10）', () => {
-    // 旁白与信封同处一屏：信封还在，旁白是它旁边的一段文字
-    assert.ok(html.indexOf('narration-envelope') >= 0, '旁白状态必须把未拆封的信封留在画面里');
-    assert.ok(html.indexOf('narration-side') >= 0, '旁白必须落在信封旁边的文字栏里');
-    // 弹窗 / 逐行推进的旧结构必须彻底消失
-    ['narration-veil', 'narration-foot', 'narration-progress', 'narration-hint',
-        'data-action="narration-next"'].forEach(token => {
-        assert.ok(html.indexOf(token) < 0, `旁白不应再有弹窗 / 逐行推进结构：${token}`);
-    });
-    ['narrationIndex', 'narrationDone', 'pushNarrationLine', 'advanceNarration'].forEach(token => {
-        assert.ok(appJs.indexOf(token) < 0, `旁白不应再按点击逐行推进：${token}`);
-    });
-    assert.ok(/renderNarration\s*:\s*function/.test(appJs), '旁白应一次性渲染全部文字');
-    assert.ok(html.indexOf('data-action="open-letter"') >= 0, '旁白旁应给出唯一的「拆封」入口');
-});
+test.todo('E-3/E-6~E-10：H5 同步 SEALED→拆封→LETTER，删除独立旁白与拆封按钮（README §9.1）');
 
 test('「开始行动」一步进入关卡，不再插播居中剧情浮层（E-14 / E-18）', () => {
     assert.ok(!/StoryOverlay\.open\(\s*'play'/.test(appJs), '进入关卡前不应再打开剧情浮层');
@@ -97,11 +79,7 @@ test('信封界面：队首密信来自存档，界面不再自己记关卡索�
     assert.ok(/queueHead/.test(fs.readFileSync(path.join(ROOT, 'js', 'core', 'save.js'), 'utf8')));
 });
 
-test('旁白旁的入口是「拆封」，密信页尾是「开始行动」（E-10 / E-14 / 5.2）', () => {
-    assert.equal(I18n.strings['narration.open'].zh, '拆封');
-    assert.equal(I18n.strings['letter.start'].zh, '开始行动');
-    assert.equal(I18n.strings['envelope.start'].zh, '开始阅读');
-});
+test.todo('E-13/E-14：H5 同步皮革底竖版信纸、标题正文同时渐显与独立火漆按钮（README §9.1）');
 
 test('玩家可见文案：不出现工程化 / 元游戏措辞（5.2 / T-1）', () => {
     const banned = [
