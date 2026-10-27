@@ -10,11 +10,17 @@ const PAPER_THICKNESS := 0.9
 const ART_SCALE := 1.17
 const ART_OFFSET := Vector2(-350, -56)
 const FLOOR_CORNERS: Array[Vector2] = [
-	Vector2(800, 387), Vector2(1160, 505), Vector2(1042, 633), Vector2(609, 481),
+	Vector2(800, 387), Vector2(1160, 505), Vector2(1005, 627), Vector2(609, 481),
 ]
+# 沿摄影稿真实内沿逐段标定：右前角是 (1005,596)，不能用外侧桌面点 (1042,601)。
+# 同一轮廓同时控制前景合成和遮挡区域命中。
 const FRONT_OCCLUSION: Array[Vector2] = [
-	Vector2(0, 720), Vector2(1280, 720), Vector2(1280, 420), Vector2(1200, 475),
-	Vector2(1042, 601), Vector2(588, 442), Vector2(0, 442),
+	Vector2(0, 720), Vector2(1280, 720), Vector2(1280, 400), Vector2(1210, 440),
+	Vector2(1186, 458), Vector2(1175, 478), Vector2(1156, 495), Vector2(1127, 516),
+	Vector2(1090, 541), Vector2(1054, 564), Vector2(1024, 585), Vector2(1005, 596),
+	Vector2(991, 591), Vector2(965, 581), Vector2(920, 564), Vector2(870, 545),
+	Vector2(819, 525), Vector2(768, 505), Vector2(716, 485), Vector2(666, 466),
+	Vector2(621, 449), Vector2(594, 441), Vector2(0, 441),
 ]
 
 

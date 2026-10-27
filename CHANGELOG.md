@@ -54,6 +54,7 @@
 
 ### 2026-10-27
 
+- CHG-0102 | fix | cipher-1958-demo | 修正档案包口真实内沿与右前角标定，补右侧壁遮挡并同步内底转角；新增前沿/右角三倍截图及有纸与无纸包壁像素对照，命中与显示共用轮廓 | clauses=B-5,B-7,G-5 | commit=pending | evidence=review/2026-10-27-archive-rim/REVIEW.md + npm run godot:verify + npm run track:check
 
 - CHG-0101 | ui | cipher-1958-demo | 公文包放大 17% 并左移成为视觉中心；建立包底与纸叠的三维坐标投影模型，纸面/文字/命中共用单应映射，毛边阴影落在相邻支撑层，新增包底网格校准截图；先同步 README B-7 新构图 | clauses=B-4,B-5,B-7,B-8,G-5 | commit=pending | evidence=review/2026-10-27-archive-model/REVIEW.md + npm run godot:verify + npm run track:check
 

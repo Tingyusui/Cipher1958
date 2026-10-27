@@ -216,6 +216,12 @@ func _smoke_archive() -> void:
 	_expect(C1958ArchiveSpace.project(Vector3.ZERO).is_equal_approx(C1958ArchiveSpace.FLOOR_CORNERS[0]) \
 		and C1958ArchiveSpace.project(Vector3(420, 0, 250)).is_equal_approx(C1958ArchiveSpace.FLOOR_CORNERS[2]),
 		"包底四角必须由同一投影校准")
+	var rim := PackedVector2Array(C1958ArchiveSpace.FRONT_OCCLUSION)
+	_expect(Geometry2D.is_point_in_polygon(Vector2(1090, 550), rim)
+		and Geometry2D.is_point_in_polygon(Vector2(1025, 588), rim),
+		"右侧壁及右前转角必须遮住纸角，不能沿旧外侧点漏挡")
+	_expect(not Geometry2D.is_point_in_polygon(Vector2(900, 545), rim),
+		"前沿上方的包内纸面不得被粗略遮挡轮廓吃掉")
 	var card := archive.files_box.get_child(0) as C1958ArchiveFolder
 	_expect(card != null, "档案夹应使用 C1958ArchiveFolder（P4）")
 	if card != null:

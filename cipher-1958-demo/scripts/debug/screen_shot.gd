@@ -19,6 +19,14 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(_out)
 	print("截图输出目录：%s" % _out)
 	await get_tree().process_frame
+	if OS.get_cmdline_user_args().has("--archive-only"):
+		await _shot_archive_count(0, "05a_archive_empty")
+		await _shot_archive_count(1, "05a_archive_one")
+		await _shot_archive()
+		await _shot_archive_count(5, "05d_archive_five")
+		print("SHOT_DONE")
+		get_tree().quit(0)
+		return
 	await _shot_menu()
 	await _shot_envelope()
 	await _shot_archive_count(0, "05a_archive_empty")
@@ -40,6 +48,13 @@ func _save(name: String) -> void:
 	RenderingServer.force_draw()
 	var image := get_viewport().get_texture().get_image()
 	image.save_png("%s/%s.png" % [_out, name])
+	if name == "05d_archive_five" or name == "05d_archive_five_hover":
+		var right := image.get_region(Rect2i(740, 530, 270, 190))
+		right.resize(810, 570, Image.INTERPOLATE_NEAREST)
+		right.save_png("%s/%s_right_detail.png" % [_out, name])
+		var front := image.get_region(Rect2i(330, 455, 350, 165))
+		front.resize(1050, 495, Image.INTERPOLATE_NEAREST)
+		front.save_png("%s/%s_front_detail.png" % [_out, name])
 	print("shot: %s" % name)
 
 
@@ -174,6 +189,7 @@ func _shot_archive_count(count: int, shot_name: String) -> void:
 	await _frames(12)
 	await _save(shot_name)
 	if count == 5:
+		_check_occlusion_pixels(archive)
 		var guide: Node2D = archive.show_projection_guide()
 		await _frames(3)
 		await _save(shot_name + "_model")
@@ -187,3 +203,21 @@ func _shot_archive_count(count: int, shot_name: String) -> void:
 	archive.queue_free()
 	await _frames(2)
 
+
+## 比较同帧有纸 / 无纸的实渲染像素，包壁区域必须完全一致，不能只看 z_index。
+func _check_occlusion_pixels(archive: Node) -> void:
+	RenderingServer.force_draw()
+	var with_paper := get_viewport().get_texture().get_image()
+	archive.files_box.visible = false
+	RenderingServer.force_draw()
+	var bare_case := get_viewport().get_texture().get_image()
+	archive.files_box.visible = true
+	RenderingServer.force_draw()
+	for source_point in [Vector2(1090, 550), Vector2(1025, 588), Vector2(900, 560)]:
+		var screen_point: Vector2 = source_point * C1958ArchiveSpace.ART_SCALE + C1958ArchiveSpace.ART_OFFSET
+		var pixel := Vector2i(screen_point.round())
+		var actual := with_paper.get_pixelv(pixel)
+		var expected := bare_case.get_pixelv(pixel)
+		var delta := Vector3(actual.r - expected.r, actual.g - expected.g, actual.b - expected.b).length()
+		assert(delta < 0.02, "包壁实渲染像素被纸张污染：%s" % source_point)
+	print("RIM_PIXEL_OK 3 处包壁像素与无纸底图一致")
