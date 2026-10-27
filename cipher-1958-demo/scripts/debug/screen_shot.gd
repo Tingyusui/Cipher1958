@@ -21,7 +21,10 @@ func _ready() -> void:
 	await get_tree().process_frame
 	await _shot_menu()
 	await _shot_envelope()
+	await _shot_archive_count(0, "05a_archive_empty")
+	await _shot_archive_count(1, "05a_archive_one")
 	await _shot_archive()
+	await _shot_archive_count(5, "05d_archive_five")
 	await _shot_settings()
 	print("SHOT_DONE")
 	get_tree().quit(0)
@@ -159,3 +162,28 @@ func _shot_settings() -> void:
 	await _save("07_settings")
 	settings.queue_free()
 	await _frames(2)
+
+
+## 空档案、单封与全部归档也要看真实遮挡，不能只验三封的构图。
+func _shot_archive_count(count: int, shot_name: String) -> void:
+	Save.data["levels"] = {}
+	for id in range(1, count + 1):
+		Save.record_result(id, {"won": true, "score": 1000 + id * 120, "stars": 3, "shots_used": 1})
+	var archive: Node = load("res://scenes/menu/archive.tscn").instantiate()
+	add_child(archive)
+	await _frames(12)
+	await _save(shot_name)
+	if count == 5:
+		var guide: Node2D = archive.show_projection_guide()
+		await _frames(3)
+		await _save(shot_name + "_model")
+		guide.queue_free()
+		await _frames(2)
+		var card := archive.files_box.get_child(0) as C1958ArchiveFolder
+		card._mouse_inside = true
+		card._refresh_pose()
+		await get_tree().create_timer(0.35).timeout
+		await _save(shot_name + "_hover")
+	archive.queue_free()
+	await _frames(2)
+

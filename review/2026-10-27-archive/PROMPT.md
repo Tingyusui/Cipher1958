@@ -1,0 +1,7 @@
+# 档案夹 v2 生成记录
+
+使用 imagegen 技能及内建 image_gen 工具，以旧 archive_folder.png 为编辑参考，生成透明底素材后原样复制到 cipher-1958-demo/assets/art/archive_folder_v2.png；未覆盖旧素材。透明 alpha 已检查。
+
+最终提示词：
+
+Use case: precise-object-edit. Asset type: transparent game prop texture, production asset for a photorealistic 1958 Chinese leather-briefcase archive screen. Edit target: the attached kraft archive folder. Redraw as a high-quality overhead orthographic photograph of a CLOSED horizontal plain buff kraft-paper document folder, landscape ratio about 1.5:1. Replace the strange punched hanging tab with a small unpunched rectangular index tab at TOP LEFT, subtly rounded from wear. Plain unprinted matte manila face, natural restrained mottling, gently worn paper edges, fine folded spine on left and several very thin ivory paper edges visible on right. Very restrained edge wear: no torn black outlines, no burnt edges. No writing, characters, stamps, numbers, logos, metal clips, hole, ribbon, seals or invented ornaments. Front plane perfectly straight-on top-down, no perspective baked into texture because the engine will project it onto the briefcase floor. Neutral warm soft light from upper left, subtle contact shadow directly under paper only, no large drop shadow. Single isolated folder, fills image with small even transparent margins. Genuine transparent background, preserve alpha, no checkerboard rendered into image. Keep the quiet realistic kraft material of the reference, improve craftsmanship and edge realism.

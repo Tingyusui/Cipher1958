@@ -1,0 +1,39 @@
+{
+  "units": "mm (calibration proxy)",
+  "floor": [
+    420,
+    250
+  ],
+  "wallHeight": 32,
+  "paper": [
+    255,
+    167,
+    0.9
+  ],
+  "floorImageCorners": [
+    [
+      800,
+      387
+    ],
+    [
+      1160,
+      505
+    ],
+    [
+      1042,
+      633
+    ],
+    [
+      609,
+      481
+    ]
+  ],
+  "composition": {
+    "scale": 1.17,
+    "sourceOffset": [
+      -350,
+      -56
+    ]
+  },
+  "render": "source photograph plus calibrated projective paper planes; no reconstructed full leather mesh"
+}

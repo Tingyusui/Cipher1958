@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" path="res://scripts/ui/archive_screen.gd" id="1_archive"]
 [ext_resource type="Texture2D" path="res://assets/art/archive_case_open.png" id="2_case"]
-[ext_resource type="Texture2D" path="res://assets/art/archive_folder.png" id="3_folder"]
+[ext_resource type="Texture2D" path="res://assets/art/archive_folder_v2.png" id="3_folder"]
 [ext_resource type="Texture2D" path="res://assets/art/leather_texture.png" id="4_leather"]
 [ext_resource type="Texture2D" path="res://assets/art/letter_paper_p3.png" id="5_letter"]
-[ext_resource type="Texture2D" path="res://assets/art/archive_case_front.png" id="6_front"]
+
 
 ; P4 公文包内页：3/4 侧视开着的包（包盖在右），已归档密信以档案夹插在包内斜向层叠；
 ; 点击抽出信纸进入 P3 式重读页（竖版信纸 + 「已完成」印章 + 任务回忆）。
@@ -128,6 +128,7 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="Vignette" type="TextureRect" parent="Ui/Case"]
+z_index = 48
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -143,7 +144,7 @@ stretch_mode = 0
 layout_mode = 0
 offset_left = 62.0
 offset_top = 32.0
-offset_right = 470.0
+offset_right = 322.0
 offset_bottom = 146.0
 mouse_filter = 2
 theme_override_constants/separation = 3
@@ -170,6 +171,16 @@ theme_override_colors/font_color = Color(0.847, 0.725, 0.569, 0.66)
 theme_override_font_sizes/font_size = 13
 text = "悬停抽出夹页 · 点击重读密信"
 
+[node name="FolderCaption" type="Label" parent="Ui/Case/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.878, 0.757, 0.596, 0.92)
+theme_override_font_sizes/font_size = 20
+theme_override_constants/line_spacing = 10
+autowrap_mode = 3
+
 [node name="FilesBox" type="Control" parent="Ui/Case"]
 unique_name_in_owner = true
 layout_mode = 1
@@ -183,33 +194,33 @@ mouse_filter = 2
 [node name="BlankPage" type="Control" parent="Ui/Case"]
 unique_name_in_owner = true
 visible = false
-rotation = 0.122173
+rotation = 0.010472
 layout_mode = 0
-offset_left = 710.0
-offset_top = 356.0
-offset_right = 1010.0
-offset_bottom = 604.0
-pivot_offset = Vector2(150, 124)
+offset_left = 805.0
+offset_top = 420.0
+offset_right = 1065.0
+offset_bottom = 610.0
+pivot_offset = Vector2(71, 78)
 mouse_filter = 2
 
 [node name="Art" type="TextureRect" parent="Ui/Case/BlankPage"]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 0
+offset_right = 260.0
+offset_bottom = 190.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("3_folder")
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 0
 
 [node name="Box" type="VBoxContainer" parent="Ui/Case/BlankPage"]
 layout_mode = 0
-offset_left = 30.0
-offset_top = 62.0
-offset_right = 270.0
-offset_bottom = 174.0
+offset_left = 34.0
+offset_top = 50.0
+offset_right = 240.0
+offset_bottom = 160.0
 mouse_filter = 2
 theme_override_constants/separation = 10
 
@@ -229,18 +240,10 @@ text = "读过的密信会在这里留下记录。"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="CaseFront" type="TextureRect" parent="Ui/Case"]
+[node name="CaseFront" type="Polygon2D" parent="Ui/Case"]
 z_index = 45
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("6_front")
-expand_mode = 1
-stretch_mode = 6
+texture = ExtResource("2_case")
+antialiased = true
 
 [node name="BackButton" type="Button" parent="Ui/Case"]
 unique_name_in_owner = true

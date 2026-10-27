@@ -6,17 +6,22 @@
 class_name C1958ArchiveFolder
 extends Button
 
+signal preview_started(level_id: int)
+signal preview_ended(level_id: int)
+
 const HOVER_RATE := 5.0
 const BREATH_RATE := 1.76
-const FOLDER_ART := preload("res://assets/art/archive_folder.png")
+const FOLDER_ART := preload("res://assets/art/archive_folder_v2.png")
 
-# 文件夹轮廓（归一化）：横版夹面 + 顶边中央偏右的窄标签，贴着位图剪影走
-# 位图四周留了投影像素（左/上 10px，右/下 42px），轮廓按 692×572 换算
+const FRONT_OCCLUSION := C1958ArchiveSpace.FRONT_OCCLUSION
+const PROJECTIVE_SHADER := preload("res://ui/archive_projective.gdshader")
+
+# 与 v2 位图的真实纸边一致：左上无孔索引签，右边露出薄纸叠。
 const CONTOUR: Array[Vector2] = [
-	Vector2(0.0200, 0.1705), Vector2(0.4880, 0.1705), Vector2(0.4880, 0.0266),
-	Vector2(0.6332, 0.0266), Vector2(0.6332, 0.1705), Vector2(0.9319, 0.1705),
-	Vector2(0.9319, 0.8646), Vector2(0.8931, 0.9147), Vector2(0.0422, 0.9147),
-	Vector2(0.0200, 0.8646),
+	Vector2(0.025, 0.10), Vector2(0.095, 0.10), Vector2(0.10, 0.032),
+	Vector2(0.244, 0.032), Vector2(0.253, 0.10), Vector2(0.946, 0.10),
+	Vector2(0.978, 0.13), Vector2(0.978, 0.94), Vector2(0.955, 0.965),
+	Vector2(0.04, 0.965), Vector2(0.025, 0.94),
 ]
 
 @export var glow_color := Color(1.0, 0.76, 0.42)
@@ -36,7 +41,12 @@ var _time := 0.0
 var _base_z := 0
 var _lift_tween: Tween
 var _pull_tween: Tween
+var _face: Node2D
 var _glow: GlowLayer
+var _surface: Polygon2D
+var _paper_origin := Vector3(80, 0.9, 71)
+var _inverse_map := Basis.IDENTITY
+var _projected_quad: Array[Vector2] = []
 
 
 # 辉光必须画在纸张位图之上：Button 自己的 _draw 会被子节点盖住，
@@ -50,73 +60,118 @@ class GlowLayer extends Control:
 		var additive := CanvasItemMaterial.new()
 		additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		material = additive
-		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		size = host.size
 
 
 	func _draw() -> void:
-		if host == null or size.x <= 1.0:
+		if host == null:
 			return
 		var active := maxf(host._hover, host.idle_strength)
-		if active <= 0.001:
-			return
 		var breath := 0.5 + 0.5 * sin(host._time * C1958ArchiveFolder.BREATH_RATE - PI * 0.5)
-		var swell := 0.60 + 0.40 * breath
 		var points := PackedVector2Array()
-		var center := Vector2.ZERO
 		for p in C1958ArchiveFolder.CONTOUR:
-			var point := Vector2(p.x * size.x, p.y * size.y)
-			points.append(point)
-			center += point
-		center /= float(points.size())
-		for i in 4:
-			var inset := 1.0 - 0.02 * float(i)
-			var shape := PackedVector2Array()
-			for point in points:
-				shape.append(center + (point - center) * inset)
-			var alpha := (0.012 + 0.028 * breath) * (1.0 - 0.22 * float(i))
-			draw_colored_polygon(shape, Color(host.glow_color, alpha * host.glow_strength * active))
-		var outline := points.duplicate()
-		outline.append(points[0])
-		draw_polyline(outline, Color(host.glow_color, 0.060 * host.glow_strength * active * swell), 18.0 * host.glow_scale, true)
-		draw_polyline(outline, Color(host.glow_color, 0.115 * host.glow_strength * active * swell), 7.0 * host.glow_scale, true)
-		draw_polyline(outline, Color(host.glow_color, 0.175 * host.glow_strength * active * swell), 2.1 * host.glow_scale, true)
+			points.append(p * size)
+		points.append(points[0])
+		draw_polyline(points, Color(host.glow_color, 0.08 * active * (0.6 + 0.4 * breath)), 6.0, true)
+		draw_polyline(points, Color(host.glow_color, 0.18 * active * (0.6 + 0.4 * breath)), 1.5, true)
 
 
 func _ready() -> void:
 	focus_mode = Control.FOCUS_ALL
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	flat = true
-	var empty := StyleBoxEmpty.new()
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
-		add_theme_stylebox_override(state, empty)
-
+		add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	var viewport := SubViewport.new()
+	viewport.name = "PaperTexture"
+	viewport.size = Vector2i(720, 540)
+	viewport.transparent_bg = true
+	viewport.disable_3d = true
+	viewport.gui_disable_input = true
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(viewport)
+	_face = Node2D.new()
+	_face.name = "Face"
+	_face.scale = Vector2(3, 3)
+	viewport.add_child(_face)
+	for child in get_children():
+		if child is Control:
+			child.reparent(_face, false)
 	var art := TextureRect.new()
 	art.name = "Art"
 	art.texture = FOLDER_ART
+	art.modulate = Color(0.84, 0.78, 0.68, 1.0)
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art.stretch_mode = TextureRect.STRETCH_SCALE
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(art)
-	move_child(art, 0)
-
+	art.size = size
+	_face.add_child(art)
+	_face.move_child(art, 0)
 	_glow = GlowLayer.new()
 	_glow.host = self
-	add_child(_glow)
-	move_child(_glow, 1)
-
+	_face.add_child(_glow)
+	_face.move_child(_glow, 1)
+	_surface = Polygon2D.new()
+	_surface.texture = viewport.get_texture()
+	var projection := ShaderMaterial.new()
+	projection.shader = PROJECTIVE_SHADER
+	_surface.material = projection
+	_surface.antialiased = true
+	add_child(_surface)
+	set_on_floor(_paper_origin, 10)
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 	focus_entered.connect(_on_focus_entered)
 	focus_exited.connect(_on_focus_exited)
-	set_process(true)
+
+
+func set_on_floor(origin: Vector3, z: int) -> void:
+	_paper_origin = origin
+	var corners := C1958ArchiveSpace.paper_quad(origin)
+	var local_quad: Array[Vector2] = []
+	for corner in corners:
+		local_quad.append(corner - corners[0])
+	_projected_quad = local_quad
+	_inverse_map = C1958ArchiveSpace.homography(local_quad).inverse()
+	if _surface != null:
+		_surface.polygon = PackedVector2Array(local_quad)
+		(_surface.material as ShaderMaterial).set_shader_parameter("inverse_map", _inverse_map)
+	set_rest(corners[0], 0.0, z)
+	queue_redraw()
+
+
+func project_uv(uv: Vector2) -> Vector2:
+	var projected := C1958ArchiveSpace.homography(_projected_quad) * Vector3(uv.x, uv.y, 1)
+	return Vector2(projected.x, projected.y) / projected.z
+
+
+func _draw() -> void:
+	# 每层纸的阴影贴在紧邻的下层纸上，底层才落在包底；按真实毛边而非贴图矩形投影。
+	var support_height := maxf(0.0, _paper_origin.y - C1958ArchiveSpace.PAPER_THICKNESS)
+	var inverse_pose := get_transform().affine_inverse()
+	for i in range(3, 0, -1):
+		var shadow := PackedVector2Array()
+		for uv in CONTOUR:
+			var contact := Vector3(_paper_origin.x + uv.x * C1958ArchiveSpace.PAPER_SIZE.x,
+				support_height, _paper_origin.z + uv.y * C1958ArchiveSpace.PAPER_SIZE.y)
+			shadow.append(inverse_pose * (C1958ArchiveSpace.project(contact) + Vector2(0.15, 0.20) * i))
+		draw_colored_polygon(shadow, Color(0.025, 0.015, 0.008, 0.09))
+
+
+func _has_point(point: Vector2) -> bool:
+	var source_point: Vector2 = (get_parent() as CanvasItem).get_global_transform().affine_inverse() * get_global_transform() * point
+	if Geometry2D.is_point_in_polygon(source_point, PackedVector2Array(FRONT_OCCLUSION)):
+		return false
+	var mapped := _inverse_map * Vector3(point.x, point.y, 1.0)
+	var uv := Vector2(mapped.x, mapped.y) / mapped.z
+	return Geometry2D.is_point_in_polygon(uv, PackedVector2Array(CONTOUR))
 
 
 func set_rest(pos: Vector2, rot: float, z: int) -> void:
 	rest_position = pos
 	rest_rotation = rot
 	_base_z = z
-	pivot_offset = size * 0.5
+	pivot_offset = Vector2.ZERO
 	position = pos
 	rotation = rot
 	z_index = z
@@ -132,6 +187,7 @@ func lock() -> void:
 
 ## 完全归位并恢复可点；合上重读页时给没被抽出的夹子用
 func reset_pose() -> void:
+	preview_ended.emit(level_id)
 	_kill_tweens()
 	interactive = true
 	disabled = false
@@ -152,6 +208,7 @@ func play_pull() -> void:
 	_focused = false
 	_kill_tweens()
 	z_index = _base_z + 30
+	get_parent().move_child(self, -1)
 	_pull_tween = create_tween().set_parallel(true)
 	_pull_tween.tween_property(self, "position", rest_position + Vector2(-36, -68), 0.34) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
@@ -181,11 +238,13 @@ func play_push() -> void:
 		rotation = rest_rotation
 		scale = Vector2.ONE
 		z_index = _base_z
+		_sort_input_order()
 		interactive = true
 		disabled = false)
 
 
 func _process(delta: float) -> void:
+	queue_redraw()
 	_time += delta
 	var target := 1.0 if (_mouse_inside or _focused) else 0.0
 	_hover = move_toward(_hover, target, delta * HOVER_RATE)
@@ -223,9 +282,11 @@ func _refresh_pose() -> void:
 
 
 func _lift() -> void:
+	preview_started.emit(level_id)
+	get_parent().move_child(self, -1)
 	_kill_lift()
 	_lift_tween = create_tween().set_parallel(true)
-	_lift_tween.tween_property(self, "position", rest_position + Vector2(-8, -14), 0.18) \
+	_lift_tween.tween_property(self, "position", rest_position + Vector2(-28, -30), 0.18) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	_lift_tween.tween_property(self, "scale", Vector2(1.02, 1.02), 0.18) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
@@ -233,6 +294,7 @@ func _lift() -> void:
 
 
 func _drop() -> void:
+	preview_ended.emit(level_id)
 	_kill_lift()
 	_lift_tween = create_tween().set_parallel(true)
 	_lift_tween.tween_property(self, "position", rest_position, 0.18) \
@@ -241,7 +303,16 @@ func _drop() -> void:
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	_lift_tween.finished.connect(func() -> void:
 		if interactive and not _mouse_inside and not _focused:
-			z_index = _base_z)
+			z_index = _base_z
+			_sort_input_order())
+
+
+## Control 的鼠标命中按兄弟顺序，不能只升 z_index，否则抽起的纸仍会被下层抢点。
+func _sort_input_order() -> void:
+	var siblings := get_parent().get_children()
+	siblings.sort_custom(func(a: Node, b: Node) -> bool: return (a as CanvasItem).z_index < (b as CanvasItem).z_index)
+	for i in siblings.size():
+		get_parent().move_child(siblings[i], i)
 
 
 func _kill_lift() -> void:

@@ -203,14 +203,32 @@ func _smoke_archive() -> void:
 	_expect(not archive.blank_page.visible, "有归档时不应显示空白档案页（M-6）")
 	_expect(str(archive.state) == "case", "档案初始应停在包内夹页态（P4）")
 
+	var model_supported := true
+	for count in range(1, 6):
+		for index in count:
+			var origin := C1958ArchiveSpace.paper_origin(index, count)
+			model_supported = model_supported and origin.x >= 0.0 \
+				and origin.x + C1958ArchiveSpace.PAPER_SIZE.x <= C1958ArchiveSpace.FLOOR_WIDTH \
+				and origin.z + C1958ArchiveSpace.PAPER_SIZE.y <= C1958ArchiveSpace.FLOOR_DEPTH
+			var support := origin - Vector3(0, C1958ArchiveSpace.PAPER_THICKNESS, 0)
+			model_supported = model_supported and C1958ArchiveSpace.project(origin).distance_to(C1958ArchiveSpace.project(support)) < 2.0
+	_expect(model_supported, "1～5 份纸夹都必须落在包底范围内且紧贴相邻支撑层")
+	_expect(C1958ArchiveSpace.project(Vector3.ZERO).is_equal_approx(C1958ArchiveSpace.FLOOR_CORNERS[0]) \
+		and C1958ArchiveSpace.project(Vector3(420, 0, 250)).is_equal_approx(C1958ArchiveSpace.FLOOR_CORNERS[2]),
+		"包底四角必须由同一投影校准")
 	var card := archive.files_box.get_child(0) as C1958ArchiveFolder
 	_expect(card != null, "档案夹应使用 C1958ArchiveFolder（P4）")
 	if card != null:
-		_expect(card.rest_rotation > 0.0, "档案夹应沿包内斜向摆放（P4）")
-		var case_front := archive.get_node_or_null("Ui/Case/CaseFront") as TextureRect
+		_expect(card.project_uv(Vector2(1, 0)).y > 20.0, "档案夹应由包底投影模型确定斜向（P4）")
+		var case_front := archive.get_node_or_null("Ui/Case/Assembly/CaseFront") as Polygon2D
 		_expect(case_front != null and case_front.z_index > card.z_index,
 				"包口前沿应压在夹子下缘之上（P4）")
+		_expect(card._has_point(card.project_uv(Vector2(0.4, 0.5))),
+				"透视后纸面内部必须可点击")
+		_expect(not card._has_point(card.project_uv(Vector2(0.002, 0.002))),
+				"透明边角不得抢占相邻档案的点击")
 		card.mouse_entered.emit()
+		_expect(not str(archive.get_node("%FolderCaption").text).is_empty(), "悬停档案应提供完整标题与成绩")
 		card._process(0.2)
 		_expect(float(card.get("_hover")) > 0.5, "档案夹悬停没有亮起轮廓暖光（P4）")
 		card.mouse_exited.emit()

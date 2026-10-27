@@ -18,9 +18,7 @@ signal story_opened
 signal story_closed
 
 const ROOM_SIZE := Vector2(1280, 720)
-const CARD_SIZE := Vector2(210, 174)
-const FAN_ANCHOR := Vector2(978, 490)
-const FAN_ROT := 7.0
+const CARD_SIZE := Vector2(240, 180)
 const SHEET_SIZE := Vector2(496, 659)
 const SHEET_REST_POS := Vector2(392, 30.5)
 const SHEET_REST_ROT := -0.0174533
@@ -51,6 +49,7 @@ var _cards: Array[C1958ArchiveFolder] = []
 var _pulled_card: C1958ArchiveFolder = null
 var _pages: PackedStringArray = []
 var _page := 0
+var _caption_id := 0
 var _playing_level := 0
 var _reveal_tween: Tween
 
@@ -75,7 +74,50 @@ func _ready() -> void:
 	dimmer.modulate.a = 0.0
 	white_flash.modulate.a = 0.0
 	state = "case"
+	_prepare_camera()
+	var front := $Ui/Case/Assembly/CaseFront as Polygon2D
+	front.polygon = PackedVector2Array(C1958ArchiveFolder.FRONT_OCCLUSION)
+	front.uv = front.polygon
+	_project_blank_page()
 	_build_files()
+
+
+func _prepare_camera() -> void:
+	var assembly := Node2D.new()
+	assembly.name = "Assembly"
+	assembly.position = C1958ArchiveSpace.ART_OFFSET
+	assembly.scale = Vector2.ONE * C1958ArchiveSpace.ART_SCALE
+	case_layer.add_child(assembly)
+	for part in [files_box, blank_page, $Ui/Case/CaseFront]:
+		part.reparent(assembly, false)
+	var camera := ShaderMaterial.new()
+	camera.shader = preload("res://ui/archive_camera.gdshader")
+	$Ui/Case/Backdrop.material = camera
+
+
+func _project_blank_page() -> void:
+	for child in blank_page.get_children():
+		blank_page.remove_child(child)
+		child.queue_free()
+	blank_page.position = Vector2.ZERO
+	blank_page.rotation = 0.0
+	blank_page.pivot_offset = Vector2.ZERO
+	var paper := C1958ArchiveFolder.new()
+	paper.size = CARD_SIZE
+	paper.disabled = true
+	paper.interactive = false
+	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var title := _card_label("档案尚未归档", 24, 1.0, C1958Fonts.calligraphy())
+	title.position = Vector2(28, 54)
+	title.size = Vector2(190, 38)
+	paper.add_child(title)
+	var note := _card_label("读过的密信会在这里留下记录。", 14, 0.8, C1958Fonts.body())
+	note.position = Vector2(28, 96)
+	note.size = Vector2(180, 54)
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	paper.add_child(note)
+	blank_page.add_child(paper)
+	paper.set_on_floor(C1958ArchiveSpace.paper_origin(0, 1), 10)
 
 
 func _draw() -> void:
@@ -112,20 +154,14 @@ func _cleared_ids() -> Array[int]:
 	return out
 
 
-## 手稿 P4：横版夹子插在包里，从包口往包底斜向层叠；最上面一枚贴着包口右下，
-## 它压住下面一枚的右半页，每枚只露出左侧一条标题带。
+## 纸夹贴合包底的两个消失方向，逐枚向右错开，露出左侧竖排标题带。
 ## 包口前沿由 CaseFront 前景层压住夹子下缘，夹子才像收在包里。悬浮时整枚抬起。
 func _layout_cards() -> void:
 	var count := _cards.size()
 	if count == 0:
 		return
-	var step := Vector2(86, 24) if count <= 3 else (Vector2(76, 20) if count == 4 else Vector2(68, 16))
 	for i in count:
-		var card_center := FAN_ANCHOR - step * float(count - 1 - i)
-		var rot := deg_to_rad(FAN_ROT + (float(i) - float(count - 1) * 0.5) * 0.6)
-		var card := _cards[i]
-		card.size = CARD_SIZE
-		card.set_rest(card_center - CARD_SIZE * 0.5, rot, 10 + i)
+		_cards[i].set_on_floor(C1958ArchiveSpace.paper_origin(i, count), 10 + i)
 
 
 func _make_folder(level_id: int) -> C1958ArchiveFolder:
@@ -138,15 +174,19 @@ func _make_folder(level_id: int) -> C1958ArchiveFolder:
 	card.size = CARD_SIZE
 	card.tooltip_text = "%s · %s" % [Game.letter_label(level_id), _short_title(level)]
 	card.pressed.connect(_on_folder_pressed.bind(level_id))
+	card.preview_started.connect(_show_folder_caption)
+	card.preview_ended.connect(_clear_folder_caption)
 	_add_card_text(card, level, record)
 	return card
 
 
 func _add_card_text(card: C1958ArchiveFolder, level: Dictionary, record: Dictionary) -> void:
-	# 叠放时只露出左侧一条；标题与成绩都收在夹面左上角，避免被下一枚压住
-	var title := _card_label(_short_title(level), 15, 1.0, C1958Fonts.calligraphy())
-	title.position = Vector2(13, 29)
-	title.size = Vector2(160, 20)
+	# 竖排标题写在每枚露出的左侧纸脊；成绩在抽起时读到，始终随纸面投影。
+	var vertical_title := "\n".join(_short_title(level).split(""))
+	var title := _card_label(vertical_title, 18, 1.0, C1958Fonts.calligraphy())
+	title.position = Vector2(22, 27)
+	title.add_theme_constant_override("line_spacing", -7)
+	title.size = Vector2(28, 150)
 	title.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	card.add_child(title)
@@ -155,12 +195,28 @@ func _add_card_text(card: C1958ArchiveFolder, level: Dictionary, record: Diction
 		Game.stars_text(int(record.get("stars", 0))),
 		Game.format_number(float(record.get("best", 0))),
 	]
-	var stats := _card_label(record_text, 11, 0.8, C1958Fonts.body())
-	stats.position = Vector2(13, 50)
-	stats.size = Vector2(160, 15)
+	var stats := _card_label(record_text, 16, 0.8, C1958Fonts.body())
+	stats.position = Vector2(58, 140)
+	stats.size = Vector2(168, 24)
 	stats.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	stats.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	card.add_child(stats)
+
+
+func _show_folder_caption(level_id: int) -> void:
+	_caption_id = level_id
+	var record := Save.record(level_id)
+	%FolderCaption.text = "%s\n%s · 最好成效 %s" % [
+		_short_title(C1958Levels.get_level(level_id)),
+		Game.stars_text(int(record.get("stars", 0))),
+		Game.format_number(float(record.get("best", 0))),
+	]
+
+
+func _clear_folder_caption(level_id: int) -> void:
+	if _caption_id == level_id:
+		_caption_id = 0
+		%FolderCaption.text = ""
 
 
 func _card_label(text: String, font_size: int, alpha: float, font: Font) -> Label:
@@ -230,7 +286,7 @@ func _open_story(level_id: int) -> void:
 	story_stage.visible = true
 
 	# 信纸先在夹子所在的位置缩着，随后被「抽」向画面中心
-	var card_center := _pulled_card.get_global_transform() * (_pulled_card.size * 0.5)
+	var card_center := _pulled_card.get_global_transform() * _pulled_card.project_uv(Vector2(0.5, 0.5))
 	sheet.position = card_center - SHEET_SIZE * 0.5
 	sheet.rotation = _pulled_card.rest_rotation
 	sheet.scale = Vector2(0.30, 0.30)
@@ -375,3 +431,36 @@ func _lines(source: Variant) -> Array:
 			return value
 		return [str(value)] if value != null else []
 	return []
+
+
+## 仅截图验收调用：显示 3D 包底、格线与每层纸的支撑垂线，玩家界面不展示。
+func show_projection_guide() -> Node2D:
+	var guide := Node2D.new()
+	guide.z_index = 47
+	$Ui/Case/Assembly.add_child(guide)
+	var floor := C1958ArchiveSpace.FLOOR_CORNERS.duplicate()
+	floor.append(floor[0])
+	_guide_line(guide, floor, Color(0.40, 0.85, 0.95, 0.9))
+	for i in range(1, 5):
+		var u := float(i) / 5.0
+		_guide_line(guide, [C1958ArchiveSpace.project(Vector3(420 * u, 0, 0)),
+			C1958ArchiveSpace.project(Vector3(420 * u, 0, 250))], Color(0.40, 0.85, 0.95, 0.45))
+		_guide_line(guide, [C1958ArchiveSpace.project(Vector3(0, 0, 250 * u)),
+			C1958ArchiveSpace.project(Vector3(420, 0, 250 * u))], Color(0.40, 0.85, 0.95, 0.45))
+	for corner in [Vector3.ZERO, Vector3(420, 0, 0), Vector3(420, 0, 250), Vector3(0, 0, 250)]:
+		_guide_line(guide, [C1958ArchiveSpace.project(corner),
+			C1958ArchiveSpace.project(corner + Vector3(0, 32, 0))], Color(1.0, 0.68, 0.24, 0.9))
+	for i in _cards.size():
+		var paper := C1958ArchiveSpace.paper_quad(C1958ArchiveSpace.paper_origin(i, _cards.size()))
+		paper.append(paper[0])
+		_guide_line(guide, paper, Color(1.0, 0.82, 0.36, 0.85))
+	return guide
+
+
+func _guide_line(parent: Node2D, points: Array, color: Color) -> void:
+	var line := Line2D.new()
+	line.points = PackedVector2Array(points)
+	line.width = 1.3
+	line.default_color = color
+	line.antialiased = true
+	parent.add_child(line)
