@@ -54,13 +54,13 @@
 
 ### 2026-10-27
 
-- CHG-0102 | fix | cipher-1958-demo | 修正档案包口真实内沿与右前角标定，补右侧壁遮挡并同步内底转角；新增前沿/右角三倍截图及有纸与无纸包壁像素对照，命中与显示共用轮廓 | clauses=B-5,B-7,G-5 | commit=pending | evidence=review/2026-10-27-archive-rim/REVIEW.md + npm run godot:verify + npm run track:check
+- CHG-0102 | fix | cipher-1958-demo | 修正档案包口真实内沿与右前角标定，补右侧壁遮挡并同步内底转角；新增前沿/右角三倍截图及有纸与无纸包壁像素对照，命中与显示共用轮廓 | clauses=B-5,B-7,G-5 | commit=a56167c | evidence=review/2026-10-27-archive-rim/REVIEW.md + npm run godot:verify + npm run track:check
 
-- CHG-0101 | ui | cipher-1958-demo | 公文包放大 17% 并左移成为视觉中心；建立包底与纸叠的三维坐标投影模型，纸面/文字/命中共用单应映射，毛边阴影落在相邻支撑层，新增包底网格校准截图；先同步 README B-7 新构图 | clauses=B-4,B-5,B-7,B-8,G-5 | commit=pending | evidence=review/2026-10-27-archive-model/REVIEW.md + npm run godot:verify + npm run track:check
+- CHG-0101 | ui | cipher-1958-demo | 公文包放大 17% 并左移成为视觉中心；建立包底与纸叠的三维坐标投影模型，纸面/文字/命中共用单应映射，毛边阴影落在相邻支撑层，新增包底网格校准截图；先同步 README B-7 新构图 | clauses=B-4,B-5,B-7,B-8,G-5 | commit=7d438a6 | evidence=review/2026-10-27-archive-model/REVIEW.md + npm run godot:verify + npm run track:check
 
-- CHG-0100 | ui | cipher-1958-demo | 重构档案美术合成：重绘无孔牛皮纸夹，纸面文字辉光同透视；包口改用同底图多边形遮挡并统一暗角，透明边与被包口遮住区域不响应点击；补全空态及 1/3/5 份档案截图，悬停显示完整标题与成绩 | clauses=G-2,G-3,G-5,B-4,B-5,B-7,B-8 | commit=pending | evidence=review/2026-10-27-archive/REVIEW.md + npm run godot:verify + npm run track:check
+- CHG-0100 | ui | cipher-1958-demo | 重构档案美术合成：重绘无孔牛皮纸夹，纸面文字辉光同透视；包口改用同底图多边形遮挡并统一暗角，透明边与被包口遮住区域不响应点击；补全空态及 1/3/5 份档案截图，悬停显示完整标题与成绩 | clauses=G-2,G-3,G-5,B-4,B-5,B-7,B-8 | commit=7d438a6 | evidence=review/2026-10-27-archive/REVIEW.md + npm run godot:verify + npm run track:check
 
-- CHG-0099 | ui | cipher-1958-demo | 美术复核修整：设置页统一皮革底与素旧信纸，移除压字花边及铜钱玉石滑块，统一墨迹把手与纸色下拉菜单；档案重读改为页首左对齐，火漆硬色环改为连续蜡面明暗；H5 同步设置色板、墨迹控件与重读排版 | clauses=G-2,G-3,G-4,G-5,B-2 | commit=pending | evidence=review/2026-10-27-ui/REVIEW.md（实机截图；H5 65 通过 / 2 TODO + 5/5；Godot 断言通过但既有 macOS 引擎错误使总命令失败）
+- CHG-0099 | ui | cipher-1958-demo | 美术复核修整：设置页统一皮革底与素旧信纸，移除压字花边及铜钱玉石滑块，统一墨迹把手与纸色下拉菜单；档案重读改为页首左对齐，火漆硬色环改为连续蜡面明暗；H5 同步设置色板、墨迹控件与重读排版 | clauses=G-2,G-3,G-4,G-5,B-2 | commit=49ffa91 | evidence=review/2026-10-27-ui/REVIEW.md（实机截图；H5 65 通过 / 2 TODO + 5/5；Godot 断言通过但既有 macOS 引擎错误使总命令失败）
 
 - CHG-0098 | docs | docs | 收敛 Godot 交付路线，明确两端验收范围与分阶段完成证据，修正过期工程说明和信封返回态 | clauses=M-1,E-18,P-4 | commit=d6316be | evidence=DEVELOPMENT_PLAN.md + README.md 对照实现
 - CHG-0097 | fix | tooling | 看板合并 Godot stdout/stderr 并检查退出码，显示 H5 待迁移项，增加工具回归与 CI 基线 | clauses=P-1,P-4 | commit=a7f6d5a,00264d2,a11db09 | evidence=npm run verify + npm run board
@@ -202,6 +202,7 @@
 
 | commit | 日期 | 提交信息 | 免登记理由 |
 |--------|------|----------|------------|
+| `13729c0` | 2026-10-27 | chore: 忽略散落参考文件和重复过程截图 | 仅调整忽略规则，保留本地文件 |
 | `f122261` | 2026-10-09 | feat: try | 空白测试提交，无实际改动 |
 | `1bbc6fc` | 2026-10-09 | delete: 删除上一个测试提交 | 空白测试提交 |
 | `740aa11` | 2026-10-10 | Merge branch 'main' | 合并提交 |

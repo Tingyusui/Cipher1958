@@ -1,25 +1,25 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-27T09:36:46.313Z",
-  "generatedAtLocal": "2026/10/27 17:36:46",
+  "generatedAt": "2026-10-27T14:08:01.363Z",
+  "generatedAtLocal": "2026/10/27 22:08:01",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 123,
+    "totalCommits": 128,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "e59a8ac",
+      "sha": "13729c0",
       "date": "2026-10-27",
-      "subject": "chore: 回填 CHG-0096~0098 提交号"
+      "subject": "chore: 忽略散落参考文件和重复过程截图"
     },
     "branch": "main",
-    "dirty": 3,
-    "commitsLast7Days": 41,
+    "dirty": 2,
+    "commitsLast7Days": 46,
     "byType": {
-      "chore": 36,
-      "fix": 16,
+      "chore": 38,
+      "fix": 17,
+      "ui": 11,
       "docs": 6,
-      "ui": 9,
       "feat": 47,
       "merge": 1,
       "other": 4,
@@ -28,6 +28,31 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "13729c0",
+        "date": "2026-10-27",
+        "subject": "chore: 忽略散落参考文件和重复过程截图"
+      },
+      {
+        "sha": "a56167c",
+        "date": "2026-10-27",
+        "subject": "fix(cipher-1958-demo): 修正包口和右侧壁对纸张的遮挡"
+      },
+      {
+        "sha": "7d438a6",
+        "date": "2026-10-27",
+        "subject": "ui(cipher-1958-demo): 重构档案纸叠投影与公文包构图"
+      },
+      {
+        "sha": "49ffa91",
+        "date": "2026-10-27",
+        "subject": "ui: 统一设置纸墨风格并修整火漆与重读排版"
+      },
+      {
+        "sha": "a1866c7",
+        "date": "2026-10-27",
+        "subject": "chore: 刷新看板（交付路线与校验基线）"
+      },
       {
         "sha": "e59a8ac",
         "date": "2026-10-27",
@@ -62,31 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "d6316be",
         "date": "2026-10-27",
         "subject": "docs: 收敛 Godot 交付路线并按现状修订契约与看板"
-      },
-      {
-        "sha": "5846720",
-        "date": "2026-10-23",
-        "subject": "chore: 刷新看板（档案夹收进公文包）"
-      },
-      {
-        "sha": "3ebc490",
-        "date": "2026-10-23",
-        "subject": "chore: 回填 CHG-0094 提交号"
-      },
-      {
-        "sha": "53d865c",
-        "date": "2026-10-23",
-        "subject": "ui(cipher-1958-demo): 档案夹收进打开的公文包内斜叠"
-      },
-      {
-        "sha": "6f3a99b",
-        "date": "2026-10-23",
-        "subject": "chore: 刷新看板（侧视公文包与桌面夹页）"
-      },
-      {
-        "sha": "80b1bfa",
-        "date": "2026-10-23",
-        "subject": "chore: 回填 CHG-0093 提交号"
       }
     ]
   },
@@ -94,16 +94,92 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 98,
-      "exempt": 10,
-      "featureCommits": 65,
-      "registered": 65,
+      "entries": 102,
+      "exempt": 11,
+      "featureCommits": 66,
+      "registered": 66,
       "unregistered": 0,
       "pending": 0,
       "errors": 0,
       "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0102",
+        "date": "2026-10-27",
+        "type": "fix",
+        "area": "cipher-1958-demo",
+        "summary": "修正档案包口真实内沿与右前角标定，补右侧壁遮挡并同步内底转角；新增前沿/右角三倍截图及有纸与无纸包壁像素对照，命中与显示共用轮廓",
+        "clauses": [
+          "B-5",
+          "B-7",
+          "G-5"
+        ],
+        "commits": [
+          "a56167c"
+        ],
+        "evidence": "review/2026-10-27-archive-rim/REVIEW.md + npm run godot:verify + npm run track:check",
+        "pending": false
+      },
+      {
+        "id": "CHG-0101",
+        "date": "2026-10-27",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "公文包放大 17% 并左移成为视觉中心；建立包底与纸叠的三维坐标投影模型，纸面/文字/命中共用单应映射，毛边阴影落在相邻支撑层，新增包底网格校准截图；先同步 README B-7 新构图",
+        "clauses": [
+          "B-4",
+          "B-5",
+          "B-7",
+          "B-8",
+          "G-5"
+        ],
+        "commits": [
+          "7d438a6"
+        ],
+        "evidence": "review/2026-10-27-archive-model/REVIEW.md + npm run godot:verify + npm run track:check",
+        "pending": false
+      },
+      {
+        "id": "CHG-0100",
+        "date": "2026-10-27",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "重构档案美术合成：重绘无孔牛皮纸夹，纸面文字辉光同透视；包口改用同底图多边形遮挡并统一暗角，透明边与被包口遮住区域不响应点击；补全空态及 1/3/5 份档案截图，悬停显示完整标题与成绩",
+        "clauses": [
+          "G-2",
+          "G-3",
+          "G-5",
+          "B-4",
+          "B-5",
+          "B-7",
+          "B-8"
+        ],
+        "commits": [
+          "7d438a6"
+        ],
+        "evidence": "review/2026-10-27-archive/REVIEW.md + npm run godot:verify + npm run track:check",
+        "pending": false
+      },
+      {
+        "id": "CHG-0099",
+        "date": "2026-10-27",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "美术复核修整：设置页统一皮革底与素旧信纸，移除压字花边及铜钱玉石滑块，统一墨迹把手与纸色下拉菜单；档案重读改为页首左对齐，火漆硬色环改为连续蜡面明暗；H5 同步设置色板、墨迹控件与重读排版",
+        "clauses": [
+          "G-2",
+          "G-3",
+          "G-4",
+          "G-5",
+          "B-2"
+        ],
+        "commits": [
+          "49ffa91"
+        ],
+        "evidence": "review/2026-10-27-ui/REVIEW.md（实机截图；H5 65 通过 / 2 TODO + 5/5；Godot 断言通过但既有 macOS 引擎错误使总命令失败）",
+        "pending": false
+      },
       {
         "id": "CHG-0098",
         "date": "2026-10-27",
@@ -1663,18 +1739,18 @@ window.BOARD_GENERATED = {
       },
       "css": {
         "files": 2,
-        "lines": 2032
+        "lines": 2043
       }
     },
     "godotDemo": {
       "label": "cipher-1958-demo",
       "scripts": {
-        "files": 39,
-        "lines": 6436
+        "files": 40,
+        "lines": 6774
       },
       "scenes": {
         "files": 12,
-        "lines": 1505
+        "lines": 1500
       }
     },
     "godotMain": {
@@ -1690,95 +1766,16 @@ window.BOARD_GENERATED = {
     },
     "board": {
       "files": 4,
-      "lines": 1335
+      "lines": 1339
     }
   },
   "checks": {
-    "ran": true,
-    "tests": {
-      "pass": 65,
-      "fail": 0,
-      "todo": 2,
-      "ok": true
-    },
-    "levels": {
-      "ok": true,
-      "passCount": 5,
-      "total": 5,
-      "grid": "试射 14652 次",
-      "levels": [
-        {
-          "name": "第一封密信 · 戈壁滩的呼唤",
-          "pass": true,
-          "shots": 1,
-          "score": 1210,
-          "stars": 3,
-          "path": "22.5°/1"
-        },
-        {
-          "name": "第二封密信 · 校园初建",
-          "pass": true,
-          "shots": 1,
-          "score": 1500,
-          "stars": 2,
-          "path": "65°/1"
-        },
-        {
-          "name": "第三封密信 · 实验室风云",
-          "pass": true,
-          "shots": 1,
-          "score": 1810,
-          "stars": 3,
-          "path": "30°/1"
-        },
-        {
-          "name": "第四封密信 · 蘑菇云升起",
-          "pass": true,
-          "shots": 2,
-          "score": 1960,
-          "stars": 2,
-          "path": "27.5°/1 → 40°/1"
-        },
-        {
-          "name": "第五封密信 · 密信传承",
-          "pass": true,
-          "shots": 4,
-          "score": 2090,
-          "stars": 1,
-          "path": "55°/1 → 50°/0.873 → 70°/1 → 37.5°/0.936"
-        }
-      ]
-    },
-    "error": null
+    "ran": false,
+    "note": "本次使用 --fast，未执行自检"
   },
   "godotChecks": {
-    "ran": true,
-    "static": {
-      "ok": true,
-      "count": 75,
-      "total": 75,
-      "failures": [],
-      "errors": 0
-    },
-    "smoke": {
-      "ok": true,
-      "count": 104,
-      "total": 104,
-      "failures": [],
-      "errors": 0
-    },
-    "nav": {
-      "ok": true,
-      "count": 13,
-      "total": 13,
-      "failures": [],
-      "errors": 0
-    },
-    "parity": {
-      "ok": true,
-      "count": 358
-    },
-    "error": null
+    "ran": false,
+    "note": "本次使用 --fast，未执行自检"
   },
   "font": {
     "codepointsAvailable": 5839,
