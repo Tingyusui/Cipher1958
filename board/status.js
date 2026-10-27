@@ -15,12 +15,12 @@ window.BOARD_STATUS = {
     title: '密信·1958',
     subtitle: 'A Secret Letter from the Gobi',
     standard: 'README.md · UI 与叙事执行标准 v0.2',
-    standardNote: '两个工程必须实现同一份视觉与交互契约：Godot 主工程 cipher-1958/ 与 H5 原型 h5-demo/',
-    updatedAt: '2026-10-22',
+    standardNote: '活跃实现：cipher-1958-demo/ 与 h5-demo/；正式 Godot 交付沿现有原型演进，cipher-1958/ 历史骨架暂停开发',
+    updatedAt: '2026-10-27',
     generatedNote: '本页数字分两类：① 人工自评（模块进度、契约状态、风险）来自本文件；② 事实类（git、台账、测试、关卡验证）由 node tools/board-gen.js 现场跑出来。',
   },
 
-  headline: 'H5 端已按 v0.2 完成 UI / 叙事迁移：信封三态（拾起 → 旁白写在信封旁、一次显示完 → 密信三段式，「开始行动」一步进关）、伪 3D 书桌、档案去占位，并补上叙事与界面契约的自动校验。Godot 原型侧已完成整体返工：改用 Godot 内建 2D 物理、补齐主界面书桌 / 信封 P1→P2→P3 / 关卡弹弓玩法 / 公文包档案 / 设置与暂停菜单，P3 信纸按 PDF 手稿重制为暗色皮革上的竖版撕裂信纸（标题与正文同时渐显、火漆「开始行动」压下缘），公文包档案按 P4 手稿与侧视参考图重制为停在桌右的打开公文包与包内斜叠夹页（包口前景压住夹子下缘、悬停暖光呼吸、点击抽信转场、合上推回），接入书法字体并留下美术位图替换接口，自带无渲染自检（静态 75 项 + 界面冒烟 104 项 + 导航 13 项 + 5 关可通关性）与和 H5 的 358 项逐值比对；H5 65 项单测 + 5/5 关卡。2026-10-18 完成字体补字 v3：16 个缺字逐字重做（捏 = 独立扌 + 呈、能 = 熊去四点底、那 = 挪 + 41 点曲线、难 = 焦隹 0.62 + shearY 错切；内/陌 回退 v3），1.20 MB 子集入库，两端新机器开箱即有书法体，font:audit → H5 647/647 + Godot 628/628。当前的空白：主工程 cipher-1958/ 尚未开工；两端物理实现不同源（手感一致、落点不逐像素相同，已在 README §9.1 登记）。',
+  headline: '2026-10-27 收敛交付路线：以现有 Godot 可玩实现持续演进，历史骨架暂停独立开发。H5 玩法回归与五关可通关性已验证，旧旁白测试不再作为当前契约通过证据，未迁移界面明确标记 TODO。看板同时采集 Godot stdout/stderr 与进程状态，断言通过但引擎报错时仍显示失败。后续先完成 H5 手稿迁移、Godot 存档加固与真机验收，详见 DEVELOPMENT_PLAN.md。',
 
   legend: [
     { key: 'done', label: '已达标', note: '契约条款已满足，或已有可复现证据' },
@@ -40,12 +40,12 @@ window.BOARD_STATUS = {
       facts: [
         '自研 2D 物理引擎（圆形 / AABB、顺序冲量、摩擦、撞击事件），运行时零依赖',
         '5 个关卡全部通过「角度 × 力度」网格搜索验证：都能在限定投掷机会内通关',
-        '65 项单元测试通过：物理 / 关卡模拟（含「目标全碎立即结算」时序回归）/ 关卡数据 / 存档 / 叙事契约 / 界面文本守卫 / 字体补字与两端覆盖审计',
+        '65 项执行断言通过，另有 2 项契约 TODO：物理 / 关卡模拟（含「目标全碎立即结算」时序回归）/ 关卡数据 / 存档 / 叙事契约 / 界面文本守卫 / 字体补字与两端覆盖审计',
         '音画全部代码生成：仓库内无图片、无音频文件；BGM 为中科大校歌《永恒的东风》',
         'dist/ 可交付包 1.0.0 已构建（含 1.20 MB 字体子集与 SHA-256 清单）',
       ],
-      evidence: ['npm test → 65 通过 / 0 失败', 'npm run check:levels → 5/5 可通关', 'npm run font:audit → H5 647/647 + Godot 628/628'],
-      next: ['（可选）把叙事与界面契约校验接入 CI，避免下次迭代再漂移'],
+      evidence: ['npm test → 65 通过 / 0 失败 / 2 TODO', 'npm run check:levels → 5/5 可通关', 'npm run font:audit → H5 647/647 + Godot 628/628'],
+      next: ['CI 基线已配置；后续把契约 TODO 转为实际浏览器交互断言'],
     },
     {
       id: 'h5-ui',
@@ -69,30 +69,30 @@ window.BOARD_STATUS = {
         '浏览器手测：?dev=1&screen=letter / narration / briefcase、?dev=1&clear=all&screen=main',
       ],
       next: [
-        '把同一份契约搬进主工程 cipher-1958/（真 3D 书桌 + 信封浮起 / 拆封），才算真正兑现「两工程行为一致」',
+        '沿现有 Godot 实现交付，先同步 H5 当前契约，不另建 Godot 流程',
         '先同步 H5 的 P1→P2 连续镜头与新版 P2，再做史料口径人工复核（README §9 待定项）',
       ],
     },
     {
       id: 'godot-main',
-      name: 'Godot 主工程 cipher-1958',
+      name: 'Godot 历史骨架 cipher-1958',
       weight: 25,
       progress: 5,
-      status: '未开工',
+      status: '暂停独立开发',
       facts: [
         '仓库内只有 project.godot 与图标：没有任何 scenes / scripts',
         '工程配置就绪：Godot 4.7、Forward Plus、Jolt Physics、1280×720 canvas_items 拉伸',
-        '这是 README 第 8 章「阶段一：基础框架」的落地目标',
+        '正式交付以 cipher-1958-demo/ 演进；本目录保留历史，目录迁移单独验收',
       ],
       evidence: ['cipher-1958/ 下 .gd 与 .tscn 文件数均为 0'],
-      next: ['按 v0.2 搭主界面（真 3D 工作台）与信封界面状态机', '对齐手稿的浮起 / 拆封流转与三段式密信'],
+      next: ['暂停重复实现；完成现有 Godot 加固与导出后再决定目录迁移'],
     },
     {
       id: 'godot-demo',
       name: 'Godot 原型 cipher-1958-demo',
       weight: 10,
       progress: 92,
-      status: '玩法与界面均已按 v0.2 落地',
+      status: '可玩；交付加固与真机验收待完成',
       facts: [
         '39 个脚本 + 12 个场景：完整可玩流程（主界面书桌 → 信封浮起 / 拆封 → 关卡弹弓玩法 → 公文包档案 → 设置 / 关卡内暂停菜单），自己就能从头玩到尾',
         '**物理改用 Godot 内建 2D 引擎**（RigidBody2D / StaticBody2D）：自研求解器已删除，密度→Mass、弹性 / 摩擦→PhysicsMaterial、120 Hz 与 H5 固定步长一致、重力 980×1.5918=1560；伤害仍在玩法层按「接触冲量 ÷ 质量 = 法向接近速度」结算',
@@ -118,7 +118,7 @@ window.BOARD_STATUS = {
         '真机手测一遍触屏拖拽手感与帧率（无渲染自检覆盖不到输入层）',
         '把机关（可滚动的玻璃球、连锁坍塌）调到与 H5 同等难度：5 关全部能一发达成（第 5 关钢板变重、木头变脆、校徽减重后用 45°/0.9 一发放倒木架）',
         '关卡内场景与六种材质贴图仍是程序化绘制，未接位图（框架界面已接，见上）',
-        '第 5 关的新参考路径（钢材加重 + 木板变脆 + 校徽减重后重搜的 45°/0.9 一发）尚未在 macOS 上复跑：跨平台落点差异的老问题要在另一台机器上重新确认',
+        '2026-10-27 macOS 已复跑第 5 关：45°/0.9，一发 2930；CA 证书引擎错误仍使整体验证失败',
       ],
     },
     {
@@ -166,10 +166,10 @@ window.BOARD_STATUS = {
         '校验脚本 tools/changelog-check.js：查未登记提交、pending 回填、sha 是否真实存在、条款号是否存在；发现未登记的功能改动会以退出码 1 失败（已用反面用例验证）',
         '本看板 board/ 与数据生成器 tools/board-gen.js：自检结果现场跑、不抄文档',
         'Godot 校验工具链已跨平台：tools/godot-bin.sh 统一解析 Godot 位置（$GODOT_BIN → 仓库根 .godot-bin（不入库）→ PATH → macOS .app），godot-check.sh 去掉 BSD stat 与「退出码恒为 0」两条 macOS 假设，board-gen.js 不再用 shell 拼带空格的可执行路径',
-        '尚无 CI：校验依赖本地手动运行，容易漂移',
+        '已新增 GitHub Actions 基线：工具回归、台账、H5 与数据一致性；远端首跑尚待确认，Godot 仍需目标环境验证',
       ],
       evidence: ['node tools/changelog-check.js → 63 / 63 功能类提交全部已登记，待回填 0（2026-10-23）', 'Windows + Godot 4.7.2 复跑：godot-check 33 脚本 0 失败 / 冒烟 49 项 / 端到端导航 12 项 / 5 关可通关 / parity 358 项 / h5 单测 65 项'],
-      next: ['（可选）接入提交前钩子或 CI', '每次功能改动后重跑 node tools/board-gen.js 刷新本页'],
+      next: ['确认 CI 首跑与目标平台 Godot 验证', '每次功能改动后重跑 node tools/board-gen.js 刷新本页'],
     },
   ],
 
@@ -191,21 +191,21 @@ window.BOARD_STATUS = {
 
   // ------------------------------------------------------------ 契约达标矩阵
   contract: {
-    note: '逐条对照 README 的硬性条款。状态为人工判断；标「待核查」的是还没人逐条核对过的条目，不等于合规。H5 与 Godot 两端状态不一致时，在说明里写清是哪一端。',
+    note: '以下汇总覆盖 Godot 可玩实现与 H5；done 必须两端均已满足，任一端未迁移则为 partial。历史骨架不计入活跃实现；标「待核查」不代表通过。分端差异写在说明中，基线测试通过不等于完整契约验收。',
     groups: [
       {
         id: 'M',
         title: '第 2 章 · 主界面',
         clauses: [
           { id: 'M-1', status: 'partial', note: 'H5 已用伪 3D 透视实现工作台局部特写：透视桌面、铺纸、道具厚度与落地投影、桌沿四边出画、指针视差；Godot 原型已按定稿摄影稿重绘，指针微视差 + 点信封时连续浮起放大成 P2（CHG-0089）、点公文包时镜头推近（CHG-0085~0088）；真 3D 只在 Godot 主工程考虑，偏离已在 README §9 登记' },
-          { id: 'M-2', status: 'done', note: '左信封、右公文包（双铜扣 + 压印「档案」），构图左右平衡，标签常驻在纸面上' },
+          { id: 'M-2', status: 'partial', note: 'H5 尚待同步当前手稿；以下为 Godot 已有实现：左信封、右公文包（双铜扣 + 压印「档案」），构图左右平衡，标签常驻在纸面上' },
           { id: 'M-3', status: 'done', note: '主界面无关卡列表 / 章节网格' },
           { id: 'M-4', status: 'done', note: 'H5 已删掉常驻玩法提示，画面只剩标题、两件道具、道具标签、设置 / 退出' },
           { id: 'M-5', status: 'done', note: '全部送达后信封封口敞开、无印章，点击提示「密信已全部送达」，不报错' },
           { id: 'M-6', status: 'done', note: '无任何归档时公文包仍可打开，内页是一张空白档案页 +「档案尚未归档」' },
           { id: 'M-7', status: 'done', note: '两端标题均为郭沫若书法体（Godot 侧由运行时注入主题的 Title 变体提供）' },
-          { id: 'M-8', status: 'done', note: 'Godot 原型已按定稿改为右上角齿轮：悬停暖光 + ±2.9° 微转，点击进设置（CHG-0086）；H5 仍是旧版右下角设置 / 退出纸条布局，待跟进（README 第 71 行）' },
-          { id: 'M-9', status: 'done', note: '定稿首页无常驻文字控件：Godot 原型的齿轮、信封、公文包均接手型光标与暖光悬停（道具带亮度呼吸，CHG-0086~0089）；信封点击改为浮起进 P2，公文包仍推近；H5 仍为文字毛笔下划线 / CSS 圈选近似，待跟进' },
+          { id: 'M-8', status: 'partial', note: 'Godot 原型已按定稿改为右上角齿轮：悬停暖光 + ±2.9° 微转，点击进设置（CHG-0086）；H5 仍是旧版右下角设置 / 退出纸条布局，待跟进（README 第 71 行）' },
+          { id: 'M-9', status: 'partial', note: '定稿首页无常驻文字控件：Godot 原型的齿轮、信封、公文包均接手型光标与暖光悬停（道具带亮度呼吸，CHG-0086~0089）；信封点击改为浮起进 P2，公文包仍推近；H5 仍为文字毛笔下划线 / CSS 圈选近似，待跟进' },
         ],
       },
       {
@@ -214,12 +214,12 @@ window.BOARD_STATUS = {
         clauses: [
           { id: 'E-1', status: 'done', note: '两端都已清除翻页箭头、页码、关卡列表与锁定占位：Godot 原型的 level_select 场景已删除，信封界面只有一封密信' },
           { id: 'E-2', status: 'done', note: '只展示存档队首那一封（Save.queueHead：尚未通关的下一封），不再自己记关卡号' },
-          { id: 'E-3', status: 'done', note: 'P2 为暗底信封特写（envelope_closeup.png）：信封居中、火漆为焦点；信封常亮呼吸 + 边缘微光作唯一可点击提示（CHG-0089）' },
-          { id: 'E-6', status: 'done', note: '点击 P2 后依序：压暗、换封口上掀的摄影稿（封泥碎裂）、短暂变暗、白屏；不是硬切到信纸（CHG-0089）' },
-          { id: 'E-7', status: 'done', note: '白屏起场后才显示信纸与正文，白屏退去前正文不可见（CHG-0089）' },
-          { id: 'E-8', status: 'done', note: 'P2 全程无常驻文字、弹窗与「点击任意处继续」，唯一提示是信封呼吸微光；旧旁白红线校验仍保留在 levels.gd（CHG-0089）' },
+          { id: 'E-3', status: 'partial', note: 'H5 尚待同步当前手稿；以下为 Godot 已有实现：P2 为暗底信封特写（envelope_closeup.png）：信封居中、火漆为焦点；信封常亮呼吸 + 边缘微光作唯一可点击提示（CHG-0089）' },
+          { id: 'E-6', status: 'partial', note: 'H5 尚待同步当前手稿；以下为 Godot 已有实现：点击 P2 后依序：压暗、换封口上掀的摄影稿（封泥碎裂）、短暂变暗、白屏；不是硬切到信纸（CHG-0089）' },
+          { id: 'E-7', status: 'partial', note: 'H5 尚待同步当前手稿；以下为 Godot 已有实现：白屏起场后才显示信纸与正文，白屏退去前正文不可见（CHG-0089）' },
+          { id: 'E-8', status: 'partial', note: 'H5 尚待同步当前手稿；以下为 Godot 已有实现：P2 全程无常驻文字、弹窗与「点击任意处继续」，唯一提示是信封呼吸微光；旧旁白红线校验仍保留在 levels.gd（CHG-0089）' },
           { id: 'E-9', status: 'partial', note: 'Godot 原型已删除「信封旁旁白 + 拆封按钮」界面；H5 仍为旧三态，待同步（README §9 已登记）' },
-          { id: 'E-10', status: 'done', note: 'narration 文案不再在界面展示，暂留作 P3 重制素材；若复用仍受五条红线正则约束（CHG-0089）' },
+          { id: 'E-10', status: 'partial', note: 'H5 尚待同步当前手稿；以下为 Godot 已有实现：narration 文案不再在界面展示，暂留作 P3 重制素材；若复用仍受五条红线正则约束（CHG-0089）' },
           { id: 'E-11', status: 'done', note: '三段式齐全：历史背景 / 任务 / 行动建议，且由 Levels.validate() 强制' },
           { id: 'E-12', status: 'done', note: '三段措辞已按 5.2 包装，并有界面文本守卫测试' },
           { id: 'E-13', status: 'partial', note: 'Godot 端已按手稿重制：暗色皮革 + 径向暗角上的竖版撕裂 / 卷角信纸，标题书法体、正文在信纸内滚动且不压火漆按钮（CHG-0091）；H5 仍是旧版撕裂位图 + clip-path 近似（已在 §9 登记）' },
@@ -238,7 +238,7 @@ window.BOARD_STATUS = {
           { id: 'B-2', status: 'done', note: '点击已归档档案可重读该封密信的剧情与结语' },
           { id: 'B-3', status: 'done', note: '未通关的密信完全不出现在档案里，没有锁定占位' },
           { id: 'B-4', status: 'done', note: '星级与最佳成效落在档案；信封界面不再承担该职责' },
-          { id: 'B-5', status: 'done', note: 'Godot 原型：悬停时夹子从层叠中抽出并沿轮廓亮起呼吸暖光，移开推回；点击抽信、合上后推回原位。H5 仍是 hover 位移近似，待按 P4 同步' },
+          { id: 'B-5', status: 'partial', note: 'Godot 原型：悬停时夹子从层叠中抽出并沿轮廓亮起呼吸暖光，移开推回；点击抽信、合上后推回原位。H5 仍是 hover 位移近似，待按 P4 同步' },
           { id: 'B-6', status: 'done', note: '剧情重读页「下一页 / 合上」下方正中有「任务回忆」按钮，可重进该封密信对应的关卡；Godot 侧由端到端导航 13 项验过' },
           { id: 'B-7', status: 'partial', note: 'Godot 原型已按 P4 手稿与侧视参考图重制：打开的公文包停在书桌右侧、包盖立起，档案夹抽出后在桌面斜向层叠，悬停暖光呼吸与信封同款，无归档时仍是空白档案页；H5 仍是旧版档案列表，待同步' },
           { id: 'B-8', status: 'partial', note: 'Godot 原型：点档案后压暗 → 换场 → 提亮 → 白屏 → 信纸与正文渐显，信纸由夹子位置抽出飞至中央，合上后夹子推回原位；H5 待同步' },
@@ -273,7 +273,7 @@ window.BOARD_STATUS = {
       id: 'p1',
       title: '阶段一 · 基础框架',
       items: [
-        { name: '主页面：工作台与道具布局（M-1 ~ M-4）', status: 'done', note: 'H5 已用伪 3D 透视实现；Godot 主工程未开工' },
+        { name: '主页面：工作台与道具布局（M-1 ~ M-4）', status: 'partial', note: 'Godot 可玩实现沿当前摄影稿演进；H5 尚待同步当前构图，不另建一套 Godot 工程' },
         { name: '进入游戏 / 设置 / 退出 UI（M-7 ~ M-9）', status: 'done', note: 'H5 已可用，文字控件补了墨线反馈' },
         { name: '信封界面：队首密信读取与存档队首计算（E-2 / E-17）', status: 'done', note: 'H5 由 Save.queueHead 推导队首，有单元测试' },
         { name: '拆封流程：P2 特写 + 压暗上掀 + 白屏到信纸（E-3、E-6 ~ E-10）', status: 'partial', note: 'Godot 原型已按手稿重制，P3 皮革信纸完成（CHG-0089 / CHG-0091）；H5 仍为旧旁白三态，待同步' },
@@ -303,23 +303,22 @@ window.BOARD_STATUS = {
 
   // ------------------------------------------------------------ 风险与偏离
   risks: [
-    { level: 'mid', text: '两个工程的界面与叙事都已按 v0.2 落地，但**物理实现不同源**：H5 是自研求解器、Godot 用引擎内建物理，肉眼与手感一致、落点不会逐像素相同。数据与叙事仍由 tools/godot-parity.js 逐值守住，做法差异需在 README §9.1 登记。' },
-    { level: 'high', text: 'Godot 主工程零代码，阶段一的真 3D 工作台是整个项目工期与风险的最大不确定项。' },
+    { level: 'mid', text: 'H5 尚未同步新版 P1/P2/P3/P4。两端物理求解器不同，数据一致不代表手感或难度一致；分别验证流程、可通关性与真机体验。' },
+    { level: 'high', text: 'Godot 交付需完成存档校验与安全写入、导出和真机验收；以现有原型演进，历史骨架暂停开发。' },
     { level: 'mid', text: 'Godot 原型的输入层（触屏拖拽手感、指针捕获）与真机帧率尚未手测：无渲染自检只覆盖了物理与流程。' },
     { level: 'mid', text: 'H5 端已拍定伪 3D 透视并登记为偏离；若验收坚持真 3D，H5 主界面的实现要重做。' },
     { level: 'mid', text: '书法字体完整版（6.5 MB 原体 / 6.26 MB 补字版）仍不进版本库，仓库只提交 1.20 MB 子集：子集覆盖 H5+Godot 当前全部会渲染的字，改文案后必须重跑 font:all，否则 font:audit 会红。交付包里带的是子集与字表清单。' },
     { level: 'mid', text: '旁白已退出界面、留作 P3 素材；旧稿仍受红线正则约束，但「是否剧透、史料口径是否稳妥」仍需人工复核。H5 尚未同步新版 P2 / P3。' },
-    { level: 'mid', text: '两端物理落点差异还会体现在数值上：钢材加重前同一参考路径在 Windows 与 macOS 的第 5 封分别打出 2930 / 3020 分；加重并调脆木头、校徽减重后第 5 关改用 45°/0.9 一发路径，尚未在 macOS 复跑。可通关性回归不能只在一台机器上跑。' },
-    { level: 'low', text: '校验工具链原先只在 macOS 上成立（GODOT_BIN 写死 .app 路径、BSD 的 stat -f、Godot --check-only 退出码假设、board-gen 里带空格路径的 shell 拼接）。2026-10-15 已修并在 Windows + Godot 4.7.2 上复跑全绿；另注意本机没装 Node，npm 脚本得借 Electron 内置 node 运行时才能跑。' },
-    { level: 'low', text: '无 CI：改动登记校验与看板刷新依赖人工，时间一长容易与真实进度漂移。' },
+    { level: 'mid', text: '两端物理落点差异还会体现在数值上：钢材加重前同一参考路径在 Windows 与 macOS 的第 5 封分别打出 2930 / 3020 分；加重并调脆木头、校徽减重后第 5 关改用 45°/0.9 一发路径，2026-10-27 macOS 已复跑第 5 关为一发 2930；存在 CA 证书引擎错误，整体验证仍失败。可通关性回归不能只在一台机器上跑。' },
+    { level: 'low', text: '校验工具链原先只在 macOS 上成立（GODOT_BIN 写死 .app 路径、BSD 的 stat -f、Godot --check-only 退出码假设、board-gen 里带空格路径的 shell 拼接）。2026-10-15 已修并在 Windows + Godot 4.7.2 上复跑全绿；2026-10-27 本机 npm 命令已可直接运行；统一使用 Node 22+。' },
+    { level: 'mid', text: 'CI 基线已配置但尚未远端首跑；H5 契约 TODO、Godot 真机输入与导出不是 CI 基线覆盖范围。Godot CA 证书引擎错误必须排查，不能用断言通过掩盖。' },
   ],
 
   next: [
-    { text: '改文案或补字后重跑 npm --prefix h5-demo run font:all，把两端 subset.ttf 同步为同一份并提交；font:audit 负责在缺字时变红', why: '子集已入库，但它是生成物；不重跑就会和文案脱节，缺字会静默回退楷体' },
-    { text: '装好 Node（≥18）或统一约定校验用的 node 运行时，让 npm run track:check / godot:verify / h5 verify 在新机器上一条命令就能跑', why: '本机 npm 缺失，Node 侧校验只能靠借用运行时手工执行，等于把 AGENTS.md 的第 4 步变成隐性步骤' },
-    { text: '真机手测 cipher-1958-demo 的触屏拖拽与帧率，并把 1~4 关难度调回有挑战（目前 5 关都能一发达成，第 5 关为 45°/0.9 一发）', why: '无渲染自检覆盖不到输入层与手感，而一发达成会让星级与后续关卡失去张力' },
-    { text: '启动 Godot 主工程阶段一：真 3D 工作台 + 信封界面状态机', why: '交付目标在主工程，越早暴露引擎侧问题越好' },
-    { text: '复核密信「历史背景」的史料口径', why: 'README §9 的待定项，涉及叙事红线' },
-    { text: '把 changelog-check 与 h5 verify 接入提交前钩子或 CI', why: '让「每次功能改动都登记」真正不可绕过' },
+    { text: '完成 H5 P1/P2/P3/P4 和齿轮入口迁移，将契约 TODO 转为真实断言', why: '旧界面测试不再作为当前契约的通过证据' },
+    { text: '排查 Godot CA 证书引擎错误；补存档校验、安全写入与目标平台导出', why: '断言通过不能抵消引擎错误，正式交付需保护玩家进度' },
+    { text: '真机验证触屏、鼠标、窗口变化、性能与难度', why: '无渲染脚本不能证明输入层和实际体验达标' },
+    { text: '确认 GitHub Actions 首跑，并按 DEVELOPMENT_PLAN.md 推进交付', why: '本地基线可跑，远端执行结果尚待确认' },
+    { text: '复核历史背景与最终美术，改文案后跑 font:audit', why: '史料口径与新增字符覆盖仍需单独验收' },
   ],
 };

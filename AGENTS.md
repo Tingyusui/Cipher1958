@@ -9,9 +9,9 @@
 
 | 目录 | 是什么 | 当前状态（详见看板） |
 |------|--------|----------------------|
-| `cipher-1958/` | Godot 主工程（GDScript），**正式交付目标** | 仅有工程骨架，未开工 |
-| `cipher-1958-demo/` | Godot 可运行原型（玩法 + 界面完整） | 已按 v0.2 返工完成：内建物理、书桌 / 信封三态 / 弹弓关卡 / 档案 / 设置齐全 |
-| `h5-demo/` | 零依赖 H5 可玩原型，玩法内核最完整 | 玩法与界面均已按 v0.2 就绪；与 Godot 端的数据由 `npm run godot:parity` 逐值守住 |
+| `cipher-1958/` | Godot 历史骨架 | 暂停独立开发，交付路线见 DEVELOPMENT_PLAN.md |
+| `cipher-1958-demo/` | Godot 可玩实现（正式交付演进基础） | 已按 v0.2 返工完成：内建物理、书桌 / 信封三态 / 弹弓关卡 / 档案 / 设置齐全 |
+| `h5-demo/` | 零依赖 H5 可玩原型，玩法内核最完整 | 玩法可用，P1/P2/P3/P4 界面待同步；与 Godot 端的数据由 `npm run godot:parity` 逐值守住 |
 | `board/` + `tools/` + `CHANGELOG.md` | 进度看板、校验脚本、功能改动台账 | 本次建立 |
 
 `README.md` 的契约**同时约束**上面三个工程：只改一端会让验收项「两工程行为一致」失守。
@@ -36,7 +36,7 @@
 
    ```bash
    npm run track:check                 # 台账校验：有没有功能改动没登记
-   npm --prefix h5-demo run verify     # 动了 H5 就跑：48 项单元测试 + 关卡可通关性
+   npm --prefix h5-demo run verify     # 动了 H5 就跑：单元测试 + 关卡可通关性；TODO 为未完成契约
    npm run godot:verify                # 动了 Godot 原型就跑：静态检查 + 与 H5 逐值比对 + 5 关可通关性
    ```
 
