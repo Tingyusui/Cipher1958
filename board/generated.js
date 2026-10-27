@@ -1,26 +1,26 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-23T08:31:06.943Z",
-  "generatedAtLocal": "2026/10/23 16:31:06",
+  "generatedAt": "2026-10-27T09:36:46.313Z",
+  "generatedAtLocal": "2026/10/27 17:36:46",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 115,
+    "totalCommits": 123,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "3ebc490",
-      "date": "2026-10-23",
-      "subject": "chore: 回填 CHG-0094 提交号"
+      "sha": "e59a8ac",
+      "date": "2026-10-27",
+      "subject": "chore: 回填 CHG-0096~0098 提交号"
     },
     "branch": "main",
-    "dirty": 4,
-    "commitsLast7Days": 40,
+    "dirty": 3,
+    "commitsLast7Days": 41,
     "byType": {
-      "chore": 31,
+      "chore": 36,
+      "fix": 16,
+      "docs": 6,
       "ui": 9,
-      "fix": 14,
       "feat": 47,
-      "docs": 5,
       "merge": 1,
       "other": 4,
       "refactor": 2,
@@ -28,6 +28,46 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "e59a8ac",
+        "date": "2026-10-27",
+        "subject": "chore: 回填 CHG-0096~0098 提交号"
+      },
+      {
+        "sha": "ed0a15a",
+        "date": "2026-10-27",
+        "subject": "chore(h5-demo): 未迁移的旁白与信纸契约断言改为显式 TODO"
+      },
+      {
+        "sha": "01b23b7",
+        "date": "2026-10-27",
+        "subject": "fix(h5-demo): 存储写失败后回退内存进度，重置失败不恢复旧档"
+      },
+      {
+        "sha": "a11db09",
+        "date": "2026-10-27",
+        "subject": "chore(h5-demo): 子集覆盖审计不再随完整字体缺失而跳过"
+      },
+      {
+        "sha": "00264d2",
+        "date": "2026-10-27",
+        "subject": "chore: 增加 npm run verify 与 GitHub Actions 基线"
+      },
+      {
+        "sha": "a7f6d5a",
+        "date": "2026-10-27",
+        "subject": "fix(tooling): 看板合并 Godot stderr 与退出码，并显示 H5 待迁移"
+      },
+      {
+        "sha": "d6316be",
+        "date": "2026-10-27",
+        "subject": "docs: 收敛 Godot 交付路线并按现状修订契约与看板"
+      },
+      {
+        "sha": "5846720",
+        "date": "2026-10-23",
+        "subject": "chore: 刷新看板（档案夹收进公文包）"
+      },
       {
         "sha": "3ebc490",
         "date": "2026-10-23",
@@ -47,46 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "80b1bfa",
         "date": "2026-10-23",
         "subject": "chore: 回填 CHG-0093 提交号"
-      },
-      {
-        "sha": "dc9c016",
-        "date": "2026-10-23",
-        "subject": "ui(cipher-1958-demo): 按侧视参考图替换打开的公文包并重排桌面夹页"
-      },
-      {
-        "sha": "971e63d",
-        "date": "2026-10-23",
-        "subject": "chore: 刷新看板（P4 档案重制）"
-      },
-      {
-        "sha": "a120c45",
-        "date": "2026-10-23",
-        "subject": "chore: 回填 CHG-0092 提交号"
-      },
-      {
-        "sha": "efb9790",
-        "date": "2026-10-23",
-        "subject": "ui(cipher-1958-demo): 按 P4 手稿重制公文包档案界面"
-      },
-      {
-        "sha": "6c96b79",
-        "date": "2026-10-23",
-        "subject": "chore: 刷新看板（P3 信纸重制与书法变体修复）"
-      },
-      {
-        "sha": "1265c7c",
-        "date": "2026-10-23",
-        "subject": "chore: 回填 CHG-0091 提交号"
-      },
-      {
-        "sha": "662fda1",
-        "date": "2026-10-23",
-        "subject": "ui(cipher-1958-demo): 按手稿重制 P3 信纸与火漆开始按钮"
-      },
-      {
-        "sha": "9ea8941",
-        "date": "2026-10-23",
-        "subject": "fix(cipher-1958-demo): 注册主题字体变体，书法标题不再回退正文字体"
       }
     ]
   },
@@ -94,16 +94,71 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 95,
+      "entries": 98,
       "exempt": 10,
-      "featureCommits": 63,
-      "registered": 63,
+      "featureCommits": 65,
+      "registered": 65,
       "unregistered": 0,
       "pending": 0,
       "errors": 0,
       "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0098",
+        "date": "2026-10-27",
+        "type": "docs",
+        "area": "docs",
+        "summary": "收敛 Godot 交付路线，明确两端验收范围与分阶段完成证据，修正过期工程说明和信封返回态",
+        "clauses": [
+          "M-1",
+          "E-18",
+          "P-4"
+        ],
+        "commits": [
+          "d6316be"
+        ],
+        "evidence": "DEVELOPMENT_PLAN.md + README.md 对照实现",
+        "pending": false
+      },
+      {
+        "id": "CHG-0097",
+        "date": "2026-10-27",
+        "type": "fix",
+        "area": "tooling",
+        "summary": "看板合并 Godot stdout/stderr 并检查退出码，显示 H5 待迁移项，增加工具回归与 CI 基线",
+        "clauses": [
+          "P-1",
+          "P-4"
+        ],
+        "commits": [
+          "a7f6d5a",
+          "00264d2",
+          "a11db09"
+        ],
+        "evidence": "npm run verify + npm run board",
+        "pending": false
+      },
+      {
+        "id": "CHG-0096",
+        "date": "2026-10-27",
+        "type": "fix",
+        "area": "h5-demo",
+        "summary": "存储中途写失败后优先读取内存进度，重置失败不恢复旧档，毫秒时间戳不截断；旧旁白断言改为明确迁移待办",
+        "clauses": [
+          "E-17",
+          "E-9",
+          "E-10",
+          "E-13",
+          "E-14"
+        ],
+        "commits": [
+          "01b23b7",
+          "ed0a15a"
+        ],
+        "evidence": "npm --prefix h5-demo run verify",
+        "pending": false
+      },
       {
         "id": "CHG-0094",
         "date": "2026-10-23",
@@ -1597,10 +1652,10 @@ window.BOARD_GENERATED = {
     "h5": {
       "label": "h5-demo 源码与工具",
       "files": 12,
-      "lines": 4709,
+      "lines": 4714,
       "tests": {
         "files": 6,
-        "lines": 974
+        "lines": 990
       },
       "tools": {
         "files": 12,
@@ -1635,7 +1690,7 @@ window.BOARD_GENERATED = {
     },
     "board": {
       "files": 4,
-      "lines": 1336
+      "lines": 1335
     }
   },
   "checks": {
@@ -1643,6 +1698,7 @@ window.BOARD_GENERATED = {
     "tests": {
       "pass": 65,
       "fail": 0,
+      "todo": 2,
       "ok": true
     },
     "levels": {
