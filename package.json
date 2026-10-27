@@ -5,9 +5,11 @@
   "description": "《密信·1958》—— 以 1958 年中国科学技术大学建校与「两弹一星」为背景的弹弓物理游戏（Godot 主工程 + H5 可玩原型）",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "scripts": {
+    "test:tools": "node --test tests/*.test.js",
+    "verify": "npm run test:tools && npm run track:check && npm run h5 && npm run godot:parity",
     "board": "node tools/board-gen.js && node -e \"console.log('看板已刷新，打开 board/index.html')\"",
     "board:gen": "node tools/board-gen.js",
     "board:fast": "node tools/board-gen.js --fast",

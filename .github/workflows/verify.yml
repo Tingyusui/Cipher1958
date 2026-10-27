@@ -1,0 +1,23 @@
+name: Project checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # 项目无 npm 依赖；完整历史供 track:check 校验历史提交。
+      # 此任务验证回归基线；TODO 契约与 Godot 真机验收仍是独立交付门槛。
+      - run: npm run verify

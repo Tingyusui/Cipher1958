@@ -6,7 +6,7 @@
   "keywords": ["h5", "game", "canvas", "physics", "cipher1958", "ustc"],
   "license": "SEE LICENSE IN ../LICENSE",
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "scripts": {
     "start": "node tools/serve.js 8080",
