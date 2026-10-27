@@ -56,6 +56,7 @@
 
 - CHG-0098 | docs | docs | 收敛 Godot 交付路线，明确两端验收范围与分阶段完成证据，修正过期工程说明和信封返回态 | clauses=M-1,E-18,P-4 | commit=pending | evidence=DEVELOPMENT_PLAN.md + README.md 对照实现
 - CHG-0097 | fix | tooling | 看板合并 Godot stdout/stderr 并检查退出码，显示 H5 待迁移项，增加工具回归与 CI 基线 | clauses=P-1,P-4 | commit=pending | evidence=npm run verify + npm run board
+- CHG-0096 | fix | h5-demo | 存储中途写失败后优先读取内存进度，重置失败不恢复旧档，毫秒时间戳不截断；旧旁白断言改为明确迁移待办 | clauses=E-17,E-9,E-10,E-13,E-14 | commit=pending | evidence=npm --prefix h5-demo run verify
 
 ### 2026-10-23
 

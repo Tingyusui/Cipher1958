@@ -59,12 +59,13 @@
             if (data.settings && data.settings[k] !== undefined) base.settings[k] = data.settings[k];
         }
         if (data.stats) base.stats = { shots: data.stats.shots | 0, destroyed: data.stats.destroyed | 0 };
-        base.updatedAt = data.updatedAt | 0;
+        base.updatedAt = Number.isFinite(data.updatedAt) ? data.updatedAt : 0;
         return base;
     }
 
     function load() {
-        if (!available) return memoryFallback ? normalize(memoryFallback) : defaults();
+        if (memoryFallback) return normalize(memoryFallback);
+        if (!available) return defaults();
         try {
             var raw = global.localStorage.getItem(KEY);
             if (!raw) return defaults();
@@ -81,6 +82,7 @@
         if (!available) { memoryFallback = data; return data; }
         try {
             global.localStorage.setItem(KEY, JSON.stringify(data));
+            memoryFallback = null;
         } catch (e) {
             if (global.console) global.console.warn('[Save] 写入失败', e);
             memoryFallback = data;
@@ -89,9 +91,12 @@
     }
 
     function reset() {
-        memoryFallback = null;
+        memoryFallback = defaults();
         if (available) {
-            try { global.localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+            try {
+                global.localStorage.removeItem(KEY);
+                memoryFallback = null;
+            } catch (e) { /* 保留内存中的重置结果，不重新读出旧进度 */ }
         }
         return defaults();
     }

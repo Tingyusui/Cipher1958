@@ -147,3 +147,41 @@ test('无 localStorage 环境：退化为内存存档且不抛异常', () => {
     NS2.Save.save(data);
     assert.equal(NS2.Save.load().maxUnlocked, 4);
 });
+
+test('存储中途失效：读取最新内存进度，恢复写入后持久化', () => {
+    const disk = fakeStorage();
+    let blocked = false;
+    const localStorage = {
+        getItem: k => disk.getItem(k),
+        setItem(k, v) { if (blocked) throw new Error('quota'); disk.setItem(k, v); },
+        removeItem: k => disk.removeItem(k)
+    };
+    const { Save: fallback } = loadGame(null, { localStorage, console: { warn() {} } });
+    const data = fallback.defaults();
+    fallback.save(data);
+    blocked = true;
+    fallback.recordResult(data, 1, { won: true, stars: 2, score: 900 });
+    assert.equal(fallback.queueHead(fallback.load()), 2);
+    assert.equal(JSON.parse(disk.getItem(fallback.KEY)).levels['1'], undefined);
+    blocked = false;
+    fallback.save(fallback.load());
+    assert.equal(JSON.parse(disk.getItem(fallback.KEY)).levels['1'].cleared, true);
+    assert.equal(fallback.load().updatedAt, JSON.parse(disk.getItem(fallback.KEY)).updatedAt);
+    assert.ok(fallback.load().updatedAt > 2 ** 32, '毫秒时间戳不截断为 32 位');
+});
+
+test('清除存储失败：本次会话仍保持已重置状态', () => {
+    const disk = fakeStorage();
+    let blocked = false;
+    const localStorage = {
+        getItem: k => disk.getItem(k),
+        setItem: (k, v) => disk.setItem(k, v),
+        removeItem(k) { if (blocked) throw new Error('denied'); disk.removeItem(k); }
+    };
+    const { Save: fallback } = loadGame(null, { localStorage });
+    fallback.recordResult(fallback.defaults(), 1, { won: true, stars: 2, score: 900 });
+    blocked = true;
+    fallback.reset();
+    assert.equal(fallback.queueHead(fallback.load()), 1);
+    assert.equal(fallback.clearedCount(fallback.load()), 0);
+});
