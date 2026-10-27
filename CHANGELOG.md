@@ -55,6 +55,7 @@
 ### 2026-10-27
 
 - CHG-0098 | docs | docs | 收敛 Godot 交付路线，明确两端验收范围与分阶段完成证据，修正过期工程说明和信封返回态 | clauses=M-1,E-18,P-4 | commit=pending | evidence=DEVELOPMENT_PLAN.md + README.md 对照实现
+- CHG-0097 | fix | tooling | 看板合并 Godot stdout/stderr 并检查退出码，显示 H5 待迁移项，增加工具回归与 CI 基线 | clauses=P-1,P-4 | commit=pending | evidence=npm run verify + npm run board
 
 ### 2026-10-23
 

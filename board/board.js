@@ -374,7 +374,7 @@
     if (checks.ran) {
       var testRow = checks.tests
         ? '<tr><td>单元测试（node --test）</td><td class="' + (checks.tests.ok ? 'pass' : 'fail') + '">' +
-          checks.tests.pass + ' 通过 / ' + checks.tests.fail + ' 失败</td></tr>'
+          checks.tests.pass + ' 通过 / ' + checks.tests.fail + ' 失败 / ' + (checks.tests.todo || 0) + ' 待迁移</td></tr>'
         : '';
       var levelRows = (checks.levels && checks.levels.levels ? checks.levels.levels : []).map(function (level) {
         return '<tr><td>' + esc(level.name) + '</td><td class="' + (level.pass ? 'pass' : 'fail') + '">' +

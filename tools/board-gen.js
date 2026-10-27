@@ -21,6 +21,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync, spawnSync } = require('node:child_process');
+const { parseGodotCheck } = require('./lib/check-results');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'board', 'generated.js');
@@ -198,14 +199,15 @@ function runH5Checks() {
     // 不加 shell：Node 22+ 自己就认 `--test` 的 glob；开了 shell 反而会把
     // 命令行交给 cmd.exe 拼接，而 Windows 上可执行文件路径常带空格
     //（如 `C:\...\Programs\Some App\app.exe`），不加引号就会被从空格处截断。
-    const testOut = execFileSync(process.execPath, ['--test', 'tests/*.test.js'], {
+    const testOut = execFileSync(process.execPath, ['--test', '--test-reporter=spec', 'tests/*.test.js'], {
       cwd: H5,
       encoding: 'utf8',
       timeout: 120000,
     });
     const pass = Number((testOut.match(/^ℹ pass (\d+)$/m) || [])[1] || 0);
     const fail = Number((testOut.match(/^ℹ fail (\d+)$/m) || [])[1] || 0);
-    result.tests = { pass, fail, ok: fail === 0 && pass > 0 };
+    const todo = Number((testOut.match(/^ℹ todo (\d+)$/m) || [])[1] || 0);
+    result.tests = { pass, fail, todo, ok: fail === 0 && pass > 0 };
   } catch (error) {
     result.tests = { pass: 0, fail: -1, ok: false, raw: String(error.stdout || error.message).slice(-500) };
   }
@@ -325,27 +327,17 @@ function runGodotChecks() {
    * 是玩法坏了，还是本机缺了个不入库的字体文件。
    */
   const TAGS = { static: 'SELFCHECK', smoke: 'SMOKE', nav: 'NAV' };
-  const parseCheck = (key, out) => {
-    const passed = new RegExp(`${TAGS[key]}_OK (\\d+)`).exec(out);
-    const failed = new RegExp(`${TAGS[key]}_FAIL (\\d+)\\/(\\d+)`).exec(out);
-    return {
-      ok: Boolean(passed),
-      count: passed ? Number(passed[1]) : failed ? Number(failed[2]) - Number(failed[1]) : 0,
-      total: passed ? Number(passed[1]) : failed ? Number(failed[2]) : 0,
-      failures: failed ? (out.match(/^\s*✗ .*$/gm) || []).map((line) => line.trim()) : [],
-      errors: (out.match(/^SCRIPT ERROR|^ERROR/gm) || []).length,
-    };
-  };
   result.ran = true;
   for (const [key, scene] of [['static', 'test_runner'], ['smoke', 'screen_smoke'], ['nav', 'nav_probe']]) {
     try {
-      const out = execFileSync(godot, ['--headless', '--path', demo, `res://scenes/debug/${scene}.tscn`], {
+      const run = spawnSync(godot, ['--headless', '--path', demo, `res://scenes/debug/${scene}.tscn`], {
         encoding: 'utf8', env, timeout: 120000, stdio: ['ignore', 'pipe', 'pipe'],
       });
-      result[key] = parseCheck(key, out);
+      result[key] = parseGodotCheck(TAGS[key], `${run.stdout || ''}\n${run.stderr || ''}`, run.status);
+      if (run.error) result[key].note = run.error.message;
     } catch (error) {
       const out = `${error.stdout || ''}${error.stderr || ''}`;
-      result[key] = { ...parseCheck(key, out), note: String(error.message).slice(0, 200) };
+      result[key] = { ...parseGodotCheck(TAGS[key], out, 1), note: String(error.message).slice(0, 200) };
     }
   }
   try {
