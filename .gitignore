@@ -27,3 +27,17 @@ $RECYCLE.BIN/
 # 同目录下的 assets/font-charset.json 是字表清单，体积小且必须进版本库。
 h5-demo/assets/fonts/*
 !h5-demo/assets/fonts/郭沫若书法字体-subset.ttf
+
+# 未接入运行时的本地参考稿（保留文件，避免散落素材进入发布历史）。
+/cipher-1958-demo/assets/art/51d46899635461512d2a85e7e0966411.png
+/cipher-1958-demo/assets/art/51d46899635461512d2a85e7e0966411.png.import
+/密信1958UI_a72020665bb641099e8d386d6972f365.pdf
+
+# 过程截图可由 screen_shot.gd 重渲染；只保留关键验收图。
+/review/**/*.png
+!/review/2026-10-27-ui/*.png
+!/review/2026-10-27-archive-model/five.png
+!/review/2026-10-27-archive-model/model.png
+!/review/2026-10-27-archive-rim/five.png
+!/review/2026-10-27-archive-rim/front-detail.png
+!/review/2026-10-27-archive-rim/right-detail.png
