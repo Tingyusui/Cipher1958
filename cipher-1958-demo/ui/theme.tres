@@ -148,3 +148,13 @@ OptionButton/styles/focus = SubResource("ink_button_hover")
 OptionButton/colors/font_color = Color(0.243, 0.153, 0.137, 1)
 OptionButton/colors/font_hover_color = Color(0.173, 0.094, 0.063, 1)
 CheckBox/colors/font_color = Color(0.243, 0.153, 0.137, 1)
+
+OptionButton/colors/font_pressed_color = Color(0.173, 0.094, 0.063, 1)
+OptionButton/colors/icon_normal_color = Color(0.35, 0.21, 0.13, 1)
+OptionButton/colors/icon_hover_color = Color(0.35, 0.21, 0.13, 1)
+PopupMenu/styles/panel = SubResource("paper_panel")
+PopupMenu/styles/hover = SubResource("ink_button_hover")
+PopupMenu/colors/font_color = Color(0.243, 0.153, 0.137, 1)
+PopupMenu/colors/font_hover_color = Color(0.173, 0.094, 0.063, 1)
+PopupMenu/font_sizes/font_size = 20
+PopupMenu/constants/v_separation = 14

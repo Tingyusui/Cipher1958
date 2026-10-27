@@ -88,8 +88,9 @@
 .story-body {
     flex: 1;
     min-height: 150px;
+    overflow-y: auto;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     padding: 34px 6px;
     position: relative;
     z-index: 1;

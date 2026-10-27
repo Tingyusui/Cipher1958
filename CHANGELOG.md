@@ -54,6 +54,11 @@
 
 ### 2026-10-27
 
+
+
+
+- CHG-0099 | ui | cipher-1958-demo | 美术复核修整：设置页统一皮革底与素旧信纸，移除压字花边及铜钱玉石滑块，统一墨迹把手与纸色下拉菜单；档案重读改为页首左对齐，火漆硬色环改为连续蜡面明暗；H5 同步设置色板、墨迹控件与重读排版 | clauses=G-2,G-3,G-4,G-5,B-2 | commit=pending | evidence=review/2026-10-27-ui/REVIEW.md（实机截图；H5 65 通过 / 2 TODO + 5/5；Godot 断言通过但既有 macOS 引擎错误使总命令失败）
+
 - CHG-0098 | docs | docs | 收敛 Godot 交付路线，明确两端验收范围与分阶段完成证据，修正过期工程说明和信封返回态 | clauses=M-1,E-18,P-4 | commit=d6316be | evidence=DEVELOPMENT_PLAN.md + README.md 对照实现
 - CHG-0097 | fix | tooling | 看板合并 Godot stdout/stderr 并检查退出码，显示 H5 待迁移项，增加工具回归与 CI 基线 | clauses=P-1,P-4 | commit=a7f6d5a,00264d2,a11db09 | evidence=npm run verify + npm run board
 - CHG-0096 | fix | h5-demo | 存储中途写失败后优先读取内存进度，重置失败不恢复旧档，毫秒时间戳不截断；旧旁白断言改为明确迁移待办 | clauses=E-17,E-9,E-10,E-13,E-14 | commit=01b23b7,ed0a15a | evidence=npm --prefix h5-demo run verify

@@ -1,22 +1,20 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/settings_screen.gd" id="1_settings"]
-[ext_resource type="Texture2D" path="res://assets/art/bg_desk_main.png" id="2_deskbg"]
-[ext_resource type="Texture2D" path="res://assets/art/panel_long_paper.png" id="3_longpaper"]
-[ext_resource type="Texture2D" path="res://assets/art/slider_coin.png" id="4_coin"]
-[ext_resource type="Texture2D" path="res://assets/art/slider_jade.png" id="5_jade"]
+[ext_resource type="Texture2D" path="res://assets/art/leather_texture.png" id="2_deskbg"]
+[ext_resource type="Texture2D" path="res://assets/art/letter_paper_p3.png" id="3_longpaper"]
 
-; 长信纸位图（回纹边框 + 兰草水墨），九宫格拉伸；边框装饰留在不拉伸的边上
+; 与密信共用素旧信纸；毛边留在九宫格外沿，正文避开折角
 [sub_resource type="StyleBoxTexture" id="long_paper"]
 texture = ExtResource("3_longpaper")
-texture_margin_left = 110.0
-texture_margin_top = 150.0
-texture_margin_right = 110.0
-texture_margin_bottom = 150.0
-content_margin_left = 64.0
-content_margin_top = 48.0
-content_margin_right = 64.0
-content_margin_bottom = 110.0
+texture_margin_left = 28.0
+texture_margin_top = 52.0
+texture_margin_right = 28.0
+texture_margin_bottom = 50.0
+content_margin_left = 70.0
+content_margin_top = 68.0
+content_margin_right = 70.0
+content_margin_bottom = 44.0
 
 [sub_resource type="StyleBoxFlat" id="dim"]
 bg_color = Color(0.06, 0.03, 0.02, 0.62)
@@ -30,7 +28,7 @@ script = ExtResource("1_settings")
 [node name="Ui" type="CanvasLayer" parent="."]
 
 [node name="Backdrop" type="TextureRect" parent="Ui"]
-modulate = Color(0.42, 0.42, 0.42, 1)
+modulate = Color(0.32, 0.28, 0.24, 1)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -46,9 +44,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 240.0
+offset_left = 320.0
 offset_top = 40.0
-offset_right = -240.0
+offset_right = -320.0
 offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -79,25 +77,22 @@ layout_mode = 2
 theme_override_constants/separation = 20
 
 [node name="Caption" type="Label" parent="Ui/Paper/Scroll/Box/MusicRow"]
-custom_minimum_size = Vector2(180, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
 text = "背景音量"
 
 [node name="MusicSlider" type="HSlider" parent="Ui/Paper/Scroll/Box/MusicRow"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 28)
+custom_minimum_size = Vector2(280, 28)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_icons/grabber = ExtResource("4_coin")
-theme_override_icons/grabber_highlight = ExtResource("4_coin")
-theme_override_icons/grabber_disabled = ExtResource("4_coin")
 max_value = 100.0
 value = 60.0
 
 [node name="MusicValue" type="Label" parent="Ui/Paper/Scroll/Box/MusicRow"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(80, 0)
+custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
 text = "60%"
@@ -107,25 +102,22 @@ layout_mode = 2
 theme_override_constants/separation = 20
 
 [node name="Caption" type="Label" parent="Ui/Paper/Scroll/Box/SfxRow"]
-custom_minimum_size = Vector2(180, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
 text = "音效音量"
 
 [node name="SfxSlider" type="HSlider" parent="Ui/Paper/Scroll/Box/SfxRow"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 28)
+custom_minimum_size = Vector2(280, 28)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_icons/grabber = ExtResource("5_jade")
-theme_override_icons/grabber_highlight = ExtResource("5_jade")
-theme_override_icons/grabber_disabled = ExtResource("5_jade")
 max_value = 100.0
 value = 80.0
 
 [node name="SfxValue" type="Label" parent="Ui/Paper/Scroll/Box/SfxRow"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(80, 0)
+custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
 text = "80%"
@@ -135,14 +127,14 @@ layout_mode = 2
 theme_override_constants/separation = 20
 
 [node name="Caption" type="Label" parent="Ui/Paper/Scroll/Box/QualityRow"]
-custom_minimum_size = Vector2(180, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
 text = "画面质量"
 
 [node name="QualityOption" type="OptionButton" parent="Ui/Paper/Scroll/Box/QualityRow"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(240, 44)
+custom_minimum_size = Vector2(280, 44)
 layout_mode = 2
 
 [node name="LanguageRow" type="HBoxContainer" parent="Ui/Paper/Scroll/Box"]
@@ -150,14 +142,14 @@ layout_mode = 2
 theme_override_constants/separation = 20
 
 [node name="Caption" type="Label" parent="Ui/Paper/Scroll/Box/LanguageRow"]
-custom_minimum_size = Vector2(180, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
 text = "文字语言"
 
 [node name="LanguageOption" type="OptionButton" parent="Ui/Paper/Scroll/Box/LanguageRow"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(240, 44)
+custom_minimum_size = Vector2(280, 44)
 layout_mode = 2
 
 [node name="Rule2" type="HSeparator" parent="Ui/Paper/Scroll/Box"]

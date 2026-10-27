@@ -20,6 +20,7 @@ var _settings: Dictionary = {}
 
 func _ready() -> void:
 	get_tree().paused = false
+	_style_controls()
 	_settings = Save.settings()
 	# 选项内容写在这里而不是场景里：文案属于「包装后的措辞」，集中一处便于复核（T-1）
 	quality_option.clear()
@@ -79,3 +80,31 @@ func _reset_progress() -> void:
 	var tween := create_tween()
 	tween.tween_interval(2.0)
 	tween.tween_property(%Toast, "modulate:a", 0.0, 0.4)
+
+
+## 同一枚墨迹滑块替代铜钱 / 玉石，避免与五十年代书信主题脱节。
+func _style_controls() -> void:
+	var ink := Image.create(14, 22, false, Image.FORMAT_RGBA8)
+	for y in 22:
+		for x in 14:
+			var edge := 1 + (y * 7 % 3)
+			if x >= edge and x < 14 - edge and y > 1 and y < 20:
+				ink.set_pixel(x, y, Color(0.24, 0.15, 0.10, 0.82 + float((x + y) % 3) * 0.06))
+	var dab := ImageTexture.create_from_image(ink)
+	for slider in [music_slider, sfx_slider]:
+		slider.add_theme_icon_override("grabber", dab)
+		slider.add_theme_icon_override("grabber_highlight", dab)
+		slider.add_theme_icon_override("grabber_disabled", dab)
+	var arrow := Image.create(11, 7, false, Image.FORMAT_RGBA8)
+	for x in 11:
+		var y := 5 - absi(x - 5)
+		arrow.set_pixel(x, y, Color("59402c"))
+		arrow.set_pixel(x, y + 1, Color("59402c"))
+	var arrow_texture := ImageTexture.create_from_image(arrow)
+	for option in [quality_option, language_option]:
+		option.add_theme_icon_override("arrow", arrow_texture)
+	for button in [%BackButton, %ResetButton, %ConfirmYes, %ConfirmNo]:
+		button.add_theme_font_override("font", C1958Fonts.calligraphy())
+	var bar := ($Ui/Paper/Scroll as ScrollContainer).get_v_scroll_bar()
+	bar.custom_minimum_size.x = 5
+	bar.modulate = Color(0.45, 0.28, 0.18, 0.55)

@@ -96,11 +96,14 @@ func _draw() -> void:
 		draw_circle(center + Vector2(1.5, 7.0 + float(i) * 1.2), radius + spread,
 				Color(0.04, 0.015, 0.01, alpha))
 
-	# 蜡封外沿：深色底 + 三层提亮，半径逐层收小
+	# 连续蜡面过渡代替四圈硬色带，保留不规则流蜡边与偏左上光源。
 	draw_colored_polygon(_wax_shape(center, radius, 0.0), Color(0.20, 0.045, 0.035, dim))
-	draw_colored_polygon(_wax_shape(center, radius * 0.965, 0.7), Color(0.34, 0.075, 0.05, dim))
-	draw_colored_polygon(_wax_shape(center, radius * 0.90, 1.9), Color(0.47, 0.115, 0.075, dim))
-	draw_colored_polygon(_wax_shape(center, radius * 0.78, 3.1), Color(0.40, 0.095, 0.062, dim))
+	for i in 36:
+		var t := float(i) / 35.0
+		var shade := Color("56170f").lerp(Color("8b3020"), sin(t * PI * 0.68))
+		shade.a = dim
+		var wax_center := center + Vector2(-1.8, -2.4) * t
+		draw_colored_polygon(_wax_shape(wax_center, radius * (0.98 - t * 0.20), 0.0), shade)
 
 	# 左上方高光：只画一段弧，模拟蜡面反射
 	var highlight := PackedVector2Array()

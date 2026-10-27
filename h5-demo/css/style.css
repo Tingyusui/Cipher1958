@@ -1102,17 +1102,17 @@ body {
 
 /* ===== 设置界面 ===== */
 #scene-settings {
-    background: linear-gradient(135deg, #6B4423 0%, #4A2511 100%);
+    background: radial-gradient(ellipse at 45% 32%, #503626 0%, #291b14 65%, #140d09 100%);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .settings-paper {
-    width: 500px;
-    min-height: 600px;
+    width: min(560px, 88%);
+    min-height: 0;
     background: var(--paper-bg);
-    padding: 50px 40px;
+    padding: 44px 44px 36px;
     position: relative;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
@@ -1155,27 +1155,29 @@ body {
     height: 6px;
     -webkit-appearance: none;
     appearance: none;
-    background: var(--paper-dark);
-    border-radius: 3px;
+    background: linear-gradient(90deg, #493022, #866748);
+    border-radius: 0;
     outline: none;
 }
 
 .ink-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 20px;
-    height: 20px;
-    background: var(--leather-brown);
-    border-radius: 50%;
+    width: 14px;
+    height: 22px;
+    background: var(--ink-dark);
+    border-radius: 0;
+    clip-path: polygon(18% 0, 80% 5%, 92% 38%, 82% 100%, 10% 92%, 0 42%);
     cursor: pointer;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
 .ink-slider::-moz-range-thumb {
-    width: 20px;
-    height: 20px;
-    background: var(--leather-brown);
-    border-radius: 50%;
+    width: 14px;
+    height: 22px;
+    background: var(--ink-dark);
+    border-radius: 0;
+    clip-path: polygon(18% 0, 80% 5%, 92% 38%, 82% 100%, 10% 92%, 0 42%);
     cursor: pointer;
     border: none;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
@@ -1194,7 +1196,7 @@ body {
     background: var(--paper-dark);
     border: 1px solid var(--warm-gold);
     color: var(--ink-dark);
-    border-radius: 3px;
+    border-radius: 0;
     cursor: pointer;
 }
 
@@ -1543,3 +1545,11 @@ body {
         text-align: left;
     }
 }
+
+/* 设置页与密信共用纸 / 墨 / 皮革色板，控件避免饰物和现代圆角。 */
+.settings-title { margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid rgba(95, 65, 39, .25); }
+.settings-content { gap: 22px; }
+.setting-label { font-family: var(--font-body); }
+.ink-slider:focus-visible, .ink-select:focus-visible { outline: 2px solid #8b5134; outline-offset: 5px; }
+#scene-settings .settings-paper { background: repeating-linear-gradient(7deg, rgba(95,65,39,.018) 0 1px, transparent 1px 4px), radial-gradient(ellipse at 25% 20%, rgba(255,255,255,.22), transparent 70%), var(--paper-bg); border: 1px solid rgba(103,73,40,.35); }
+#scene-settings .back-btn { position: static; margin-bottom: 12px; }
