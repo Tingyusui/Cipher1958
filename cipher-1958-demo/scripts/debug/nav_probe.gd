@@ -119,11 +119,12 @@ class _Driver extends Node:
 			await get_tree().create_timer(0.03).timeout
 		_expect(str(archive.state) == "story" and no_flash, "抽信应完成且逐帧无白屏")
 		if str(archive.state) == "story":
-			var old_page: int = archive._page
-			await _click(archive.story_next)
-			_expect(archive._page == old_page + 1, "鼠标点下一页应前进一页")
+			_expect(archive.get_node_or_null("%StoryNext") == null and archive.get_node_or_null("%StoryProgress") == null,
+				"档案应只有一页，不得出现下一页或页码")
+			_expect(str(archive.story_body.text).contains(str(C1958Levels.get_level(1).reply.completed)),
+				"档案必须展示对应任务已完成的回函")
 			_expect(archive.sheet.get_instance_id() == same_sheet and archive.white_flash.modulate.a < 0.01,
-				"翻页必须复用当前信纸且不闪白")
+				"单页回函必须沿用展开的内页且不闪白")
 			await _escape()
 			for i in 40:
 				no_flash = no_flash and archive.white_flash.modulate.a < 0.01

@@ -55,7 +55,8 @@
 ### 2026-10-29
 
 - CHG-0106 | docs | docs | 用户决定只维护 Godot：冻结 H5，移除默认 H5/parity 校验与 CI 依赖，看板只采集 Godot；同步仓库协作规则与正式任务制作路线 | clauses=G-6 | commit=8a02a6e | evidence=npm run test:tools + npm run catalog:check + npm run board
-- CHG-0108 | refactor | cipher-1958-demo | 增加有序任务目录，以稳定 ID 关联存档与档案；每项独立指定玩法场景、回函、评分和回忆开关，支持增减/重排与无分数任务，纸叠间距按数量计算并移除五封完成提示 | clauses=E-2,E-16,E-17,B-1,B-4,B-6 | commit=pending | evidence=npm run catalog:check + npm run test:tools + npm run godot:verify
+- CHG-0107 | ui | cipher-1958-demo | 档案改为牛皮档案夹内页上的单页完成回函，与密信三段结构对应；删除旧剧情/结语拼接、下一页与页码，不再复用撕裂信纸；五份演示回复以已办妥口吻回信，长文内页滚动 | clauses=B-2,B-5,B-6,B-8 | commit=e8fb8b5,pending | evidence=review/2026-10-29-archive-reply/REVIEW.md + npm run godot:verify
+- CHG-0108 | refactor | cipher-1958-demo | 增加有序任务目录，以稳定 ID 关联存档与档案；每项独立指定玩法场景、回函、评分和回忆开关，支持增减/重排与无分数任务，纸叠间距按数量计算并移除五封完成提示 | clauses=E-2,E-16,E-17,B-1,B-4,B-6 | commit=e8fb8b5 | evidence=npm run catalog:check + npm run test:tools + npm run godot:verify
 - CHG-0109 | fix | cipher-1958-demo | 合上档案后等待夹页实际归位动画完成再恢复操作，替代同长度计时器，修复偶发页面已恢复但夹页仍禁用的一帧竞态 | clauses=B-5,B-8 | commit=8442fa6 | evidence=真实输入导航回归 + npm run verify
 - CHG-0103 | fix | cipher-1958-demo | 框架交互复核：档案返回按钮移到包口前景之上，抽信改为单张信纸连续移动并取消打开及合上闪白；补档案/信封/设置分层 Esc 返回、滚动正文点击显现、存档队首读取、齿轮防重复切场与结算防暂停遮蔽；先修订 B-8 并新增 B-9，增加真实鼠标/键盘导航与按钮像素验证 | clauses=B-2,B-5,B-8,B-9,E-2,E-14,E-15,E-18,M-8 | commit=8442fa6 | evidence=review/2026-10-29-framework/REVIEW.md + npm run godot:verify
 - CHG-0104 | fix | cipher-1958-demo | 自检存档改为内存模式：静态、冒烟、导航、截图与自动打靶入口均禁用落盘，避免测试成绩覆盖玩家进度；复跑截图及完整验证前后正式存档 SHA-256 一致 | clauses=E-17 | commit=32f238f | evidence=review/2026-10-29-framework/REVIEW.md + npm run godot:verify

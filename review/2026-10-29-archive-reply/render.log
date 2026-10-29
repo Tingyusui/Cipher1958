@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.mono.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple M5
+
+WARNING: 2D MSAA is not yet supported for GLES3.
+     at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:3210)
+截图输出目录：/Users/rongjin/Program/Cipher1958/review/2026-10-29-archive-reply
+shot: 08_reply_1
+shot: 08_reply_2
+shot: 08_reply_3
+shot: 08_reply_4
+shot: 08_reply_5
+shot: 09_reply_long_scrolled
+REPLY_PIXEL_OK 全部短回函一页完整；长回函滚动且按钮保持可见
+SHOT_DONE

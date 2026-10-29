@@ -246,17 +246,22 @@ func _smoke_archive() -> void:
 	await archive.story_opened
 	_expect(str(archive.state) == "story", "抽信动画结束后应进入重读页")
 	_expect(archive.story_overlay.visible, "点击档案应展开剧情（B-2）")
-	_expect(archive.letter_bg.visible and archive.sheet.visible, "重读页应显示皮革底与信纸（P4）")
+	_expect(archive.letter_bg.visible and archive.sheet.visible, "回函应显示皮革底与档案内页（P4）")
 	_expect(archive.sheet.position.is_equal_approx(archive.SHEET_REST_POS), "信纸应停在画面中央")
 	_expect(archive.text_layer.modulate.a > 0.99, "白屏退去后正文应已渐显完（E-14）")
 	_expect((archive.get_node("%Stamp") as Control).visible, "重读页应盖「已完成」印章（P4）")
 	_expect(not archive.story_replay.disabled, "重读页的「任务回忆」应可点（B-6）")
-	_expect(archive._pages.size() >= 3, "剧情页数应含剧情与结语（B-2）")
-	var pages: int = archive._pages.size()
-	for i in pages:
-		archive._next_page()
+	_expect(archive.get_node_or_null("%StoryNext") == null and archive.get_node_or_null("%StoryProgress") == null,
+		"单页回函不应有下一页或页码")
+	_expect(str(archive.story_body.text).contains("来信收悉") and str(archive.story_body.text).contains("办理回报")
+		and str(archive.story_body.text).contains("归档附记"), "档案回函必须与密信三段阅读结构对齐")
+	_expect(str(archive.story_body.text).contains(str(C1958Levels.get_level(1).reply.completed)),
+		"档案内容必须来自独立完成回函")
+	_expect((archive.get_node("%Paper") as TextureRect).texture == C1958ArchiveFolder.FOLDER_ART,
+		"档案内页必须使用牛皮档案夹，不能复用撕裂信纸")
+	archive.story_close.pressed.emit()
 	await archive.story_closed
-	_expect(not archive.story_overlay.visible, "翻到最后一页应合上重读页（B-5）")
+	_expect(not archive.story_overlay.visible, "点击合上应收起单页回函（B-5）")
 	_expect(str(archive.state) == "case", "合上后应回到包内夹页态")
 
 	# 无归档时：空白页 + 说明（M-6）

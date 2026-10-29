@@ -19,7 +19,7 @@
 | 操作 | 说明 |
 |------|------|
 | 桌上**信封** | 唯一的开局入口：浮起到 P2 信封特写 → 拆封 → P3 密信三段式 →「开始行动」直接进关 |
-| 桌上**公文包** | 档案：只收已归档的密信，点开可重读剧情（没有归档时是一张空白档案页） |
+| 桌上**公文包** | 档案：只收已归档的密信，点开查看单页任务完成回函（没有归档时是一张空白档案页） |
 | 右上**齿轮** | 打开设置（音量 / 画质 / 语言 / 清空进度） |
 | **拖拽皮兜** | 在弹弓附近按住往反方向拉，右下角显示力度与角度，松手发射；虚线是预测弹道 |
 | `Esc` / `P` | 暂停（信纸样式的子菜单：继续 / 重新开始 / 回到书桌） |
@@ -88,7 +88,7 @@ H5 已冻结，当前任务内容与参数以本工程为准，不再运行跨�
 
 ```bash
 npm run godot:check:demo   # 静态检查：逐脚本解析 + 带 autoload 的完整上下文加载
-npm run godot:verify      # Godot 编译、界面、导航与演示验证
+npm run catalog:check     # 稳定 ID / 独立任务场景 / 完成回函
 npm run godot:arena        # 无渲染自检：静态 64 项 + 界面冒烟 45 项 + 5 关可通关性
 npm run godot:verify       # 上面三条串起来跑（建议改完必跑）
 ```
@@ -116,7 +116,7 @@ tools/godot-arena.sh --level 3 --shots "27:1.0;25:1.0" --tries 3
 
 1. 先 `tools/godot-arena.sh --level N --shots "角度:力度"` 试；
 2. 通了就把新路径写回 `selfcheck/arena.json`；
-3. 跑 `npm run godot:verify`，不再维护 H5 一致性。
+3. 跑 `npm run catalog:check` 与 `npm run godot:verify`，不再维护 H5 一致性。
 
 ---
 

@@ -3,15 +3,15 @@
 # PDF 手稿 P4：
 #   · 3/4 侧视打开的公文包停在书桌右侧，横版档案夹插在包内斜向层叠，每一枚代表一关；
 #   · 鼠标悬停时沿夹子轮廓亮起暖光并呼吸（与信封 P2 同款），夹子从层叠中抽出；
-#   · 点击后信纸被拉出，压暗换场、白屏起落，进入 P3 式竖版信纸；
-#     信纸上有「已完成」印章，可逐页重读剧情 / 结语，也可「任务回忆」重进关卡。
+#   · 点击后同一张档案内页连续抽出，落定后显示正文，全程不闪白；
+#     档案内页上有「已完成」印章，一页看完任务完成回函，也可「任务回忆」重进关卡。
 #
 # README 第 4.1 节：
 #   · 只收已归档（已通关）的密信，未通关的完全不出现（B-3，与 E-2 一致）；
-#   · 每份档案含该关的通关记录（星级 / 最好成绩）（B-4）；
-#   · 文件夹可抽出 / 推入，点击展开剧情详情（B-2 / B-5）；
+#   · 每份档案含完成记录，评分仅对相应玩法展示（B-4）；
+#   · 文件夹可抽出 / 推入，点击展开任务完成回函（B-2 / B-5）；
 #   · 一份都没有时是一张空白档案页 +「档案尚未归档」，不是禁用态（M-6）；
-#   · 「任务回忆」放在「下一页 / 合上」一排的下方正中（B-6）。
+#   · 「任务回忆」放在「合上」的下方正中（B-6）。
 extends Node2D
 
 signal story_opened
@@ -19,9 +19,9 @@ signal story_closed
 
 const ROOM_SIZE := Vector2(1280, 720)
 const CARD_SIZE := Vector2(240, 180)
-const SHEET_SIZE := Vector2(496, 659)
-const SHEET_REST_POS := Vector2(392, 30.5)
-const SHEET_REST_ROT := -0.0174533
+const SHEET_SIZE := Vector2(940, 626)
+const SHEET_REST_POS := Vector2(170, 47)
+const SHEET_REST_ROT := 0.0
 
 @onready var case_layer: Control = %Case
 @onready var files_box: Control = %FilesBox
@@ -35,10 +35,8 @@ const SHEET_REST_ROT := -0.0174533
 @onready var text_layer: Control = %TextLayer
 @onready var story_title: Label = %StoryTitle
 @onready var story_record: Label = %StoryRecord
-@onready var story_body: Label = %StoryBody
+@onready var story_body: RichTextLabel = %StoryBody
 @onready var story_scroll: ScrollContainer = %StoryScroll
-@onready var story_progress: Label = %StoryProgress
-@onready var story_next: Button = %StoryNext
 @onready var story_close: Button = %StoryClose
 @onready var story_replay: Button = %StoryReplay
 @onready var dimmer: ColorRect = %Dimmer
@@ -47,8 +45,6 @@ const SHEET_REST_ROT := -0.0174533
 var state := "case"
 var _cards: Array[C1958ArchiveFolder] = []
 var _pulled_card: C1958ArchiveFolder = null
-var _pages: PackedStringArray = []
-var _page := 0
 var _caption_id := 0
 var _playing_level := 0
 var _reveal_tween: Tween
@@ -57,11 +53,10 @@ var _reveal_tween: Tween
 func _ready() -> void:
 	get_tree().paused = false
 	back_button.pressed.connect(_return_to_desk)
-	story_next.pressed.connect(_next_page)
 	story_close.pressed.connect(_close_story)
 	story_replay.pressed.connect(_replay_level)
 	# Calligraphy 变体只登记在 Label 上；Button 需要显式注入书法体
-	for button in [back_button, story_next, story_close, story_replay]:
+	for button in [back_button, story_close, story_replay]:
 		(button as Button).add_theme_font_override("font", C1958Fonts.calligraphy())
 	var scroll_bar := story_scroll.get_v_scroll_bar()
 	scroll_bar.custom_minimum_size = Vector2(5, 0)
@@ -109,7 +104,7 @@ func _project_blank_page() -> void:
 	title.position = Vector2(28, 54)
 	title.size = Vector2(190, 38)
 	paper.add_child(title)
-	var note := _card_label("读过的密信会在这里留下记录。", 14, 0.8, C1958Fonts.body())
+	var note := _card_label("办妥的事情会在这里留下回信。", 14, 0.8, C1958Fonts.body())
 	note.position = Vector2(28, 96)
 	note.size = Vector2(180, 54)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -253,19 +248,10 @@ func _open_story(level_id: int) -> void:
 	if level.is_empty() or not bool(Save.record(level_id).get("cleared", false)):
 		return
 	_playing_level = level_id
-	_pages = PackedStringArray()
-	for line in _lines(level.get("story", {})):
-		_pages.append(str(line))
-	for line in _lines(level.get("epilogue", {})):
-		_pages.append(str(line))
-	if _pages.is_empty():
-		_pages.append("（这一封没有留下文字）")
-	_page = 0
-	story_title.text = str(level.get("title", {}).get("zh", ""))
-	var record := Save.record(level_id)
-	story_record.text = _record_text(level, record)
+	story_title.text = _short_title(level)
+	story_record.text = "致来信人　·　%s" % _record_text(level, Save.record(level_id))
 	story_replay.visible = bool(level.get("replayable", false))
-	_render_page(false)
+	story_body.text = _reply_bbcode(level)
 
 	_pulled_card = null
 	for card in _cards:
@@ -290,7 +276,7 @@ func _open_story(level_id: int) -> void:
 	%FolderCaption.text = ""
 	_caption_id = 0
 
-	# 信纸先在夹子所在的位置缩着，随后被「抽」向画面中心
+	# 档案内页先在夹子所在的位置缩着，随后被「抽」向画面中心
 	var card_center := _pulled_card.get_global_transform() * _pulled_card.project_uv(Vector2(0.5, 0.5))
 	sheet.position = card_center - SHEET_SIZE * 0.5
 	sheet.rotation = _pulled_card.rest_rotation
@@ -299,8 +285,7 @@ func _open_story(level_id: int) -> void:
 	_run_open()
 
 
-## 与信封 P2→P3 同一套节拍：压暗 0.15s → 暗处换场 → 0.08s → 提亮 0.35s
-## → 白屏 0.22s → 白屏下换成重读页 → 白屏退去 0.55s → 正文与印章同时渐显 0.85s。
+## B-8：只有一张纸从夹中连续飞出，背景在纸张下方淡入，不再次闪白。
 func _run_open() -> void:
 	letter_bg.modulate.a = 0.0
 	letter_bg.visible = true
@@ -330,25 +315,14 @@ func _fade_story_in() -> void:
 	story_opened.emit()
 
 
-func _render_page(play_sfx: bool = true) -> void:
-	if _pages.is_empty():
-		return
-	story_body.text = _pages[_page]
-	story_progress.text = "%d / %d" % [_page + 1, _pages.size()]
-	story_next.text = "下一页" if _page < _pages.size() - 1 else "合上"
-	if play_sfx:
-		Sfx.paper()
-
-
-func _next_page() -> void:
-	if state != "story":
-		return
-	if _page < _pages.size() - 1:
-		_page += 1
-		_render_page()
-		story_scroll.scroll_vertical = 0
-		return
-	_close_story()
+## 与密信一致的三段阅读结构；只读独立 reply，绝不回退到旧 story / epilogue。
+func _reply_bbcode(level: Dictionary) -> String:
+	var reply: Dictionary = level.get("reply", {})
+	var parts := PackedStringArray()
+	for section in [["received", "来信收悉"], ["completed", "办理回报"], ["note", "归档附记"]]:
+		parts.append("[font_size=21][b][color=#6f2f1b]%s[/color][/b][/font_size]\n%s" % [
+			section[1], str(reply.get(section[0], ""))])
+	return "\n\n".join(parts)
 
 
 func _close_story() -> void:
@@ -391,7 +365,6 @@ func _replay_level() -> void:
 
 
 func _set_story_buttons_enabled(enabled: bool) -> void:
-	story_next.disabled = not enabled
 	story_close.disabled = not enabled
 	story_replay.disabled = not enabled
 
@@ -409,15 +382,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		_close_story()
 	elif state == "case" or state == "pulling":
 		_return_to_desk()
-
-
-func _lines(source: Variant) -> Array:
-	if source is Dictionary:
-		var value: Variant = (source as Dictionary).get("zh", (source as Dictionary).get("en", []))
-		if value is Array:
-			return value
-		return [str(value)] if value != null else []
-	return []
 
 
 ## 仅截图验收调用：显示 3D 包底、格线与每层纸的支撑垂线，玩家界面不展示。

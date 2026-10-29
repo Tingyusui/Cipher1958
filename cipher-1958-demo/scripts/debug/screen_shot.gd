@@ -23,11 +23,17 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(_out)
 	print("截图输出目录：%s" % _out)
 	await get_tree().process_frame
+	if OS.get_cmdline_user_args().has("--reply-only"):
+		await _shot_replies()
+		print("SHOT_DONE")
+		get_tree().quit(0)
+		return
 	if OS.get_cmdline_user_args().has("--archive-only"):
 		await _shot_archive_count(0, "05a_archive_empty")
 		await _shot_archive_count(1, "05a_archive_one")
 		await _shot_archive()
 		await _shot_archive_count(5, "05d_archive_five")
+		await _shot_replies()
 		print("SHOT_DONE")
 		get_tree().quit(0)
 		return
@@ -244,3 +250,42 @@ func _check_occlusion_pixels(archive: Node) -> void:
 		var delta := Vector3(actual.r - expected.r, actual.g - expected.g, actual.b - expected.b).length()
 		assert(delta < 0.02, "包壁实渲染像素被纸张污染：%s" % source_point)
 	print("RIM_PIXEL_OK 3 处包壁像素与无纸底图一致")
+
+
+## 所有完成回函默认一页看全；额外用超长文本验证滚动与底部按钮不重叠。
+func _shot_replies() -> void:
+	for mission in C1958Levels.list():
+		var id := int(mission.id)
+		Save.data["levels"] = {str(id): {"cleared": true, "stars": 2, "best": 1200}}
+		var archive: Node = load("res://scenes/menu/archive.tscn").instantiate()
+		add_child(archive)
+		await _frames(3)
+		archive._open_story(id)
+		await archive.story_opened
+		await _frames(3)
+		var bar: VScrollBar = archive.story_scroll.get_v_scroll_bar()
+		assert(bar.max_value <= bar.page + 1.0, "当前短回函应在一页完整展示：%d" % id)
+		await _save("08_reply_%d" % id)
+		archive.queue_free()
+		await _frames(2)
+	var first: Dictionary = C1958Levels.list()[0]
+	var original: Dictionary = first.reply.duplicate(true)
+	first.reply.completed = str(first.reply.completed).repeat(24)
+	Save.data["levels"] = {str(int(first.id)): {"cleared": true}}
+	var long_reply: Node = load("res://scenes/menu/archive.tscn").instantiate()
+	add_child(long_reply)
+	await _frames(3)
+	long_reply._open_story(int(first.id))
+	await _wait_state(long_reply, "story")
+	assert(str(long_reply.state) == "story", "长回函展开未完成")
+	await _frames(3)
+	var long_bar: VScrollBar = long_reply.story_scroll.get_v_scroll_bar()
+	assert(long_bar.max_value > long_bar.page, "长回函应能在内页滚动")
+	assert(long_reply.story_close.get_global_rect().position.y > long_reply.story_scroll.get_global_rect().end.y,
+		"长回函不得压住合上按钮")
+	long_reply.story_scroll.scroll_vertical = 99999
+	await _frames(3)
+	await _save("09_reply_long_scrolled")
+	first.reply = original
+	long_reply.queue_free()
+	print("REPLY_PIXEL_OK 全部短回函一页完整；长回函滚动且按钮保持可见")

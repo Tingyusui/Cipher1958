@@ -4,11 +4,10 @@
 [ext_resource type="Texture2D" path="res://assets/art/archive_case_open.png" id="2_case"]
 [ext_resource type="Texture2D" path="res://assets/art/archive_folder_v2.png" id="3_folder"]
 [ext_resource type="Texture2D" path="res://assets/art/leather_texture.png" id="4_leather"]
-[ext_resource type="Texture2D" path="res://assets/art/letter_paper_p3.png" id="5_letter"]
 
 
 ; P4 公文包内页：3/4 侧视开着的包（包盖在右），已归档密信以档案夹插在包内斜向层叠；
-; 点击抽出信纸进入 P3 式重读页（竖版信纸 + 「已完成」印章 + 任务回忆）。
+; 点击展开档案夹内页，单页展示任务完成回函。
 
 [sub_resource type="Gradient" id="vignette_soft_gradient"]
 offsets = PackedFloat32Array(0, 0.55, 0.85, 1)
@@ -169,7 +168,7 @@ text = "已归档 0 封"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.847, 0.725, 0.569, 0.66)
 theme_override_font_sizes/font_size = 13
-text = "悬停抽出夹页 · 点击重读密信"
+text = "悬停抽出夹页 · 点击查看回信"
 
 [node name="FolderCaption" type="Label" parent="Ui/Case/Header"]
 unique_name_in_owner = true
@@ -236,7 +235,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.239, 0.129, 0.067, 0.7)
 theme_override_font_sizes/font_size = 15
-text = "读过的密信会在这里留下记录。"
+text = "办妥的事情会在这里留下回信。"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -330,14 +329,12 @@ mouse_filter = 2
 
 [node name="Sheet" type="Control" parent="Ui/StoryOverlay/StoryStage"]
 unique_name_in_owner = true
-rotation = -0.0174533
-layout_mode = 1
-anchors_preset = 0
-offset_left = 392.0
-offset_top = 30.5
-offset_right = 888.0
-offset_bottom = 689.5
-pivot_offset = Vector2(248, 329.5)
+layout_mode = 0
+offset_left = 170.0
+offset_top = 47.0
+offset_right = 1110.0
+offset_bottom = 673.0
+pivot_offset = Vector2(470, 313)
 mouse_filter = 2
 
 [node name="Paper" type="TextureRect" parent="Ui/StoryOverlay/StoryStage/Sheet"]
@@ -349,9 +346,31 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("5_letter")
+texture = ExtResource("3_folder")
 expand_mode = 1
 stretch_mode = 0
+
+[node name="IndexTab" type="Label" parent="Ui/StoryOverlay/StoryStage/Sheet"]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 19.0
+offset_right = 237.0
+offset_bottom = 56.0
+theme_type_variation = &"Calligraphy"
+theme_override_colors/font_color = Color(0.28, 0.16, 0.09, 0.9)
+theme_override_font_sizes/font_size = 22
+text = "回　信"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Binding" type="ColorRect" parent="Ui/StoryOverlay/StoryStage/Sheet"]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 87.0
+offset_right = 67.0
+offset_bottom = 565.0
+mouse_filter = 2
+color = Color(0.31, 0.18, 0.09, 0.25)
 
 [node name="TextLayer" type="Control" parent="Ui/StoryOverlay/StoryStage/Sheet"]
 unique_name_in_owner = true
@@ -359,10 +378,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 54.0
-offset_top = 50.0
-offset_right = -58.0
-offset_bottom = -32.0
+offset_left = 94.0
+offset_top = 78.0
+offset_right = -78.0
+offset_bottom = -38.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -382,14 +401,14 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Calligraphy"
 theme_override_colors/font_color = Color(0.169, 0.102, 0.071, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="StoryRecord" type="Label" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.365, 0.251, 0.216, 0.68)
+theme_override_colors/font_color = Color(0.365, 0.251, 0.216, 0.88)
 theme_override_font_sizes/font_size = 15
 horizontal_alignment = 1
 
@@ -406,30 +425,30 @@ size_flags_vertical = 3
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 1
 
-[node name="StoryBody" type="Label" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column/StoryScroll"]
+[node name="StoryBody" type="RichTextLabel" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column/StoryScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.169, 0.102, 0.071, 1)
-theme_override_constants/line_spacing = 8
-theme_override_font_sizes/font_size = 18
-horizontal_alignment = 0
-vertical_alignment = 0
-autowrap_mode = 3
+theme_override_colors/default_color = Color(0.169, 0.102, 0.071, 1)
+theme_override_constants/line_separation = 7
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+mouse_filter = 2
 
 [node name="Footer" type="HBoxContainer" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="StoryProgress" type="Label" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column/Footer"]
-unique_name_in_owner = true
+[node name="Signature" type="Label" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column/Footer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-theme_override_colors/font_color = Color(0.365, 0.251, 0.216, 0.6)
-theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.32, 0.20, 0.12, 0.78)
+theme_override_font_sizes/font_size = 17
+text = "执行人　谨复"
 
 [node name="Stamp" type="PanelContainer" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column/Footer"]
 unique_name_in_owner = true
@@ -453,21 +472,6 @@ vertical_alignment = 1
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
-
-[node name="StoryNext" type="Button" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column/Buttons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(140, 42)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.243, 0.153, 0.137, 1)
-theme_override_colors/font_hover_color = Color(0.435, 0.184, 0.106, 1)
-theme_override_colors/font_pressed_color = Color(0.243, 0.153, 0.137, 1)
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("paper_button")
-theme_override_styles/hover = SubResource("paper_button_hover")
-theme_override_styles/pressed = SubResource("paper_button_pressed")
-theme_override_styles/focus = SubResource("paper_button_hover")
-theme_override_styles/disabled = SubResource("paper_button")
-text = "下一页"
 
 [node name="StoryClose" type="Button" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column/Buttons"]
 unique_name_in_owner = true
