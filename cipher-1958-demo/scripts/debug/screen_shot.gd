@@ -17,6 +17,9 @@ func _ready() -> void:
 	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, true)
 	DisplayServer.window_move_to_foreground()
 	_out = ProjectSettings.globalize_path("user://screen_shots")
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--output="):
+			_out = arg.trim_prefix("--output=")
 	DirAccess.make_dir_recursive_absolute(_out)
 	print("截图输出目录：%s" % _out)
 	await get_tree().process_frame
@@ -151,6 +154,7 @@ func _shot_archive() -> void:
 	add_child(archive)
 	await _frames(12)
 	await _save("05_archive")
+	_check_back_button_pixels(archive)
 	# 悬停不靠真实指针：后台窗口的指针位置不可控，直接驱动夹子的悬停状态
 	var files := archive.get_node("%FilesBox") as Control
 	var card := files.get_child(1) as Button
@@ -169,6 +173,24 @@ func _shot_archive() -> void:
 	await _save("06_archive_story")
 	archive.queue_free()
 	await _frames(2)
+
+
+## 仅有 visible=true / pressed 信号不足以发现被不透明包口盖住的返回按钮。
+func _check_back_button_pixels(archive: Node) -> void:
+	RenderingServer.force_draw()
+	var shown := get_viewport().get_texture().get_image()
+	archive.back_button.visible = false
+	RenderingServer.force_draw()
+	var hidden := get_viewport().get_texture().get_image()
+	archive.back_button.visible = true
+	var rect: Rect2i = Rect2i(archive.back_button.get_global_rect())
+	var changed := 0
+	for y in range(rect.position.y, rect.end.y):
+		for x in range(rect.position.x, rect.end.x):
+			if shown.get_pixel(x, y) != hidden.get_pixel(x, y):
+				changed += 1
+	assert(changed > 50, "回书桌按钮被前景遮挡，实渲染看不到文字")
+	print("BACK_PIXEL_OK %d 个可见按钮像素" % changed)
 
 
 func _shot_settings() -> void:

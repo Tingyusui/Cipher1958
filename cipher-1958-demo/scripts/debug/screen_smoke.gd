@@ -327,6 +327,10 @@ func _smoke_level() -> void:
 	await _frames(2)
 	_expect(not get_tree().paused, "恢复后 SceneTree 应继续")
 
+	level.hud.toggle_pause(false)
+	_expect(not get_tree().paused and not level.hud.pause_menu.visible,
+		"重复恢复不能反而打开暂停菜单")
+
 	# 「回到书桌」的退出信号必须真的从 HUD 转发到关卡（此前没人接，点了没反应）。
 	# 这里关卡挂在冒烟场景下而不是根场景，所以只应转发、不应切场景。
 	var quit_seen := [false]
@@ -343,6 +347,9 @@ func _smoke_level() -> void:
 	}, 3)
 	await _frames(2)
 	_expect(level.hud.result_menu.visible, "结算面板应可见")
+	level.hud.toggle_pause()
+	_expect(level.hud.result_menu.visible and not level.hud.pause_menu.visible,
+		"结算时 Esc / 暂停不能把结算界面撤掉")
 	_expect(str(level.hud.result_stars.text).contains("★"), "结算应显示星级")
 	_expect(str(level.hud.result_note.text).contains("回信已寄出"), "结算措辞应包装（T-1）")
 	level.queue_free()

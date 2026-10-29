@@ -82,6 +82,17 @@ func _reset_progress() -> void:
 	tween.tween_property(%Toast, "modulate:a", 0.0, 0.4)
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("ui_cancel") or event.is_echo():
+		return
+	get_viewport().set_input_as_handled()
+	if confirm_panel.visible:
+		confirm_panel.visible = false
+	else:
+		Sfx.click()
+		Game.goto(Game.return_to)
+
+
 ## 同一枚墨迹滑块替代铜钱 / 玉石，避免与五十年代书信主题脱节。
 func _style_controls() -> void:
 	var ink := Image.create(14, 22, false, Image.FORMAT_RGBA8)

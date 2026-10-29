@@ -100,9 +100,11 @@ func show_toast(text: String) -> void:
 
 # ============================================================ 暂停
 
-## 不带参数 = 在「打开 / 收起」之间切换；`force` 为真时直接展开。
-func toggle_pause(force: bool = false) -> void:
-	paused = force if force else not paused
+## 不带参数切换；显式 true / false 设置目标状态。结算页不能被暂停入口撤掉。
+func toggle_pause(force: Variant = null) -> void:
+	if result_menu.visible:
+		return
+	paused = not paused if force == null else bool(force)
 	pause_menu.visible = paused
 	if paused:
 		result_menu.visible = false
@@ -113,6 +115,8 @@ func toggle_pause(force: bool = false) -> void:
 
 func hide_result() -> void:
 	result_menu.visible = false
+	paused = false
+	pause_menu.visible = false
 	get_tree().paused = false
 
 

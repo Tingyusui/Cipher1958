@@ -219,7 +219,7 @@ func play_pull() -> void:
 
 
 ## 合上重读页后推回原位（B-5 的「推入」）
-func play_push() -> void:
+func play_push() -> Tween:
 	interactive = false
 	disabled = true
 	_kill_tweens()
@@ -241,6 +241,7 @@ func play_push() -> void:
 		_sort_input_order()
 		interactive = true
 		disabled = false)
+	return _pull_tween
 
 
 func _process(delta: float) -> void:

@@ -56,9 +56,7 @@ var _reveal_tween: Tween
 
 func _ready() -> void:
 	get_tree().paused = false
-	back_button.pressed.connect(func() -> void:
-		Sfx.click()
-		Game.goto("menu"))
+	back_button.pressed.connect(_return_to_desk)
 	story_next.pressed.connect(_next_page)
 	story_close.pressed.connect(_close_story)
 	story_replay.pressed.connect(_replay_level)
@@ -282,8 +280,12 @@ func _open_story(level_id: int) -> void:
 	dimmer.modulate.a = 0.0
 	white_flash.modulate.a = 0.0
 	letter_bg.visible = false
+	story_overlay.modulate.a = 1.0
 	story_overlay.visible = true
 	story_stage.visible = true
+	back_button.disabled = true
+	%FolderCaption.text = ""
+	_caption_id = 0
 
 	# 信纸先在夹子所在的位置缩着，随后被「抽」向画面中心
 	var card_center := _pulled_card.get_global_transform() * _pulled_card.project_uv(Vector2(0.5, 0.5))
@@ -297,44 +299,16 @@ func _open_story(level_id: int) -> void:
 ## 与信封 P2→P3 同一套节拍：压暗 0.15s → 暗处换场 → 0.08s → 提亮 0.35s
 ## → 白屏 0.22s → 白屏下换成重读页 → 白屏退去 0.55s → 正文与印章同时渐显 0.85s。
 func _run_open() -> void:
-	var dim := create_tween()
-	dim.tween_property(dimmer, "modulate:a", 0.82, 0.15) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	await get_tree().create_timer(0.15).timeout
+	letter_bg.modulate.a = 0.0
 	letter_bg.visible = true
-	# 夹子带 z_index，会穿透浮层层级盖住信纸；换场时整层包内场景一并撤下
+	var flight := create_tween().set_parallel(true)
+	flight.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	flight.tween_property(letter_bg, "modulate:a", 1.0, 0.45)
+	flight.tween_property(sheet, "position", SHEET_REST_POS, 0.55)
+	flight.tween_property(sheet, "rotation", SHEET_REST_ROT, 0.55)
+	flight.tween_property(sheet, "scale", Vector2.ONE, 0.55)
+	await flight.finished
 	case_layer.visible = false
-	Sfx.paper()
-	await get_tree().create_timer(0.08).timeout
-	var undim := create_tween()
-	undim.tween_property(dimmer, "modulate:a", 0.0, 0.35) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	var fly := create_tween().set_parallel(true)
-	fly.tween_property(sheet, "position", SHEET_REST_POS, 0.35) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	fly.tween_property(sheet, "rotation", SHEET_REST_ROT, 0.35) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	fly.tween_property(sheet, "scale", Vector2.ONE, 0.35) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	await undim.finished
-	var white := create_tween()
-	white.tween_property(white_flash, "modulate:a", 1.0, 0.22) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	await white.finished
-	_show_story()
-
-
-## 白屏之下换场：信纸归位、正文归零；白屏退去后整页同时渐显。
-func _show_story() -> void:
-	sheet.position = SHEET_REST_POS
-	sheet.rotation = SHEET_REST_ROT
-	sheet.scale = Vector2.ONE
-	text_layer.modulate.a = 0.0
-	story_scroll.scroll_vertical = 0
-	var white := create_tween()
-	white.tween_property(white_flash, "modulate:a", 0.0, 0.55) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	await white.finished
 	_fade_story_in()
 
 
@@ -380,26 +354,26 @@ func _close_story() -> void:
 	state = "closing"
 	_set_story_buttons_enabled(false)
 	Sfx.paper()
-	var white := create_tween()
-	white.tween_property(white_flash, "modulate:a", 1.0, 0.22) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	await white.finished
+	case_layer.visible = true
+	var fade := create_tween()
+	fade.tween_property(story_overlay, "modulate:a", 0.0, 0.25) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await fade.finished
 	story_overlay.visible = false
 	letter_bg.visible = false
 	text_layer.modulate.a = 0.0
-	dimmer.modulate.a = 0.0
-	case_layer.visible = true
+	story_overlay.modulate.a = 1.0
 	var pushed := _pulled_card
 	_pulled_card = null
+	var push_tween: Tween = null
 	for card in _cards:
 		if card == pushed:
-			card.play_push()
+			push_tween = card.play_push()
 		else:
 			card.reset_pose()
-	var fade := create_tween()
-	fade.tween_property(white_flash, "modulate:a", 0.0, 0.55) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	await fade.finished
+	if push_tween != null:
+		await push_tween.finished
+	back_button.disabled = false
 	state = "case"
 	story_closed.emit()
 
@@ -419,9 +393,19 @@ func _set_story_buttons_enabled(enabled: bool) -> void:
 	story_replay.disabled = not enabled
 
 
+func _return_to_desk() -> void:
+	Sfx.click()
+	Game.goto("menu")
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if state == "story" and event.is_action_pressed("ui_cancel"):
+	if not event.is_action_pressed("ui_cancel") or event.is_echo():
+		return
+	get_viewport().set_input_as_handled()
+	if state == "story":
 		_close_story()
+	elif state == "case" or state == "pulling":
+		_return_to_desk()
 
 
 func _lines(source: Variant) -> Array:

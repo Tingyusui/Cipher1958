@@ -34,7 +34,7 @@ var _white_tween: Tween = null
 
 func _ready() -> void:
 	get_tree().paused = false
-	var id := Game.letter_id if Game.letter_id > 0 else Save.queue_head()
+	var id := Save.queue_head()
 	if id == 0:
 		# 全部送达：不黑屏、不报错，回书桌并给提示（M-5）
 		Game.goto("menu")
@@ -210,11 +210,21 @@ func _reveal_all() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if state != "letter":
+	if event.is_action_pressed("ui_cancel") and not event.is_echo():
+		get_viewport().set_input_as_handled()
+		Sfx.click()
+		Game.goto("menu")
+
+
+## 在 GUI 消费滚动容器内的点击之前检查纸面，按钮仍走正常 GUI 路由。
+func _input(event: InputEvent) -> void:
+	if state != "letter" or white_flash.modulate.a > 0.01:
 		return
 	if event is InputEventMouseButton and event.pressed \
 			and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
-		_reveal_all()
+		var local: Vector2 = letter_paper.get_global_transform_with_canvas().affine_inverse() * event.position
+		if Rect2(Vector2.ZERO, letter_paper.size).has_point(local):
+			_reveal_all()
 
 
 ## E-14 / E-18：「开始行动」一步进关；本界面的临时状态随场景切换一次性撤净。

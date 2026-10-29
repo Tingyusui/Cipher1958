@@ -218,6 +218,10 @@ func _on_briefcase() -> void:
 
 
 func _on_gear() -> void:
+	if _transitioning:
+		return
+	_transitioning = true
+	_lock_hotspots()
 	Sfx.click()
 	Game.open_settings()
 

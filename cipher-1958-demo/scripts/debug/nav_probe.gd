@@ -56,12 +56,134 @@ class _Driver extends Node:
 		return false
 
 
+	## 输入经过 Viewport 的命中与 GUI 路由，不直接发 pressed 信号。
+	func _click_at(point: Vector2) -> void:
+		var motion := InputEventMouseMotion.new()
+		motion.position = point
+		get_viewport().push_input(motion, true)
+		for down in [true, false]:
+			var click := InputEventMouseButton.new()
+			click.position = point
+			click.button_index = MOUSE_BUTTON_LEFT
+			click.pressed = down
+			get_viewport().push_input(click, true)
+		await get_tree().process_frame
+		await get_tree().process_frame
+
+
+	func _click(button: Control) -> void:
+		await _click_at(button.get_global_transform_with_canvas() * (button.size * 0.5))
+
+
+	func _escape() -> void:
+		for down in [true, false]:
+			var key := InputEventKey.new()
+			key.keycode = KEY_ESCAPE
+			key.physical_keycode = KEY_ESCAPE
+			key.pressed = down
+			get_viewport().push_input(key, true)
+		await get_tree().process_frame
+
+
+	func _check_framework() -> void:
+		Save.data["levels"] = {}
+		Game.goto("archive")
+		var archive := await _wait_scene(Game.SCENES.archive)
+		if archive == null:
+			_expect(false, "空档案场景未打开")
+			return
+		await get_tree().process_frame
+		var back: Button = archive.get_node("%BackButton")
+		var front: Polygon2D = archive.get_node("Ui/Case/Assembly/CaseFront")
+		_expect(back.z_index > front.z_index, "回书桌必须画在包口前景之上")
+		_expect(get_viewport().get_visible_rect().encloses(back.get_global_rect()), "返回按钮必须位于可见视口内")
+		await _click(back)
+		_expect(await _wait_scene(Game.SCENES.menu) != null, "空档案用鼠标点回书桌应返回")
+
+		Save.data["levels"] = {"1": {"cleared": true, "stars": 3, "best": 1200}}
+		Game.goto("archive")
+		archive = await _wait_scene(Game.SCENES.archive)
+		if archive == null:
+			return
+		await get_tree().process_frame
+		var folder: Control = archive.get_node("%FilesBox").get_child(0)
+		var point: Vector2 = folder.get_global_transform_with_canvas() * folder.project_uv(Vector2(0.4, 0.4))
+		await _click_at(point)
+		_expect(str(archive.state) == "pulling", "鼠标命中真实档案纸面应开始抽信")
+		var no_flash := true
+		var same_sheet: int = archive.sheet.get_instance_id()
+		for i in 70:
+			no_flash = no_flash and archive.white_flash.modulate.a < 0.01
+			if str(archive.state) == "story":
+				break
+			await get_tree().create_timer(0.03).timeout
+		_expect(str(archive.state) == "story" and no_flash, "抽信应完成且逐帧无白屏")
+		if str(archive.state) == "story":
+			var old_page: int = archive._page
+			await _click(archive.story_next)
+			_expect(archive._page == old_page + 1, "鼠标点下一页应前进一页")
+			_expect(archive.sheet.get_instance_id() == same_sheet and archive.white_flash.modulate.a < 0.01,
+				"翻页必须复用当前信纸且不闪白")
+			await _escape()
+			for i in 40:
+				no_flash = no_flash and archive.white_flash.modulate.a < 0.01
+				if str(archive.state) == "case":
+					break
+				await get_tree().create_timer(0.03).timeout
+			_expect(str(archive.state) == "case" and no_flash, "Esc 合上后应无白屏地回到档案列表")
+			_expect(not folder.disabled and not archive.back_button.disabled, "合上后夹页及返回必须恢复可点")
+		await _escape()
+		_expect(await _wait_scene(Game.SCENES.menu) != null, "有档案时 Esc 应返回书桌")
+
+		Save.data["levels"] = {}
+		Game.letter_id = 5
+		Game.goto("envelope")
+		var envelope := await _wait_scene(Game.SCENES.envelope)
+		if envelope != null:
+			_expect(int(envelope.level.id) == 1, "信封必须读存档队首，不能残留之前回忆的密信")
+			await _escape()
+			_expect(await _wait_scene(Game.SCENES.menu) != null, "信封特写 Esc 应回书桌")
+		Game.open_envelope()
+		envelope = await _wait_scene(Game.SCENES.envelope)
+		if envelope != null:
+			envelope._on_envelope_clicked()
+			for i in 80:
+				if str(envelope.state) == "letter" and envelope.white_flash.modulate.a < 0.01:
+					break
+				await get_tree().create_timer(0.02).timeout
+			# 长正文的 Control 高度超过视口，点可见滚动区，不能点全文矩形中心。
+			await _click(envelope.letter_scroll)
+			_expect(is_instance_valid(envelope), "点可见正文不能误触离场按钮")
+			if not is_instance_valid(envelope):
+				return
+			_expect(envelope.letter_text.modulate.a > 0.99 and not envelope.start_wax.disabled,
+				"点击滚动正文内部也应立即显示全文并启用开始行动")
+			await _escape()
+			_expect(await _wait_scene(Game.SCENES.menu) != null, "密信正文 Esc 应回书桌")
+
+		Game.open_settings()
+		var settings := await _wait_scene(Game.SCENES.settings)
+		if settings != null:
+			await _click(settings.get_node("%ResetButton"))
+			_expect(settings.confirm_panel.visible, "鼠标点重置信息应打开确认窗口")
+			await _escape()
+			_expect(is_instance_valid(settings) and not settings.confirm_panel.visible,
+				"确认窗口 Esc 只撤销确认，不离开设置")
+			await _escape()
+			_expect(await _wait_scene(Game.SCENES.menu) != null, "设置页 Esc 应返回来处")
+		Save.data["levels"] = {}
+		Game.letter_id = 0
+		Game.level_id = 0
+
+
 	func _run() -> void:
 		print("======== 《密信·1958》Godot 原型 · 端到端导航 ========")
 		# 不依赖磁盘存档：内存里清空，保证队首是第一封
 		Save.data["levels"] = {}
 		Game.letter_id = 0
 		Game.level_id = 0
+
+		await _check_framework()
 
 		# ① 关卡 → 书桌：HUD 的退出信号要真的把关卡切回主界面
 		Game.goto("level")
