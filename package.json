@@ -2,24 +2,22 @@
   "name": "cipher-1958",
   "version": "0.2.0",
   "private": true,
-  "description": "《密信·1958》—— 以 1958 年中国科学技术大学建校与「两弹一星」为背景的弹弓物理游戏（Godot 主工程 + H5 可玩原型）",
+  "description": "《密信·1958》Godot 任务与书信框架；H5 为冻结历史原型",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "test:tools": "node --test tests/*.test.js",
-    "verify": "npm run test:tools && npm run track:check && npm run h5 && npm run godot:parity",
+    "verify": "npm run test:tools && npm run track:check && npm run godot:verify",
     "board": "node tools/board-gen.js && node -e \"console.log('看板已刷新，打开 board/index.html')\"",
     "board:gen": "node tools/board-gen.js",
     "board:fast": "node tools/board-gen.js --fast",
     "track:check": "node tools/changelog-check.js",
     "track:strict": "node tools/changelog-check.js --strict",
-    "h5": "npm --prefix h5-demo run verify",
     "godot:check": "tools/godot-check.sh",
     "godot:check:demo": "tools/godot-check.sh --project cipher-1958-demo",
-    "godot:parity": "node tools/godot-parity.js",
     "godot:arena": "tools/godot-arena.sh",
-    "godot:verify": "tools/godot-check.sh --project cipher-1958-demo && node tools/godot-parity.js && tools/godot-arena.sh"
+    "godot:verify": "tools/godot-check.sh --project cipher-1958-demo && tools/godot-arena.sh"
   }
 }

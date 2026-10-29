@@ -28,20 +28,10 @@
 ### 字体（G-4，开箱可用）
 
 Godot 端首选 `assets/fonts/郭沫若书法字体-subset.ttf`（1.20 MB，**进版本库**）。
-它是 H5 与 Godot 两端「会渲染」用字的并集子集，含原字体缺的 16 个拼合补字；
-新机器 clone 下来直接运行即可，**不再需要手动拷字体**。
+该子集已入库，当前可直接运行。H5 已冻结，不再要求两端字体逐字节一致。
+新增标题字需要检查 Godot 实际渲染；不要为同步 H5 而修改历史原型。
 
-完整版 `郭沫若书法字体-comp.ttf` / `-fixed.ttf` / 原始 `.ttf` 体积大，仍然不进库；
-本地放了就会作为后置兜底。子集更新流程：
-
-```bash
-cd h5-demo
-npm run font:all                 # 修元数据 → 补字 → 抽两端子集 → 清单 → 审计
-cp assets/fonts/郭沫若书法字体-subset.ttf ../cipher-1958-demo/assets/fonts/
-```
-
-两端子集必须逐字节相同（Git 对相同内容只存一份 blob）。没有子集时程序**不会崩**：
-`scripts/core/fonts.gd` 会回落到系统仿宋 / 楷体，静态自检会明确报「G-4 未达标」。
+新增任务及独立玩法场景、回函字段的约定，见根目录 [交付计划](../DEVELOPMENT_PLAN.md)。
 
 ---
 
@@ -54,7 +44,7 @@ scenes/
   debug/   test_runner（静态自检）· screen_smoke（界面冒烟）· auto_play（自动打靶）
 scripts/
   core/    game（路由与队首）· save（存档）· sfx（程序化音效）· fonts（字体）· theme_setup
-  data/    materials（六种材质）· levels（五封密信：叙事 + 构件布局）
+  data/    materials（演示材质）· levels（演示密信与布局 + 任务目录入口）
   art/     theme_palette（五套配色）· desk（书桌）· backdrop（关卡背景）· material_art（构件画法）
   game/    constants（玩法常量）· level（弹弓玩法全部规则）· block · projectile · blocks · particles · aim_guide
   ui/      prop（道具基类）· envelope_prop · briefcase_prop · level_hud · *_screen
@@ -76,7 +66,7 @@ H5 原型自带一套顺序冲量求解器；**本端不再自研物理**，构�
 | 投射物 | `ccd_mode = CAST_RAY` 连续碰撞检测，避免高速穿模 |
 
 **代价**：求解器细节（迭代、位置修正、休眠、接触点）由引擎决定，**手感一致但落点不会与 H5 逐像素相同**。
-数据与叙事仍逐值同源，由 `npm run godot:parity` 守住（357 项）。
+H5 已冻结，当前任务内容与参数以本工程为准，不再运行跨端比对。
 
 ### 美术留位（后期换位图不用改绘制代码）
 
@@ -98,7 +88,7 @@ H5 原型自带一套顺序冲量求解器；**本端不再自研物理**，构�
 
 ```bash
 npm run godot:check:demo   # 静态检查：逐脚本解析 + 带 autoload 的完整上下文加载
-npm run godot:parity       # 与 H5 逐值比对：材质 / 关卡布局 / 叙事文本 / 玩法常量
+npm run godot:verify      # Godot 编译、界面、导航与演示验证
 npm run godot:arena        # 无渲染自检：静态 64 项 + 界面冒烟 45 项 + 5 关可通关性
 npm run godot:verify       # 上面三条串起来跑（建议改完必跑）
 ```
@@ -126,7 +116,7 @@ tools/godot-arena.sh --level 3 --shots "27:1.0;25:1.0" --tries 3
 
 1. 先 `tools/godot-arena.sh --level N --shots "角度:力度"` 试；
 2. 通了就把新路径写回 `selfcheck/arena.json`；
-3. 顺手跑 `npm run godot:parity` 确认数据没有与 H5 漂移。
+3. 跑 `npm run godot:verify`，不再维护 H5 一致性。
 
 ---
 

@@ -16,11 +16,11 @@ window.BOARD_STATUS = {
     subtitle: 'A Secret Letter from the Gobi',
     standard: 'README.md · UI 与叙事执行标准 v0.2',
     standardNote: '活跃实现：cipher-1958-demo/ 与 h5-demo/；正式 Godot 交付沿现有原型演进，cipher-1958/ 历史骨架暂停开发',
-    updatedAt: '2026-10-27',
+    updatedAt: '2026-10-29',
     generatedNote: '本页数字分两类：① 人工自评（模块进度、契约状态、风险）来自本文件；② 事实类（git、台账、测试、关卡验证）由 node tools/board-gen.js 现场跑出来。',
   },
 
-  headline: '2026-10-27 收敛交付路线：以现有 Godot 可玩实现持续演进，历史骨架暂停独立开发。H5 玩法回归与五关可通关性已验证，旧旁白测试不再作为当前契约通过证据，未迁移界面明确标记 TODO。看板同时采集 Godot stdout/stderr 与进程状态，断言通过但引擎报错时仍显示失败。后续先完成 H5 手稿迁移、Godot 存档加固与真机验收，详见 DEVELOPMENT_PLAN.md。',
+  headline: '2026-10-29 起只维护 Godot；H5 冻结，不再作为默认验证和跨端同步要求。后续先完成档案回函与独立任务目录。',
 
   legend: [
     { key: 'done', label: '已达标', note: '契约条款已满足，或已有可复现证据' },
@@ -34,8 +34,9 @@ window.BOARD_STATUS = {
     {
       id: 'h5-core',
       name: 'H5 玩法内核',
-      weight: 25,
+      weight: 0,
       progress: 95,
+      // 历史 H5 状态，只供查阅；权重置零。
       status: '主体完成',
       facts: [
         '自研 2D 物理引擎（圆形 / AABB、顺序冲量、摩擦、撞击事件），运行时零依赖',
@@ -50,7 +51,7 @@ window.BOARD_STATUS = {
     {
       id: 'h5-ui',
       name: 'H5 界面与叙事契约（v0.2）',
-      weight: 20,
+      weight: 0,
       progress: 90,
       status: '主体完成',
       facts: [

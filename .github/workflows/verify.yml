@@ -19,5 +19,6 @@ jobs:
         with:
           node-version: '22'
       # 项目无 npm 依赖；完整历史供 track:check 校验历史提交。
-      # 此任务验证回归基线；TODO 契约与 Godot 真机验收仍是独立交付门槛。
-      - run: npm run verify
+      # H5 已冻结。此 runner 只验证工具与台账；Godot 完整验收在配有引擎的环境运行 npm run verify。
+      - run: npm run test:tools
+      - run: npm run track:check

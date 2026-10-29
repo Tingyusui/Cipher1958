@@ -11,21 +11,21 @@
 |------|--------|----------------------|
 | `cipher-1958/` | Godot 历史骨架 | 暂停独立开发，交付路线见 DEVELOPMENT_PLAN.md |
 | `cipher-1958-demo/` | Godot 可玩实现（正式交付演进基础） | 已按 v0.2 返工完成：内建物理、书桌 / 信封三态 / 弹弓关卡 / 档案 / 设置齐全 |
-| `h5-demo/` | 零依赖 H5 可玩原型，玩法内核最完整 | 玩法可用，P1/P2/P3/P4 界面待同步；与 Godot 端的数据由 `npm run godot:parity` 逐值守住 |
+| `h5-demo/` | 冻结的历史 H5 原型 | 2026-10-29 起停止维护，不再同步或作为默认验证依赖 |
 | `board/` + `tools/` + `CHANGELOG.md` | 进度看板、校验脚本、功能改动台账 | 本次建立 |
 
-`README.md` 的契约**同时约束**上面三个工程：只改一端会让验收项「两工程行为一致」失守。
+2026-10-29 用户决定：**只维护 `cipher-1958-demo/`**。H5 与历史 Godot 骨架均冻结；不再要求跨端同步或 parity。当前五个演示任务不是正式关卡数或玩法的约束。
 
 ---
 
 ## 2. 硬性流程：任何功能改动都要走完这五步
 
 1. **读契约**：先在 `README.md` 找到本次改动对应的条款（如 `E-1`、`M-5`、`G-4`）。与契约冲突时，**先改 README 再改代码**。
-2. **改代码**：改动尽量收敛在一处（玩法规则只在 `h5-demo/js/engine/simulation.js` 这类单一入口里改）。
+2. **改代码**：改动尽量收敛在一处（任务目录、密信 / 回函数据与各自玩法场景分离；按稳定 ID 关联）。
 3. **登记台账**：在根目录 [`CHANGELOG.md`](CHANGELOG.md) 的日期分组下追加一条 `CHG-xxxx` 记录：
 
    ```
-   - CHG-0022 | feat | h5-demo | 信件界面删除关卡选择，改为只展示队首密信 | clauses=E-1,E-2 | commit=pending | evidence=npm --prefix h5-demo run verify
+   - CHG-xxxx | feat | cipher-1958-demo | 档案单页展示任务完成回函 | clauses=B-2,B-6 | commit=pending | evidence=npm run godot:verify
    ```
 
    - 编号**只增不改**，历史记录不得改写；
@@ -36,8 +36,7 @@
 
    ```bash
    npm run track:check                 # 台账校验：有没有功能改动没登记
-   npm --prefix h5-demo run verify     # 动了 H5 就跑：单元测试 + 关卡可通关性；TODO 为未完成契约
-   npm run godot:verify                # 动了 Godot 原型就跑：静态检查 + 与 H5 逐值比对 + 5 关可通关性
+   npm run godot:verify                # 动了 Godot 原型就跑：静态检查 + 数据/界面/导航 + 当前演示可通关性
    ```
 
 5. **刷新看板**：如果改动影响进度或契约达标判断，同步更新 [`board/status.js`](board/status.js) 里对应条目，然后：
@@ -53,7 +52,7 @@
 台账校验脚本按提交信息识别「功能类提交」，所以提交信息必须是：
 
 ```
-feat(h5-demo): 信件界面改为单一密信
+feat(cipher-1958-demo): 档案改为单页完成回函
 fix(cipher-1958-demo): 修正设置场景路径
 docs: 补充旁白引入的写法约束
 ```
@@ -81,11 +80,8 @@ docs: 补充旁白引入的写法约束
 | `npm run track:strict` | 同上，但把 `commit=pending` 也视为错误（发版前用） |
 | `npm run board` | 重跑自检并生成 `board/generated.js`，然后打开 `board/index.html` |
 | `npm run board:fast` | 只更新 git / 台账 / 代码规模，跳过自检（约 1 秒） |
-| `npm --prefix h5-demo run verify` | H5：单元测试 + 关卡可通关性验证 |
 | `npm run godot:check:demo` | Godot 原型：静态检查（逐脚本解析 + 带 autoload 的完整上下文加载） |
-| `npm run godot:parity` | 两工程数据一致性：材质 / 关卡布局 / 叙事文本 / 玩法常量逐值比对 |
-| `npm run godot:arena` | Godot 原型：无渲染自检 + 5 关可通关性（`--static` / `--level N` 可裁剪） |
-| `npm --prefix h5-demo start` | 本地预览 H5 原型（默认 8080） |
+| `npm run godot:arena` | Godot 原型：无渲染自检 + 当前演示参考路径（`--static` / `--level N` 可裁剪） |
 
 ---
 

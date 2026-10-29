@@ -6,7 +6,7 @@
  *   - git 实况：提交总数、按类型分布、最近提交、活跃度
  *   - 功能改动台账：CHANGELOG.md 的记录 + 未登记/待回填统计（复用 changelog-check.js）
  *   - 代码规模：各工程文件数与行数
- *   - 自检结果：h5-demo 单元测试与关卡可通关性（真实执行，不抄文档）
+ *   - 自检结果：Godot 数据、界面、导航（H5 已冻结，不再执行）
  *
  * 用法：
  *   node tools/board-gen.js            # 生成（含自检，约 10 秒）
@@ -189,104 +189,6 @@ function collectCode() {
 
 // ---------------------------------------------------------------- 自检
 
-function runH5Checks() {
-  const result = { ran: false, tests: null, levels: null, error: null };
-  if (!fs.existsSync(path.join(H5, 'package.json'))) {
-    result.error = 'h5-demo 不存在，跳过自检';
-    return result;
-  }
-  try {
-    // 不加 shell：Node 22+ 自己就认 `--test` 的 glob；开了 shell 反而会把
-    // 命令行交给 cmd.exe 拼接，而 Windows 上可执行文件路径常带空格
-    //（如 `C:\...\Programs\Some App\app.exe`），不加引号就会被从空格处截断。
-    const testOut = execFileSync(process.execPath, ['--test', '--test-reporter=spec', 'tests/*.test.js'], {
-      cwd: H5,
-      encoding: 'utf8',
-      timeout: 120000,
-    });
-    const pass = Number((testOut.match(/^ℹ pass (\d+)$/m) || [])[1] || 0);
-    const fail = Number((testOut.match(/^ℹ fail (\d+)$/m) || [])[1] || 0);
-    const todo = Number((testOut.match(/^ℹ todo (\d+)$/m) || [])[1] || 0);
-    result.tests = { pass, fail, todo, ok: fail === 0 && pass > 0 };
-  } catch (error) {
-    result.tests = { pass: 0, fail: -1, ok: false, raw: String(error.stdout || error.message).slice(-500) };
-  }
-
-  try {
-    const levelOut = execFileSync(process.execPath, ['tools/level-check.js'], {
-      cwd: H5,
-      encoding: 'utf8',
-      timeout: 300000,
-    });
-    result.levels = parseLevels(levelOut);
-  } catch (error) {
-    const out = String(error.stdout || '');
-    result.levels = out ? parseLevels(out) : { ok: false, levels: [], note: String(error.message).slice(0, 300) };
-  }
-  result.ran = true;
-  return result;
-}
-
-function parseLevels(out) {
-  const levels = [];
-  const lines = out.split('\n');
-  let current = null;
-  for (const line of lines) {
-    const title = line.match(/^\[(.+?)\]/);
-    if (title) {
-      current = { name: title[1], pass: false, shots: null, score: null, stars: null, path: '' };
-      levels.push(current);
-      continue;
-    }
-    const verdict = line.match(/^\s*(✓|✗)\s*(.*)$/);
-    if (verdict && current) {
-      current.pass = verdict[1] === '✓';
-      const shots = verdict[2].match(/(\d+)\s*发内通关/);
-      if (shots) current.shots = Number(shots[1]);
-      const score = verdict[2].match(/得分\s*(\d+)/);
-      if (score) current.score = Number(score[1]);
-      const stars = verdict[2].match(/星级\s*(\d)/);
-      if (stars) current.stars = Number(stars[1]);
-      const pathMatch = verdict[2].match(/路径：(.+)$/);
-      if (pathMatch) current.path = pathMatch[1].trim();
-      if (!current.pass) {
-        const best = verdict[2].match(/最优剩余目标\s*(\d+)/);
-        current.remaining = best ? Number(best[1]) : null;
-      }
-    }
-  }
-  const passCount = levels.filter((l) => l.pass).length;
-  return {
-    ok: levels.length > 0 && passCount === levels.length,
-    passCount,
-    total: levels.length,
-    grid: (out.match(/试射\s*(\d+)\s*次/g) || []).pop() || '',
-    levels,
-  };
-}
-
-function collectFont() {
-  const file = path.join(H5, 'assets', 'font-charset.json');
-  if (!fs.existsSync(file)) return null;
-  try {
-    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const summary = data.summary || {};
-    const usage = data.demoUsage || {};
-    return {
-      codepointsAvailable: summary.codepointsAvailable ?? (Array.isArray(data.codepoints) ? data.codepoints.length : null),
-      cjk: summary.cjkUnifiedIdeographs ?? null,
-      charsUsed: summary.demoCharsUsed ?? null,
-      charsCovered: summary.demoCharsCovered ?? usage.coveredCount ?? null,
-      missingCount: Array.isArray(usage.missing) ? usage.missing.length : null,
-      missingList: Array.isArray(usage.missing) ? usage.missing.slice(0, 40) : [],
-      generatedAt: data.generatedAt || null,
-    };
-  } catch {
-    return null;
-  }
-}
-
-
 // ---------------------------------------------------------------- Godot 端自检
 /**
  * 定位 Godot 可执行文件，顺序与 tools/godot-bin.sh 保持一致：
@@ -305,12 +207,12 @@ function resolveGodotBin() {
 }
 
 /**
- * 跑 Godot 原型的静态自检 + 界面冒烟 + 与 H5 的数据一致性比对。
+ * 跑 Godot 的静态自检、界面冒烟与真实导航。
  * 不跑 5 关可通关性（那是 1.5 分钟的真实时间），要看那部分用 `npm run godot:arena`。
  */
 function runGodotChecks() {
   const demo = path.join(ROOT, 'cipher-1958-demo');
-  const result = { ran: false, static: null, smoke: null, nav: null, parity: null, error: null };
+  const result = { ran: false, static: null, smoke: null, nav: null, error: null };
   if (!fs.existsSync(path.join(demo, 'project.godot'))) {
     result.error = 'cipher-1958-demo 不存在，跳过自检';
     return result;
@@ -340,13 +242,6 @@ function runGodotChecks() {
       result[key] = { ...parseGodotCheck(TAGS[key], out, 1), note: String(error.message).slice(0, 200) };
     }
   }
-  try {
-    const out = execFileSync(process.execPath, [path.join(ROOT, 'tools', 'godot-parity.js')], { encoding: 'utf8', timeout: 60000 });
-    const matched = /(\d+) 项逐值比对/.exec(out);
-    result.parity = { ok: /数据一致/.test(out), count: matched ? Number(matched[1]) : 0 };
-  } catch (error) {
-    result.parity = { ok: false, count: 0, note: String(error.message).slice(0, 200) };
-  }
   return result;
 }
 
@@ -360,9 +255,9 @@ function main() {
     git: collectGit(),
     changelog: collectChangelog(),
     code: collectCode(),
-    checks: opts.fast ? { ran: false, note: '本次使用 --fast，未执行自检' } : runH5Checks(),
+    checks: { ran: false, retired: true, note: 'H5 已于 2026-10-29 停止维护，不再执行其校验或跨端比对' },
     godotChecks: opts.fast ? { ran: false, note: '本次使用 --fast，未执行自检' } : runGodotChecks(),
-    font: collectFont(),
+    font: null,
   };
 
   const banner =
@@ -389,7 +284,7 @@ function main() {
     console.log(`单元测试   : ${t ? `${t.pass} 通过 / ${t.fail} 失败` : '未取得结果'}`);
     console.log(`关卡验证   : ${l ? `${l.passCount}/${l.total} 可通关` : '未取得结果'}`);
   } else {
-    console.log('自检       : 已跳过（--fast）');
+    console.log('H5        : 已冻结，不执行校验');
   }
   const g = generated.godotChecks || {};
   if (g.ran) {
@@ -405,7 +300,6 @@ function main() {
         ? `导航 ${g.nav.count} 项`
         : `导航 ${g.nav.count}/${g.nav.total} 项通过，未通过：${g.nav.failures.join('；') || '见日志'}`);
     }
-    if (g.parity) parts.push(`与 H5 逐值一致 ${g.parity.count} 项${g.parity.ok ? '' : '（不一致）'}`);
     console.log(`Godot 自检 : ${parts.join(' · ') || '未取得结果'}`);
   } else if (g.error) {
     console.log(`Godot 自检 : ${g.error}`);

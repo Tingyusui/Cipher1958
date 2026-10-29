@@ -41,12 +41,12 @@
 
 ---
 
-## 两个工程与一条契约线
+## 当前维护范围
 
-- `cipher-1958/` —— Godot 历史骨架，暂停独立开发。
-- `cipher-1958-demo/` —— 可玩 Godot 实现，作为正式交付的演进基础。
-- `h5-demo/` —— 零依赖 H5 可玩原型；已移除关卡选择，P1/P2/P3/P4 尚待同步当前手稿。
-- 三者**必须**实现同一份 `README.md` 的视觉与交互契约（v0.2）。
+- `cipher-1958-demo/` —— 唯一维护与交付实现。
+- `cipher-1958/` —— 暂停开发的历史骨架。
+- `h5-demo/` —— 2026-10-29 起冻结的历史原型，不再同步或参与默认验证。
+- 历史台账保持原记录；新改动只按当前 Godot 契约验收。
 
 ---
 
@@ -54,8 +54,9 @@
 
 ### 2026-10-29
 
-- CHG-0109 | fix | cipher-1958-demo | 合上档案后等待夹页实际归位动画完成再恢复操作，替代同长度计时器，修复偶发页面已恢复但夹页仍禁用的一帧竞态 | clauses=B-5,B-8 | commit=pending | evidence=真实输入导航回归 + npm run verify
-- CHG-0103 | fix | cipher-1958-demo | 框架交互复核：档案返回按钮移到包口前景之上，抽信改为单张信纸连续移动并取消打开及合上闪白；补档案/信封/设置分层 Esc 返回、滚动正文点击显现、存档队首读取、齿轮防重复切场与结算防暂停遮蔽；先修订 B-8 并新增 B-9，增加真实鼠标/键盘导航与按钮像素验证 | clauses=B-2,B-5,B-8,B-9,E-2,E-14,E-15,E-18,M-8 | commit=pending | evidence=review/2026-10-29-framework/REVIEW.md + npm run godot:verify
+- CHG-0106 | docs | docs | 用户决定只维护 Godot：冻结 H5，移除默认 H5/parity 校验与 CI 依赖，看板只采集 Godot；同步仓库协作规则与正式任务制作路线 | clauses=G-6 | commit=pending | evidence=npm run test:tools + npm run catalog:check + npm run board
+- CHG-0109 | fix | cipher-1958-demo | 合上档案后等待夹页实际归位动画完成再恢复操作，替代同长度计时器，修复偶发页面已恢复但夹页仍禁用的一帧竞态 | clauses=B-5,B-8 | commit=8442fa6 | evidence=真实输入导航回归 + npm run verify
+- CHG-0103 | fix | cipher-1958-demo | 框架交互复核：档案返回按钮移到包口前景之上，抽信改为单张信纸连续移动并取消打开及合上闪白；补档案/信封/设置分层 Esc 返回、滚动正文点击显现、存档队首读取、齿轮防重复切场与结算防暂停遮蔽；先修订 B-8 并新增 B-9，增加真实鼠标/键盘导航与按钮像素验证 | clauses=B-2,B-5,B-8,B-9,E-2,E-14,E-15,E-18,M-8 | commit=8442fa6 | evidence=review/2026-10-29-framework/REVIEW.md + npm run godot:verify
 - CHG-0104 | fix | cipher-1958-demo | 自检存档改为内存模式：静态、冒烟、导航、截图与自动打靶入口均禁用落盘，避免测试成绩覆盖玩家进度；复跑截图及完整验证前后正式存档 SHA-256 一致 | clauses=E-17 | commit=32f238f | evidence=review/2026-10-29-framework/REVIEW.md + npm run godot:verify
 - CHG-0105 | fix | h5-demo | 同步 Esc 分层返回：档案重读先合上再回书桌，信封与设置可退出，长按及转场期间不重复导航；新增三个键盘事件行为回归 | clauses=B-9,E-15 | commit=ec30663 | evidence=node --test h5-demo/tests/navigation.test.js + npm --prefix h5-demo run verify
 

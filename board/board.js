@@ -122,21 +122,14 @@
       clauseStats.todo > 0 ? 'is-warn' : 'is-good'
     ));
 
-    var tests = checks.tests;
-    cards.push(metric(
-      'H5 单元测试',
-      tests ? (tests.pass + '<small> 通过</small>') : '—',
-      tests ? ('失败 ' + tests.fail + ' ｜ node --test tests/*.test.js') : '本次未执行自检',
-      tests && tests.ok ? 'is-good' : 'is-warn'
-    ));
-
-    var levels = checks.levels;
-    cards.push(metric(
-      '关卡可通关验证',
-      levels ? (levels.passCount + '<small> / ' + levels.total + '</small>') : '—',
-      levels && levels.ok ? '角度 × 力度网格搜索，全部在限定机会内通关' : (levels ? '存在未能通关的关卡' : '本次未执行自检'),
-      levels && levels.ok ? 'is-good' : 'is-warn'
-    ));
+    var godot = G.godotChecks || {};
+    ['static', 'smoke', 'nav'].forEach(function (key) {
+      var row = godot[key];
+      var label = { static: 'Godot 数据与装配', smoke: 'Godot 交互冒烟', nav: 'Godot 导航' }[key];
+      cards.push(metric(label, row ? row.count + '<small> 项</small>' : '—',
+        row ? (row.ok ? '本次现场验证通过' : '存在未通过检查') : '本次未执行',
+        row && row.ok ? 'is-good' : 'is-warn'));
+    });
 
     var unreg = logCounts.unregistered || 0;
     cards.push(metric(
@@ -147,13 +140,11 @@
       unreg > 0 ? 'is-warn' : 'is-good'
     ));
 
-    var totalLines = G.code.h5.lines + G.code.h5.tests.lines + G.code.h5.tools.lines;
     var godotLines = G.code.godotDemo.scripts.lines + G.code.godotMain.scripts.lines;
     cards.push(metric(
       '代码规模',
-      totalLines.toLocaleString() + '<small> 行</small>',
-      'H5 源码 ' + G.code.h5.lines + ' ｜ 测试 ' + G.code.h5.tests.lines +
-      ' ｜ 工具 ' + G.code.h5.tools.lines + ' ｜ Godot ' + godotLines + ' 行脚本'
+      godotLines.toLocaleString() + '<small> 行</small>',
+      '维护中的 Godot 脚本；H5 为历史存档'
     ));
 
     mount('metrics', cards.join(''));
@@ -402,7 +393,7 @@
       ].join(''));
     } else {
       html.push('<div class="fact-card"><h4>现场自检</h4><p style="margin:0;font-size:13px">' +
-        esc(checks.note || '本次未执行自检') + '<br>运行 <code>node tools/board-gen.js</code>（不加 --fast）后刷新本页。</p></div>');
+        esc(checks.note || '本次未执行自检') + (checks.retired ? '' : '<br>运行 <code>node tools/board-gen.js</code> 后刷新本页。') + '</p></div>');
     }
 
     // Godot 原型自检：静态 + 界面冒烟 + 与 H5 的数据一致性
@@ -427,10 +418,9 @@
         gRow('静态自检（字体 / 关卡数据 / 场景装配）', godot.static),
         gRow('界面冒烟（三态 / 档案 / 设置 / 暂停 / 结算）', godot.smoke),
         gRow('端到端导航（关卡 → 书桌 → 信封，真实切场景）', godot.nav),
-        gRow('与 H5 逐值一致（材质 / 布局 / 叙事 / 常量）', godot.parity),
         '</table>',
         '<div style="margin-top:8px;font-size:12px;color:var(--ink-soft)">' +
-        '5 关可通关性耗时约 1.5 分钟（无渲染不快进物理），单独跑：<code>npm run godot:arena</code></div>',
+        '当前演示参考路径单独验证（任务数量由目录决定）：<code>npm run godot:arena</code></div>',
         '</div>',
       ].join(''));
     } else if (godot.error) {
@@ -480,9 +470,9 @@
       '<div class="fact-card">',
       '<h4>代码规模（不含 dist 与依赖）</h4>',
       '<table>',
-      '<tr><td>h5-demo 源码</td><td>', G.code.h5.files, ' 文件 / ', G.code.h5.lines, ' 行</td></tr>',
-      '<tr><td>h5-demo 测试</td><td>', G.code.h5.tests.files, ' 文件 / ', G.code.h5.tests.lines, ' 行</td></tr>',
-      '<tr><td>h5-demo 工具</td><td>', G.code.h5.tools.files, ' 文件 / ', G.code.h5.tools.lines, ' 行</td></tr>',
+      '<tr><td>h5-demo 历史源码（冻结）</td><td>', G.code.h5.files, ' 文件 / ', G.code.h5.lines, ' 行</td></tr>',
+      '<tr><td>h5-demo 历史测试（冻结）</td><td>', G.code.h5.tests.files, ' 文件 / ', G.code.h5.tests.lines, ' 行</td></tr>',
+      '<tr><td>h5-demo 历史工具（冻结）</td><td>', G.code.h5.tools.files, ' 文件 / ', G.code.h5.tools.lines, ' 行</td></tr>',
       '<tr><td>cipher-1958-demo 脚本 / 场景</td><td>', G.code.godotDemo.scripts.lines, ' / ', G.code.godotDemo.scenes.lines, ' 行</td></tr>',
       '<tr><td>cipher-1958（主工程）</td><td>', G.code.godotMain.scripts.lines + G.code.godotMain.scenes.lines, ' 行</td></tr>',
       '</table>',
