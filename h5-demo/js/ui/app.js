@@ -777,6 +777,16 @@
 
             // 键盘可达性：回车 / 空格等同于点击信件与公文包
             doc.addEventListener('keydown', function (evt) {
+                if (evt.key === 'Escape' && !evt.repeat && !SceneManager.busy) {
+                    if (!$('#overlay-story').classList.contains('hidden')) {
+                        evt.preventDefault();
+                        self.story.close(self);
+                    } else if (['briefcase', 'envelope', 'settings'].indexOf(SceneManager.current) !== -1) {
+                        evt.preventDefault();
+                        self.backToDesk();
+                    }
+                    return;
+                }
                 if (evt.key !== 'Enter' && evt.key !== ' ' && evt.key !== 'Spacebar') return;
                 var el = evt.target.closest ? evt.target.closest('[data-action][role="button"]') : null;
                 if (!el) return;

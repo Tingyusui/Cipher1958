@@ -54,7 +54,8 @@
 
 ### 2026-10-29
 
-- CHG-0104 | fix | cipher-1958-demo | 自检存档改为内存模式：静态、冒烟、导航、截图与自动打靶入口均禁用落盘，避免测试成绩覆盖玩家进度；复跑截图及完整验证前后正式存档 SHA-256 一致 | clauses=E-17 | commit=pending | evidence=review/2026-10-29-framework/REVIEW.md + npm run godot:verify
+- CHG-0104 | fix | cipher-1958-demo | 自检存档改为内存模式：静态、冒烟、导航、截图与自动打靶入口均禁用落盘，避免测试成绩覆盖玩家进度；复跑截图及完整验证前后正式存档 SHA-256 一致 | clauses=E-17 | commit=32f238f | evidence=review/2026-10-29-framework/REVIEW.md + npm run godot:verify
+- CHG-0105 | fix | h5-demo | 同步 Esc 分层返回：档案重读先合上再回书桌，信封与设置可退出，长按及转场期间不重复导航；新增三个键盘事件行为回归 | clauses=B-9,E-15 | commit=pending | evidence=node --test h5-demo/tests/navigation.test.js + npm --prefix h5-demo run verify
 
 ### 2026-10-27
 
