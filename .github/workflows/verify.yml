@@ -21,4 +21,5 @@ jobs:
       # 项目无 npm 依赖；完整历史供 track:check 校验历史提交。
       # H5 已冻结。此 runner 只验证工具与台账；Godot 完整验收在配有引擎的环境运行 npm run verify。
       - run: npm run test:tools
+      - run: npm run catalog:check
       - run: npm run track:check

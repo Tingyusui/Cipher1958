@@ -13,8 +13,9 @@
 #   background 密信第一块：历史背景
 #   mission    密信第二块：实体任务（可验证的目标）
 #   strategy   密信第三块：可执行的行动建议（角度 / 力度 / 瞄准点 / 连锁顺序）
-#   story      关卡剧情：进入密信与结算时读的信
-#   epilogue   结算结语：任务达成后才揭示
+#   story / epilogue 保留为演示历史素材，档案不再展示
+#   reply      独立的任务完成回函（来自 data/mission_catalog.json）
+#   scene      每项任务自己的玩法场景，目录顺序与稳定 id 分离
 class_name C1958Levels
 extends RefCounted
 
@@ -49,8 +50,8 @@ static func circle_on(x: float, base_y: float, r: float, material: String = "tar
 
 
 # ============================================================ 关卡定义
-# 叙事文本与 H5 逐字一致（含中英双语）；构造器调用保持同序同参，
-# 因此 bodies 的索引与 H5 的 registry 顺序完全对应，存档 / 回放可跨端对齐。
+# 现有弹弓演示定义；正式任务由 data/mission_catalog.json 决定数量、顺序与场景。
+# H5 已冻结，不再作为数据源或校验基准。
 
 static func _build_levels() -> Array[Dictionary]:
 	var gy := DEFAULT_GROUND_Y
@@ -451,13 +452,38 @@ static func _build_levels() -> Array[Dictionary]:
 	]
 
 
-## 五封密信。首次访问时构建一次，之后复用同一份数据。
+## 目录只构建一次；空目录也合法，不重建成旧的五关。
+const CATALOG_PATH := "res://data/mission_catalog.json"
+const DEMO_SCENE := "res://scenes/game/level.tscn"
 static var _levels: Array[Dictionary] = []
+static var _loaded := false
+
+
+static func compose(definitions: Array[Dictionary], catalog: Array) -> Array[Dictionary]:
+	var samples := {}
+	for definition in definitions:
+		samples[int(definition.id)] = definition
+	var missions: Array[Dictionary] = []
+	for entry in catalog:
+		if not entry is Dictionary:
+			push_error("任务目录条目必须为对象")
+			continue
+		var mission: Dictionary = samples.get(int(entry.get("id", 0)), {}).duplicate(true)
+		mission.merge(entry, true)
+		# JSON 数字读入为浮点数；统一整数 ID，避免存档键变成 "1.0"。
+		mission["id"] = int(entry.get("id", 0))
+		missions.append(mission)
+	return missions
 
 
 static func list() -> Array[Dictionary]:
-	if _levels.is_empty():
-		_levels = _build_levels()
+	if not _loaded:
+		_loaded = true
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(CATALOG_PATH))
+		if parsed is Array:
+			_levels = compose(_build_levels(), parsed)
+		else:
+			push_error("任务目录必须为数组：%s" % CATALOG_PATH)
 	return _levels
 
 
@@ -465,10 +491,19 @@ static func count() -> int:
 	return list().size()
 
 
-## 返回关卡（1 基，越界夹到合法范围）。
+static func ids() -> Array[int]:
+	var result: Array[int] = []
+	for mission in list():
+		result.append(int(mission.id))
+	return result
+
+
+## 按稳定标识取任务；缺失时返回空对象，不能偷偷映射到别的任务。
 static func get_level(id: int) -> Dictionary:
-	var all := list()
-	return all[clampi(id, 1, all.size()) - 1]
+	for mission in list():
+		if int(mission.id) == id:
+			return mission
+	return {}
 
 
 static func ground_y_of(level: Dictionary) -> float:
@@ -521,16 +556,19 @@ static func validate(level: Dictionary) -> Array[String]:
 
 	if not _has_text(level, "title", "zh"):
 		problems.append("缺少标题")
-	if _zh_lines(level, "story").is_empty():
-		problems.append("缺少剧情文本")
-	if not _has_text(level, "epilogue", "zh"):
-		problems.append("缺少结语文本")
+	if int(level.get("id", 0)) <= 0:
+		problems.append("任务必须有正整数稳定标识")
+	var scene := str(level.get("scene", ""))
+	if scene.is_empty() or not ResourceLoader.exists(scene):
+		problems.append("缺少可用的任务场景")
+	var reply: Dictionary = level.get("reply", {})
+	for field in ["received", "completed", "note"]:
+		if str(reply.get(field, "")).strip_edges().is_empty():
+			problems.append("缺少回函段落：%s" % field)
 
 	# ===== 叙事契约（README v0.2 §3.4 / §3.5）=====
 	var narration_zh := _zh_lines(level, "narration")
-	if narration_zh.size() < 3:
-		problems.append("缺少旁白引入（至少 3 行，E-6）")
-	else:
+	if not narration_zh.is_empty():
 		problems.append_array(narration_violations(narration_zh))
 		problems.append_array(narration_violations(_lines(level, "narration", "en")))
 
@@ -542,7 +580,7 @@ static func validate(level: Dictionary) -> Array[String]:
 	var strategy: Array = _nested(level, "strategy", "zh")
 	if strategy.size() < 2:
 		problems.append("缺少行动建议（至少 2 条，E-11 / T-2）")
-	else:
+	elif scene == DEMO_SCENE:
 		# T-2：建议必须可执行 —— 至少给出角度、力度、瞄准点或连锁顺序之一
 		var actionable := false
 		var re := RegEx.create_from_string("(角度|力度|满力|瞄|击|打|补|压|抬|滚|断|塌)")
@@ -552,6 +590,10 @@ static func validate(level: Dictionary) -> Array[String]:
 				break
 		if not actionable:
 			problems.append("行动建议不可执行（T-2）")
+
+	# 只对当前弹弓演示校验构件；其他玩法不必携带发射次数、材质或星级。
+	if scene != DEMO_SCENE:
+		return problems
 
 	if int(level.get("shots", 0)) < 1:
 		problems.append("发射次数必须 >= 1")

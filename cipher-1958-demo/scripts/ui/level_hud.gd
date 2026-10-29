@@ -139,8 +139,8 @@ func show_result(result: Dictionary, level_id: int) -> void:
 	if int(result.get("unlocked_level", 0)) > 0:
 		var next_id := int(result["unlocked_level"])
 		notes.append("桌上多了一封新密信（%s）" % Game.letter_label(next_id))
-	elif won and level_id >= C1958Levels.count():
-		notes.append("五封密信已全部送达")
+	elif won and Save.all_delivered():
+		notes.append("密信已全部送达")
 	result_note.text = " · ".join(notes)
 
 	result_menu.visible = true

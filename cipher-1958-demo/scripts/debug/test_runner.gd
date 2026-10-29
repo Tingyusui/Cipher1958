@@ -21,6 +21,7 @@ func _ready() -> void:
 	print("======== 《密信·1958》Godot 原型 · 静态自检 ========")
 	await _check_fonts()
 	_check_levels()
+	await _check_catalog()
 	_check_materials()
 	await _check_physics_behavior()
 	await _check_scenes()
@@ -68,9 +69,11 @@ func _check_fonts() -> void:
 
 func _check_levels() -> void:
 	var levels := C1958Levels.list()
-	_expect(levels.size() == 5, "密信数量应为 5，实际 %d" % levels.size())
+	_expect(not levels.is_empty(), "当前演示任务目录不应为空")
+	_expect(C1958Levels.ids().size() == levels.size(), "目录每项任务必须可按稳定标识读取")
 	for level in levels:
 		var id := int(level.get("id", 0))
+		_expect(typeof(level.id) == TYPE_INT, "目录标识必须归一为整数，不能写出带小数点的存档键")
 		var problems := C1958Levels.validate(level)
 		_expect(problems.is_empty(), "第 %d 封密信校验未通过：%s" % [id, "; ".join(problems)])
 		# 叙事三段式（E-11）
@@ -81,12 +84,56 @@ func _check_levels() -> void:
 		var narration: Array = (level.get("narration", {}) as Dictionary).get("zh", [])
 		_expect(C1958Levels.narration_violations(narration).is_empty(), "第 %d 封旁白越线（E-8）" % id)
 		# 星级阈值必须递增（§E-11 结算）
-		var thresholds: Array = level.get("starScores", [])
-		var ascending := thresholds.size() == 3 and int(thresholds[0]) < int(thresholds[1]) and int(thresholds[1]) < int(thresholds[2])
-		_expect(ascending, "第 %d 封的 starScores 不是递增的三个阈值" % id)
+		if bool(level.get("scored", false)):
+			var thresholds: Array = level.get("starScores", [])
+			var ascending := thresholds.size() == 3 and int(thresholds[0]) < int(thresholds[1]) and int(thresholds[1]) < int(thresholds[2])
+			_expect(ascending, "第 %d 封的 starScores 不是递增的三个阈值" % id)
 
 
 # ============================================================ 材质表
+
+## 非连续标识、增删重排与独立玩法均不应污染存档关联。
+func _check_catalog() -> void:
+	var original: Array[Dictionary] = C1958Levels.list().duplicate(true)
+	var saved := Save.data.duplicate(true)
+	var one: Dictionary = original[0].duplicate(true)
+	one.id = 7
+	one.scored = false
+	one.replayable = false
+	one.scene = "res://scenes/menu/settings.tscn"
+	one.strategy = {"zh": ["先连接相邻线路，再依次点亮标记。", "移动左侧方块，为中央留出空位。"]}
+	one.erase("bodies")
+	one.erase("shots")
+	one.erase("starScores")
+	var two: Dictionary = one.duplicate(true)
+	two.id = 42
+	C1958Levels._levels = [one, two]
+	Save.data["levels"] = {"7": {"cleared": true}, "1": {"cleared": true}}
+	_expect(C1958Levels.get_level(7).id == 7 and C1958Levels.get_level(1).is_empty(),
+		"稳定 ID 缺失时不能映射到其他任务")
+	_expect(Save.queue_head() == 42 and Save.cleared_count() == 1, "旧的已移除任务不能占用新目录或错配归档")
+	C1958Levels._levels = [two, one]
+	_expect(Save.queue_head() == 42, "重排目录不能改变已有任务的完成标记")
+	_expect(C1958Levels.validate(one).is_empty(), "独立玩法不应被要求具有弹弓构件、投掷次数或星级")
+	var archive: Node = load("res://scenes/menu/archive.tscn").instantiate()
+	add_child(archive)
+	await get_tree().process_frame
+	archive._open_story(7)
+	await archive.story_opened
+	_expect(not archive.story_replay.visible, "不可重玩的任务不得展示任务回忆")
+	_expect(not str(archive.story_record.text).contains("★") and not str(archive.story_record.text).contains("最好"),
+		"无评分玩法的回函不得强制显示星级或分数")
+	archive.queue_free()
+	await get_tree().process_frame
+	Save.record_result(42, {"won": true})
+	_expect(Save.all_delivered() and bool(Save.record(42).cleared), "无分数的玩法也能完成并归档")
+	C1958Levels._levels = []
+	_expect(Save.queue_head() == 0 and Save.cleared_count() == 0, "空目录应安全返回已送达且无归档")
+	var merged := C1958Levels.compose(original, [{"id": 42, "scene": one.scene, "reply": one.reply}])
+	_expect(merged.size() == 1 and merged[0].id == 42, "目录增减不应自动补回旧的五个演示")
+	C1958Levels._levels = original
+	Save.data = saved
+
 
 func _check_materials() -> void:
 	_expect(C1958Materials.ids().size() == 6, "材质数量应为 6，实际 %d" % C1958Materials.ids().size())

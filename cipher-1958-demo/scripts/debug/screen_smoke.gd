@@ -205,7 +205,7 @@ func _smoke_archive() -> void:
 	_expect(str(archive.state) == "case", "档案初始应停在包内夹页态（P4）")
 
 	var model_supported := true
-	for count in range(1, 6):
+	for count in [1, 3, 5, 8, 12]:
 		for index in count:
 			var origin := C1958ArchiveSpace.paper_origin(index, count)
 			model_supported = model_supported and origin.x >= 0.0 \
@@ -213,7 +213,7 @@ func _smoke_archive() -> void:
 				and origin.z + C1958ArchiveSpace.PAPER_SIZE.y <= C1958ArchiveSpace.FLOOR_DEPTH
 			var support := origin - Vector3(0, C1958ArchiveSpace.PAPER_THICKNESS, 0)
 			model_supported = model_supported and C1958ArchiveSpace.project(origin).distance_to(C1958ArchiveSpace.project(support)) < 2.0
-	_expect(model_supported, "1～5 份纸夹都必须落在包底范围内且紧贴相邻支撑层")
+	_expect(model_supported, "1～12 份纸夹都必须落在包底范围内且紧贴相邻支撑层")
 	_expect(C1958ArchiveSpace.project(Vector3.ZERO).is_equal_approx(C1958ArchiveSpace.FLOOR_CORNERS[0]) \
 		and C1958ArchiveSpace.project(Vector3(420, 0, 250)).is_equal_approx(C1958ArchiveSpace.FLOOR_CORNERS[2]),
 		"包底四角必须由同一投影校准")

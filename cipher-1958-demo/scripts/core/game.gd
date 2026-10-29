@@ -72,8 +72,14 @@ func letter(id: int) -> Dictionary:
 
 ## 进入关卡：记下关卡与来处，直接切场景（E-14：一步进关，不插居中浮层）。
 func start_level(id: int) -> void:
-	level_id = clampi(id, 1, C1958Levels.count())
-	goto("level")
+	var mission := C1958Levels.get_level(id)
+	var path := str(mission.get("scene", ""))
+	if mission.is_empty() or path.is_empty() or not ResourceLoader.exists(path):
+		push_warning("任务不存在或场景不可用：%d" % id)
+		return
+	level_id = id
+	get_tree().paused = false
+	get_tree().change_scene_to_file(path)
 
 
 ## 打开信封界面：只认存档队首（E-2）。
@@ -88,7 +94,8 @@ func open_envelope(id: int = 0) -> void:
 
 ## 「第 N 封密信」——禁止出现「第 N 关」
 static func letter_label(id: int) -> String:
-	return "第%s封密信" % _cn_number(id)
+	var order := C1958Levels.ids().find(id) + 1
+	return "第%s封密信" % _cn_number(order if order > 0 else id)
 
 
 ## 12345 → "12,345"
@@ -124,4 +131,6 @@ static func _cn_number(value: int) -> String:
 		return "十"
 	if value < 20:
 		return "十" + _CN_DIGITS[value % 10]
+	if value >= 100:
+		return str(value)
 	return _CN_DIGITS[value / 10] + "十" + (_CN_DIGITS[value % 10] if value % 10 != 0 else "")

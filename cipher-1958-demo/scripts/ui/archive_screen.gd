@@ -146,7 +146,7 @@ func _build_files() -> void:
 
 func _cleared_ids() -> Array[int]:
 	var out: Array[int] = []
-	for id in range(1, C1958Levels.count() + 1):
+	for id in C1958Levels.ids():
 		if bool(Save.record(id).get("cleared", false)):
 			out.append(id)
 	return out
@@ -189,10 +189,7 @@ func _add_card_text(card: C1958ArchiveFolder, level: Dictionary, record: Diction
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	card.add_child(title)
 
-	var record_text := "%s · 最好 %s" % [
-		Game.stars_text(int(record.get("stars", 0))),
-		Game.format_number(float(record.get("best", 0))),
-	]
+	var record_text := _record_text(level, record)
 	var stats := _card_label(record_text, 16, 0.8, C1958Fonts.body())
 	stats.position = Vector2(58, 140)
 	stats.size = Vector2(168, 24)
@@ -204,11 +201,17 @@ func _add_card_text(card: C1958ArchiveFolder, level: Dictionary, record: Diction
 func _show_folder_caption(level_id: int) -> void:
 	_caption_id = level_id
 	var record := Save.record(level_id)
-	%FolderCaption.text = "%s\n%s · 最好成效 %s" % [
+	%FolderCaption.text = "%s\n%s" % [
 		_short_title(C1958Levels.get_level(level_id)),
-		Game.stars_text(int(record.get("stars", 0))),
-		Game.format_number(float(record.get("best", 0))),
+		_record_text(C1958Levels.get_level(level_id), record),
 	]
+
+
+func _record_text(mission: Dictionary, record: Dictionary) -> String:
+	if not bool(mission.get("scored", false)):
+		return "已完成 · 回信已归档"
+	return "%s · 最好 %s" % [Game.stars_text(int(record.get("stars", 0))),
+		Game.format_number(float(record.get("best", 0)))]
 
 
 func _clear_folder_caption(level_id: int) -> void:
@@ -247,6 +250,8 @@ func _open_story(level_id: int) -> void:
 	if state != "case":
 		return
 	var level := C1958Levels.get_level(level_id)
+	if level.is_empty() or not bool(Save.record(level_id).get("cleared", false)):
+		return
 	_playing_level = level_id
 	_pages = PackedStringArray()
 	for line in _lines(level.get("story", {})):
@@ -258,10 +263,8 @@ func _open_story(level_id: int) -> void:
 	_page = 0
 	story_title.text = str(level.get("title", {}).get("zh", ""))
 	var record := Save.record(level_id)
-	story_record.text = "%s · 最好成绩 %s" % [
-		Game.stars_text(int(record.get("stars", 0))),
-		Game.format_number(float(record.get("best", 0))),
-	]
+	story_record.text = _record_text(level, record)
+	story_replay.visible = bool(level.get("replayable", false))
 	_render_page(false)
 
 	_pulled_card = null
@@ -381,7 +384,7 @@ func _close_story() -> void:
 ## 「任务回忆」：重进这一封对应的关卡（B-6）。
 ## 档案只收已通关的密信（B-3），所以走到这里的一定是已通关关卡。
 func _replay_level() -> void:
-	if state != "story" or _playing_level <= 0:
+	if state != "story" or _playing_level <= 0 or not story_replay.visible:
 		return
 	Sfx.click()
 	Game.start_level(_playing_level)

@@ -53,7 +53,7 @@ static func paper_quad(origin: Vector3) -> Array[Vector2]:
 
 static func paper_origin(index: int, count: int) -> Vector3:
 	# 每枚纸在同一块包底内错开；厚度逐层累加，不凭空抬高整叠。
-	var spacing := 29.0 if count >= 4 else 36.0
+	var spacing := minf(36.0, (FLOOR_WIDTH - PAPER_SIZE.x) / maxf(1, count - 1))
 	var total_width := PAPER_SIZE.x + spacing * float(count - 1)
 	return Vector3((FLOOR_WIDTH - total_width) * 0.5 + spacing * index,
 		PAPER_THICKNESS * float(index + 1), 71.0)

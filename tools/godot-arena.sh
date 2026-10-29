@@ -123,7 +123,17 @@ for row in data.get('levels', []):
 PY
 }
 
-LEVELS=(${LEVEL_FILTER:-1 2 3 4 5})
+if [ -n "$LEVEL_FILTER" ]; then
+    LEVELS=("$LEVEL_FILTER")
+else
+    LEVELS=($(python3 - "$PROJECT_DIR/data/mission_catalog.json" <<'PYTHON'
+import json, sys
+for mission in json.load(open(sys.argv[1], encoding='utf-8')):
+    if mission.get('scene') == 'res://scenes/game/level.tscn':
+        print(mission['id'])
+PYTHON
+    ))
+fi
 echo "------------------------------------------------------------"
 echo "▶ 可通关性（${LEVELS[*]}，每关最多 $TRIES 次尝试）"
 

@@ -95,7 +95,7 @@ func record(level_id: int) -> Dictionary:
 
 ## 当前密信（队首）：尚未通关的下一封；全部送达返回 0。
 func queue_head() -> int:
-	for id in range(1, C1958Levels.count() + 1):
+	for id in C1958Levels.ids():
 		if not bool(record(id).get("cleared", false)):
 			return id
 	return 0
@@ -108,7 +108,7 @@ func all_delivered() -> bool:
 ## 已归档（已通关）的密信数量
 func cleared_count() -> int:
 	var n := 0
-	for id in range(1, C1958Levels.count() + 1):
+	for id in C1958Levels.ids():
 		if bool(record(id).get("cleared", false)):
 			n += 1
 	return n
@@ -117,7 +117,7 @@ func cleared_count() -> int:
 ## 已归档密信的星级合计
 func total_stars() -> int:
 	var sum := 0
-	for id in range(1, C1958Levels.count() + 1):
+	for id in C1958Levels.ids():
 		sum += int(record(id).get("stars", 0))
 	return sum
 

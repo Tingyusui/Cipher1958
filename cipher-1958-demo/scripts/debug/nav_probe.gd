@@ -185,6 +185,19 @@ class _Driver extends Node:
 
 		await _check_framework()
 
+		var original: Array[Dictionary] = C1958Levels.list().duplicate(true)
+		var alternate: Dictionary = original[0].duplicate(true)
+		alternate.id = 42
+		alternate.scene = "res://scenes/menu/settings.tscn"
+		alternate.scored = false
+		C1958Levels._levels = [alternate]
+		Game.start_level(42)
+		var routed := await _wait_scene(alternate.scene)
+		_expect(routed != null and Game.level_id == 42, "不同玩法必须按任务独立场景路由，不能按数组下标或固定弹弓场景")
+		C1958Levels._levels = original
+		Save.data["levels"] = {}
+		Game.level_id = 0
+
 		# ① 关卡 → 书桌：HUD 的退出信号要真的把关卡切回主界面
 		Game.goto("level")
 		var level := await _wait_scene("res://scenes/game/level.tscn")
