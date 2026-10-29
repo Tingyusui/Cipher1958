@@ -15,6 +15,13 @@ const VERSION := 1
 signal progress_changed
 
 var data: Dictionary = {}
+## 自检、导航探针与截图必须只改内存，不能覆盖玩家的正式存档。
+var persistence_enabled := true
+
+
+func use_memory_only() -> void:
+	persistence_enabled = false
+	data = defaults()
 
 
 func _ready() -> void:
@@ -58,6 +65,8 @@ func load_data() -> Dictionary:
 
 
 func save_data() -> void:
+	if not persistence_enabled:
+		return
 	var file := FileAccess.open(PATH, FileAccess.WRITE)
 	if file == null:
 		push_warning("存档写入失败：%s" % PATH)

@@ -52,6 +52,10 @@
 
 ## [未发布]
 
+### 2026-10-29
+
+- CHG-0104 | fix | cipher-1958-demo | 自检存档改为内存模式：静态、冒烟、导航、截图与自动打靶入口均禁用落盘，避免测试成绩覆盖玩家进度；复跑截图及完整验证前后正式存档 SHA-256 一致 | clauses=E-17 | commit=pending | evidence=review/2026-10-29-framework/REVIEW.md + npm run godot:verify
+
 ### 2026-10-27
 
 - CHG-0102 | fix | cipher-1958-demo | 修正档案包口真实内沿与右前角标定，补右侧壁遮挡并同步内底转角；新增前沿/右角三倍截图及有纸与无纸包壁像素对照，命中与显示共用轮廓 | clauses=B-5,B-7,G-5 | commit=a56167c | evidence=review/2026-10-27-archive-rim/REVIEW.md + npm run godot:verify + npm run track:check

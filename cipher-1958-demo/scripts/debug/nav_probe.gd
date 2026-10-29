@@ -12,6 +12,7 @@ extends Node
 
 
 func _ready() -> void:
+	Save.use_memory_only()
 	# 驱动器必须挂到 SceneTree 根、与本场景平级：Game.goto 切场景会释放 current_scene，
 	# 挂在场景内的节点会跟着死掉，后面的验证就做不完了。
 	var driver := _Driver.new()

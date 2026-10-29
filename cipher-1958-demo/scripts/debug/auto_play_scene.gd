@@ -15,6 +15,7 @@ var level: Node = null
 
 
 func _ready() -> void:
+	Save.use_memory_only()
 	var args := parse_args()
 	Game.level_id = int(args.get("level", 1))
 	level = LEVEL_SCENE.instantiate()

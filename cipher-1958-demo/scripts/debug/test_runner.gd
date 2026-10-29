@@ -17,6 +17,7 @@ var _checks := 0
 
 
 func _ready() -> void:
+	Save.use_memory_only()
 	print("======== 《密信·1958》Godot 原型 · 静态自检 ========")
 	await _check_fonts()
 	_check_levels()
