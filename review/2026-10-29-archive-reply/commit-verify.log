@@ -1,0 +1,99 @@
+
+> cipher-1958@0.2.0 verify
+> npm run test:tools && npm run catalog:check && npm run track:check && npm run godot:verify
+
+
+> cipher-1958@0.2.0 test:tools
+> node --test tests/*.test.js
+
+✔ 成功标记不能掩盖 stderr 引擎错误 (1.049125ms)
+✔ 非零退出与失败标记都阻止通过，保留断言计数 (0.377042ms)
+✔ 目录允许空、非连续 ID、重排及任意任务数量 (1.789083ms)
+✔ 重复 ID、缺失场景和不完整回函必须阻止通过 (0.207ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77.289708
+
+> cipher-1958@0.2.0 catalog:check
+> node tools/mission-catalog-check.js
+
+任务目录通过：5 项，稳定标识 / 独立场景 / 完成回函齐全
+
+> cipher-1958@0.2.0 track:check
+> node tools/changelog-check.js
+
+功能改动台账校验 · CHANGELOG.md
+────────────────────────────────────────────────────────────────
+台账记录      : 109 条（免登记提交 11 条）
+功能类提交    : 71 个（feat / fix / perf / refactor）
+已登记覆盖    : 71 / 71
+未登记        : 0 ✓
+待回填 sha    : 0
+
+────────────────────────────────────────────────────────────────
+✅ 通过：功能改动已全部登记
+
+> cipher-1958@0.2.0 godot:verify
+> npm run catalog:check && tools/godot-check.sh --project cipher-1958-demo && tools/godot-arena.sh
+
+
+> cipher-1958@0.2.0 catalog:check
+> node tools/mission-catalog-check.js
+
+任务目录通过：5 项，稳定标识 / 独立场景 / 完成回函齐全
+Godot 静态检查 · 4.7.2.stable.mono.official.ed1daf0bf
+工程：cipher-1958-demo    脚本数：40
+----------------------------------------------------------------------
+第一轮 · 逐脚本 --check-only
+✓ res://scripts/art/backdrop.gd
+✓ res://scripts/art/desk.gd
+✓ res://scripts/art/material_art.gd
+✓ res://scripts/art/theme_palette.gd
+✓ res://scripts/core/fonts.gd
+✓ res://scripts/core/save.gd
+✓ res://scripts/core/theme_setup.gd
+✓ res://scripts/data/levels.gd
+✓ res://scripts/data/materials.gd
+✓ res://scripts/debug/auto_play.gd
+✓ res://scripts/debug/option_state_debug.gd
+✓ res://scripts/game/aim_guide.gd
+✓ res://scripts/game/block.gd
+✓ res://scripts/game/blocks.gd
+✓ res://scripts/game/constants.gd
+✓ res://scripts/game/particles.gd
+✓ res://scripts/game/projectile.gd
+✓ res://scripts/ui/archive_folder.gd
+✓ res://scripts/ui/archive_space.gd
+✓ res://scripts/ui/menu_backdrop.gd
+✓ res://scripts/ui/menu_gear.gd
+✓ res://scripts/ui/menu_hotspot.gd
+✓ res://scripts/ui/menu_prop.gd
+✓ res://scripts/ui/wax_button.gd
+----------------------------------------------------------------------
+第二轮 · 完整工程上下文加载（含 autoload）
+✓ 40 个脚本全部加载通过（含 16 个依赖 autoload 的脚本）
+  （第一轮对以下脚本只报了 autoload 名解析不到，已由第二轮复核：res://scripts/core/game.gd res://scripts/core/sfx.gd res://scripts/debug/auto_play_scene.gd res://scripts/debug/nav_probe.gd res://scripts/debug/screen_shot.gd res://scripts/debug/screen_smoke.gd res://scripts/debug/test_runner.gd res://scripts/game/level.gd res://scripts/ui/archive_screen.gd res://scripts/ui/briefcase_prop.gd res://scripts/ui/envelope_prop.gd res://scripts/ui/envelope_screen.gd res://scripts/ui/level_hud.gd res://scripts/ui/main_menu.gd res://scripts/ui/prop.gd res://scripts/ui/settings_screen.gd）
+----------------------------------------------------------------------
+✅ 全部通过：40 个脚本无解析 / 类型 / 编译错误
+▶ 静态自检（字体 / 关卡数据 / 场景装配）
+  SELFCHECK_OK 90 项检查全部通过
+------------------------------------------------------------
+▶ 界面冒烟（主界面 / 信封三态 / 档案 / 设置 / 关卡内交互）
+  SMOKE_OK 116 项交互检查全部通过
+------------------------------------------------------------
+▶ 端到端导航（关卡 → 书桌 → 信封界面，真实走 Game.goto）
+  NAV_OK 33 项端到端导航检查全部通过
+------------------------------------------------------------
+▶ 可通关性（1 2 3 4 5，每关最多 2 次尝试）
+  ✓ 第 1 封密信：OUTCOME {"level":1,"score":1120,"shots_used":1,"stars":3,"targets_left":0,"tries":1,"won":true}
+  ✓ 第 2 封密信：OUTCOME {"level":2,"score":1560,"shots_used":1,"stars":2,"targets_left":0,"tries":1,"won":true}
+  ✓ 第 3 封密信：OUTCOME {"level":3,"score":1840,"shots_used":1,"stars":3,"targets_left":0,"tries":1,"won":true}
+  ✓ 第 4 封密信：OUTCOME {"level":4,"score":2210,"shots_used":1,"stars":3,"targets_left":0,"tries":1,"won":true}
+  ✓ 第 5 封密信：OUTCOME {"level":5,"score":2930,"shots_used":1,"stars":3,"targets_left":0,"tries":1,"won":true}
+------------------------------------------------------------
+✅ 全部通过：静态自检 + 5 关可通关性

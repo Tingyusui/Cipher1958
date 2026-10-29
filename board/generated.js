@@ -1,33 +1,68 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-27T14:08:01.363Z",
-  "generatedAtLocal": "2026/10/27 22:08:01",
+  "generatedAt": "2026-10-29T12:39:06.259Z",
+  "generatedAtLocal": "2026/10/29 20:39:06",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 128,
+    "totalCommits": 135,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "13729c0",
-      "date": "2026-10-27",
-      "subject": "chore: 忽略散落参考文件和重复过程截图"
+      "sha": "0d3ebb6",
+      "date": "2026-10-29",
+      "subject": "ui(cipher-1958-demo): 档案内页单页回复已完成任务"
     },
     "branch": "main",
-    "dirty": 2,
-    "commitsLast7Days": 46,
+    "dirty": 4,
+    "commitsLast7Days": 36,
     "byType": {
-      "chore": 38,
-      "fix": 17,
-      "ui": 11,
+      "ui": 12,
+      "refactor": 4,
+      "fix": 20,
+      "chore": 39,
       "docs": 6,
       "feat": 47,
       "merge": 1,
       "other": 4,
-      "refactor": 2,
       "docx": 1,
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "0d3ebb6",
+        "date": "2026-10-29",
+        "subject": "ui(cipher-1958-demo): 档案内页单页回复已完成任务"
+      },
+      {
+        "sha": "e8fb8b5",
+        "date": "2026-10-29",
+        "subject": "refactor(cipher-1958-demo): 按稳定任务标识路由独立玩法"
+      },
+      {
+        "sha": "8a02a6e",
+        "date": "2026-10-29",
+        "subject": "refactor(tooling): 停止 H5 维护与跨端验收"
+      },
+      {
+        "sha": "8442fa6",
+        "date": "2026-10-29",
+        "subject": "fix(cipher-1958-demo): 修复界面返回与档案转场"
+      },
+      {
+        "sha": "ec30663",
+        "date": "2026-10-29",
+        "subject": "fix(h5-demo): 补齐 Esc 分层返回"
+      },
+      {
+        "sha": "32f238f",
+        "date": "2026-10-29",
+        "subject": "fix(cipher-1958-demo): 隔离自检与玩家存档"
+      },
+      {
+        "sha": "88cdfc2",
+        "date": "2026-10-27",
+        "subject": "chore: 回填美术改动提交号并刷新看板"
+      },
       {
         "sha": "13729c0",
         "date": "2026-10-27",
@@ -52,41 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "a1866c7",
         "date": "2026-10-27",
         "subject": "chore: 刷新看板（交付路线与校验基线）"
-      },
-      {
-        "sha": "e59a8ac",
-        "date": "2026-10-27",
-        "subject": "chore: 回填 CHG-0096~0098 提交号"
-      },
-      {
-        "sha": "ed0a15a",
-        "date": "2026-10-27",
-        "subject": "chore(h5-demo): 未迁移的旁白与信纸契约断言改为显式 TODO"
-      },
-      {
-        "sha": "01b23b7",
-        "date": "2026-10-27",
-        "subject": "fix(h5-demo): 存储写失败后回退内存进度，重置失败不恢复旧档"
-      },
-      {
-        "sha": "a11db09",
-        "date": "2026-10-27",
-        "subject": "chore(h5-demo): 子集覆盖审计不再随完整字体缺失而跳过"
-      },
-      {
-        "sha": "00264d2",
-        "date": "2026-10-27",
-        "subject": "chore: 增加 npm run verify 与 GitHub Actions 基线"
-      },
-      {
-        "sha": "a7f6d5a",
-        "date": "2026-10-27",
-        "subject": "fix(tooling): 看板合并 Godot stderr 与退出码，并显示 H5 待迁移"
-      },
-      {
-        "sha": "d6316be",
-        "date": "2026-10-27",
-        "subject": "docs: 收敛 Godot 交付路线并按现状修订契约与看板"
       }
     ]
   },
@@ -94,16 +94,140 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 102,
+      "entries": 109,
       "exempt": 11,
-      "featureCommits": 66,
-      "registered": 66,
+      "featureCommits": 71,
+      "registered": 71,
       "unregistered": 0,
       "pending": 0,
       "errors": 0,
       "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0109",
+        "date": "2026-10-29",
+        "type": "fix",
+        "area": "cipher-1958-demo",
+        "summary": "合上档案后等待夹页实际归位动画完成再恢复操作，替代同长度计时器，修复偶发页面已恢复但夹页仍禁用的一帧竞态",
+        "clauses": [
+          "B-5",
+          "B-8"
+        ],
+        "commits": [
+          "8442fa6"
+        ],
+        "evidence": "真实输入导航回归 + npm run verify",
+        "pending": false
+      },
+      {
+        "id": "CHG-0108",
+        "date": "2026-10-29",
+        "type": "refactor",
+        "area": "cipher-1958-demo",
+        "summary": "增加有序任务目录，以稳定 ID 关联存档与档案；每项独立指定玩法场景、回函、评分和回忆开关，支持增减/重排与无分数任务，纸叠间距按数量计算并移除五封完成提示",
+        "clauses": [
+          "E-2",
+          "E-16",
+          "E-17",
+          "B-1",
+          "B-4",
+          "B-6"
+        ],
+        "commits": [
+          "e8fb8b5"
+        ],
+        "evidence": "npm run catalog:check + npm run test:tools + npm run godot:verify",
+        "pending": false
+      },
+      {
+        "id": "CHG-0107",
+        "date": "2026-10-29",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "档案改为牛皮档案夹内页上的单页完成回函，与密信三段结构对应；删除旧剧情/结语拼接、下一页与页码，不再复用撕裂信纸；五份演示回复以已办妥口吻回信，长文内页滚动",
+        "clauses": [
+          "B-2",
+          "B-5",
+          "B-6",
+          "B-8"
+        ],
+        "commits": [
+          "e8fb8b5",
+          "0d3ebb6"
+        ],
+        "evidence": "review/2026-10-29-archive-reply/REVIEW.md + npm run godot:verify",
+        "pending": false
+      },
+      {
+        "id": "CHG-0106",
+        "date": "2026-10-29",
+        "type": "docs",
+        "area": "docs",
+        "summary": "用户决定只维护 Godot：冻结 H5，移除默认 H5/parity 校验与 CI 依赖，看板只采集 Godot；同步仓库协作规则与正式任务制作路线",
+        "clauses": [
+          "G-6"
+        ],
+        "commits": [
+          "8a02a6e"
+        ],
+        "evidence": "npm run test:tools + npm run catalog:check + npm run board",
+        "pending": false
+      },
+      {
+        "id": "CHG-0105",
+        "date": "2026-10-29",
+        "type": "fix",
+        "area": "h5-demo",
+        "summary": "同步 Esc 分层返回：档案重读先合上再回书桌，信封与设置可退出，长按及转场期间不重复导航；新增三个键盘事件行为回归",
+        "clauses": [
+          "B-9",
+          "E-15"
+        ],
+        "commits": [
+          "ec30663"
+        ],
+        "evidence": "node --test h5-demo/tests/navigation.test.js + npm --prefix h5-demo run verify",
+        "pending": false
+      },
+      {
+        "id": "CHG-0104",
+        "date": "2026-10-29",
+        "type": "fix",
+        "area": "cipher-1958-demo",
+        "summary": "自检存档改为内存模式：静态、冒烟、导航、截图与自动打靶入口均禁用落盘，避免测试成绩覆盖玩家进度；复跑截图及完整验证前后正式存档 SHA-256 一致",
+        "clauses": [
+          "E-17"
+        ],
+        "commits": [
+          "32f238f"
+        ],
+        "evidence": "review/2026-10-29-framework/REVIEW.md + npm run godot:verify",
+        "pending": false
+      },
+      {
+        "id": "CHG-0103",
+        "date": "2026-10-29",
+        "type": "fix",
+        "area": "cipher-1958-demo",
+        "summary": "框架交互复核：档案返回按钮移到包口前景之上，抽信改为单张信纸连续移动并取消打开及合上闪白；补档案/信封/设置分层 Esc 返回、滚动正文点击显现、存档队首读取、齿轮防重复切场与结算防暂停遮蔽；先修订 B-8 并新增 B-9，增加真实鼠标/键盘导航与按钮像素验证",
+        "clauses": [
+          "B-2",
+          "B-5",
+          "B-8",
+          "B-9",
+          "E-2",
+          "E-14",
+          "E-15",
+          "E-18",
+          "M-8"
+        ],
+        "commits": [
+          "8442fa6"
+        ],
+        "evidence": "review/2026-10-29-framework/REVIEW.md + npm run godot:verify",
+        "pending": false
+      },
       {
         "id": "CHG-0102",
         "date": "2026-10-27",
@@ -1728,10 +1852,10 @@ window.BOARD_GENERATED = {
     "h5": {
       "label": "h5-demo 源码与工具",
       "files": 12,
-      "lines": 4714,
+      "lines": 4724,
       "tests": {
-        "files": 6,
-        "lines": 990
+        "files": 7,
+        "lines": 1048
       },
       "tools": {
         "files": 12,
@@ -1746,11 +1870,11 @@ window.BOARD_GENERATED = {
       "label": "cipher-1958-demo",
       "scripts": {
         "files": 40,
-        "lines": 6774
+        "lines": 7082
       },
       "scenes": {
         "files": 12,
-        "lines": 1500
+        "lines": 1505
       }
     },
     "godotMain": {
@@ -1766,24 +1890,38 @@ window.BOARD_GENERATED = {
     },
     "board": {
       "files": 4,
-      "lines": 1339
+      "lines": 1478
     }
   },
   "checks": {
     "ran": false,
-    "note": "本次使用 --fast，未执行自检"
+    "retired": true,
+    "note": "H5 已于 2026-10-29 停止维护，不再执行其校验或跨端比对"
   },
   "godotChecks": {
-    "ran": false,
-    "note": "本次使用 --fast，未执行自检"
+    "ran": true,
+    "static": {
+      "ok": true,
+      "count": 90,
+      "total": 90,
+      "failures": [],
+      "errors": 0
+    },
+    "smoke": {
+      "ok": true,
+      "count": 116,
+      "total": 116,
+      "failures": [],
+      "errors": 0
+    },
+    "nav": {
+      "ok": true,
+      "count": 33,
+      "total": 33,
+      "failures": [],
+      "errors": 0
+    },
+    "error": null
   },
-  "font": {
-    "codepointsAvailable": 5839,
-    "cjk": 4898,
-    "charsUsed": 742,
-    "charsCovered": 742,
-    "missingCount": 0,
-    "missingList": [],
-    "generatedAt": "2026-10-18T06:23:44.364Z"
-  }
+  "font": null
 };
