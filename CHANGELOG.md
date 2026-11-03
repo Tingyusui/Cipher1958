@@ -52,6 +52,12 @@
 
 ## [未发布]
 
+### 2026-11-03
+
+- CHG-0110 | docs | docs | B-5 契约修订：档案夹悬停仅沿轮廓亮起呼吸暖光、保持原位（废止悬停抽出/抬起），点击后才抽出展开回函，合上推回归位；验收清单同步 | clauses=B-5 | commit=pending | evidence=按用户复审要求对照 README 4.1 与验收清单
+- CHG-0111 | ui | cipher-1958-demo | 两处界面小修：档案夹悬停删除抬起/缩放/z 序抬升（_lift/_drop 移除），只保留轮廓呼吸暖光与标题成绩浮签，点击仍由 play_pull 抽出并展开回函，冒烟补「悬停保持原位」断言；关卡结算「再来一次」文字改黑色并覆盖 normal/hover/pressed/focus 四态（修 grab_focus 后回退默认主题浅色字） | clauses=B-5 | commit=pending | evidence=godot-check 40 脚本全过；godot-arena 静态 90/90、冒烟 117/117（含新断言）、导航 33/33、5/5 关可通关，exit=0
+- CHG-0112 | fix | tooling | godot-arena.sh 从任务目录提取关卡列表时剥掉 Windows Python 输出的 \r：此前 LEVELS 元素带 \r 尾（bash -x 实测 $'1\r'），shots_for_level 查 arena.json 全部落空，第 1~4 关误报「没有参考路径」 | clauses=— | commit=pending | evidence=修复后 godot-arena 全绿 exit=0，5/5 关按参考路径一发达成
+
 ### 2026-10-29
 
 - CHG-0106 | docs | docs | 用户决定只维护 Godot：冻结 H5，移除默认 H5/parity 校验与 CI 依赖，看板只采集 Godot；同步仓库协作规则与正式任务制作路线 | clauses=G-6 | commit=8a02a6e | evidence=npm run test:tools + npm run catalog:check + npm run board

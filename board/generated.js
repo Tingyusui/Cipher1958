@@ -1,26 +1,26 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-10-29T12:39:06.259Z",
-  "generatedAtLocal": "2026/10/29 20:39:06",
+  "generatedAt": "2026-11-03T08:29:19.154Z",
+  "generatedAtLocal": "2026/11/3 16:29:19",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 135,
+    "totalCommits": 136,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "0d3ebb6",
+      "sha": "9334f6c",
       "date": "2026-10-29",
-      "subject": "ui(cipher-1958-demo): 档案内页单页回复已完成任务"
+      "subject": "docs: 回填提交台账并保存验收记录"
     },
     "branch": "main",
-    "dirty": 4,
-    "commitsLast7Days": 36,
+    "dirty": 8,
+    "commitsLast7Days": 20,
     "byType": {
+      "docs": 7,
       "ui": 12,
       "refactor": 4,
       "fix": 20,
       "chore": 39,
-      "docs": 6,
       "feat": 47,
       "merge": 1,
       "other": 4,
@@ -28,6 +28,11 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "9334f6c",
+        "date": "2026-10-29",
+        "subject": "docs: 回填提交台账并保存验收记录"
+      },
       {
         "sha": "0d3ebb6",
         "date": "2026-10-29",
@@ -82,11 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "49ffa91",
         "date": "2026-10-27",
         "subject": "ui: 统一设置纸墨风格并修整火漆与重读排版"
-      },
-      {
-        "sha": "a1866c7",
-        "date": "2026-10-27",
-        "subject": "chore: 刷新看板（交付路线与校验基线）"
       }
     ]
   },
@@ -94,16 +94,59 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 109,
+      "entries": 112,
       "exempt": 11,
       "featureCommits": 71,
       "registered": 71,
       "unregistered": 0,
-      "pending": 0,
+      "pending": 3,
       "errors": 0,
-      "warnings": 0
+      "warnings": 3
     },
     "entries": [
+      {
+        "id": "CHG-0112",
+        "date": "2026-11-03",
+        "type": "fix",
+        "area": "tooling",
+        "summary": "godot-arena.sh 从任务目录提取关卡列表时剥掉 Windows Python 输出的 \\r：此前 LEVELS 元素带 \\r 尾（bash -x 实测 $'1\\r'），shots_for_level 查 arena.json 全部落空，第 1~4 关误报「没有参考路径」",
+        "clauses": [],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "修复后 godot-arena 全绿 exit=0，5/5 关按参考路径一发达成",
+        "pending": true
+      },
+      {
+        "id": "CHG-0111",
+        "date": "2026-11-03",
+        "type": "ui",
+        "area": "cipher-1958-demo",
+        "summary": "两处界面小修：档案夹悬停删除抬起/缩放/z 序抬升（_lift/_drop 移除），只保留轮廓呼吸暖光与标题成绩浮签，点击仍由 play_pull 抽出并展开回函，冒烟补「悬停保持原位」断言；关卡结算「再来一次」文字改黑色并覆盖 normal/hover/pressed/focus 四态（修 grab_focus 后回退默认主题浅色字）",
+        "clauses": [
+          "B-5"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "godot-check 40 脚本全过；godot-arena 静态 90/90、冒烟 117/117（含新断言）、导航 33/33、5/5 关可通关，exit=0",
+        "pending": true
+      },
+      {
+        "id": "CHG-0110",
+        "date": "2026-11-03",
+        "type": "docs",
+        "area": "docs",
+        "summary": "B-5 契约修订：档案夹悬停仅沿轮廓亮起呼吸暖光、保持原位（废止悬停抽出/抬起），点击后才抽出展开回函，合上推回归位；验收清单同步",
+        "clauses": [
+          "B-5"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "按用户复审要求对照 README 4.1 与验收清单",
+        "pending": true
+      },
       {
         "id": "CHG-0109",
         "date": "2026-10-29",
@@ -1844,9 +1887,38 @@ window.BOARD_GENERATED = {
       }
     ],
     "unregistered": [],
-    "pending": [],
+    "pending": [
+      {
+        "id": "CHG-0110",
+        "summary": "B-5 契约修订：档案夹悬停仅沿轮廓亮起呼吸暖光、保持原位（废止悬停抽出/抬起），点击后才抽出展开回函，合上推回归位；验收清单同步",
+        "line": 57
+      },
+      {
+        "id": "CHG-0111",
+        "summary": "两处界面小修：档案夹悬停删除抬起/缩放/z 序抬升（_lift/_drop 移除），只保留轮廓呼吸暖光与标题成绩浮签，点击仍由 play_pull 抽出并展开回函，冒烟补「悬停保持原位」断言；关卡结算「再来一次」文字改黑色并覆盖 normal/hover/pressed/focus 四态（修 grab_focus 后回退默认主题浅色字）",
+        "line": 58
+      },
+      {
+        "id": "CHG-0112",
+        "summary": "godot-arena.sh 从任务目录提取关卡列表时剥掉 Windows Python 输出的 \\r：此前 LEVELS 元素带 \\r 尾（bash -x 实测 $'1\\r'），shots_for_level 查 arena.json 全部落空，第 1~4 关误报「没有参考路径」",
+        "line": 59
+      }
+    ],
     "errors": [],
-    "warnings": []
+    "warnings": [
+      {
+        "line": 57,
+        "message": "CHG-0110 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 58,
+        "message": "CHG-0111 尚未提交（commit=pending）：提交后请回填 sha"
+      },
+      {
+        "line": 59,
+        "message": "CHG-0112 尚未提交（commit=pending）：提交后请回填 sha"
+      }
+    ]
   },
   "code": {
     "h5": {
@@ -1870,11 +1942,11 @@ window.BOARD_GENERATED = {
       "label": "cipher-1958-demo",
       "scripts": {
         "files": 40,
-        "lines": 7082
+        "lines": 7052
       },
       "scenes": {
         "files": 12,
-        "lines": 1505
+        "lines": 1509
       }
     },
     "godotMain": {
@@ -1909,8 +1981,8 @@ window.BOARD_GENERATED = {
     },
     "smoke": {
       "ok": true,
-      "count": 116,
-      "total": 116,
+      "count": 117,
+      "total": 117,
       "failures": [],
       "errors": 0
     },

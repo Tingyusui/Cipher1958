@@ -39,7 +39,6 @@ var _focused := false
 var _hover := 0.0
 var _time := 0.0
 var _base_z := 0
-var _lift_tween: Tween
 var _pull_tween: Tween
 var _face: Node2D
 var _glow: GlowLayer
@@ -273,39 +272,14 @@ func _on_focus_exited() -> void:
 	_refresh_pose()
 
 
+## B-5：悬停只保留轮廓暖光与标题成绩浮签，夹子保持原位不抬起；点击后才由 play_pull 抽出。
 func _refresh_pose() -> void:
 	if not interactive:
 		return
 	if _mouse_inside or _focused:
-		_lift()
+		preview_started.emit(level_id)
 	else:
-		_drop()
-
-
-func _lift() -> void:
-	preview_started.emit(level_id)
-	get_parent().move_child(self, -1)
-	_kill_lift()
-	_lift_tween = create_tween().set_parallel(true)
-	_lift_tween.tween_property(self, "position", rest_position + Vector2(-28, -30), 0.18) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	_lift_tween.tween_property(self, "scale", Vector2(1.02, 1.02), 0.18) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	z_index = _base_z + 12
-
-
-func _drop() -> void:
-	preview_ended.emit(level_id)
-	_kill_lift()
-	_lift_tween = create_tween().set_parallel(true)
-	_lift_tween.tween_property(self, "position", rest_position, 0.18) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	_lift_tween.tween_property(self, "scale", Vector2.ONE, 0.18) \
-			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	_lift_tween.finished.connect(func() -> void:
-		if interactive and not _mouse_inside and not _focused:
-			z_index = _base_z
-			_sort_input_order())
+		preview_ended.emit(level_id)
 
 
 ## Control 的鼠标命中按兄弟顺序，不能只升 z_index，否则抽起的纸仍会被下层抢点。
@@ -316,12 +290,6 @@ func _sort_input_order() -> void:
 		get_parent().move_child(siblings[i], i)
 
 
-func _kill_lift() -> void:
-	if _lift_tween != null and _lift_tween.is_valid():
-		_lift_tween.kill()
-
-
 func _kill_tweens() -> void:
-	_kill_lift()
 	if _pull_tween != null and _pull_tween.is_valid():
 		_pull_tween.kill()

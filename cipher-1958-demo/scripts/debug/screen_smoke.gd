@@ -238,6 +238,8 @@ func _smoke_archive() -> void:
 		_expect(not str(archive.get_node("%FolderCaption").text).is_empty(), "悬停档案应提供完整标题与成绩")
 		card._process(0.2)
 		_expect(float(card.get("_hover")) > 0.5, "档案夹悬停没有亮起轮廓暖光（P4）")
+		_expect(card.position.is_equal_approx(card.rest_position) and card.z_index == card._base_z,
+				"悬停档案夹应保持原位不抬起（B-5）")
 		card.mouse_exited.emit()
 		card._process(0.5)
 		_expect(float(card.get("_hover")) <= 0.0, "档案夹移出后暖光没有熄灭")
