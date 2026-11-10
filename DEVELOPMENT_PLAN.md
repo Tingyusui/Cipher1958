@@ -23,16 +23,50 @@
 
 各人从同一基线开始，可按需创建多个任务。作者分支只提交自己目录内的任务包，无须同步其他作者的分支。共享界面或工具改动独立提交给集成人，再让三条分支跟进共同基线。
 
+### 首次发布分支（rongjin 执行一次）
+
+在项目根目录运行下面的命令，将三条已创建的本地分支发布到团队远程仓库。分支已发布时，队友可以直接按下一节操作。
+
 ```bash
-git fetch origin
-git switch --track origin/levels/rongjin
-npm run mission:new -- rongjin sample-name
-npm run mission:preview -- rongjin/sample-name
-npm run catalog:check
-npm run mission:check
+git push -u origin levels/rongjin levels/qp0901 levels/flyto
 ```
 
-首条切换命令适用于本地尚无同名分支的工作区。任务短名用小写英文、数字和连字符。创建命令会分配该作者目录的下一个 ID 并生成可点击的测试骨架。替换骨架、写完来信与回函后，将 `draft` 改为 `false`。预览可启动未排入发行顺序的任务，只使用内存存档。需要逐项测试开信或回函时，可在本地临时将待测的非草稿任务排入顺序表，验证后恢复顺序表。
+### 首次加入（每人切到自己的分支）
+
+先用团队仓库地址克隆项目，已有本地副本时直接打开该目录。以下以 qp0901 为例，rongjin 和 flyto 把命令里的 `qp0901` 换成自己的名字。
+
+```bash
+git fetch origin
+git switch --track origin/levels/qp0901
+git status --short --branch
+```
+
+状态第一行应显示自己的分支。若本地已经有同名分支，直接运行 `git switch levels/qp0901`。之后每次开工前，在自己的分支运行 `git pull --ff-only` 同步已发布的改动。
+
+### 创建、验证和提交任务
+
+下面两条命令只在新建任务时使用。任务短名用小写英文、数字和连字符。
+
+```bash
+npm run mission:new -- qp0901 sample-name
+npm run mission:preview -- qp0901/sample-name
+```
+
+创建命令会分配该作者目录的下一个 ID 并生成可点击的测试骨架。后续继续编辑这个任务目录即可。替换骨架、写完来信与回函后，将 `draft` 改为 `false`。预览可启动未排入发行顺序的任务，只使用内存存档。需要逐项测试开信或回函时，可在本地临时将待测的非草稿任务排入顺序表，验证后恢复顺序表。
+
+准备提交时，先确认当前分支和变更范围，再只添加自己的任务目录。把示例任务名和提交说明换成这次的实际内容。
+
+```bash
+git status --short --branch
+npm run catalog:check
+npm run mission:check
+git add -- cipher-1958-demo/missions/qp0901/sample-name/
+git diff --cached --name-only
+git commit -m "narrative(cipher-1958-demo): 完成示例任务的来信与玩法"
+git push
+```
+
+确认待提交清单只有自己的任务包文件，提交后推送到自己的远程分支。任务完成时，把分支名和任务目录交给集成人安排合并。
 
 ## 任务包契约
 
