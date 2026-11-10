@@ -1,40 +1,53 @@
-# 《密信·1958》收敛与交付计划
+# 《密信·1958》正式版工程规范
 
-更新：2026-10-29。视觉与交互以 [README.md](README.md) 为唯一契约。
+正式版基线为 `1.0.0-dev`。Godot 4.7.2、GDScript、Node 22+，完整回归另需 Bash 和 Python 3。打开 `cipher-1958-demo/project.godot`。沿用工程路径以保留已有场景、资源和提交历史。UI 与叙事契约见 [README](README.md)。
 
-## 维护范围
+## 工程分工
 
-只维护 `cipher-1958-demo/`，作为正式 Godot 交付的基础。`h5-demo/` 冻结为历史原型，不再同步内容、界面或参与默认校验；`cipher-1958/` 历史骨架保持暂停。不再要求跨端 parity。
+| 路径 | 职责 |
+| --- | --- |
+| `cipher-1958-demo/scenes/menu/`、`scripts/core/`、`scripts/ui/` | 书桌、密信、档案、设置、导航和存档 |
+| `cipher-1958-demo/missions/<作者>/<短名>/` | 单个任务包的来信、回函、独立场景、玩法脚本和专属资源 |
+| `cipher-1958-demo/missions/release_order.json` | 发行版投递顺序，由集成人维护 |
+| `cipher-1958-demo/selfcheck/`、`scenes/debug/` | 自动化与旧弹弓演示的回归入口 |
 
-## 当前优先级
+`cipher-1958/` 和 `h5-demo/` 冻结。默认运行正式书桌；初始发行顺序为空，显示全部送达及空档案。可用 `npm run godot:demo` 进入五封演示信件，演示存档仅在内存中存在。
 
-1. 完成书桌、密信、任务、回函档案的交互闭环，修复返回、输入、转场和窗口适配。
-2. 档案用牛皮档案夹内页承载单页完成回函，与密信三段阅读结构呼应；无下一页 / 页码，无旧剧情拼接。
-3. 正式关卡由团队后续制作，数量与玩法均未定。当前五个弹弓演示只用于验证框架，不代表正式交付内容。
-4. 存档字段校验、安全写入、语言与画质实际应用、目标平台导出及鼠标 / 触屏验收仍需单独完成。
+## 三人并行制作
 
-## 添加或替换任务
+| 负责人 | 分支 | 专属目录 | 稳定 ID |
+| --- | --- | --- | --- |
+| rongjin | `codex/levels/rongjin` | `missions/rongjin/` | 10000–19999 |
+| qp0901 | `codex/levels/qp0901` | `missions/qp0901/` | 20000–29999 |
+| flyto | `codex/levels/flyto` | `missions/flyto/` | 30000–39999 |
 
-有序目录为 `cipher-1958-demo/data/mission_catalog.json`。每项使用不可复用的正整数 `id`，声明自己的 `scene`、`replayable`、`scored` 和 `reply`。目录顺序代表来信顺序，ID 不代表数组下标。
-
-- 当前 ID 1～5 的密信与弹弓布局来自 `scripts/data/levels.gd`，仅为可替换演示。
-- 新任务可在目录中提供自己的 `title`、`background`、`mission`、`strategy`，无需有弹弓的 `bodies`、`shots` 或 `starScores`。只有指向演示弹弓场景的任务才接受其物理数据校验。
-- 档案只读取独立 `reply.received / completed / note`，以完成口吻回应对应密信，不回退到旧 `story / epilogue`。
-- 玩法场景通过 `Game.start_level(id)` 路由。场景完成时调用 `Save.record_result(id, {"won": true})` 即可推进队首并归档；分数、星级是可选字段。
-- 删除任务不重编号，不删存档中的其他记录；重新排序不改变任务身份。被移除任务的记录保留，但不展示为当前目录的档案。需彻底更换任务含义时使用新 ID，避免旧成绩误认作新任务完成。
-- 当前档案纸叠已按可用包底宽度计算间距，回归覆盖到 12 份；数量进一步增加时仍需验证标题可辨识性，不能仅以“没有越界”当作可用性通过。
-
-## 验证与交付
+各人从同一基线开始，可按需创建多个任务。作者分支只提交自己目录内的任务包，无须同步其他作者的分支。共享界面或工具改动独立提交给集成人，再让三条分支跟进共同基线。
 
 ```bash
-npm run test:tools       # 工具与任务目录规则回归
-npm run catalog:check    # 当前目录唯一标识 / 场景存在 / 回复完整性
-npm run track:check      # 台账登记
-npm run godot:verify     # 编译、数据、界面、导航及当前弹弓演示参考路径
-npm run verify          # 上述完整门槛
-npm run board           # 重新采集 Godot 数据并生成看板
+git fetch origin
+git switch --track origin/codex/levels/rongjin
+npm run mission:new -- rongjin sample-name
+npm run mission:preview -- rongjin/sample-name
+npm run catalog:check
+npm run mission:check
 ```
 
-Node 22+，Godot 版本按工程配置。无需 npm 依赖。CI 当前仅执行工具、目录、台账检查，因为 runner 尚未配置 Godot；不将此门槛误称为完整游戏验收。H5 校验和跨端逐值比对均已从默认工作流移除。
+首条切换命令适用于本地尚无同名分支的工作区。任务短名用小写英文、数字和连字符。创建命令会分配该作者目录的下一个 ID 并生成可点击的测试骨架。替换骨架、写完来信与回函后，将 `draft` 改为 `false`。预览可启动未排入发行顺序的任务，只使用内存存档。需要逐项测试开信或回函时，可在本地临时将待测的非草稿任务排入顺序表，验证后恢复顺序表。
 
-正式发布还须完成目标平台导出、触屏与不同窗口比例、史料与最终美术复核、存档健壮性及 `npm run track:strict`。历史 CA 证书错误须按目标环境复查；不通过过滤 stderr 伪造通过。
+## 任务包契约
+
+- **P-1** 每个包必须有 `level.tscn` 和 `mission.json`。描述文件记录稳定整数 `id`、`draft`、`scored`、`replayable`，以及 `title.zh`、`background.zh`（至少三段）、`mission.zh`、`strategy.zh`（至少两条）、`reply.received/completed/note`。
+- **P-2** 场景根可使用 Godot 的 2D、3D 或界面节点。物理、镜头、输入、角色、HUD、局内状态和胜负由任务控制。专属资源随包提交；允许读取共享美术和主题。反重力等机制可用局部 `Area2D/Area3D`、物体参数或自有控制器。暂停使用场景内节点的处理模式；碰撞、输入与摄像机配置留在包内。任务脚本使用本地 `preload`，以任务根为生命周期边界，退出时释放外部连接或临时资源。
+- **P-3** 包之间禁止引用、读取对方进度、跳转或依赖对方解锁。避免修改全局物理、`InputMap`、全局资源实例和设置。静态校验检查源码里可识别的资源路径，运行时拼接引用和全局副作用由评审核查。
+- **P-4** 从当前场景或它的子节点调用 `Game.finish_mission(self, true)` 提交成功，或用 `false` 记录失败。计分任务可附加 `{"score": 1200, "stars": 3}`。同一次尝试只接收一次结果；成功才归档。用 `Game.restart_mission(self)` 重载当前任务，用 `Game.leave_mission(self)` 返回书桌。任务自行提供结算表现与退出按钮。退出未完成的任务后，下一次仍可从信封进入。
+- **P-5** ID 一经采用永久保留。调整来信顺序不动 ID。下架只移除顺序表中的引用，保留任务包和 ID。彻底更换任务含义时新建任务包。分数、完成记录和回函查找都按稳定 ID。
+
+## 集成与交付
+
+1. 各作者在任务包内附简短验收说明，包含启动、失败（适用时）、重开、完成、归档及回忆（开启时）的操作。作者分支使用 `narrative(cipher-1958-demo): …` 记录任务内容提交。功能台账编号由集成人在纳入正式内容时从根台账顺延分配，避免三人争用台账与顺序表。
+2. 将三个分支的包分别合入共同基线，核对目录归属与任务 ID。共享框架改动仍按 [AGENTS.md](AGENTS.md) 流程单独登记。
+3. 集成人按展示节奏排列 `release_order.json`，例如 `["qp0901/task-b", "rongjin/task-a", "flyto/task-c"]`。这个顺序只决定来信次序。重排、增补或删除投递项后，旧档继续按原 ID 对应。
+4. 运行 `npm run verify`、`npm run board` 和发行前的 `npm run track:strict`。`mission:check` 逐包启动检查首帧，每项任务的完整完成路径按作者说明验证。现有 CI 运行目录、工具和台账校验，完整 Godot 检查在安装指定引擎的环境执行。
+5. `npm run godot:pack` 生成 `build/Cipher1958.pck`，用于框架资源验收。安装匹配的 Godot 导出模板后可用 `npm run godot:export:windows` 导出 Windows 桌面包。交付发行包前复核发行表、字体、史料、资源授权，并在目标机器验证输入、窗口比例及性能。
+
+正式版存档继续读取版本 1。读取顺序为正式存档、备份、原型目录中的旧存档；按字段清洗。写入先准备临时文件，再替换当前存档。原型的任务 ID 1–5 保留在旧档里，正式任务使用独立编号。

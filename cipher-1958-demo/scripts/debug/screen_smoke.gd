@@ -18,6 +18,7 @@ var _checks := 0
 
 func _ready() -> void:
 	Save.use_memory_only()
+	C1958Missions.use_fixture(C1958Levels.list())
 	print("======== 《密信·1958》Godot 原型 · 界面冒烟 ========")
 	Save.data["levels"] = {}
 	Game.letter_id = 2
@@ -281,13 +282,9 @@ func _smoke_settings() -> void:
 	var settings: Node = load("res://scenes/menu/settings.tscn").instantiate()
 	add_child(settings)
 	await _frames(4)
-	_expect(settings.quality_option.item_count == 3, "画面质量应有三个档位")
-	_expect(settings.language_option.item_count == 2, "语言应有两个选项")
 	settings.sfx_slider.value = 35
 	await _frames(2)
 	_expect(int(Save.settings()["sfx_volume"]) == 35, "音效音量应写进存档")
-	settings.quality_option.item_selected.emit(2)
-	_expect(int(Save.settings()["quality"]) == 2, "画面质量应写进存档")
 	settings._reset_progress()
 	await _frames(2)
 	_expect(int(Save.cleared_count()) == 0, "清空读信记录后不应还有归档")

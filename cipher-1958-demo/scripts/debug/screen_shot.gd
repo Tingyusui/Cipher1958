@@ -13,6 +13,7 @@ var _out := ""
 
 func _ready() -> void:
 	Save.use_memory_only()
+	C1958Missions.use_fixture(C1958Levels.list())
 	# 后台启动时窗口被终端盖住，macOS 会节流到不出帧，等 process_frame 就永远等不到
 	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, true)
 	DisplayServer.window_move_to_foreground()

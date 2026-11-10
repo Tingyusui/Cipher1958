@@ -127,7 +127,7 @@ if [ -n "$LEVEL_FILTER" ]; then
     LEVELS=("$LEVEL_FILTER")
 else
     # Windows Python 的 print 输出 \r\n，逐行分词后 \r 会粘在关卡号上导致查不到参考路径，统一剥掉
-    LEVELS=($(python3 - "$PROJECT_DIR/data/mission_catalog.json" <<'PYTHON' | tr -d '\r'
+    LEVELS=($(python3 - "$PROJECT_DIR/selfcheck/demo_catalog.json" <<'PYTHON' | tr -d '\r'
 import json, sys
 for mission in json.load(open(sys.argv[1], encoding='utf-8')):
     if mission.get('scene') == 'res://scenes/game/level.tscn':

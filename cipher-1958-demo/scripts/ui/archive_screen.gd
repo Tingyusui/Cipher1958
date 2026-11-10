@@ -141,7 +141,7 @@ func _build_files() -> void:
 
 func _cleared_ids() -> Array[int]:
 	var out: Array[int] = []
-	for id in C1958Levels.ids():
+	for id in C1958Missions.ids():
 		if bool(Save.record(id).get("cleared", false)):
 			out.append(id)
 	return out
@@ -158,7 +158,7 @@ func _layout_cards() -> void:
 
 
 func _make_folder(level_id: int) -> C1958ArchiveFolder:
-	var level := C1958Levels.get_level(level_id)
+	var level := C1958Missions.get_level(level_id)
 	var record := Save.record(level_id)
 	var card := C1958ArchiveFolder.new()
 	card.name = "Folder%d" % level_id
@@ -197,8 +197,8 @@ func _show_folder_caption(level_id: int) -> void:
 	_caption_id = level_id
 	var record := Save.record(level_id)
 	%FolderCaption.text = "%s\n%s" % [
-		_short_title(C1958Levels.get_level(level_id)),
-		_record_text(C1958Levels.get_level(level_id), record),
+		_short_title(C1958Missions.get_level(level_id)),
+		_record_text(C1958Missions.get_level(level_id), record),
 	]
 
 
@@ -244,7 +244,7 @@ func _on_folder_pressed(level_id: int) -> void:
 func _open_story(level_id: int) -> void:
 	if state != "case":
 		return
-	var level := C1958Levels.get_level(level_id)
+	var level := C1958Missions.get_level(level_id)
 	if level.is_empty() or not bool(Save.record(level_id).get("cleared", false)):
 		return
 	_playing_level = level_id

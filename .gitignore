@@ -43,3 +43,6 @@ h5-demo/assets/fonts/*
 !/review/2026-10-27-archive-rim/right-detail.png
 !/review/2026-10-29-archive-reply/08_reply_2.png
 !/review/2026-10-29-archive-reply/09_reply_long_scrolled.png
+
+# Godot 正式版导出产物。
+/build/

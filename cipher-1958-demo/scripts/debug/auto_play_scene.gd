@@ -16,6 +16,7 @@ var level: Node = null
 
 func _ready() -> void:
 	Save.use_memory_only()
+	C1958Missions.use_fixture(C1958Levels.list())
 	var args := parse_args()
 	Game.level_id = int(args.get("level", 1))
 	level = LEVEL_SCENE.instantiate()
