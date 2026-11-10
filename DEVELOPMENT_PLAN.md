@@ -17,15 +17,15 @@
 
 | 负责人 | 分支 | 专属目录 | 稳定 ID |
 | --- | --- | --- | --- |
-| rongjin | `codex/levels/rongjin` | `missions/rongjin/` | 10000–19999 |
-| qp0901 | `codex/levels/qp0901` | `missions/qp0901/` | 20000–29999 |
-| flyto | `codex/levels/flyto` | `missions/flyto/` | 30000–39999 |
+| rongjin | `levels/rongjin` | `missions/rongjin/` | 10000–19999 |
+| qp0901 | `levels/qp0901` | `missions/qp0901/` | 20000–29999 |
+| flyto | `levels/flyto` | `missions/flyto/` | 30000–39999 |
 
 各人从同一基线开始，可按需创建多个任务。作者分支只提交自己目录内的任务包，无须同步其他作者的分支。共享界面或工具改动独立提交给集成人，再让三条分支跟进共同基线。
 
 ```bash
 git fetch origin
-git switch --track origin/codex/levels/rongjin
+git switch --track origin/levels/rongjin
 npm run mission:new -- rongjin sample-name
 npm run mission:preview -- rongjin/sample-name
 npm run catalog:check
