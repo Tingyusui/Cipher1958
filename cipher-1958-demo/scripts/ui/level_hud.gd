@@ -17,11 +17,7 @@ signal quit_requested
 @onready var letter_label: Label = %LetterLabel
 @onready var pause_button: Button = %PauseButton
 @onready var pause_menu: Control = %PauseMenu
-@onready var result_menu: Control = %ResultMenu
-@onready var result_title: Label = %ResultTitle
-@onready var result_stars: Label = %ResultStars
-@onready var result_note: Label = %ResultNote
-@onready var result_score: Label = %ResultScore
+@onready var result_menu: C1958MissionResult = $ResultMenu
 @onready var toast: Label = %Toast
 
 var paused := false
@@ -39,10 +35,10 @@ func _ready() -> void:
 	%QuitButton.pressed.connect(func() -> void:
 		toggle_pause(false)
 		quit_requested.emit())
-	%RetryButton.pressed.connect(func() -> void:
+	result_menu.retry_requested.connect(func() -> void:
 		hide_result()
 		get_parent().call("restart"))
-	%DeskButton.pressed.connect(func() -> void:
+	result_menu.desk_requested.connect(func() -> void:
 		hide_result()
 		quit_requested.emit())
 	pause_menu.visible = false
@@ -122,26 +118,5 @@ func hide_result() -> void:
 
 # ============================================================ 结算
 
-func show_result(result: Dictionary, level_id: int) -> void:
-	var won := bool(result.get("won", false))
-	result_title.text = "任务达成" if won else "机会用尽"
-	result_title.add_theme_color_override("font_color", C1958Theme.LEATHER if won else C1958Theme.SHADOW)
-	result_stars.text = Game.stars_text(int(result.get("stars", 0))) if won else ""
-	result_score.text = "战果 %s" % Game.format_number(float(result.get("score", 0)))
-
-	var notes := PackedStringArray()
-	if not won:
-		notes.append("还有 %d 处设施未摧毁" % int(result.get("targets_left", 0)))
-	elif bool(result.get("is_new_best", false)):
-		notes.append("新的最好成绩")
-	if won:
-		notes.append("回信已寄出")
-	if int(result.get("unlocked_level", 0)) > 0:
-		var next_id := int(result["unlocked_level"])
-		notes.append("桌上多了一封新密信（%s）" % Game.letter_label(next_id))
-	elif won and Save.all_delivered():
-		notes.append("密信已全部送达")
-	result_note.text = " · ".join(notes)
-
-	result_menu.visible = true
-	%RetryButton.grab_focus()
+func show_result(result: Dictionary) -> void:
+	result_menu.show_result(result)

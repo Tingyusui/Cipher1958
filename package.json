@@ -23,6 +23,7 @@
     "mission:new": "node tools/mission-new.js",
     "mission:preview": "bash tools/godot-mission.sh",
     "mission:check": "bash tools/godot-mission.sh --verify",
+    "godot:formal": "bash tools/godot-mission.sh --formal",
     "godot:demo": "bash tools/godot-mission.sh --demo",
     "godot:pack": "bash tools/godot-export.sh --pack",
     "godot:export:windows": "bash tools/godot-export.sh --windows"

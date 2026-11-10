@@ -7,7 +7,12 @@ PROJECT_DIR="$ROOT/cipher-1958-demo"
 GODOT_BIN="$(godot_find_bin "$ROOT")" || { godot_usage_error; exit 1; }
 
 case "${1:-}" in
+    --formal)
+        "$GODOT_BIN" --headless --path "$PROJECT_DIR" --import --quiet
+        exec "$GODOT_BIN" --path "$PROJECT_DIR"
+        ;;
     --demo)
+        "$GODOT_BIN" --headless --path "$PROJECT_DIR" --import --quiet
         exec "$GODOT_BIN" --path "$PROJECT_DIR" -- --demo
         ;;
     --verify)
@@ -34,7 +39,7 @@ case "${1:-}" in
         done <<< "$keys"
         ;;
     *)
-        if [[ $# -ne 1 || ! "$1" =~ ^(rongjin|qp0901|flyto)/[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+        if [[ $# -ne 1 || ( "$1" != "framework/sample" && ! "$1" =~ ^(rongjin|qp0901|flyto)/[a-z0-9]+(-[a-z0-9]+)*$ ) ]]; then
             echo '用法：npm run mission:preview -- <作者>/<任务短名>' >&2
             exit 1
         fi

@@ -8,7 +8,7 @@ window.BOARD_STATUS = {
     "updatedAt": "2026-11-10",
     "generatedNote": "本页数字分两类：① 人工自评（模块进度、契约状态、风险）来自本文件；② 事实类（git、台账、测试、关卡验证）由 node tools/board-gen.js 现场跑出来。"
   },
-  "headline": "正式版框架已启动。rongjin、qp0901、flyto 各自开发独立任务包，集成只排列发行投递顺序。正式发行表暂为空，五个弹弓样例用于开发回归。",
+  "headline": "正式版框架已启动。rongjin、qp0901、flyto 各自开发独立任务包，集成只排列发行投递顺序。正式版默认投递一封签收样板，原五关 Demo 可单独运行。",
   "legend": [
     {
       "key": "done",
@@ -40,7 +40,7 @@ window.BOARD_STATUS = {
       "status": "正式版基线可运行",
       "facts": [
         "书桌 → 来信 → 独立任务 → 完成归档 → 单页回函；支持重开与按任务配置回忆",
-        "设置提供音效音量与带确认的清档；空发行表支持空信封、空档案",
+        "正式版与 Demo 共用全部书桌美术、拆信、结算、档案与完整设置页",
         "存档按稳定 ID 关联，原子写入，支持备份与原型旧档回退"
       ],
       "evidence": [
@@ -58,7 +58,7 @@ window.BOARD_STATUS = {
       "progress": 20,
       "status": "正式任务待团队制作",
       "facts": [
-        "各作者拥有独立目录、分支和 ID 范围，可创建和单独预览任务包",
+        "最简《交接回执》可签收、结算、归档并回忆；各作者仍可独立预览自己的任务",
         "玩法脚本、资源、密信和回函随包维护；发行顺序单独编排",
         "任务包校验包含标识、叙事字段、草稿、静态资源边界；Godot 可逐包启动检查"
       ],
@@ -109,7 +109,7 @@ window.BOARD_STATUS = {
         "where": "Game / tools/godot-mission.sh"
       },
       {
-        "action": "存档安全写入与设置收敛",
+        "action": "恢复完整设置并保留存档安全写入",
         "clauses": "E-17,S-1",
         "status": "done",
         "where": "Save / settings.tscn"
@@ -378,7 +378,7 @@ window.BOARD_STATUS = {
           "note": "三份独立目录，支持单包预览"
         },
         {
-          "name": "存档安全写入、备份与实际设置",
+          "name": "存档安全写入、备份与完整设置",
           "status": "done",
           "note": "保留版本 1 与已有任务 ID"
         }

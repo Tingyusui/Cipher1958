@@ -73,7 +73,7 @@ func _check_fonts() -> void:
 func _check_save() -> void:
 	_expect(Save.normalize({"version": 999}).is_empty(), "不可读取未知存档版本")
 	var restored := Save.normalize({
-		"version": 1, "settings": {"sfx_volume": 37.0, "language": 1},
+		"version": 1, "settings": {"sfx_volume": 37.0, "music_volume": 52.0, "quality": 9.0, "language": 1},
 		"levels": {"20042": {"cleared": true, "stars": 6.0, "attempts": 2.0},
 			"42": {"cleared": "true", "best": "坏值"}, "001": {"cleared": true}},
 		"stats": [],
@@ -82,7 +82,8 @@ func _check_save() -> void:
 		"旧存档保留稳定 ID，星级限制在 0–3")
 	_expect(not restored.levels["42"].cleared and restored.levels["42"].best == 0
 		and not restored.levels.has("001"), "损坏字段回退，非标准 ID 不会串档")
-	_expect(restored.settings == {"sfx_volume": 37}, "保留音效，丢弃过期设置")
+	_expect(restored.settings == {"sfx_volume": 37, "music_volume": 52, "quality": 2, "language": 1},
+		"保留 Demo 设置并限制画质档位")
 	var path := "user://save-check-%d.json" % OS.get_process_id()
 	_expect(Save._write_atomic(path, restored), "可以原子写入存档")
 	_expect(Save._write_atomic(path, Save.defaults()), "可以原子替换已有存档")

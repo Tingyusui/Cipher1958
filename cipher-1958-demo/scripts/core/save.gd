@@ -4,6 +4,11 @@ extends Node
 const PATH := "user://save.json"
 const LEGACY_FOLDER := "密信·1958（原型）"
 const VERSION := 1
+const QUALITY_FILTERS := [
+	Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST,
+	Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR,
+	Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS,
+]
 
 ## 关卡结果落盘、进度变化后发出，界面据此刷新
 signal progress_changed
@@ -16,10 +21,13 @@ var persistence_enabled := true
 func use_memory_only() -> void:
 	persistence_enabled = false
 	data = defaults()
+	_apply_quality()
+	progress_changed.emit()
 
 
 func _ready() -> void:
 	data = load_data()
+	_apply_quality()
 
 
 # ============================================================ 读写
@@ -29,7 +37,10 @@ static func defaults() -> Dictionary:
 		"version": VERSION,
 		"levels": {},
 		"settings": {
+			"music_volume": 60,
 			"sfx_volume": 80,
+			"quality": 1,
+			"language": 0,
 		},
 		"stats": {"shots": 0, "destroyed": 0},
 	}
@@ -77,7 +88,10 @@ static func normalize(raw: Variant) -> Dictionary:
 				}
 	var options: Variant = raw.get("settings")
 	if options is Dictionary:
+		base.settings.music_volume = _bounded_int(options.get("music_volume"), 60, 100)
 		base.settings.sfx_volume = _bounded_int(options.get("sfx_volume"), 80, 100)
+		base.settings.quality = _bounded_int(options.get("quality"), 1, 2)
+		base.settings.language = _bounded_int(options.get("language"), 0, 1)
 	var stats: Variant = raw.get("stats")
 	if stats is Dictionary:
 		for key in ["shots", "destroyed"]:
@@ -177,6 +191,7 @@ func settings() -> Dictionary:
 
 ## 记录一次密信结果。返回 {is_new_best, unlocked_level}。
 func record_result(level_id: int, result: Dictionary) -> Dictionary:
+	var previous_head := queue_head()
 	var key := str(level_id)
 	var levels: Dictionary = data["levels"]
 	var rec: Dictionary = levels.get(key, {"cleared": false, "stars": 0, "best": 0, "attempts": 0})
@@ -192,7 +207,9 @@ func record_result(level_id: int, result: Dictionary) -> Dictionary:
 	# 通关即推进队首：这一封写进 cleared 之后，队首自然前移到下一封（E-16）
 	var unlocked := 0
 	if bool(result.get("won", false)):
-		unlocked = queue_head()
+		var next_head := queue_head()
+		if next_head != previous_head:
+			unlocked = next_head
 
 	var stats: Dictionary = data.get("stats", {"shots": 0, "destroyed": 0})
 	stats["shots"] = int(stats.get("shots", 0)) + int(result.get("shots_used", 0))
@@ -207,4 +224,11 @@ func record_result(level_id: int, result: Dictionary) -> Dictionary:
 
 func set_setting(key: String, value: Variant) -> void:
 	(data["settings"] as Dictionary)[key] = value
+	if key == "quality":
+		_apply_quality()
 	save_data()
+
+
+func _apply_quality() -> void:
+	var quality := int(settings().get("quality", 1))
+	get_tree().root.canvas_item_default_texture_filter = QUALITY_FILTERS[quality]

@@ -72,6 +72,31 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_styles/separator = SubResource("rule")
 
+[node name="MusicRow" type="HBoxContainer" parent="Ui/Paper/Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Caption" type="Label" parent="Ui/Paper/Scroll/Box/MusicRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "背景音量"
+
+[node name="MusicSlider" type="HSlider" parent="Ui/Paper/Scroll/Box/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 28)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 100.0
+value = 60.0
+
+[node name="MusicValue" type="Label" parent="Ui/Paper/Scroll/Box/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "60%"
+
 [node name="SfxRow" type="HBoxContainer" parent="Ui/Paper/Scroll/Box"]
 layout_mode = 2
 theme_override_constants/separation = 20
@@ -96,6 +121,47 @@ custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
 text = "80%"
+
+[node name="QualityRow" type="HBoxContainer" parent="Ui/Paper/Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Caption" type="Label" parent="Ui/Paper/Scroll/Box/QualityRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "画面质量"
+
+[node name="QualityOption" type="OptionButton" parent="Ui/Paper/Scroll/Box/QualityRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+
+[node name="LanguageRow" type="HBoxContainer" parent="Ui/Paper/Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Caption" type="Label" parent="Ui/Paper/Scroll/Box/LanguageRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "文字语言"
+
+[node name="LanguageOption" type="OptionButton" parent="Ui/Paper/Scroll/Box/LanguageRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+
+[node name="Rule2" type="HSeparator" parent="Ui/Paper/Scroll/Box"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("rule")
+
+[node name="StatsLabel" type="Label" parent="Ui/Paper/Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.365, 0.251, 0.216, 0.95)
+theme_override_font_sizes/font_size = 19
+text = "已投掷 0 次 · 已摧毁 0 处设施"
 
 [node name="ResetButton" type="Button" parent="Ui/Paper/Scroll/Box"]
 unique_name_in_owner = true
@@ -157,7 +223,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.365, 0.251, 0.216, 0.9)
 theme_override_font_sizes/font_size = 18
-text = "档案会重新变成空白页，来信将从头投递。"
+text = "档案会重新变成空白页，桌面信封也会退回第一封。"
 horizontal_alignment = 1
 
 [node name="Buttons" type="HBoxContainer" parent="Ui/ConfirmPanel/Center/Paper/Box"]

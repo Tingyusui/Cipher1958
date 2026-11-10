@@ -29,12 +29,13 @@ static func list() -> Array[Dictionary]:
 
 static func load_package(key: String) -> Dictionary:
 	var pattern := RegEx.create_from_string("^(rongjin|qp0901|flyto)/[a-z0-9]+(-[a-z0-9]+)*$")
-	if pattern.search(key) == null:
+	if key != "framework/sample" and pattern.search(key) == null:
 		push_error("任务包标识无效：%s" % key)
 		return {}
 	var folder := ROOT + key + "/"
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(folder + "mission.json"))
-	if not parsed is Dictionary or not parsed.get("id") is float or parsed.id <= 0 			or parsed.id != floor(parsed.id) or not ResourceLoader.exists(folder + "level.tscn", "PackedScene"):
+	if not parsed is Dictionary or not parsed.get("id") is float or parsed.id <= 0 \
+			or parsed.id != floor(parsed.id) or not ResourceLoader.exists(folder + "level.tscn", "PackedScene"):
 		push_error("任务包缺少有效的描述文件或入口场景：%s" % key)
 		return {}
 	var mission: Dictionary = parsed

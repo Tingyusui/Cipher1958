@@ -1,13 +1,14 @@
 # 《密信·1958》正式 Godot 工程
 
-用 Godot 4.7.2 打开本目录的 `project.godot` 并运行。书桌信封负责投递当前来信，公文包收录已完成任务的回函，齿轮打开音效设置与读信记录清理。当前发行顺序为空，可以先独立制作任务包。
+用 Godot 4.7.2 打开本目录的 `project.godot` 并运行。书桌信封负责投递当前来信，公文包收录已完成任务的回函，齿轮打开与 Demo 共用的信纸设置。正式版默认投递《交接回执》，可完整体验拾信、拆封、行动、纸质结算与公文包回函。
 
 请从仓库根目录运行命令：
 
 ```bash
 npm run mission:new -- rongjin my-mission
 npm run mission:preview -- rongjin/my-mission
-npm run godot:demo
+npm run godot:formal   # 正式版与最简样板
+npm run godot:demo     # 原五关可玩 Demo
 npm run godot:verify
 ```
 

@@ -4,6 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const PROJECT = path.resolve(__dirname, '..', 'cipher-1958-demo');
 const OWNERS = { rongjin: 10000, qp0901: 20000, flyto: 30000 };
+const SAMPLE_KEY = 'framework/sample';
+const SAMPLE_ID = 9000;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PACKAGE_KEY = /^(rongjin|qp0901|flyto)\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const hasText = value => typeof value === 'string' && Boolean(value.trim());
@@ -22,7 +24,9 @@ function readJson(file, errors) {
 function validatePackage(owner, mission) {
   const errors = [];
   if (!mission || typeof mission !== 'object' || Array.isArray(mission)) return ['描述文件必须是对象'];
-  if (!Number.isSafeInteger(mission.id) || mission.id < OWNERS[owner] || mission.id >= OWNERS[owner] + 10000) {
+  if (owner === 'framework') {
+    if (mission.id !== SAMPLE_ID) errors.push(`样板 ID 必须为 ${SAMPLE_ID}`);
+  } else if (!Number.isSafeInteger(mission.id) || mission.id < OWNERS[owner] || mission.id >= OWNERS[owner] + 10000) {
     errors.push(`任务 ID 必须在 ${OWNERS[owner]}–${OWNERS[owner] + 9999} 内`);
   }
   for (const key of ['scored', 'replayable', 'draft']) {
@@ -55,7 +59,7 @@ function checkResources(folder, key, errors) {
       for (const ref of source.matchAll(/["']res:\/\/([^"']+)["']/g)) {
         const resource = ref[1];
         if (resource !== path.posix.normalize(resource) || resource.includes('\\')
-          || !(resource.startsWith(`missions/${key}/`) || resource.startsWith('assets/') || resource === 'ui/theme.tres')) {
+          || !(resource.startsWith(`missions/${key}/`) || resource.startsWith('assets/') || (resource === 'ui/theme.tres' || resource === 'scenes/menu/mission_result.tscn'))) {
           errors.push(`${filename}：依赖越过任务边界 res://${resource}`);
         }
       }
@@ -70,14 +74,14 @@ function inspectCatalog(project = PROJECT) {
   const ids = new Map();
   for (const owner of fs.readdirSync(root, { withFileTypes: true })) {
     if ((owner.name === 'release_order.json' || owner.name === '.DS_Store') && owner.isFile()) continue;
-    if (!Object.hasOwn(OWNERS, owner.name) || !owner.isDirectory()) {
+    if (!owner.isDirectory() || (owner.name !== 'framework' && !Object.hasOwn(OWNERS, owner.name))) {
       errors.push(`未知的任务所有者或目录：${owner.name}`);
       continue;
     }
     for (const slug of fs.readdirSync(path.join(root, owner.name), { withFileTypes: true })) {
       if (slug.name === '.DS_Store' && slug.isFile()) continue;
       const key = `${owner.name}/${slug.name}`;
-      if (!slug.isDirectory() || !SLUG.test(slug.name)) {
+      if (!slug.isDirectory() || !SLUG.test(slug.name) || (owner.name === 'framework' && key !== SAMPLE_KEY)) {
         errors.push(`非法任务目录：${key}`);
         continue;
       }
@@ -103,7 +107,7 @@ function inspectCatalog(project = PROJECT) {
   }
   const scheduled = new Set();
   for (const key of order) {
-    if (typeof key !== 'string' || !PACKAGE_KEY.test(key) || !packages.has(key)) {
+    if (typeof key !== 'string' || (key !== SAMPLE_KEY && !PACKAGE_KEY.test(key)) || !packages.has(key)) {
       errors.push(`发行顺序包含未知任务包：${key}`);
     } else if (scheduled.has(key)) {
       errors.push(`发行顺序重复引用：${key}`);
