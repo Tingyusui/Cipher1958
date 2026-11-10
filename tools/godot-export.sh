@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PROJECT_DIR="$ROOT/cipher-1958-demo"
+PROJECT_DIR="$ROOT/cipher-1958"
 . "$ROOT/tools/godot-bin.sh"
 GODOT_BIN="$(godot_find_bin "$ROOT")" || { godot_usage_error; exit 1; }
 

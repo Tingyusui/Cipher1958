@@ -1,17 +1,17 @@
 # 《密信·1958》正式版工程规范
 
-正式版基线为 `1.0.0-dev`。Godot 4.7.2、GDScript、Node 22+，完整回归另需 Bash 和 Python 3。打开 `cipher-1958-demo/project.godot`。沿用工程路径以保留已有场景、资源和提交历史。UI 与叙事契约见 [README](README.md)。
+正式版基线为 `1.0.0-dev`。Godot 4.7.2、GDScript、Node 22+，完整回归另需 Bash 和 Python 3。在 Godot 导入正式版 `cipher-1958/project.godot` 或五关演示 `cipher-1958-demo/project.godot`。UI 与叙事契约见 [README](README.md)。
 
 ## 工程分工
 
 | 路径 | 职责 |
 | --- | --- |
-| `cipher-1958-demo/scenes/menu/`、`scripts/core/`、`scripts/ui/` | 书桌、密信、档案、设置、导航和存档 |
-| `cipher-1958-demo/missions/<作者>/<短名>/` | 单个任务包的来信、回函、独立场景、玩法脚本和专属资源 |
-| `cipher-1958-demo/missions/release_order.json` | 发行版投递顺序，由集成人维护 |
-| `cipher-1958-demo/selfcheck/`、`scenes/debug/` | 自动化与旧弹弓演示的回归入口 |
+| `cipher-1958/scenes/menu/`、`scripts/core/`、`scripts/ui/` | 书桌、密信、档案、设置、导航和存档 |
+| `cipher-1958/missions/<作者>/<短名>/` | 单个任务包的来信、回函、独立场景、玩法脚本和专属资源 |
+| `cipher-1958/missions/release_order.json` | 发行版投递顺序，由集成人维护 |
+| `cipher-1958/selfcheck/`、`scenes/debug/` | 自动化与旧弹弓演示的回归入口 |
 
-`cipher-1958/` 和 `h5-demo/` 冻结。正式版与 Demo 直接使用同一套书桌、信封、动画、纸质结算、档案、设置和美术资源。
+正式版从 Demo 继承书桌、信封、动画、纸质结算、档案、设置和美术资源。两个 Godot 项目可独立导入和运行。关卡制作与交付在正式工程进行，原五关演示留在独立 Demo 工程。H5 冻结。
 
 - `npm run godot:formal` 或在 Godot 中运行项目，进入正式书桌。当前发行表投递 `framework/sample`（ID 9000），签收一次即可完成、归档和回忆。该样板保留在框架目录，由集成人随正式内容决定是否继续投递。
 - `npm run godot:demo` 进入原 Demo，五封密信和弹弓玩法完整保留。Demo 使用独立的内存存档。
@@ -63,9 +63,9 @@ npm run mission:preview -- qp0901/sample-name
 git status --short --branch
 npm run catalog:check
 npm run mission:check
-git add -- cipher-1958-demo/missions/qp0901/sample-name/
+git add -- cipher-1958/missions/qp0901/sample-name/
 git diff --cached --name-only
-git commit -m "narrative(cipher-1958-demo): 完成示例任务的来信与玩法"
+git commit -m "narrative(cipher-1958): 完成示例任务的来信与玩法"
 git push
 ```
 
@@ -81,7 +81,7 @@ git push
 
 ## 集成与交付
 
-1. 各作者在任务包内附简短验收说明，包含启动、失败（适用时）、重开、完成、归档及回忆（开启时）的操作。作者分支使用 `narrative(cipher-1958-demo): …` 记录任务内容提交。功能台账编号由集成人在纳入正式内容时从根台账顺延分配，避免三人争用台账与顺序表。
+1. 各作者在任务包内附简短验收说明，包含启动、失败（适用时）、重开、完成、归档及回忆（开启时）的操作。作者分支使用 `narrative(cipher-1958): …` 记录任务内容提交。功能台账编号由集成人在纳入正式内容时从根台账顺延分配，避免三人争用台账与顺序表。
 2. 将三个分支的包分别合入共同基线，核对目录归属与任务 ID。共享框架改动仍按 [AGENTS.md](AGENTS.md) 流程单独登记。
 3. 集成人按展示节奏排列 `release_order.json`，例如 `["qp0901/task-b", "rongjin/task-a", "flyto/task-c"]`。这个顺序只决定来信次序。重排、增补或删除投递项后，旧档继续按原 ID 对应。
 4. 运行 `npm run verify`、`npm run board` 和发行前的 `npm run track:strict`。`mission:check` 逐包启动检查首帧，每项任务的完整完成路径按作者说明验证。现有 CI 运行目录、工具和台账校验，完整 Godot 检查在安装指定引擎的环境执行。

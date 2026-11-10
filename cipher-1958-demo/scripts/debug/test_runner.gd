@@ -19,7 +19,6 @@ var _checks := 0
 func _ready() -> void:
 	Save.use_memory_only()
 	_check_save()
-	_check_release_catalog()
 	C1958Missions.use_fixture(C1958Levels.list())
 	print("======== 《密信·1958》Godot 原型 · 静态自检 ========")
 	await _check_fonts()
@@ -89,14 +88,6 @@ func _check_save() -> void:
 	_expect(Save._write_atomic(path, Save.defaults()), "可以原子替换已有存档")
 	_expect(Save._read_save(path) == Save.defaults(), "替换后读回完整存档")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
-
-
-func _check_release_catalog() -> void:
-	var ids := C1958Missions.ids()
-	_expect(1 not in ids and 5 not in ids, "正式目录不能自动收录弹弓样例")
-	_expect(Save.queue_head() == (0 if ids.is_empty() else ids[0]), "发行顺序决定首次投递")
-	for id in ids:
-		_expect(C1958Missions.get_level(id).scene.begins_with("res://missions/"), "正式场景来自独立任务包")
 
 
 func _check_levels() -> void:

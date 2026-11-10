@@ -211,10 +211,10 @@ function resolveGodotBin() {
  * 不跑 5 关可通关性（那是 1.5 分钟的真实时间），要看那部分用 `npm run godot:arena`。
  */
 function runGodotChecks() {
-  const demo = path.join(ROOT, 'cipher-1958-demo');
+  const project = path.join(ROOT, 'cipher-1958');
   const result = { ran: false, static: null, smoke: null, nav: null, error: null };
-  if (!fs.existsSync(path.join(demo, 'project.godot'))) {
-    result.error = 'cipher-1958-demo 不存在，跳过自检';
+  if (!fs.existsSync(path.join(project, 'project.godot'))) {
+    result.error = 'cipher-1958 不存在，跳过自检';
     return result;
   }
   const godot = resolveGodotBin();
@@ -232,7 +232,7 @@ function runGodotChecks() {
   result.ran = true;
   for (const [key, scene] of [['static', 'test_runner'], ['smoke', 'screen_smoke'], ['nav', 'nav_probe']]) {
     try {
-      const run = spawnSync(godot, ['--headless', '--path', demo, `res://scenes/debug/${scene}.tscn`], {
+      const run = spawnSync(godot, ['--headless', '--path', project, `res://scenes/debug/${scene}.tscn`], {
         encoding: 'utf8', env, timeout: 120000, stdio: ['ignore', 'pipe', 'pipe'],
       });
       result[key] = parseGodotCheck(TAGS[key], `${run.stdout || ''}\n${run.stderr || ''}`, run.status);

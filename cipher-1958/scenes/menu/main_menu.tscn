@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://d12b0w73cw1gb"]
+
+[ext_resource type="Script" uid="uid://cfb64iilfbp45" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://bgnbwskhqy5rn" path="res://scripts/ui/menu_backdrop.gd" id="2_backdrop"]
+[ext_resource type="Texture2D" uid="uid://bao7ftxjk1sqs" path="res://assets/art/menu_desk_clean.png" id="3_art"]
+[ext_resource type="Script" uid="uid://0y6jcrmelkfp" path="res://scripts/ui/menu_hotspot.gd" id="4_hotspot"]
+[ext_resource type="Script" uid="uid://be6lptrcduael" path="res://scripts/ui/menu_gear.gd" id="5_gear"]
+[ext_resource type="Texture2D" uid="uid://cxg1ur4vv6ja" path="res://assets/art/menu_gear_overlay.png" id="6_gear_art"]
+[ext_resource type="Script" uid="uid://bpnfsgofp2fmk" path="res://scripts/ui/menu_prop.gd" id="7_prop"]
+[ext_resource type="Texture2D" uid="uid://dtdqmnrko3cox" path="res://assets/art/envelope_p1_crop.png" id="8_p1"]
+[ext_resource type="Texture2D" uid="uid://in18nu8ep6h3" path="res://assets/art/menu_desk_fill.png" id="9_fill"]
+
+[node name="MainMenu" type="Node2D" unique_id=538796983]
+script = ExtResource("1_menu")
+
+[node name="World" type="Node2D" parent="." unique_id=278800759]
+
+[node name="Underlay" type="Node2D" parent="World"]
+script = ExtResource("2_backdrop")
+texture = ExtResource("9_fill")
+
+[node name="Backdrop" type="Node2D" parent="World" unique_id=800150821]
+script = ExtResource("2_backdrop")
+texture = ExtResource("3_art")
+
+[node name="EnvelopeArt" type="Sprite2D" parent="World"]
+texture = ExtResource("8_p1")
+
+[node name="Envelope" type="Area2D" parent="World" unique_id=1046453469]
+position = Vector2(426, 361)
+script = ExtResource("7_prop")
+element_name = "envelope"
+hint = "拾起这封信"
+hit_polygon = PackedVector2Array(-238, -83, 166, -149, 237, 84, -182, 179)
+
+[node name="Briefcase" type="Area2D" parent="World" unique_id=1926943781]
+position = Vector2(934, 330)
+script = ExtResource("7_prop")
+element_name = "briefcase"
+hint = "翻看已归档的密信"
+glow_strength = 0.85
+hit_polygon = PackedVector2Array(-226.9, -242.1, -155.4, -235, -137.6, -228.6, -121.1, -229.3, -101.9, -244.3, -41.1, -254.3, -5.4, -250, 23.1, -242.9, 51.7, -230, 98.1, -192.9, 121.7, -186.4, 146, -183.6, 234.6, -147.9, 239.6, -137.1, 217.4, -75.7, 158.9, 227.1, -184, 116.4, -259, 100, -254, -215.7)
+
+[node name="Gear" type="Area2D" parent="World" unique_id=115112702]
+position = Vector2(1182.143, 53.571)
+script = ExtResource("5_gear")
+element_name = "gear"
+hint = "设置"
+hit_polygon = PackedVector2Array(50, 0, 43.3, 25, 25, 43.3, 0, 50, -25, 43.3, -43.3, 25, -50, 0, -43.3, -25, -25, -43.3, 0, -50, 25, -43.3, 43.3, -25)
+
+[node name="Overlay" type="Sprite2D" parent="World/Gear" unique_id=1453449711]
+show_behind_parent = true
+texture = ExtResource("6_gear_art")
+
+[node name="Ui" type="CanvasLayer" parent="." unique_id=1472496659]
+
+[node name="Toast" type="Label" parent="Ui" unique_id=1564147433]
+unique_name_in_owner = true
+offset_left = 440.0
+offset_top = 612.0
+offset_right = 840.0
+offset_bottom = 652.0
+theme_type_variation = &"Calligraphy"
+theme_override_colors/font_color = Color(0.898, 0.827, 0.722, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1

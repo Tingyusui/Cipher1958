@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="密信·1958"
-config/description="以 1958 年为背景的书信与独立任务"
+config/name="密信·1958（Demo）"
+config/description="《密信·1958》五封弹弓任务演示"
 run/main_scene="res://scenes/menu/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/version="1.0.0-dev"
@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 ThemeSetup="*res://scripts/core/theme_setup.gd"
 Game="*res://scripts/core/game.gd"
 Save="*res://scripts/core/save.gd"
+DemoCatalog="*res://scripts/debug/demo_catalog.gd"
 Sfx="*res://scripts/core/sfx.gd"
 
 [display]

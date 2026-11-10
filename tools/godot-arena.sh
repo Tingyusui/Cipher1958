@@ -22,7 +22,8 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PROJECT_DIR="$ROOT/cipher-1958-demo"
+PROJECT_DIR="$ROOT/cipher-1958"
+DEMO_DIR="$ROOT/cipher-1958-demo"
 export HOME="${GODOT_CHECK_HOME:-/tmp/godot-arena-home}"
 mkdir -p "$HOME" "$HOME/logs"
 
@@ -46,6 +47,20 @@ done
 GODOT_BIN="$(godot_find_bin "$ROOT")" || { godot_usage_error; exit 1; }
 
 FAIL=0
+
+check_entry() {
+    local project="$1" label="$2"
+    local log="$HOME/logs/entry-$label.log"
+    if "$GODOT_BIN" --headless --path "$project" --quit-after 12 > "$log" 2>&1 \
+            && ! grep -qE '^SCRIPT ERROR|^ERROR' "$log"; then
+        echo "✓ $label 默认主场景"
+        return
+    fi
+    cat "$log"
+    FAIL=1
+}
+
+check_entry "$PROJECT_DIR" "正式版"
 
 # ---------------------------------------------------------------- 静态自检
 echo "▶ 静态自检（字体 / 关卡数据 / 场景装配）"
@@ -108,7 +123,12 @@ if [ "$STATIC_ONLY" = "1" ]; then
 fi
 
 # ---------------------------------------------------------------- 可通关性
-ARENA_JSON="$PROJECT_DIR/selfcheck/arena.json"
+ARENA_JSON="$DEMO_DIR/selfcheck/arena.json"
+if ! "$GODOT_BIN" --headless --path "$DEMO_DIR" --import > "$HOME/logs/demo-import.log" 2>&1; then
+    cat "$HOME/logs/demo-import.log"
+    exit 1
+fi
+check_entry "$DEMO_DIR" "五关 Demo"
 
 # 从 arena.json 里取某一关的参考路径（用 Godot 读 JSON 会多起一个进程，这里直接解析）
 shots_for_level() {
@@ -127,7 +147,7 @@ if [ -n "$LEVEL_FILTER" ]; then
     LEVELS=("$LEVEL_FILTER")
 else
     # Windows Python 的 print 输出 \r\n，逐行分词后 \r 会粘在关卡号上导致查不到参考路径，统一剥掉
-    LEVELS=($(python3 - "$PROJECT_DIR/selfcheck/demo_catalog.json" <<'PYTHON' | tr -d '\r'
+    LEVELS=($(python3 - "$DEMO_DIR/selfcheck/demo_catalog.json" <<'PYTHON' | tr -d '\r'
 import json, sys
 for mission in json.load(open(sys.argv[1], encoding='utf-8')):
     if mission.get('scene') == 'res://scenes/game/level.tscn':
@@ -147,7 +167,7 @@ for level in "${LEVELS[@]}"; do
         continue
     fi
     log="$HOME/logs/level$level.log"
-    "$GODOT_BIN" --headless --path "$PROJECT_DIR" res://scenes/debug/auto_play.tscn \
+    "$GODOT_BIN" --headless --path "$DEMO_DIR" res://scenes/debug/auto_play.tscn \
         -- "--level=$level" "--shots=$shots" "--tries=$TRIES" > "$log" 2>&1 &
 done
 wait

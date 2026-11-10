@@ -31,11 +31,11 @@
 - 不写 DOM `id`、CSS 类名、前端框架名；
 - 统一使用「场景 / 状态 / 道具 / 层」等中性术语（见第 10 章术语表）。
 
-2026-10-29 起唯一维护与交付实现为 `cipher-1958-demo/`（Godot）。`h5-demo/` 冻结为历史原型，不再同步功能、文案、美术或运行默认校验；`cipher-1958/` 保留为暂停开发的历史骨架。历史 H5 对照与逐值比对不再作为交付门槛。见 [交付计划](DEVELOPMENT_PLAN.md)。
+Godot 正式开发和交付使用 `cipher-1958/`。`cipher-1958-demo/` 独立保留五关演示，`h5-demo/` 保留为冻结历史原型。见 [工程规范](DEVELOPMENT_PLAN.md)。
 
 ### 0.3 正式版维护范围
 
-正式 Godot 工程沿用 `cipher-1958-demo/` 路径，与可玩 Demo 共用书桌、信封、档案、设置和美术。正式版默认投递一封可完成的样板密信，Demo 保留五封可玩密信。另两个工程只供历史查阅。正式任务、并行分支和验收规则见 [工程规范](DEVELOPMENT_PLAN.md)。
+在 Godot 导入 `cipher-1958/project.godot` 运行正式版「密信·1958」。该工程保留 Demo 的书桌、信封、档案、设置和美术，默认投递一封样板密信。导入 `cipher-1958-demo/project.godot` 可独立运行原五关 Demo。正式任务、并行分支和验收规则见 [工程规范](DEVELOPMENT_PLAN.md)。
 
 ---
 
@@ -53,7 +53,7 @@
 
 ## 2. 主界面
 
-> 对应效果图：2026-10-21 定稿 `p1-desk-final`（实现资源：`cipher-1958-demo/assets/art/menu_desk_final.png`，以该图为准）；`vibe_images/main_menu_ui_1791880028264_04c15710.png` 仅作历史参考。
+> 对应效果图：2026-10-21 定稿 `p1-desk-final`（实现资源：`cipher-1958/assets/art/menu_desk_final.png`，以该图为准）；`vibe_images/main_menu_ui_1791880028264_04c15710.png` 仅作历史参考。
 >
 > Godot 原型已按定稿重绘首页；H5 旧版书桌仅为冻结历史参考。
 
@@ -227,7 +227,7 @@ P1 书桌（信封烘焙在摄影稿里）
 
 ## 6. 交付物与技术栈
 
-- **引擎**：Godot；正式交付从 `cipher-1958-demo/` 持续演进，`cipher-1958/` 历史骨架暂停开发；脚本语言 GDScript；美术素材 AI 生成 / 网络资源。
+- **引擎**：Godot；正式版在 `cipher-1958/`，五关 Demo 在 `cipher-1958-demo/`；脚本语言 GDScript；美术素材 AI 生成 / 网络资源。
 - **历史原型**：`h5-demo/` 保留供查阅，2026-10-29 起停止维护。
 - 本文档的当前交付与验收只针对活跃 Godot 实现。
 

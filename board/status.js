@@ -4,7 +4,7 @@ window.BOARD_STATUS = {
     "title": "密信·1958",
     "subtitle": "A Secret Letter from the Gobi",
     "standard": "README.md · 正式版 UI 与叙事契约",
-    "standardNote": "正式 Godot 工程：cipher-1958-demo/；并行任务规范见 DEVELOPMENT_PLAN.md",
+    "standardNote": "正式 Godot 工程：cipher-1958/；并行任务规范见 DEVELOPMENT_PLAN.md",
     "updatedAt": "2026-11-10",
     "generatedNote": "本页数字分两类：① 人工自评（模块进度、契约状态、风险）来自本文件；② 事实类（git、台账、测试、关卡验证）由 node tools/board-gen.js 现场跑出来。"
   },
@@ -40,7 +40,7 @@ window.BOARD_STATUS = {
       "status": "正式版基线可运行",
       "facts": [
         "书桌 → 来信 → 独立任务 → 完成归档 → 单页回函；支持重开与按任务配置回忆",
-        "正式版与 Demo 共用全部书桌美术、拆信、结算、档案与完整设置页",
+        "正式版继承 Demo 的书桌美术、拆信、结算、档案与完整设置页，两个工程均可独立导入",
         "存档按稳定 ID 关联，原子写入，支持备份与原型旧档回退"
       ],
       "evidence": [

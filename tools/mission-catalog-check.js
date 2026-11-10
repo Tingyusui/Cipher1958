@@ -2,7 +2,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const PROJECT = path.resolve(__dirname, '..', 'cipher-1958-demo');
+const PROJECT = path.resolve(__dirname, '..', 'cipher-1958');
 const OWNERS = { rongjin: 10000, qp0901: 20000, flyto: 30000 };
 const SAMPLE_KEY = 'framework/sample';
 const SAMPLE_ID = 9000;

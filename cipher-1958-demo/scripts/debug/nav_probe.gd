@@ -177,62 +177,6 @@ class _Driver extends Node:
 		Game.level_id = 0
 
 
-	func _check_formal_sample() -> void:
-		var mission := C1958Missions.load_package("framework/sample")
-		_expect(not mission.is_empty(), "正式版应保留最简样板")
-		if mission.is_empty():
-			return
-		if Save.queue_head() != int(mission.id):
-			C1958Missions.use_fixture([mission])
-		Game.goto("menu")
-		var desk := await _wait_scene(Game.SCENES.menu)
-		if desk == null:
-			_expect(false, "正式书桌未打开")
-			return
-		desk.envelope.activated.emit()
-		_expect(desk.get_node_or_null("EnvelopeLift") != null, "正式样板沿用书桌拾信动画")
-		var envelope := await _wait_scene(Game.SCENES.envelope)
-		if envelope == null:
-			_expect(false, "拾信动画未进入正式样板信封")
-			return
-		_expect(envelope.state == "sealed" and envelope.level.id == mission.id, "拾信落定后展示样板封口")
-		envelope.envelope.activated.emit()
-		for i in 100:
-			if envelope.state == "letter" and not envelope.start_wax.disabled:
-				break
-			await get_tree().create_timer(0.025).timeout
-		_expect(envelope.state == "letter" and not envelope.start_wax.disabled
-			and envelope.letter_text.modulate.a > 0.99, "拆封动画结束后正文渐显且开始行动可点")
-		await _click(envelope.start_wax)
-		var sample := await _wait_scene(mission.scene)
-		if sample == null:
-			_expect(false, "开始行动未进入样板")
-			return
-		_expect(not is_instance_valid(envelope), "信封、信纸和转场随场景离开")
-		await _click(sample.get_node("%SignButton"))
-		var result: C1958MissionResult = sample.get_node("Result")
-		_expect(result.visible and result.title.text == "任务达成" and not result.score.visible,
-			"样板显示共用结算，隐藏战果")
-		_expect(Save.record(mission.id).cleared, "样板签收后写入已完成记录")
-		await _click(result.get_node("%DeskButton"))
-		desk = await _wait_scene(Game.SCENES.menu)
-		if desk == null:
-			_expect(false, "结算没有返回书桌")
-			return
-		desk.briefcase.activated.emit()
-		var archive := await _wait_scene(Game.SCENES.archive)
-		if archive == null:
-			_expect(false, "书桌公文包没有打开")
-			return
-		var folder: Control = archive.get_node("%FilesBox").get_child(0)
-		var point: Vector2 = folder.get_global_transform_with_canvas() * folder.project_uv(Vector2(0.4, 0.4))
-		await _click_at(point)
-		_expect(await _wait_story(archive), "样板档案抽出并打开单页回函")
-		_expect(archive.story_body.text.contains(mission.reply.completed), "样板归档展示自己的完成回函")
-		await _click(archive.story_replay)
-		sample = await _wait_scene(mission.scene)
-		_expect(sample != null and not sample.get_node("Result").visible, "从样板回函重玩时重新开始")
-
 	func _run() -> void:
 		print("======== 《密信·1958》Godot 原型 · 端到端导航 ========")
 		# 不依赖磁盘存档：内存里清空，保证队首是第一封
@@ -240,7 +184,6 @@ class _Driver extends Node:
 		Game.letter_id = 0
 		Game.level_id = 0
 
-		await _check_formal_sample()
 		C1958Missions.use_fixture(C1958Levels.list())
 		await _check_framework()
 
