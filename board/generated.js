@@ -1,24 +1,24 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-11-10T08:23:54.796Z",
-  "generatedAtLocal": "2026/11/10 16:23:54",
+  "generatedAt": "2026-11-10T08:59:25.214Z",
+  "generatedAtLocal": "2026/11/10 16:59:25",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 138,
+    "totalCommits": 142,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "07530da",
+      "sha": "230ebb6",
       "date": "2026-11-10",
-      "subject": "feat(cipher-1958-demo): 启动正式版与并行任务框架"
+      "subject": "feat(cipher-1958-demo): 共用 Demo 界面并加入正式版样板"
     },
-    "branch": "main",
+    "branch": "levels/rongjin",
     "dirty": 1,
-    "commitsLast7Days": 2,
+    "commitsLast7Days": 6,
     "byType": {
-      "feat": 48,
+      "feat": 49,
+      "docs": 10,
       "fix": 21,
-      "docs": 7,
       "ui": 12,
       "refactor": 4,
       "chore": 39,
@@ -28,6 +28,26 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "230ebb6",
+        "date": "2026-11-10",
+        "subject": "feat(cipher-1958-demo): 共用 Demo 界面并加入正式版样板"
+      },
+      {
+        "sha": "9162239",
+        "date": "2026-11-10",
+        "subject": "docs: 补充团队关卡分支操作步骤"
+      },
+      {
+        "sha": "b526abe",
+        "date": "2026-11-10",
+        "subject": "docs: 协作分支统一使用 levels 前缀"
+      },
+      {
+        "sha": "088a8b5",
+        "date": "2026-11-10",
+        "subject": "docs: 回填正式版台账并刷新验收看板"
+      },
       {
         "sha": "07530da",
         "date": "2026-11-10",
@@ -67,26 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "ec30663",
         "date": "2026-10-29",
         "subject": "fix(h5-demo): 补齐 Esc 分层返回"
-      },
-      {
-        "sha": "32f238f",
-        "date": "2026-10-29",
-        "subject": "fix(cipher-1958-demo): 隔离自检与玩家存档"
-      },
-      {
-        "sha": "88cdfc2",
-        "date": "2026-10-27",
-        "subject": "chore: 回填美术改动提交号并刷新看板"
-      },
-      {
-        "sha": "13729c0",
-        "date": "2026-10-27",
-        "subject": "chore: 忽略散落参考文件和重复过程截图"
-      },
-      {
-        "sha": "a56167c",
-        "date": "2026-10-27",
-        "subject": "fix(cipher-1958-demo): 修正包口和右侧壁对纸张的遮挡"
       }
     ]
   },
@@ -94,16 +94,53 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 114,
+      "entries": 116,
       "exempt": 11,
-      "featureCommits": 73,
-      "registered": 73,
+      "featureCommits": 74,
+      "registered": 74,
       "unregistered": 0,
       "pending": 0,
       "errors": 0,
       "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0116",
+        "date": "2026-11-10",
+        "type": "fix",
+        "area": "cipher-1958-demo",
+        "summary": "正式版与 Demo 恢复共用完整信纸设置，画质即时应用、清档保留偏好并给出反馈",
+        "clauses": [
+          "S-1",
+          "B-9"
+        ],
+        "commits": [
+          "230ebb6"
+        ],
+        "evidence": "npm run godot:verify",
+        "pending": false
+      },
+      {
+        "id": "CHG-0115",
+        "date": "2026-11-10",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "正式版默认投递最简签收样板，复用 Demo 美术、拆封、纸质结算和回函，保留原五关可玩 Demo",
+        "clauses": [
+          "E-14",
+          "E-16",
+          "E-18",
+          "B-2",
+          "B-6",
+          "L-1",
+          "L-3"
+        ],
+        "commits": [
+          "230ebb6"
+        ],
+        "evidence": "npm run godot:verify + npm run godot:pack",
+        "pending": false
+      },
       {
         "id": "CHG-0114",
         "date": "2026-11-10",
@@ -1950,12 +1987,12 @@ window.BOARD_GENERATED = {
     "godotDemo": {
       "label": "cipher-1958-demo",
       "scripts": {
-        "files": 41,
-        "lines": 7240
+        "files": 42,
+        "lines": 7402
       },
       "scenes": {
-        "files": 12,
-        "lines": 1443
+        "files": 13,
+        "lines": 1537
       }
     },
     "godotMain": {
@@ -1983,22 +2020,22 @@ window.BOARD_GENERATED = {
     "ran": true,
     "static": {
       "ok": true,
-      "count": 99,
-      "total": 99,
+      "count": 100,
+      "total": 100,
       "failures": [],
       "errors": 0
     },
     "smoke": {
       "ok": true,
-      "count": 114,
-      "total": 114,
+      "count": 119,
+      "total": 119,
       "failures": [],
       "errors": 0
     },
     "nav": {
       "ok": true,
-      "count": 41,
-      "total": 41,
+      "count": 51,
+      "total": 51,
       "failures": [],
       "errors": 0
     },

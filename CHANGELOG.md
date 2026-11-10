@@ -54,8 +54,8 @@
 
 ### 2026-11-10
 
-- CHG-0115 | feat | cipher-1958-demo | 正式版默认投递最简签收样板，复用 Demo 美术、拆封、纸质结算和回函，保留原五关可玩 Demo | clauses=E-14,E-16,E-18,B-2,B-6,L-1,L-3 | commit=pending | evidence=npm run godot:verify + npm run godot:pack
-- CHG-0116 | fix | cipher-1958-demo | 正式版与 Demo 恢复共用完整信纸设置，画质即时应用、清档保留偏好并给出反馈 | clauses=S-1,B-9 | commit=pending | evidence=npm run godot:verify
+- CHG-0115 | feat | cipher-1958-demo | 正式版默认投递最简签收样板，复用 Demo 美术、拆封、纸质结算和回函，保留原五关可玩 Demo | clauses=E-14,E-16,E-18,B-2,B-6,L-1,L-3 | commit=230ebb6 | evidence=npm run godot:verify + npm run godot:pack
+- CHG-0116 | fix | cipher-1958-demo | 正式版与 Demo 恢复共用完整信纸设置，画质即时应用、清档保留偏好并给出反馈 | clauses=S-1,B-9 | commit=230ebb6 | evidence=npm run godot:verify
 
 - CHG-0113 | feat | cipher-1958-demo | 启动正式 Godot 版，支持三人独立任务包、按发行顺序投递、开发预览、任务结算与重开；旧样例与正式运行隔离 | clauses=E-16,E-17,E-18,B-1,B-4,B-6,L-1,L-2 | commit=07530da | evidence=npm run verify + npm run godot:pack
 - CHG-0114 | fix | cipher-1958-demo | 正式存档校验字段并原子替换，读取备份及原型旧档；设置收敛为生效的音效与清档 | clauses=E-17,S-1 | commit=07530da | evidence=npm run godot:verify
