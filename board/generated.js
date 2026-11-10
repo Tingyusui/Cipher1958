@@ -1,33 +1,43 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-11-03T08:29:19.154Z",
-  "generatedAtLocal": "2026/11/3 16:29:19",
+  "generatedAt": "2026-11-10T08:23:54.796Z",
+  "generatedAtLocal": "2026/11/10 16:23:54",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 136,
+    "totalCommits": 138,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "9334f6c",
-      "date": "2026-10-29",
-      "subject": "docs: 回填提交台账并保存验收记录"
+      "sha": "07530da",
+      "date": "2026-11-10",
+      "subject": "feat(cipher-1958-demo): 启动正式版与并行任务框架"
     },
     "branch": "main",
-    "dirty": 8,
-    "commitsLast7Days": 20,
+    "dirty": 1,
+    "commitsLast7Days": 2,
     "byType": {
+      "feat": 48,
+      "fix": 21,
       "docs": 7,
       "ui": 12,
       "refactor": 4,
-      "fix": 20,
       "chore": 39,
-      "feat": 47,
       "merge": 1,
       "other": 4,
       "docx": 1,
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "07530da",
+        "date": "2026-11-10",
+        "subject": "feat(cipher-1958-demo): 启动正式版与并行任务框架"
+      },
+      {
+        "sha": "85cf35e",
+        "date": "2026-11-03",
+        "subject": "fix: 更改文件显示和问题字体颜色"
+      },
       {
         "sha": "9334f6c",
         "date": "2026-10-29",
@@ -77,16 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "a56167c",
         "date": "2026-10-27",
         "subject": "fix(cipher-1958-demo): 修正包口和右侧壁对纸张的遮挡"
-      },
-      {
-        "sha": "7d438a6",
-        "date": "2026-10-27",
-        "subject": "ui(cipher-1958-demo): 重构档案纸叠投影与公文包构图"
-      },
-      {
-        "sha": "49ffa91",
-        "date": "2026-10-27",
-        "subject": "ui: 统一设置纸墨风格并修整火漆与重读排版"
       }
     ]
   },
@@ -94,16 +94,54 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 112,
+      "entries": 114,
       "exempt": 11,
-      "featureCommits": 71,
-      "registered": 71,
+      "featureCommits": 73,
+      "registered": 73,
       "unregistered": 0,
-      "pending": 3,
+      "pending": 0,
       "errors": 0,
-      "warnings": 3
+      "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0114",
+        "date": "2026-11-10",
+        "type": "fix",
+        "area": "cipher-1958-demo",
+        "summary": "正式存档校验字段并原子替换，读取备份及原型旧档；设置收敛为生效的音效与清档",
+        "clauses": [
+          "E-17",
+          "S-1"
+        ],
+        "commits": [
+          "07530da"
+        ],
+        "evidence": "npm run godot:verify",
+        "pending": false
+      },
+      {
+        "id": "CHG-0113",
+        "date": "2026-11-10",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "启动正式 Godot 版，支持三人独立任务包、按发行顺序投递、开发预览、任务结算与重开；旧样例与正式运行隔离",
+        "clauses": [
+          "E-16",
+          "E-17",
+          "E-18",
+          "B-1",
+          "B-4",
+          "B-6",
+          "L-1",
+          "L-2"
+        ],
+        "commits": [
+          "07530da"
+        ],
+        "evidence": "npm run verify + npm run godot:pack",
+        "pending": false
+      },
       {
         "id": "CHG-0112",
         "date": "2026-11-03",
@@ -112,10 +150,10 @@ window.BOARD_GENERATED = {
         "summary": "godot-arena.sh 从任务目录提取关卡列表时剥掉 Windows Python 输出的 \\r：此前 LEVELS 元素带 \\r 尾（bash -x 实测 $'1\\r'），shots_for_level 查 arena.json 全部落空，第 1~4 关误报「没有参考路径」",
         "clauses": [],
         "commits": [
-          "pending"
+          "85cf35e"
         ],
         "evidence": "修复后 godot-arena 全绿 exit=0，5/5 关按参考路径一发达成",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0111",
@@ -127,10 +165,10 @@ window.BOARD_GENERATED = {
           "B-5"
         ],
         "commits": [
-          "pending"
+          "85cf35e"
         ],
         "evidence": "godot-check 40 脚本全过；godot-arena 静态 90/90、冒烟 117/117（含新断言）、导航 33/33、5/5 关可通关，exit=0",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0110",
@@ -142,10 +180,10 @@ window.BOARD_GENERATED = {
           "B-5"
         ],
         "commits": [
-          "pending"
+          "85cf35e"
         ],
         "evidence": "按用户复审要求对照 README 4.1 与验收清单",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0109",
@@ -1887,38 +1925,9 @@ window.BOARD_GENERATED = {
       }
     ],
     "unregistered": [],
-    "pending": [
-      {
-        "id": "CHG-0110",
-        "summary": "B-5 契约修订：档案夹悬停仅沿轮廓亮起呼吸暖光、保持原位（废止悬停抽出/抬起），点击后才抽出展开回函，合上推回归位；验收清单同步",
-        "line": 57
-      },
-      {
-        "id": "CHG-0111",
-        "summary": "两处界面小修：档案夹悬停删除抬起/缩放/z 序抬升（_lift/_drop 移除），只保留轮廓呼吸暖光与标题成绩浮签，点击仍由 play_pull 抽出并展开回函，冒烟补「悬停保持原位」断言；关卡结算「再来一次」文字改黑色并覆盖 normal/hover/pressed/focus 四态（修 grab_focus 后回退默认主题浅色字）",
-        "line": 58
-      },
-      {
-        "id": "CHG-0112",
-        "summary": "godot-arena.sh 从任务目录提取关卡列表时剥掉 Windows Python 输出的 \\r：此前 LEVELS 元素带 \\r 尾（bash -x 实测 $'1\\r'），shots_for_level 查 arena.json 全部落空，第 1~4 关误报「没有参考路径」",
-        "line": 59
-      }
-    ],
+    "pending": [],
     "errors": [],
-    "warnings": [
-      {
-        "line": 57,
-        "message": "CHG-0110 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 58,
-        "message": "CHG-0111 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 59,
-        "message": "CHG-0112 尚未提交（commit=pending）：提交后请回填 sha"
-      }
-    ]
+    "warnings": []
   },
   "code": {
     "h5": {
@@ -1941,12 +1950,12 @@ window.BOARD_GENERATED = {
     "godotDemo": {
       "label": "cipher-1958-demo",
       "scripts": {
-        "files": 40,
-        "lines": 7052
+        "files": 41,
+        "lines": 7240
       },
       "scenes": {
         "files": 12,
-        "lines": 1509
+        "lines": 1443
       }
     },
     "godotMain": {
@@ -1962,7 +1971,7 @@ window.BOARD_GENERATED = {
     },
     "board": {
       "files": 4,
-      "lines": 1478
+      "lines": 1449
     }
   },
   "checks": {
@@ -1974,22 +1983,22 @@ window.BOARD_GENERATED = {
     "ran": true,
     "static": {
       "ok": true,
-      "count": 90,
-      "total": 90,
+      "count": 99,
+      "total": 99,
       "failures": [],
       "errors": 0
     },
     "smoke": {
       "ok": true,
-      "count": 117,
-      "total": 117,
+      "count": 114,
+      "total": 114,
       "failures": [],
       "errors": 0
     },
     "nav": {
       "ok": true,
-      "count": 33,
-      "total": 33,
+      "count": 41,
+      "total": 41,
       "failures": [],
       "errors": 0
     },
