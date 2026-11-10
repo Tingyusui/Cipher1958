@@ -54,7 +54,7 @@
 
 ### 2026-11-10
 
-- CHG-0117 | fix | cipher-1958 | 正式工程落在 cipher-1958/，Godot 运行直达书桌与签收样板；cipher-1958-demo/ 独立启动原五关，协作和导出入口指向正式目录 | clauses=M-5,E-14,E-16,B-2,L-3 | commit=pending | evidence=npm run godot:verify + 两工程默认启动 + npm run godot:pack
+- CHG-0117 | fix | cipher-1958 | 正式工程落在 cipher-1958/，Godot 运行直达书桌与签收样板；cipher-1958-demo/ 独立启动原五关，协作和导出入口指向正式目录 | clauses=M-5,E-14,E-16,B-2,L-3 | commit=0053572 | evidence=npm run godot:verify + 两工程默认启动 + npm run godot:pack
 
 - CHG-0115 | feat | cipher-1958-demo | 正式版默认投递最简签收样板，复用 Demo 美术、拆封、纸质结算和回函，保留原五关可玩 Demo | clauses=E-14,E-16,E-18,B-2,B-6,L-1,L-3 | commit=230ebb6 | evidence=npm run godot:verify + npm run godot:pack
 - CHG-0116 | fix | cipher-1958-demo | 正式版与 Demo 恢复共用完整信纸设置，画质即时应用、清档保留偏好并给出反馈 | clauses=S-1,B-9 | commit=230ebb6 | evidence=npm run godot:verify

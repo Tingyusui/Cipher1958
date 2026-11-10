@@ -1,24 +1,24 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-11-10T08:59:25.214Z",
-  "generatedAtLocal": "2026/11/10 16:59:25",
+  "generatedAt": "2026-11-10T09:17:06.196Z",
+  "generatedAtLocal": "2026/11/10 17:17:06",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 142,
+    "totalCommits": 144,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "230ebb6",
+      "sha": "0053572",
       "date": "2026-11-10",
-      "subject": "feat(cipher-1958-demo): 共用 Demo 界面并加入正式版样板"
+      "subject": "fix(cipher-1958): 分离正式版和五关 Demo 的 Godot 工程"
     },
     "branch": "levels/rongjin",
     "dirty": 1,
-    "commitsLast7Days": 6,
+    "commitsLast7Days": 8,
     "byType": {
+      "fix": 22,
+      "docs": 11,
       "feat": 49,
-      "docs": 10,
-      "fix": 21,
       "ui": 12,
       "refactor": 4,
       "chore": 39,
@@ -28,6 +28,16 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "0053572",
+        "date": "2026-11-10",
+        "subject": "fix(cipher-1958): 分离正式版和五关 Demo 的 Godot 工程"
+      },
+      {
+        "sha": "5d54fa4",
+        "date": "2026-11-10",
+        "subject": "docs: 回填样板台账并刷新界面验收看板"
+      },
       {
         "sha": "230ebb6",
         "date": "2026-11-10",
@@ -77,16 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "8a02a6e",
         "date": "2026-10-29",
         "subject": "refactor(tooling): 停止 H5 维护与跨端验收"
-      },
-      {
-        "sha": "8442fa6",
-        "date": "2026-10-29",
-        "subject": "fix(cipher-1958-demo): 修复界面返回与档案转场"
-      },
-      {
-        "sha": "ec30663",
-        "date": "2026-10-29",
-        "subject": "fix(h5-demo): 补齐 Esc 分层返回"
       }
     ]
   },
@@ -94,16 +94,35 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 116,
+      "entries": 117,
       "exempt": 11,
-      "featureCommits": 74,
-      "registered": 74,
+      "featureCommits": 75,
+      "registered": 75,
       "unregistered": 0,
       "pending": 0,
       "errors": 0,
       "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0117",
+        "date": "2026-11-10",
+        "type": "fix",
+        "area": "cipher-1958",
+        "summary": "正式工程落在 cipher-1958/，Godot 运行直达书桌与签收样板；cipher-1958-demo/ 独立启动原五关，协作和导出入口指向正式目录",
+        "clauses": [
+          "M-5",
+          "E-14",
+          "E-16",
+          "B-2",
+          "L-3"
+        ],
+        "commits": [
+          "0053572"
+        ],
+        "evidence": "npm run godot:verify + 两工程默认启动 + npm run godot:pack",
+        "pending": false
+      },
       {
         "id": "CHG-0116",
         "date": "2026-11-10",
@@ -1987,8 +2006,8 @@ window.BOARD_GENERATED = {
     "godotDemo": {
       "label": "cipher-1958-demo",
       "scripts": {
-        "files": 42,
-        "lines": 7402
+        "files": 43,
+        "lines": 7344
       },
       "scenes": {
         "files": 13,
@@ -1998,12 +2017,12 @@ window.BOARD_GENERATED = {
     "godotMain": {
       "label": "cipher-1958（主工程）",
       "scripts": {
-        "files": 0,
-        "lines": 0
+        "files": 43,
+        "lines": 7428
       },
       "scenes": {
-        "files": 0,
-        "lines": 0
+        "files": 14,
+        "lines": 1617
       }
     },
     "board": {
