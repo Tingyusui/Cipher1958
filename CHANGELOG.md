@@ -52,11 +52,17 @@
 
 ## [未发布]
 
+### 2026-11-11
+
+- CHG-0113 | docs | docs | 新增黑风口风力关卡契约 W-1~W-3：独立场景与确定风序列、同步长风力弹道预测、当前/下一发预告及沙尘暴截短预览 | clauses=W-1,W-2,W-3 | commit=pending | evidence=README 4.4 与验收清单；godot-check 43 脚本通过
+- CHG-0114 | feat | cipher-1958-demo | 新增第六封密信「黑风口」独立关卡：高钢架与远石梁四靶、两级/一级逆风后接六级顺风沙尘，逐发风向袋预告、风力同步预测与沙尘 8 点截短预览；补齐叙事/回函/策略及独立回放调试台，不改原五关与 H5 | clauses=W-1,W-2,W-3,T-2 | commit=pending | evidence=参考路径 55°/100%→60°/100% 两次常速均为 2370 分/2 发/3 星；实渲染首发与沙尘发截图检查通过；godot-check 43 脚本、catalog 6 项通过
+- CHG-0115 | fix | tooling | changelog-check 的 README 条款识别补充 W 风力关卡前缀，避免 W-1~W-3 被误报为不存在；同时回填 85cf35e 对应的 CHG-0110~0112 | clauses=W-1,W-2,W-3 | commit=pending | evidence=node tools/changelog-check.js 全量校验
+
 ### 2026-11-03
 
-- CHG-0110 | docs | docs | B-5 契约修订：档案夹悬停仅沿轮廓亮起呼吸暖光、保持原位（废止悬停抽出/抬起），点击后才抽出展开回函，合上推回归位；验收清单同步 | clauses=B-5 | commit=pending | evidence=按用户复审要求对照 README 4.1 与验收清单
-- CHG-0111 | ui | cipher-1958-demo | 两处界面小修：档案夹悬停删除抬起/缩放/z 序抬升（_lift/_drop 移除），只保留轮廓呼吸暖光与标题成绩浮签，点击仍由 play_pull 抽出并展开回函，冒烟补「悬停保持原位」断言；关卡结算「再来一次」文字改黑色并覆盖 normal/hover/pressed/focus 四态（修 grab_focus 后回退默认主题浅色字） | clauses=B-5 | commit=pending | evidence=godot-check 40 脚本全过；godot-arena 静态 90/90、冒烟 117/117（含新断言）、导航 33/33、5/5 关可通关，exit=0
-- CHG-0112 | fix | tooling | godot-arena.sh 从任务目录提取关卡列表时剥掉 Windows Python 输出的 \r：此前 LEVELS 元素带 \r 尾（bash -x 实测 $'1\r'），shots_for_level 查 arena.json 全部落空，第 1~4 关误报「没有参考路径」 | clauses=— | commit=pending | evidence=修复后 godot-arena 全绿 exit=0，5/5 关按参考路径一发达成
+- CHG-0110 | docs | docs | B-5 契约修订：档案夹悬停仅沿轮廓亮起呼吸暖光、保持原位（废止悬停抽出/抬起），点击后才抽出展开回函，合上推回归位；验收清单同步 | clauses=B-5 | commit=85cf35e | evidence=按用户复审要求对照 README 4.1 与验收清单
+- CHG-0111 | ui | cipher-1958-demo | 两处界面小修：档案夹悬停删除抬起/缩放/z 序抬升（_lift/_drop 移除），只保留轮廓呼吸暖光与标题成绩浮签，点击仍由 play_pull 抽出并展开回函，冒烟补「悬停保持原位」断言；关卡结算「再来一次」文字改黑色并覆盖 normal/hover/pressed/focus 四态（修 grab_focus 后回退默认主题浅色字） | clauses=B-5 | commit=85cf35e | evidence=godot-check 40 脚本全过；godot-arena 静态 90/90、冒烟 117/117（含新断言）、导航 33/33、5/5 关可通关，exit=0
+- CHG-0112 | fix | tooling | godot-arena.sh 从任务目录提取关卡列表时剥掉 Windows Python 输出的 \r：此前 LEVELS 元素带 \r 尾（bash -x 实测 $'1\r'），shots_for_level 查 arena.json 全部落空，第 1~4 关误报「没有参考路径」 | clauses=— | commit=85cf35e | evidence=修复后 godot-arena 全绿 exit=0，5/5 关按参考路径一发达成
 
 ### 2026-10-29
 

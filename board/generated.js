@@ -1,25 +1,25 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-11-03T08:29:19.154Z",
-  "generatedAtLocal": "2026/11/3 16:29:19",
+  "generatedAt": "2026-11-11T13:08:19.439Z",
+  "generatedAtLocal": "2026/11/11 21:08:19",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 136,
+    "totalCommits": 137,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "9334f6c",
-      "date": "2026-10-29",
-      "subject": "docs: 回填提交台账并保存验收记录"
+      "sha": "85cf35e",
+      "date": "2026-11-03",
+      "subject": "fix: 更改文件显示和问题字体颜色"
     },
     "branch": "main",
-    "dirty": 8,
-    "commitsLast7Days": 20,
+    "dirty": 13,
+    "commitsLast7Days": 0,
     "byType": {
+      "fix": 21,
       "docs": 7,
       "ui": 12,
       "refactor": 4,
-      "fix": 20,
       "chore": 39,
       "feat": 47,
       "merge": 1,
@@ -28,6 +28,11 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "85cf35e",
+        "date": "2026-11-03",
+        "subject": "fix: 更改文件显示和问题字体颜色"
+      },
       {
         "sha": "9334f6c",
         "date": "2026-10-29",
@@ -82,11 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "7d438a6",
         "date": "2026-10-27",
         "subject": "ui(cipher-1958-demo): 重构档案纸叠投影与公文包构图"
-      },
-      {
-        "sha": "49ffa91",
-        "date": "2026-10-27",
-        "subject": "ui: 统一设置纸墨风格并修整火漆与重读排版"
       }
     ]
   },
@@ -94,16 +94,68 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 112,
+      "entries": 115,
       "exempt": 11,
-      "featureCommits": 71,
-      "registered": 71,
+      "featureCommits": 72,
+      "registered": 72,
       "unregistered": 0,
       "pending": 3,
       "errors": 0,
       "warnings": 3
     },
     "entries": [
+      {
+        "id": "CHG-0115",
+        "date": "2026-11-11",
+        "type": "fix",
+        "area": "tooling",
+        "summary": "changelog-check 的 README 条款识别补充 W 风力关卡前缀，避免 W-1~W-3 被误报为不存在；同时回填 85cf35e 对应的 CHG-0110~0112",
+        "clauses": [
+          "W-1",
+          "W-2",
+          "W-3"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "node tools/changelog-check.js 全量校验",
+        "pending": true
+      },
+      {
+        "id": "CHG-0114",
+        "date": "2026-11-11",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "新增第六封密信「黑风口」独立关卡：高钢架与远石梁四靶、两级/一级逆风后接六级顺风沙尘，逐发风向袋预告、风力同步预测与沙尘 8 点截短预览；补齐叙事/回函/策略及独立回放调试台，不改原五关与 H5",
+        "clauses": [
+          "W-1",
+          "W-2",
+          "W-3",
+          "T-2"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "参考路径 55°/100%→60°/100% 两次常速均为 2370 分/2 发/3 星；实渲染首发与沙尘发截图检查通过；godot-check 43 脚本、catalog 6 项通过",
+        "pending": true
+      },
+      {
+        "id": "CHG-0113",
+        "date": "2026-11-11",
+        "type": "docs",
+        "area": "docs",
+        "summary": "新增黑风口风力关卡契约 W-1~W-3：独立场景与确定风序列、同步长风力弹道预测、当前/下一发预告及沙尘暴截短预览",
+        "clauses": [
+          "W-1",
+          "W-2",
+          "W-3"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "README 4.4 与验收清单；godot-check 43 脚本通过",
+        "pending": true
+      },
       {
         "id": "CHG-0112",
         "date": "2026-11-03",
@@ -112,10 +164,10 @@ window.BOARD_GENERATED = {
         "summary": "godot-arena.sh 从任务目录提取关卡列表时剥掉 Windows Python 输出的 \\r：此前 LEVELS 元素带 \\r 尾（bash -x 实测 $'1\\r'），shots_for_level 查 arena.json 全部落空，第 1~4 关误报「没有参考路径」",
         "clauses": [],
         "commits": [
-          "pending"
+          "85cf35e"
         ],
         "evidence": "修复后 godot-arena 全绿 exit=0，5/5 关按参考路径一发达成",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0111",
@@ -127,10 +179,10 @@ window.BOARD_GENERATED = {
           "B-5"
         ],
         "commits": [
-          "pending"
+          "85cf35e"
         ],
         "evidence": "godot-check 40 脚本全过；godot-arena 静态 90/90、冒烟 117/117（含新断言）、导航 33/33、5/5 关可通关，exit=0",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0110",
@@ -142,10 +194,10 @@ window.BOARD_GENERATED = {
           "B-5"
         ],
         "commits": [
-          "pending"
+          "85cf35e"
         ],
         "evidence": "按用户复审要求对照 README 4.1 与验收清单",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0109",
@@ -1889,18 +1941,18 @@ window.BOARD_GENERATED = {
     "unregistered": [],
     "pending": [
       {
-        "id": "CHG-0110",
-        "summary": "B-5 契约修订：档案夹悬停仅沿轮廓亮起呼吸暖光、保持原位（废止悬停抽出/抬起），点击后才抽出展开回函，合上推回归位；验收清单同步",
+        "id": "CHG-0113",
+        "summary": "新增黑风口风力关卡契约 W-1~W-3：独立场景与确定风序列、同步长风力弹道预测、当前/下一发预告及沙尘暴截短预览",
         "line": 57
       },
       {
-        "id": "CHG-0111",
-        "summary": "两处界面小修：档案夹悬停删除抬起/缩放/z 序抬升（_lift/_drop 移除），只保留轮廓呼吸暖光与标题成绩浮签，点击仍由 play_pull 抽出并展开回函，冒烟补「悬停保持原位」断言；关卡结算「再来一次」文字改黑色并覆盖 normal/hover/pressed/focus 四态（修 grab_focus 后回退默认主题浅色字）",
+        "id": "CHG-0114",
+        "summary": "新增第六封密信「黑风口」独立关卡：高钢架与远石梁四靶、两级/一级逆风后接六级顺风沙尘，逐发风向袋预告、风力同步预测与沙尘 8 点截短预览；补齐叙事/回函/策略及独立回放调试台，不改原五关与 H5",
         "line": 58
       },
       {
-        "id": "CHG-0112",
-        "summary": "godot-arena.sh 从任务目录提取关卡列表时剥掉 Windows Python 输出的 \\r：此前 LEVELS 元素带 \\r 尾（bash -x 实测 $'1\\r'），shots_for_level 查 arena.json 全部落空，第 1~4 关误报「没有参考路径」",
+        "id": "CHG-0115",
+        "summary": "changelog-check 的 README 条款识别补充 W 风力关卡前缀，避免 W-1~W-3 被误报为不存在；同时回填 85cf35e 对应的 CHG-0110~0112",
         "line": 59
       }
     ],
@@ -1908,15 +1960,15 @@ window.BOARD_GENERATED = {
     "warnings": [
       {
         "line": 57,
-        "message": "CHG-0110 尚未提交（commit=pending）：提交后请回填 sha"
+        "message": "CHG-0113 尚未提交（commit=pending）：提交后请回填 sha"
       },
       {
         "line": 58,
-        "message": "CHG-0111 尚未提交（commit=pending）：提交后请回填 sha"
+        "message": "CHG-0114 尚未提交（commit=pending）：提交后请回填 sha"
       },
       {
         "line": 59,
-        "message": "CHG-0112 尚未提交（commit=pending）：提交后请回填 sha"
+        "message": "CHG-0115 尚未提交（commit=pending）：提交后请回填 sha"
       }
     ]
   },
@@ -1941,12 +1993,12 @@ window.BOARD_GENERATED = {
     "godotDemo": {
       "label": "cipher-1958-demo",
       "scripts": {
-        "files": 40,
-        "lines": 7052
+        "files": 43,
+        "lines": 7288
       },
       "scenes": {
-        "files": 12,
-        "lines": 1509
+        "files": 14,
+        "lines": 1524
       }
     },
     "godotMain": {
@@ -1962,7 +2014,7 @@ window.BOARD_GENERATED = {
     },
     "board": {
       "files": 4,
-      "lines": 1478
+      "lines": 1499
     }
   },
   "checks": {
@@ -1974,8 +2026,8 @@ window.BOARD_GENERATED = {
     "ran": true,
     "static": {
       "ok": true,
-      "count": 90,
-      "total": 90,
+      "count": 97,
+      "total": 97,
       "failures": [],
       "errors": 0
     },
