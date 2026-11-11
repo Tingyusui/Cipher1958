@@ -1,0 +1,15 @@
+{
+  "id": __ID__,
+  "draft": true,
+  "scored": false,
+  "replayable": true,
+  "title": {"zh": "待撰写的来信标题"},
+  "background": {"zh": ["待撰写背景第一段", "待撰写背景第二段", "待撰写背景第三段"]},
+  "mission": {"zh": "待撰写的任务目标"},
+  "strategy": {"zh": ["待撰写行动建议一", "待撰写行动建议二"]},
+  "reply": {
+    "received": "待撰写来信收悉",
+    "completed": "待撰写办理回报",
+    "note": "待撰写归档附记"
+  }
+}

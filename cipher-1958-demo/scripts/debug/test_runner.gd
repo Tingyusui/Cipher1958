@@ -18,6 +18,8 @@ var _checks := 0
 
 func _ready() -> void:
 	Save.use_memory_only()
+	_check_save()
+	C1958Missions.use_fixture(C1958Levels.list())
 	print("======== 《密信·1958》Godot 原型 · 静态自检 ========")
 	await _check_fonts()
 	_check_levels()
@@ -67,6 +69,27 @@ func _check_fonts() -> void:
 
 # ============================================================ 关卡数据
 
+func _check_save() -> void:
+	_expect(Save.normalize({"version": 999}).is_empty(), "不可读取未知存档版本")
+	var restored := Save.normalize({
+		"version": 1, "settings": {"sfx_volume": 37.0, "music_volume": 52.0, "quality": 9.0, "language": 1},
+		"levels": {"20042": {"cleared": true, "stars": 6.0, "attempts": 2.0},
+			"42": {"cleared": "true", "best": "坏值"}, "001": {"cleared": true}},
+		"stats": [],
+	})
+	_expect(restored.levels["20042"].cleared and restored.levels["20042"].stars == 3,
+		"旧存档保留稳定 ID，星级限制在 0–3")
+	_expect(not restored.levels["42"].cleared and restored.levels["42"].best == 0
+		and not restored.levels.has("001"), "损坏字段回退，非标准 ID 不会串档")
+	_expect(restored.settings == {"sfx_volume": 37, "music_volume": 52, "quality": 2, "language": 1},
+		"保留 Demo 设置并限制画质档位")
+	var path := "user://save-check-%d.json" % OS.get_process_id()
+	_expect(Save._write_atomic(path, restored), "可以原子写入存档")
+	_expect(Save._write_atomic(path, Save.defaults()), "可以原子替换已有存档")
+	_expect(Save._read_save(path) == Save.defaults(), "替换后读回完整存档")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+
+
 func _check_levels() -> void:
 	var levels := C1958Levels.list()
 	_expect(not levels.is_empty(), "当前演示任务目录不应为空")
@@ -107,12 +130,12 @@ func _check_catalog() -> void:
 	one.erase("starScores")
 	var two: Dictionary = one.duplicate(true)
 	two.id = 42
-	C1958Levels._levels = [one, two]
+	C1958Missions.use_fixture([one, two])
 	Save.data["levels"] = {"7": {"cleared": true}, "1": {"cleared": true}}
-	_expect(C1958Levels.get_level(7).id == 7 and C1958Levels.get_level(1).is_empty(),
+	_expect(C1958Missions.get_level(7).id == 7 and C1958Missions.get_level(1).is_empty(),
 		"稳定 ID 缺失时不能映射到其他任务")
 	_expect(Save.queue_head() == 42 and Save.cleared_count() == 1, "旧的已移除任务不能占用新目录或错配归档")
-	C1958Levels._levels = [two, one]
+	C1958Missions.use_fixture([two, one])
 	_expect(Save.queue_head() == 42, "重排目录不能改变已有任务的完成标记")
 	_expect(C1958Levels.validate(one).is_empty(), "独立玩法不应被要求具有弹弓构件、投掷次数或星级")
 	var archive: Node = load("res://scenes/menu/archive.tscn").instantiate()
@@ -127,11 +150,11 @@ func _check_catalog() -> void:
 	await get_tree().process_frame
 	Save.record_result(42, {"won": true})
 	_expect(Save.all_delivered() and bool(Save.record(42).cleared), "无分数的玩法也能完成并归档")
-	C1958Levels._levels = []
+	C1958Missions.use_fixture([])
 	_expect(Save.queue_head() == 0 and Save.cleared_count() == 0, "空目录应安全返回已送达且无归档")
 	var merged := C1958Levels.compose(original, [{"id": 42, "scene": one.scene, "reply": one.reply}])
 	_expect(merged.size() == 1 and merged[0].id == 42, "目录增减不应自动补回旧的五个演示")
-	C1958Levels._levels = original
+	C1958Missions.use_fixture(original)
 	Save.data = saved
 
 

@@ -1,14 +1,14 @@
-/** 当前维护范围：Godot；H5 冻结。事实数字由 board-gen.js 现场生成。 */
+/** 人工维护的进度说明。现场校验数据由 board-gen.js 生成。 */
 window.BOARD_STATUS = {
   "meta": {
     "title": "密信·1958",
     "subtitle": "A Secret Letter from the Gobi",
-    "standard": "README.md · UI 与叙事执行标准 v0.2",
-    "standardNote": "唯一维护：cipher-1958-demo/；H5 与历史 Godot 骨架冻结",
-    "updatedAt": "2026-10-29",
+    "standard": "README.md · 正式版 UI 与叙事契约",
+    "standardNote": "正式 Godot 工程：cipher-1958/；并行任务规范见 DEVELOPMENT_PLAN.md",
+    "updatedAt": "2026-11-10",
     "generatedNote": "本页数字分两类：① 人工自评（模块进度、契约状态、风险）来自本文件；② 事实类（git、台账、测试、关卡验证）由 node tools/board-gen.js 现场跑出来。"
   },
-  "headline": "2026-10-29 起停止维护 H5。档案改为牛皮档案内页上的单页完成回函：来信收悉 / 办理回报 / 归档附记，与密信形成往返；无下一页、页码或旧剧情拼接。现有五个弹弓任务仅为演示，任务目录按稳定 ID 关联存档，每项可指定独立玩法场景。",
+  "headline": "正式版框架已启动。rongjin、qp0901、flyto 各自开发独立任务包，集成只排列发行投递顺序。正式版默认投递一封签收样板，原五关 Demo 可单独运行。",
   "legend": [
     {
       "key": "done",
@@ -37,20 +37,18 @@ window.BOARD_STATUS = {
       "name": "Godot 书桌与书信框架",
       "weight": 45,
       "progress": 80,
-      "status": "进行中",
+      "status": "正式版基线可运行",
       "facts": [
-        "唯一活跃工程 cipher-1958-demo/；H5 已冻结，默认校验和看板不再执行跨端比对",
-        "书桌 → 当前密信 → 独立任务场景 → 完成归档 → 单页回函，Esc 分层返回",
-        "牛皮档案夹内页承载回函，与密信三段阅读结构对齐，合上下方正中可回忆任务，长文内页滚动",
-        "移除旧 story + epilogue 拼接、下一页、页码和撕裂信纸背景；独立 reply 三段表达任务已办妥"
+        "书桌 → 来信 → 独立任务 → 完成归档 → 单页回函；支持重开与按任务配置回忆",
+        "正式版继承 Demo 的书桌美术、拆信、结算、档案与完整设置页，两个工程均可独立导入",
+        "存档按稳定 ID 关联，原子写入，支持备份与原型旧档回退"
       ],
       "evidence": [
         "review/2026-10-29-archive-reply/REVIEW.md",
         "npm run godot:verify；npm run board 现场采集结果见事实区"
       ],
       "next": [
-        "继续复核窗口比例与触屏输入",
-        "完成设置语言/画质实际应用及存档加固"
+        "复核目标平台窗口比例、鼠标和触屏交互"
       ]
     },
     {
@@ -58,20 +56,19 @@ window.BOARD_STATUS = {
       "name": "任务目录与正式内容",
       "weight": 30,
       "progress": 20,
-      "status": "框架可用，正式内容待制作",
+      "status": "正式任务待团队制作",
       "facts": [
-        "有序任务目录 data/mission_catalog.json：稳定标识、独立场景、可重玩/可评分开关、独立完成回函",
-        "队首与档案按目录顺序查询，增减/重排不重编号、不把旧进度错配给其他任务",
-        "当前五个弹弓演示仅用于框架回归；正式任务数和玩法未定",
-        "不同玩法不要求具备弹弓构件、投掷次数或星级；仅完成标记也可归档"
+        "最简《交接回执》可签收、结算、归档并回忆；各作者仍可独立预览自己的任务",
+        "玩法脚本、资源、密信和回函随包维护；发行顺序单独编排",
+        "任务包校验包含标识、叙事字段、草稿、静态资源边界；Godot 可逐包启动检查"
       ],
       "evidence": [
         "npm run catalog:check",
-        "目录回归：空目录、非连续标识、删除/重排、无评分、不可重玩、独立场景；Node 工具回归包含 12 项目录"
+        "npm run mission:check"
       ],
       "next": [
-        "团队逐项制作正式任务、对应来信与完成回函",
-        "增加或替换任务时用新的稳定 ID，保留旧档关联规则"
+        "三位作者制作并验收各自任务包",
+        "集成时确定发行顺序"
       ]
     },
     {
@@ -79,57 +76,49 @@ window.BOARD_STATUS = {
       "name": "工程验证与交付",
       "weight": 25,
       "progress": 45,
-      "status": "进行中",
+      "status": "资源包可构建，平台验收待完成",
       "facts": [
-        "校验入口只执行工具/目录/台账/Godot；CI 尚未配置 Godot，明确只检查工具、目录与台账",
-        "自检、截图、导航与自动打靶采用内存存档，不覆盖玩家进度",
-        "数据/界面/导航现场运行，成功标记不能掩盖 stderr 引擎错误"
+        "正式 PCK 包含来信顺序和任务包，排除弹弓演示场景与自检资源",
+        "CI 检查工具、任务包目录、台账；本机完整运行 Godot 静态、界面、导航与演示回归"
       ],
       "evidence": [
-        "npm run test:tools",
         "npm run verify",
-        "npm run track:check"
+        "npm run godot:pack",
+        "npm run board"
       ],
       "next": [
-        "存档字段类型校验、原子写入与回退",
-        "配置目标平台导出与 Godot CI runtime",
-        "完成目标平台手测；发布前 track:strict"
+        "安装 Windows 导出模板并验证独立运行",
+        "按目标机器验收输入、画面和性能"
       ]
     }
   ],
   "migration": {
-    "title": "档案与任务框架迁移",
-    "source": "README B-2/B-4/B-6/B-8；2026-10-29 用户决定",
+    "title": "正式框架迁移",
+    "source": "README E-16/E-17、L-1/L-2、S-1；DEVELOPMENT_PLAN.md",
     "items": [
       {
-        "action": "停止 H5 维护与默认跨端比对",
-        "clauses": "G-6",
+        "action": "正式任务包与发行顺序分离",
+        "clauses": "E-16,E-17,B-1",
         "status": "done",
-        "where": "AGENTS.md / README / DEVELOPMENT_PLAN / package scripts / CI / 看板"
+        "where": "missions/ / Game / Save"
       },
       {
-        "action": "档案单页完成回函，移除旧剧情、下一页与页码",
-        "clauses": "B-2,B-6",
+        "action": "独立任务可预览、重开、结算并归档",
+        "clauses": "L-1,L-2,B-4,B-6",
         "status": "done",
-        "where": "archive_screen.gd / archive.tscn / mission_catalog.json"
+        "where": "Game / tools/godot-mission.sh"
       },
       {
-        "action": "牛皮档案内页替代撕裂信纸，三段回复与密信阅读结构对齐",
-        "clauses": "B-8",
+        "action": "恢复完整设置并保留存档安全写入",
+        "clauses": "E-17,S-1",
         "status": "done",
-        "where": "archive.tscn；复用 archive_folder_v2 材质，页内滚动"
+        "where": "Save / settings.tscn"
       },
       {
-        "action": "稳定 ID 与独立任务场景；评分与重玩可选",
-        "clauses": "B-1,B-4,B-6,E-2,E-17",
-        "status": "done",
-        "where": "任务目录 / C1958Levels / Game.start_level / Save"
-      },
-      {
-        "action": "团队制作正式任务及对应来信/回函",
+        "action": "各作者制作正式任务及来信与回函",
         "clauses": "E-11,B-2",
         "status": "todo",
-        "where": "当前五个弹弓演示不计为正式内容完成"
+        "where": "missions/<作者>/<任务>/"
       }
     ]
   },
@@ -199,7 +188,7 @@ window.BOARD_STATUS = {
           {
             "id": "E-2",
             "status": "done",
-            "note": "只展示存档队首那一封（Save.queueHead：尚未通关的下一封），不再自己记关卡号"
+            "note": "信封取当前发行顺序中首个未完成任务。"
           },
           {
             "id": "E-3",
@@ -234,12 +223,12 @@ window.BOARD_STATUS = {
           {
             "id": "E-11",
             "status": "done",
-            "note": "三段式齐全：历史背景 / 任务 / 行动建议，且由 Levels.validate() 强制"
+            "note": "任务包校验检查背景、目标、建议，正式文案逐项复核。"
           },
           {
             "id": "E-12",
-            "status": "done",
-            "note": "三段措辞已按 5.2 包装，并有界面文本守卫测试"
+            "status": "partial",
+            "note": "框架显示包装后的文本，正式任务文字待审核。"
           },
           {
             "id": "E-13",
@@ -259,17 +248,17 @@ window.BOARD_STATUS = {
           {
             "id": "E-16",
             "status": "done",
-            "note": "通关结算改为「回到书桌」；回主界面时桌上信封自动换成下一封（浏览器实测）"
+            "note": "完成回书桌后按发行顺序显示下一封未完成来信。"
           },
           {
             "id": "E-17",
             "status": "done",
-            "note": "进度落在 localStorage 存档（版本化、损坏回退），队首由完成记录推导并有单元测试"
+            "note": "按稳定 ID 读取 Godot 本地存档，支持备份与字段修复。"
           },
           {
             "id": "E-18",
             "status": "done",
-            "note": "「开始行动」前撤下信纸、信封与过渡层，信封界面回到 sealed 态；关卡剧情改在档案重读（浏览器实测）"
+            "note": "开始行动切换到独立场景，旧界面随场景卸载。"
           }
         ]
       },
@@ -330,8 +319,8 @@ window.BOARD_STATUS = {
         "clauses": [
           {
             "id": "G-1",
-            "status": "done",
-            "note": "1958 年与两弹一星贯穿文案；BGM 用中科大校歌《永恒的东风》"
+            "status": "partial",
+            "note": "沿用原界面与演示叙事，正式文案及资源待复核。"
           },
           {
             "id": "G-3",
@@ -392,8 +381,8 @@ window.BOARD_STATUS = {
           },
           {
             "id": "T-2",
-            "status": "done",
-            "note": "行动建议均为可执行条目（角度 / 力度 / 瞄准点 / 连锁顺序），由 Levels.validate() 与单元测试强制"
+            "status": "partial",
+            "note": "任务包必须提供至少两条建议；可执行性由作者验收。"
           }
         ]
       }
@@ -402,59 +391,54 @@ window.BOARD_STATUS = {
   "phases": [
     {
       "id": "framework",
-      "title": "阶段一 · 框架与档案",
+      "title": "阶段一 · 正式版框架",
       "items": [
         {
-          "name": "书桌、密信、返回与状态切换",
-          "status": "doing",
-          "note": "鼠标/键盘回归已补，窗口比例与触屏继续验收"
+          "name": "独立任务包、路由和发行顺序",
+          "status": "done",
+          "note": "三份独立目录，支持单包预览"
         },
         {
-          "name": "单页完成回函与档案内页",
+          "name": "存档安全写入、备份与完整设置",
           "status": "done",
-          "note": "无下一页/页码，独立回复与来信对齐"
-        },
-        {
-          "name": "独立任务目录与场景路由",
-          "status": "done",
-          "note": "稳定 ID、可选评分/重玩、增减与重排"
+          "note": "保留版本 1 与已有任务 ID"
         }
       ]
     },
     {
       "id": "content",
-      "title": "阶段二 · 正式任务制作",
+      "title": "阶段二 · 团队并行制作",
       "items": [
         {
-          "name": "正式关卡与不同玩法",
-          "status": "doing",
-          "note": "黑风口已完成独立风力玩法与两发参考路径；正式任务总量仍由用户后续决定"
+          "name": "rongjin / qp0901 / flyto 分别制作任务",
+          "status": "todo",
+          "note": "各自选择数量、玩法和资源"
         },
         {
-          "name": "逐项编写密信与完成回函",
+          "name": "黑风口独立风力玩法",
+          "status": "done",
+          "note": "已完成两发参考路径验证；正式任务总量仍由用户后续决定"
+        },
+        {
+          "name": "集成并排列来信顺序",
           "status": "todo",
-          "note": "已有框架演示回复，正式叙事待对应新任务写作"
+          "note": "只组合已验收任务，无玩法依赖"
         }
       ]
     },
     {
       "id": "delivery",
-      "title": "阶段三 · 加固与交付",
+      "title": "阶段三 · 发行验收",
       "items": [
         {
-          "name": "存档安全写入与损坏回退",
-          "status": "todo",
-          "note": "自检隔离已做，正式存档加固未完成"
-        },
-        {
-          "name": "语言、画质设置实际应用",
-          "status": "todo",
-          "note": "当前只保存选项，不能算生效"
+          "name": "生成框架资源包",
+          "status": "done",
+          "note": "npm run godot:pack"
         },
         {
           "name": "目标平台导出与真机验收",
           "status": "todo",
-          "note": "触屏、窗口、性能与平台兼容仍需手测"
+          "note": "Windows 导出模板与输入、窗口比例、性能验收"
         }
       ]
     }
@@ -465,34 +449,30 @@ window.BOARD_STATUS = {
       "text": "正式任务仍未形成完整内容计划。原五个弹弓样例与黑风口只验证框架及扩展玩法，不代表最终关卡数量。"
     },
     {
-      "level": "high",
-      "text": "正式存档仍缺字段校验、原子写入与备份；语言与画质设置仍只存值未应用。"
+      "level": "mid",
+      "text": "目标平台尚未完成独立可执行程序与真机验收。"
     },
     {
       "level": "mid",
-      "text": "纸叠间距回归覆盖到 12 份，更多任务需要进一步验证标题辨识与访问方式；长文只在内页滚动。"
+      "text": "纸叠布局回归覆盖 12 份；任务数量更多时仍需核查标题辨识。"
     },
     {
       "level": "mid",
-      "text": "H5 为冻结历史原型，旧工具和说明只供查阅，不作为持续维护或交付要求。"
-    },
-    {
-      "level": "mid",
-      "text": "CI 尚无 Godot 运行时；工具绿灯不能替代 Godot 全套、本机与目标平台验收。"
+      "text": "CI 尚无 Godot 运行时，合并前需要运行完整 Godot 回归。"
     }
   ],
   "next": [
     {
-      "text": "制作正式任务及对应密信/回函",
-      "why": "按稳定 ID 新增或替换，不复用已改变含义的 ID"
+      "text": "三位作者分别创建并完成任务包",
+      "why": "各自在专属目录独立预览并维护验收说明"
     },
     {
-      "text": "加固存档并应用语言/画质设置",
-      "why": "框架仍有明确未完成行为"
+      "text": "合入任务包并确定发行顺序",
+      "why": "排序只影响投递，任务身份由稳定 ID 决定"
     },
     {
-      "text": "验证窗口比例、触屏与目标平台导出",
-      "why": "桌面截图和无渲染回归覆盖不到全部交互"
+      "text": "在目标机器执行导出与交互验收",
+      "why": "确认实际输入、显示比例和运行性能"
     }
   ]
 };

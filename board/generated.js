@@ -1,21 +1,22 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-11-11T13:08:19.439Z",
-  "generatedAtLocal": "2026/11/11 21:08:19",
+  "generatedAt": "2026-11-11T14:51:04.200Z",
+  "generatedAtLocal": "2026/11/11 22:51:04",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 137,
+    "totalCommits": 138,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "85cf35e",
-      "date": "2026-11-03",
-      "subject": "fix: 更改文件显示和问题字体颜色"
+      "sha": "739b13f",
+      "date": "2026-11-11",
+      "subject": "feat :增添新关，大风"
     },
     "branch": "main",
-    "dirty": 13,
-    "commitsLast7Days": 0,
+    "dirty": 210,
+    "commitsLast7Days": 1,
     "byType": {
+      "other": 5,
       "fix": 21,
       "docs": 7,
       "ui": 12,
@@ -23,11 +24,15 @@ window.BOARD_GENERATED = {
       "chore": 39,
       "feat": 47,
       "merge": 1,
-      "other": 4,
       "docx": 1,
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "739b13f",
+        "date": "2026-11-11",
+        "subject": "feat :增添新关，大风"
+      },
       {
         "sha": "85cf35e",
         "date": "2026-11-03",
@@ -82,11 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "a56167c",
         "date": "2026-10-27",
         "subject": "fix(cipher-1958-demo): 修正包口和右侧壁对纸张的遮挡"
-      },
-      {
-        "sha": "7d438a6",
-        "date": "2026-10-27",
-        "subject": "ui(cipher-1958-demo): 重构档案纸叠投影与公文包构图"
       }
     ]
   },
@@ -94,18 +94,18 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 115,
+      "entries": 120,
       "exempt": 11,
       "featureCommits": 72,
       "registered": 72,
       "unregistered": 0,
-      "pending": 3,
+      "pending": 0,
       "errors": 0,
-      "warnings": 3
+      "warnings": 0
     },
     "entries": [
       {
-        "id": "CHG-0115",
+        "id": "CHG-0120",
         "date": "2026-11-11",
         "type": "fix",
         "area": "tooling",
@@ -116,13 +116,13 @@ window.BOARD_GENERATED = {
           "W-3"
         ],
         "commits": [
-          "pending"
+          "739b13f"
         ],
         "evidence": "node tools/changelog-check.js 全量校验",
-        "pending": true
+        "pending": false
       },
       {
-        "id": "CHG-0114",
+        "id": "CHG-0119",
         "date": "2026-11-11",
         "type": "feat",
         "area": "cipher-1958-demo",
@@ -134,13 +134,13 @@ window.BOARD_GENERATED = {
           "T-2"
         ],
         "commits": [
-          "pending"
+          "739b13f"
         ],
         "evidence": "参考路径 55°/100%→60°/100% 两次常速均为 2370 分/2 发/3 星；实渲染首发与沙尘发截图检查通过；godot-check 43 脚本、catalog 6 项通过",
-        "pending": true
+        "pending": false
       },
       {
-        "id": "CHG-0113",
+        "id": "CHG-0118",
         "date": "2026-11-11",
         "type": "docs",
         "area": "docs",
@@ -151,10 +151,104 @@ window.BOARD_GENERATED = {
           "W-3"
         ],
         "commits": [
-          "pending"
+          "739b13f"
         ],
         "evidence": "README 4.4 与验收清单；godot-check 43 脚本通过",
-        "pending": true
+        "pending": false
+      },
+      {
+        "id": "CHG-0117",
+        "date": "2026-11-10",
+        "type": "fix",
+        "area": "cipher-1958",
+        "summary": "正式工程落在 cipher-1958/，Godot 运行直达书桌与签收样板；cipher-1958-demo/ 独立启动原五关，协作和导出入口指向正式目录",
+        "clauses": [
+          "M-5",
+          "E-14",
+          "E-16",
+          "B-2",
+          "L-3"
+        ],
+        "commits": [
+          "0053572"
+        ],
+        "evidence": "npm run godot:verify + 两工程默认启动 + npm run godot:pack",
+        "pending": false
+      },
+      {
+        "id": "CHG-0116",
+        "date": "2026-11-10",
+        "type": "fix",
+        "area": "cipher-1958-demo",
+        "summary": "正式版与 Demo 恢复共用完整信纸设置，画质即时应用、清档保留偏好并给出反馈",
+        "clauses": [
+          "S-1",
+          "B-9"
+        ],
+        "commits": [
+          "230ebb6"
+        ],
+        "evidence": "npm run godot:verify",
+        "pending": false
+      },
+      {
+        "id": "CHG-0115",
+        "date": "2026-11-10",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "正式版默认投递最简签收样板，复用 Demo 美术、拆封、纸质结算和回函，保留原五关可玩 Demo",
+        "clauses": [
+          "E-14",
+          "E-16",
+          "E-18",
+          "B-2",
+          "B-6",
+          "L-1",
+          "L-3"
+        ],
+        "commits": [
+          "230ebb6"
+        ],
+        "evidence": "npm run godot:verify + npm run godot:pack",
+        "pending": false
+      },
+      {
+        "id": "CHG-0114",
+        "date": "2026-11-10",
+        "type": "fix",
+        "area": "cipher-1958-demo",
+        "summary": "正式存档校验字段并原子替换，读取备份及原型旧档；设置收敛为生效的音效与清档",
+        "clauses": [
+          "E-17",
+          "S-1"
+        ],
+        "commits": [
+          "07530da"
+        ],
+        "evidence": "npm run godot:verify",
+        "pending": false
+      },
+      {
+        "id": "CHG-0113",
+        "date": "2026-11-10",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "启动正式 Godot 版，支持三人独立任务包、按发行顺序投递、开发预览、任务结算与重开；旧样例与正式运行隔离",
+        "clauses": [
+          "E-16",
+          "E-17",
+          "E-18",
+          "B-1",
+          "B-4",
+          "B-6",
+          "L-1",
+          "L-2"
+        ],
+        "commits": [
+          "07530da"
+        ],
+        "evidence": "npm run verify + npm run godot:pack",
+        "pending": false
       },
       {
         "id": "CHG-0112",
@@ -1939,38 +2033,9 @@ window.BOARD_GENERATED = {
       }
     ],
     "unregistered": [],
-    "pending": [
-      {
-        "id": "CHG-0113",
-        "summary": "新增黑风口风力关卡契约 W-1~W-3：独立场景与确定风序列、同步长风力弹道预测、当前/下一发预告及沙尘暴截短预览",
-        "line": 57
-      },
-      {
-        "id": "CHG-0114",
-        "summary": "新增第六封密信「黑风口」独立关卡：高钢架与远石梁四靶、两级/一级逆风后接六级顺风沙尘，逐发风向袋预告、风力同步预测与沙尘 8 点截短预览；补齐叙事/回函/策略及独立回放调试台，不改原五关与 H5",
-        "line": 58
-      },
-      {
-        "id": "CHG-0115",
-        "summary": "changelog-check 的 README 条款识别补充 W 风力关卡前缀，避免 W-1~W-3 被误报为不存在；同时回填 85cf35e 对应的 CHG-0110~0112",
-        "line": 59
-      }
-    ],
+    "pending": [],
     "errors": [],
-    "warnings": [
-      {
-        "line": 57,
-        "message": "CHG-0113 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 58,
-        "message": "CHG-0114 尚未提交（commit=pending）：提交后请回填 sha"
-      },
-      {
-        "line": 59,
-        "message": "CHG-0115 尚未提交（commit=pending）：提交后请回填 sha"
-      }
-    ]
+    "warnings": []
   },
   "code": {
     "h5": {
@@ -1993,28 +2058,28 @@ window.BOARD_GENERATED = {
     "godotDemo": {
       "label": "cipher-1958-demo",
       "scripts": {
-        "files": 43,
-        "lines": 7288
+        "files": 46,
+        "lines": 7580
       },
       "scenes": {
-        "files": 14,
-        "lines": 1524
+        "files": 15,
+        "lines": 1552
       }
     },
     "godotMain": {
       "label": "cipher-1958（主工程）",
       "scripts": {
-        "files": 0,
-        "lines": 0
+        "files": 43,
+        "lines": 7428
       },
       "scenes": {
-        "files": 0,
-        "lines": 0
+        "files": 14,
+        "lines": 1617
       }
     },
     "board": {
       "files": 4,
-      "lines": 1499
+      "lines": 1479
     }
   },
   "checks": {
@@ -2026,22 +2091,22 @@ window.BOARD_GENERATED = {
     "ran": true,
     "static": {
       "ok": true,
-      "count": 97,
-      "total": 97,
+      "count": 100,
+      "total": 100,
       "failures": [],
       "errors": 0
     },
     "smoke": {
       "ok": true,
-      "count": 117,
-      "total": 117,
+      "count": 119,
+      "total": 119,
       "failures": [],
       "errors": 0
     },
     "nav": {
       "ok": true,
-      "count": 33,
-      "total": 33,
+      "count": 51,
+      "total": 51,
       "failures": [],
       "errors": 0
     },

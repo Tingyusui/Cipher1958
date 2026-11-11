@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "scene": "res://scenes/game/level.tscn",
+    "replayable": true,
+    "scored": true,
+    "reply": {
+      "received": "关于脚手架标识的来信已收悉，所托之事现已办妥。",
+      "completed": "架顶标识已经落地，支撑与横梁的处置均已完成，现场已复核。",
+      "note": "此次办理经过已整理留存，随本函一并归档。"
+    }
+  },
+  {
+    "id": 2,
+    "scene": "res://scenes/game/level.tscn",
+    "replayable": true,
+    "scored": true,
+    "reply": {
+      "received": "关于校园工地两处标识的来信已收悉，现将办理结果奉复。",
+      "completed": "木梁上与右侧地面的两处标识均已落地，来信所列事项已逐一完成。",
+      "note": "工地现场已复核，相关记录已随函收存。"
+    }
+  },
+  {
+    "id": 3,
+    "scene": "res://scenes/game/level.tscn",
+    "replayable": true,
+    "scored": true,
+    "reply": {
+      "received": "关于实验台两处标识的来信已收悉，所托事项已经完成。",
+      "completed": "台面与右侧小台面上的标识均已落地，两处办理结果已核对无误。",
+      "note": "此次办理记录已整理归档，谨此复命。"
+    }
+  },
+  {
+    "id": 4,
+    "scene": "res://scenes/game/level.tscn",
+    "replayable": true,
+    "scored": true,
+    "reply": {
+      "received": "关于铁塔三处标识的来信已收悉，现将完成情况奉复。",
+      "completed": "塔上三处标识均已落地，来信所托事项已全部办妥，现场已经复核。",
+      "note": "办理经过与复核结果一并收存，谨附此函。"
+    }
+  },
+  {
+    "id": 5,
+    "scene": "res://scenes/game/level.tscn",
+    "replayable": true,
+    "scored": true,
+    "reply": {
+      "received": "关于钢板后四处标识的来信已收悉，现具函回复。",
+      "completed": "钢板后四处标识均已落地，来信所列事项均已完成，没有遗漏。",
+      "note": "本次办理记录已核对并归档，所托之事至此办结。"
+    }
+  }
+]

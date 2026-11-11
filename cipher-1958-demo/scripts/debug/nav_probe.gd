@@ -121,7 +121,7 @@ class _Driver extends Node:
 		if str(archive.state) == "story":
 			_expect(archive.get_node_or_null("%StoryNext") == null and archive.get_node_or_null("%StoryProgress") == null,
 				"档案应只有一页，不得出现下一页或页码")
-			_expect(str(archive.story_body.text).contains(str(C1958Levels.get_level(1).reply.completed)),
+			_expect(str(archive.story_body.text).contains(str(C1958Missions.get_level(1).reply.completed)),
 				"档案必须展示对应任务已完成的回函")
 			_expect(archive.sheet.get_instance_id() == same_sheet and archive.white_flash.modulate.a < 0.01,
 				"单页回函必须沿用展开的内页且不闪白")
@@ -184,6 +184,7 @@ class _Driver extends Node:
 		Game.letter_id = 0
 		Game.level_id = 0
 
+		C1958Missions.use_fixture(C1958Levels.list())
 		await _check_framework()
 
 		var original: Array[Dictionary] = C1958Levels.list().duplicate(true)
@@ -191,11 +192,28 @@ class _Driver extends Node:
 		alternate.id = 42
 		alternate.scene = "res://scenes/menu/settings.tscn"
 		alternate.scored = false
-		C1958Levels._levels = [alternate]
+		C1958Missions.use_fixture([alternate])
 		Game.start_level(42)
 		var routed := await _wait_scene(alternate.scene)
 		_expect(routed != null and Game.level_id == 42, "不同玩法必须按任务独立场景路由，不能按数组下标或固定弹弓场景")
-		C1958Levels._levels = original
+		if routed != null:
+			var outsider := Node.new()
+			add_child(outsider)
+			_expect(Game.finish_mission(outsider, true).is_empty(), "场景外节点不能写入任务结果")
+			outsider.queue_free()
+			_expect(not Game.finish_mission(routed, false).is_empty(), "失败可以结算")
+			_expect(Game.finish_mission(routed, true).is_empty(), "单次尝试只允许上报一次")
+			_expect(not Save.record(42).cleared, "失败不会归档")
+			_expect(Game.restart_mission(routed), "允许独立重开")
+			routed = await _wait_scene(alternate.scene)
+			if routed != null:
+				_expect(not Game.finish_mission(routed, true, {"score": 150, "stars": 3}).is_empty(),
+					"重开后可以完成")
+				_expect(Save.record(42).cleared and Save.record(42).attempts == 2
+					and Save.record(42).best == 0, "成功归档，无评分任务忽略分数")
+				Game.leave_mission(routed)
+				_expect(await _wait_scene(Game.SCENES.menu) != null, "独立任务可以回到书桌")
+		C1958Missions.use_fixture(original)
 		Save.data["levels"] = {}
 		Game.level_id = 0
 

@@ -1,0 +1,111 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/mission_result.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="menu_paper"]
+bg_color = Color(0.961, 0.902, 0.827, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.545, 0.271, 0.075, 0.7)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 14
+content_margin_left = 46.0
+content_margin_top = 32.0
+content_margin_right = 46.0
+content_margin_bottom = 32.0
+
+[sub_resource type="StyleBoxFlat" id="menu_dim"]
+bg_color = Color(0.06, 0.03, 0.02, 0.62)
+
+[node name="ResultMenu" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Dim" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("menu_dim")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Paper" type="PanelContainer" parent="Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("menu_paper")
+
+[node name="Box" type="VBoxContainer" parent="Center/Paper"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResultTitle" type="Label" parent="Center/Paper/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Calligraphy"
+theme_override_font_sizes/font_size = 38
+text = "任务达成"
+horizontal_alignment = 1
+
+[node name="ResultStars" type="Label" parent="Center/Paper/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.831, 0.647, 0.455, 1)
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+
+[node name="ResultScore" type="Label" parent="Center/Paper/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "战果 0"
+horizontal_alignment = 1
+
+[node name="ResultNote" type="Label" parent="Center/Paper/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.365, 0.251, 0.216, 0.95)
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Paper/Box"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="RetryButton" type="Button" parent="Center/Paper/Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+text = "再来一次"
+
+[node name="DeskButton" type="Button" parent="Center/Paper/Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "回到书桌"

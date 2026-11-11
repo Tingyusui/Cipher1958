@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/level.gd" id="1_level"]
 [ext_resource type="Script" path="res://scripts/art/backdrop.gd" id="2_backdrop"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/game/aim_guide.gd" id="4_aim"]
 [ext_resource type="Script" path="res://scripts/game/particles.gd" id="5_particles"]
 [ext_resource type="Script" path="res://scripts/ui/level_hud.gd" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/menu/mission_result.tscn" id="7_result"]
 
 [sub_resource type="RectangleShape2D" id="ground_shape"]
 size = Vector2(3840, 400)
@@ -248,89 +249,4 @@ custom_minimum_size = Vector2(220, 50)
 layout_mode = 2
 text = "回到书桌"
 
-[node name="ResultMenu" type="Control" parent="Hud"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Dim" type="Panel" parent="Hud/ResultMenu"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("menu_dim")
-
-[node name="Center" type="CenterContainer" parent="Hud/ResultMenu"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Paper" type="PanelContainer" parent="Hud/ResultMenu/Center"]
-layout_mode = 2
-theme_override_styles/panel = SubResource("menu_paper")
-
-[node name="Box" type="VBoxContainer" parent="Hud/ResultMenu/Center/Paper"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="ResultTitle" type="Label" parent="Hud/ResultMenu/Center/Paper/Box"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"Calligraphy"
-theme_override_font_sizes/font_size = 38
-text = "任务达成"
-horizontal_alignment = 1
-
-[node name="ResultStars" type="Label" parent="Hud/ResultMenu/Center/Paper/Box"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.831, 0.647, 0.455, 1)
-theme_override_font_sizes/font_size = 34
-horizontal_alignment = 1
-
-[node name="ResultScore" type="Label" parent="Hud/ResultMenu/Center/Paper/Box"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "战果 0"
-horizontal_alignment = 1
-
-[node name="ResultNote" type="Label" parent="Hud/ResultMenu/Center/Paper/Box"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(340, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.365, 0.251, 0.216, 0.95)
-theme_override_font_sizes/font_size = 17
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Buttons" type="HBoxContainer" parent="Hud/ResultMenu/Center/Paper/Box"]
-layout_mode = 2
-alignment = 1
-theme_override_constants/separation = 18
-
-[node name="RetryButton" type="Button" parent="Hud/ResultMenu/Center/Paper/Box/Buttons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 48)
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-text = "再来一次"
-
-[node name="DeskButton" type="Button" parent="Hud/ResultMenu/Center/Paper/Box/Buttons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 48)
-layout_mode = 2
-text = "回到书桌"
+[node name="ResultMenu" parent="Hud" instance=ExtResource("7_result")]

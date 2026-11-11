@@ -14,7 +14,7 @@
 #   mission    密信第二块：实体任务（可验证的目标）
 #   strategy   密信第三块：可执行的行动建议（角度 / 力度 / 瞄准点 / 连锁顺序）
 #   story / epilogue 保留为演示历史素材，档案不再展示
-#   reply      独立的任务完成回函（来自 data/mission_catalog.json）
+#   reply      独立的任务完成回函（来自 selfcheck/demo_catalog.json）
 #   scene      每项任务自己的玩法场景，目录顺序与稳定 id 分离
 class_name C1958Levels
 extends RefCounted
@@ -50,7 +50,7 @@ static func circle_on(x: float, base_y: float, r: float, material: String = "tar
 
 
 # ============================================================ 关卡定义
-# 现有弹弓演示定义；正式任务由 data/mission_catalog.json 决定数量、顺序与场景。
+# 现有弹弓演示定义；正式任务由 selfcheck/demo_catalog.json 决定数量、顺序与场景。
 # H5 已冻结，不再作为数据源或校验基准。
 
 static func _build_levels() -> Array[Dictionary]:
@@ -453,7 +453,7 @@ static func _build_levels() -> Array[Dictionary]:
 
 
 ## 目录只构建一次；空目录也合法，不重建成旧的五关。
-const CATALOG_PATH := "res://data/mission_catalog.json"
+const CATALOG_PATH := "res://selfcheck/demo_catalog.json"
 const DEMO_SCENE := "res://scenes/game/level.tscn"
 static var _levels: Array[Dictionary] = []
 static var _loaded := false

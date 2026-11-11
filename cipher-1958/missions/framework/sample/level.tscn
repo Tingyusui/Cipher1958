@@ -1,0 +1,79 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://missions/framework/sample/level.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/leather_texture.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/letter_paper_p3.png" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/menu/mission_result.tscn" id="4"]
+
+[sub_resource type="StyleBoxTexture" id="paper"]
+texture = ExtResource("3")
+texture_margin_left = 28.0
+texture_margin_top = 52.0
+texture_margin_right = 28.0
+texture_margin_bottom = 50.0
+content_margin_left = 70.0
+content_margin_top = 62.0
+content_margin_right = 70.0
+content_margin_bottom = 56.0
+
+[node name="Sample" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+modulate = Color(0.32, 0.28, 0.24, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Paper" type="PanelContainer" parent="Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("paper")
+
+[node name="Box" type="VBoxContainer" parent="Center/Paper"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Center/Paper/Box"]
+layout_mode = 2
+theme_type_variation = &"Calligraphy"
+theme_override_font_sizes/font_size = 38
+text = "交接回执"
+horizontal_alignment = 1
+
+[node name="Prompt" type="Label" parent="Center/Paper/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "请确认收到交接记录。"
+horizontal_alignment = 1
+
+[node name="SignButton" type="Button" parent="Center/Paper/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "签收回执"
+
+[node name="ReturnButton" type="Button" parent="Center/Paper/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "回到书桌"
+
+[node name="Result" parent="." instance=ExtResource("4")]
+layout_mode = 1

@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://missions/__KEY__/level.gd" id="1"]
+
+[node name="Mission" type="CenterContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Actions" type="VBoxContainer" parent="."]
+
+[node name="Finish" type="Button" parent="Actions"]
+text = "提交测试结果"
+
+[node name="Restart" type="Button" parent="Actions"]
+text = "再来一次"
+
+[node name="Leave" type="Button" parent="Actions"]
+text = "回到书桌"
+
+[connection signal="pressed" from="Actions/Finish" to="." method="_finish"]
+[connection signal="pressed" from="Actions/Restart" to="." method="_restart"]
+[connection signal="pressed" from="Actions/Leave" to="." method="_leave"]

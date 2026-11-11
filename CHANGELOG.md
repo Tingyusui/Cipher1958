@@ -43,8 +43,8 @@
 
 ## 当前维护范围
 
-- `cipher-1958-demo/` —— 唯一维护与交付实现。
-- `cipher-1958/` —— 暂停开发的历史骨架。
+- `cipher-1958/` —— 正式开发与交付工程。
+- `cipher-1958-demo/` —— 独立可玩的演示工程（原五关与黑风口扩展关卡）。
 - `h5-demo/` —— 2026-10-29 起冻结的历史原型，不再同步或参与默认验证。
 - 历史台账保持原记录；新改动只按当前 Godot 契约验收。
 
@@ -54,9 +54,19 @@
 
 ### 2026-11-11
 
-- CHG-0113 | docs | docs | 新增黑风口风力关卡契约 W-1~W-3：独立场景与确定风序列、同步长风力弹道预测、当前/下一发预告及沙尘暴截短预览 | clauses=W-1,W-2,W-3 | commit=pending | evidence=README 4.4 与验收清单；godot-check 43 脚本通过
-- CHG-0114 | feat | cipher-1958-demo | 新增第六封密信「黑风口」独立关卡：高钢架与远石梁四靶、两级/一级逆风后接六级顺风沙尘，逐发风向袋预告、风力同步预测与沙尘 8 点截短预览；补齐叙事/回函/策略及独立回放调试台，不改原五关与 H5 | clauses=W-1,W-2,W-3,T-2 | commit=pending | evidence=参考路径 55°/100%→60°/100% 两次常速均为 2370 分/2 发/3 星；实渲染首发与沙尘发截图检查通过；godot-check 43 脚本、catalog 6 项通过
-- CHG-0115 | fix | tooling | changelog-check 的 README 条款识别补充 W 风力关卡前缀，避免 W-1~W-3 被误报为不存在；同时回填 85cf35e 对应的 CHG-0110~0112 | clauses=W-1,W-2,W-3 | commit=pending | evidence=node tools/changelog-check.js 全量校验
+- CHG-0118 | docs | docs | 新增黑风口风力关卡契约 W-1~W-3：独立场景与确定风序列、同步长风力弹道预测、当前/下一发预告及沙尘暴截短预览 | clauses=W-1,W-2,W-3 | commit=739b13f | evidence=README 4.4 与验收清单；godot-check 43 脚本通过
+- CHG-0119 | feat | cipher-1958-demo | 新增第六封密信「黑风口」独立关卡：高钢架与远石梁四靶、两级/一级逆风后接六级顺风沙尘，逐发风向袋预告、风力同步预测与沙尘 8 点截短预览；补齐叙事/回函/策略及独立回放调试台，不改原五关与 H5 | clauses=W-1,W-2,W-3,T-2 | commit=739b13f | evidence=参考路径 55°/100%→60°/100% 两次常速均为 2370 分/2 发/3 星；实渲染首发与沙尘发截图检查通过；godot-check 43 脚本、catalog 6 项通过
+- CHG-0120 | fix | tooling | changelog-check 的 README 条款识别补充 W 风力关卡前缀，避免 W-1~W-3 被误报为不存在；同时回填 85cf35e 对应的 CHG-0110~0112 | clauses=W-1,W-2,W-3 | commit=739b13f | evidence=node tools/changelog-check.js 全量校验
+
+### 2026-11-10
+
+- CHG-0117 | fix | cipher-1958 | 正式工程落在 cipher-1958/，Godot 运行直达书桌与签收样板；cipher-1958-demo/ 独立启动原五关，协作和导出入口指向正式目录 | clauses=M-5,E-14,E-16,B-2,L-3 | commit=0053572 | evidence=npm run godot:verify + 两工程默认启动 + npm run godot:pack
+
+- CHG-0115 | feat | cipher-1958-demo | 正式版默认投递最简签收样板，复用 Demo 美术、拆封、纸质结算和回函，保留原五关可玩 Demo | clauses=E-14,E-16,E-18,B-2,B-6,L-1,L-3 | commit=230ebb6 | evidence=npm run godot:verify + npm run godot:pack
+- CHG-0116 | fix | cipher-1958-demo | 正式版与 Demo 恢复共用完整信纸设置，画质即时应用、清档保留偏好并给出反馈 | clauses=S-1,B-9 | commit=230ebb6 | evidence=npm run godot:verify
+
+- CHG-0113 | feat | cipher-1958-demo | 启动正式 Godot 版，支持三人独立任务包、按发行顺序投递、开发预览、任务结算与重开；旧样例与正式运行隔离 | clauses=E-16,E-17,E-18,B-1,B-4,B-6,L-1,L-2 | commit=07530da | evidence=npm run verify + npm run godot:pack
+- CHG-0114 | fix | cipher-1958-demo | 正式存档校验字段并原子替换，读取备份及原型旧档；设置收敛为生效的音效与清档 | clauses=E-17,S-1 | commit=07530da | evidence=npm run godot:verify
 
 ### 2026-11-03
 

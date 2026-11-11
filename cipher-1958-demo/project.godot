@@ -10,10 +10,11 @@ config_version=5
 
 [application]
 
-config/name="密信·1958（原型）"
-config/description="1958 年两弹一星背景的弹弓物理游戏 · Godot 4.7.2 可玩原型"
+config/name="密信·1958（Demo）"
+config/description="《密信·1958》五封弹弓任务演示"
 run/main_scene="res://scenes/menu/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+config/version="1.0.0-dev"
 config/icon="res://icon.svg"
 
 [autoload]
@@ -21,6 +22,7 @@ config/icon="res://icon.svg"
 ThemeSetup="*res://scripts/core/theme_setup.gd"
 Game="*res://scripts/core/game.gd"
 Save="*res://scripts/core/save.gd"
+DemoCatalog="*res://scripts/debug/demo_catalog.gd"
 Sfx="*res://scripts/core/sfx.gd"
 
 [display]
@@ -56,5 +58,4 @@ common/physics_ticks_per_second=120
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-anti_aliasing/quality/msaa_2d=1
 environment/defaults/default_clear_color=Color(0.173, 0.094, 0.063, 1)

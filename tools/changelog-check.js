@@ -190,8 +190,8 @@ function main() {
   }
 
   const readmeText = fs.existsSync(README) ? fs.readFileSync(README, 'utf8') : '';
-  // 条款前缀：M 主界面 / E 信封界面 / B 公文包 / G 全局 / T 文案 / P 流程 / W 风力关卡
-  const knownClauses = new Set((readmeText.match(/\b[MEBGTPW]-\d+\b/g) || []));
+  // 条款前缀：M 主界面 / E 信封 / B 公文包 / G 全局 / T 文案 / P 流程 / S 设置 / L 任务框架 / W 风力关卡
+  const knownClauses = new Set((readmeText.match(/\b[MEBGTPSLW]-\d+\b/g) || []));
 
   const changelogText = fs.readFileSync(CHANGELOG, 'utf8');
   const { entries, exempt, duplicateIds, problems } = parseChangelog(changelogText);

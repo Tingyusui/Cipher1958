@@ -18,15 +18,15 @@
 # 因此整条链路都是静态检查，不违反「不做实机运行测试」。
 #
 # 用法：
-#   tools/godot-check.sh                          # 检查 cipher-1958-demo 全部 .gd
-#   tools/godot-check.sh cipher-1958-demo/scripts/engine/simulation.gd
+#   tools/godot-check.sh                          # 检查 cipher-1958 全部 .gd
+#   tools/godot-check.sh cipher-1958/scripts/engine/simulation.gd
 #   tools/godot-check.sh --project cipher-1958    # 检查另一个工程
 #
 # 退出码：0 = 全部通过；1 = 有脚本未通过解析 / 编译检查，或环境缺失。
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PROJECT_DIR="$ROOT/cipher-1958-demo"
+PROJECT_DIR="$ROOT/cipher-1958"
 
 # Godot 会往 user:// 写日志；沙箱下 HOME 可能不可写，挪到临时目录避免噪音
 export HOME="${GODOT_CHECK_HOME:-/tmp/godot-check-home}"

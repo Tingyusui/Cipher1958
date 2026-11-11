@@ -1,0 +1,46 @@
+## 共用纸质结算。各玩法自行上报结果并决定重开方式。
+class_name C1958MissionResult
+extends Control
+
+signal retry_requested
+signal desk_requested
+
+@onready var title: Label = %ResultTitle
+@onready var stars: Label = %ResultStars
+@onready var score: Label = %ResultScore
+@onready var note: Label = %ResultNote
+
+
+func _ready() -> void:
+	%RetryButton.pressed.connect(retry_requested.emit)
+	%DeskButton.pressed.connect(desk_requested.emit)
+
+
+func show_result(result: Dictionary) -> void:
+	var won := bool(result.get("won", false))
+	var scored := bool(result.get("scored", true))
+	title.text = "任务达成" if won else str(result.get("failure_title", "机会用尽"))
+	title.add_theme_color_override("font_color", Color("8b4513") if won else Color("5d4037"))
+	stars.visible = won and scored
+	score.visible = scored
+	if scored:
+		stars.text = Game.stars_text(int(result.get("stars", 0)))
+		score.text = "战果 %s" % Game.format_number(float(result.get("score", 0)))
+
+	var notes := PackedStringArray()
+	if not won and result.has("targets_left"):
+		notes.append("还有 %d 处设施未摧毁" % int(result.targets_left))
+	if won:
+		if scored and result.get("is_new_best", false):
+			notes.append("新的最好成绩")
+		notes.append("回信已寄出")
+		var next_id := int(result.get("unlocked_level", 0))
+		if next_id > 0:
+			notes.append("桌上多了一封新密信（%s）" % Game.letter_label(next_id))
+		elif Save.all_delivered():
+			notes.append("密信已全部送达")
+	note.text = " · ".join(notes)
+	note.visible = not notes.is_empty()
+
+	show()
+	%RetryButton.grab_focus()

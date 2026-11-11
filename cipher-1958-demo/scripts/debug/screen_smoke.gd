@@ -18,6 +18,7 @@ var _checks := 0
 
 func _ready() -> void:
 	Save.use_memory_only()
+	C1958Missions.use_fixture(C1958Levels.list())
 	print("======== 《密信·1958》Godot 原型 · 界面冒烟 ========")
 	Save.data["levels"] = {}
 	Game.letter_id = 2
@@ -281,17 +282,22 @@ func _smoke_settings() -> void:
 	var settings: Node = load("res://scenes/menu/settings.tscn").instantiate()
 	add_child(settings)
 	await _frames(4)
-	_expect(settings.quality_option.item_count == 3, "画面质量应有三个档位")
-	_expect(settings.language_option.item_count == 2, "语言应有两个选项")
 	settings.sfx_slider.value = 35
+	settings.music_slider.value = 45
+	settings.quality_option.item_selected.emit(2)
+	settings.language_option.item_selected.emit(1)
 	await _frames(2)
 	_expect(int(Save.settings()["sfx_volume"]) == 35, "音效音量应写进存档")
-	settings.quality_option.item_selected.emit(2)
-	_expect(int(Save.settings()["quality"]) == 2, "画面质量应写进存档")
+	_expect(int(Save.settings()["music_volume"]) == 45, "背景音量偏好应写进存档")
+	_expect(int(Save.settings()["language"]) == 1, "文字语言偏好应写进存档")
+	_expect(get_tree().root.canvas_item_default_texture_filter == Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS, "画质档位应即时应用")
+	_expect(settings.stats_label.visible, "保留 Demo 投掷统计")
 	settings._reset_progress()
 	await _frames(2)
 	_expect(int(Save.cleared_count()) == 0, "清空读信记录后不应还有归档")
-	_expect(int(Save.settings()["sfx_volume"]) == 35, "清空进度不应清掉设置")
+	_expect(Save.settings() == {"sfx_volume": 35, "music_volume": 45, "quality": 2, "language": 1},
+		"清空进度保留全部设置")
+	_expect(settings.get_node("%Toast").text == "读信记录已清空", "清档后给出可见反馈")
 	settings.queue_free()
 
 
@@ -351,12 +357,12 @@ func _smoke_level() -> void:
 	level.hud.show_result({
 		"won": true, "score": 2080, "stars": 3, "is_new_best": true,
 		"unlocked_level": 4, "shots_used": 1, "targets_destroyed": 2, "blocks_destroyed": 5,
-	}, 3)
+	})
 	await _frames(2)
 	_expect(level.hud.result_menu.visible, "结算面板应可见")
 	level.hud.toggle_pause()
 	_expect(level.hud.result_menu.visible and not level.hud.pause_menu.visible,
 		"结算时 Esc / 暂停不能把结算界面撤掉")
-	_expect(str(level.hud.result_stars.text).contains("★"), "结算应显示星级")
-	_expect(str(level.hud.result_note.text).contains("回信已寄出"), "结算措辞应包装（T-1）")
+	_expect(str(level.hud.result_menu.stars.text).contains("★"), "结算应显示星级")
+	_expect(str(level.hud.result_menu.note.text).contains("回信已寄出"), "结算措辞应包装（T-1）")
 	level.queue_free()

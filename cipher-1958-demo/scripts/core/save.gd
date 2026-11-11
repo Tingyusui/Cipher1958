@@ -1,15 +1,14 @@
-# 《密信·1958》Godot 原型 —— 存档（autoload 名：Save）
-#
-# 与 h5-demo/js/core/save.js 同一套语义：
-#   { version, levels: {"1": {cleared, stars, best, attempts}}, settings: {...}, stats: {...} }
-# 落盘在 user://save.json（H5 用 localStorage，两者互不干扰）。
-#
-# 「当前密信（队首）」由**已完成记录**推导，而不是读 maxUnlocked —— 这样即使存档被改乱，
-# 队首依然稳定可复现（README E-2 / E-17）；全部送达时返回 0（主界面据此显示空信封，M-5）。
+## 正式版存档。稳定任务 ID 保留旧记录，投递顺序由当前目录推导。
 extends Node
 
 const PATH := "user://save.json"
+const LEGACY_FOLDER := "密信·1958（原型）"
 const VERSION := 1
+const QUALITY_FILTERS := [
+	Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST,
+	Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR,
+	Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS,
+]
 
 ## 关卡结果落盘、进度变化后发出，界面据此刷新
 signal progress_changed
@@ -22,10 +21,13 @@ var persistence_enabled := true
 func use_memory_only() -> void:
 	persistence_enabled = false
 	data = defaults()
+	_apply_quality()
+	progress_changed.emit()
 
 
 func _ready() -> void:
 	data = load_data()
+	_apply_quality()
 
 
 # ============================================================ 读写
@@ -37,48 +39,107 @@ static func defaults() -> Dictionary:
 		"settings": {
 			"music_volume": 60,
 			"sfx_volume": 80,
-			"quality": 1,      # 0 低 / 1 中 / 2 高
-			"language": 0,     # 0 中文 / 1 English
+			"quality": 1,
+			"language": 0,
 		},
 		"stats": {"shots": 0, "destroyed": 0},
 	}
 
 
 func load_data() -> Dictionary:
+	var old_path := ProjectSettings.globalize_path(PATH).get_base_dir().get_base_dir() \
+		.path_join(LEGACY_FOLDER).path_join("save.json")
+	for candidate in [PATH, PATH + ".bak", old_path]:
+		var loaded := _read_save(candidate)
+		if not loaded.is_empty():
+			return loaded
+	return defaults()
+
+
+static func _read_save(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(path)) != OK:
+		return {}
+	return normalize(json.data)
+
+
+static func normalize(raw: Variant) -> Dictionary:
+	if not raw is Dictionary:
+		return {}
+	var version: Variant = raw.get("version")
+	if not (version is int or version is float) or version != VERSION:
+		return {}
 	var base := defaults()
-	if not FileAccess.file_exists(PATH):
-		return base
-	var file := FileAccess.open(PATH, FileAccess.READ)
-	if file == null:
-		return base
-	var parsed: Variant = JSON.parse_string(file.get_as_text())
-	if not (parsed is Dictionary) or int((parsed as Dictionary).get("version", 0)) != VERSION:
-		return base        # 版本不符则重来，避免脏数据
-	var raw := parsed as Dictionary
-	base["levels"] = raw.get("levels", {})
-	for key: String in (base["settings"] as Dictionary).keys():
-		if (raw.get("settings", {}) as Dictionary).has(key):
-			base["settings"][key] = raw["settings"][key]
-	var stats: Dictionary = raw.get("stats", {})
-	base["stats"] = {"shots": int(stats.get("shots", 0)), "destroyed": int(stats.get("destroyed", 0))}
+	var levels: Variant = raw.get("levels")
+	if levels is Dictionary:
+		for key: Variant in levels:
+			if not key is String or not key.is_valid_int() or int(key) <= 0 or str(int(key)) != key:
+				continue
+			var rec: Variant = levels[key]
+			if rec is Dictionary:
+				var cleared: Variant = rec.get("cleared")
+				base.levels[key] = {
+					"cleared": cleared is bool and cleared,
+					"stars": _bounded_int(rec.get("stars"), 0, 3),
+					"best": _bounded_int(rec.get("best")),
+					"attempts": _bounded_int(rec.get("attempts")),
+				}
+	var options: Variant = raw.get("settings")
+	if options is Dictionary:
+		base.settings.music_volume = _bounded_int(options.get("music_volume"), 60, 100)
+		base.settings.sfx_volume = _bounded_int(options.get("sfx_volume"), 80, 100)
+		base.settings.quality = _bounded_int(options.get("quality"), 1, 2)
+		base.settings.language = _bounded_int(options.get("language"), 0, 1)
+	var stats: Variant = raw.get("stats")
+	if stats is Dictionary:
+		for key in ["shots", "destroyed"]:
+			base.stats[key] = _bounded_int(stats.get(key))
 	return base
 
 
-func save_data() -> void:
+static func _bounded_int(value: Variant, fallback: int = 0, limit: int = 2147483647) -> int:
+	if value is int or value is float:
+		if is_finite(float(value)):
+			return int(clampf(float(value), 0, limit))
+	return fallback
+
+
+func save_data(reset_backup: bool = false) -> void:
 	if not persistence_enabled:
 		return
-	var file := FileAccess.open(PATH, FileAccess.WRITE)
-	if file == null:
-		push_warning("存档写入失败：%s" % PATH)
+	var previous := _read_save(PATH)
+	if not reset_backup and not previous.is_empty() and not _write_atomic(PATH + ".bak", previous):
+		push_warning("无法更新存档备份")
+	if not _write_atomic(PATH, data):
+		push_warning("无法写入存档：%s" % PATH)
 		return
-	file.store_string(JSON.stringify(data, "\t"))
+	if (reset_backup or _read_save(PATH + ".bak").is_empty()) and not _write_atomic(PATH + ".bak", data):
+		push_warning("无法写入存档备份")
+
+
+static func _write_atomic(path: String, contents: Dictionary) -> bool:
+	var target := ProjectSettings.globalize_path(path)
+	var temp := "%s.%d.tmp" % [target, OS.get_process_id()]
+	var file := FileAccess.open(temp, FileAccess.WRITE)
+	if file == null:
+		return false
+	var written := file.store_string(JSON.stringify(contents, "\t"))
+	file.flush()
+	var error := file.get_error()
+	file.close()
+	if written and error == OK and DirAccess.rename_absolute(temp, target) == OK:
+		return true
+	DirAccess.remove_absolute(temp)
+	return false
 
 
 func reset() -> void:
 	var settings: Dictionary = data.get("settings", defaults()["settings"])
 	data = defaults()
-	data["settings"] = settings     # 清进度不清设置（与 H5「设置界面里重置进度」一致）
-	save_data()
+	data["settings"] = settings     # 清进度保留音效偏好
+	save_data(true)
 	progress_changed.emit()
 
 
@@ -95,7 +156,7 @@ func record(level_id: int) -> Dictionary:
 
 ## 当前密信（队首）：尚未通关的下一封；全部送达返回 0。
 func queue_head() -> int:
-	for id in C1958Levels.ids():
+	for id in C1958Missions.ids():
 		if not bool(record(id).get("cleared", false)):
 			return id
 	return 0
@@ -108,7 +169,7 @@ func all_delivered() -> bool:
 ## 已归档（已通关）的密信数量
 func cleared_count() -> int:
 	var n := 0
-	for id in C1958Levels.ids():
+	for id in C1958Missions.ids():
 		if bool(record(id).get("cleared", false)):
 			n += 1
 	return n
@@ -117,7 +178,7 @@ func cleared_count() -> int:
 ## 已归档密信的星级合计
 func total_stars() -> int:
 	var sum := 0
-	for id in C1958Levels.ids():
+	for id in C1958Missions.ids():
 		sum += int(record(id).get("stars", 0))
 	return sum
 
@@ -128,15 +189,16 @@ func settings() -> Dictionary:
 
 # ============================================================ 写回
 
-## 记录一次密信结果。返回 {is_new_best, unlocked_level}（与 H5 `recordResult` 同义）。
+## 记录一次密信结果。返回 {is_new_best, unlocked_level}。
 func record_result(level_id: int, result: Dictionary) -> Dictionary:
+	var previous_head := queue_head()
 	var key := str(level_id)
 	var levels: Dictionary = data["levels"]
 	var rec: Dictionary = levels.get(key, {"cleared": false, "stars": 0, "best": 0, "attempts": 0})
-	var score := int(result.get("score", 0))
+	var score := _bounded_int(result.get("score"))
 	var is_new_best := score > int(rec.get("best", 0))
 	rec["cleared"] = bool(rec.get("cleared", false)) or bool(result.get("won", false))
-	rec["stars"] = maxi(int(rec.get("stars", 0)), int(result.get("stars", 0)))
+	rec["stars"] = maxi(int(rec.get("stars", 0)), _bounded_int(result.get("stars"), 0, 3))
 	rec["best"] = maxi(int(rec.get("best", 0)), score)
 	rec["attempts"] = int(rec.get("attempts", 0)) + 1
 	levels[key] = rec
@@ -145,9 +207,9 @@ func record_result(level_id: int, result: Dictionary) -> Dictionary:
 	# 通关即推进队首：这一封写进 cleared 之后，队首自然前移到下一封（E-16）
 	var unlocked := 0
 	if bool(result.get("won", false)):
-		var head := queue_head()
-		if head != 0:
-			unlocked = head
+		var next_head := queue_head()
+		if next_head != previous_head:
+			unlocked = next_head
 
 	var stats: Dictionary = data.get("stats", {"shots": 0, "destroyed": 0})
 	stats["shots"] = int(stats.get("shots", 0)) + int(result.get("shots_used", 0))
@@ -162,4 +224,11 @@ func record_result(level_id: int, result: Dictionary) -> Dictionary:
 
 func set_setting(key: String, value: Variant) -> void:
 	(data["settings"] as Dictionary)[key] = value
+	if key == "quality":
+		_apply_quality()
 	save_data()
+
+
+func _apply_quality() -> void:
+	var quality := int(settings().get("quality", 1))
+	get_tree().root.canvas_item_default_texture_filter = QUALITY_FILTERS[quality]

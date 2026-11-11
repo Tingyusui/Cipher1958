@@ -230,8 +230,8 @@ func _input(event: InputEvent) -> void:
 ## E-14 / E-18：「开始行动」一步进关；本界面的临时状态随场景切换一次性撤净。
 func _start_level() -> void:
 	Sfx.click()
-	_leave()
-	Game.start_level(int(level.get("id", 1)))
+	if Game.start_level(int(level.get("id", 0))):
+		_leave()
 
 
 func _leave() -> void:

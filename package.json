@@ -1,8 +1,8 @@
 {
   "name": "cipher-1958",
-  "version": "0.2.0",
+  "version": "1.0.0-dev",
   "private": true,
-  "description": "《密信·1958》Godot 任务与书信框架；H5 为冻结历史原型",
+  "description": "《密信·1958》正式 Godot 框架与独立任务包",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=22"
@@ -16,9 +16,17 @@
     "track:check": "node tools/changelog-check.js",
     "track:strict": "node tools/changelog-check.js --strict",
     "godot:check": "tools/godot-check.sh",
+    "godot:check:formal": "tools/godot-check.sh --project cipher-1958",
     "godot:check:demo": "tools/godot-check.sh --project cipher-1958-demo",
     "godot:arena": "tools/godot-arena.sh",
-    "godot:verify": "npm run catalog:check && tools/godot-check.sh --project cipher-1958-demo && tools/godot-arena.sh",
-    "catalog:check": "node tools/mission-catalog-check.js"
+    "godot:verify": "npm run catalog:check && npm run godot:check:formal && tools/godot-arena.sh && npm run mission:check",
+    "catalog:check": "node tools/mission-catalog-check.js",
+    "mission:new": "node tools/mission-new.js",
+    "mission:preview": "bash tools/godot-mission.sh",
+    "mission:check": "bash tools/godot-mission.sh --verify",
+    "godot:formal": "bash tools/godot-mission.sh --formal",
+    "godot:demo": "bash tools/godot-mission.sh --demo",
+    "godot:pack": "bash tools/godot-export.sh --pack",
+    "godot:export:windows": "bash tools/godot-export.sh --windows"
   }
 }

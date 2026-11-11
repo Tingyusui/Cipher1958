@@ -452,7 +452,7 @@ func _finish() -> void:
 	# 等待期间玩家可能已从暂停菜单退回书桌（本场景随切场景被释放），别再碰 HUD
 	if not is_instance_valid(hud):
 		return
-	hud.call("show_result", result, int(level.get("id", 1)))
+	hud.call("show_result", result)
 
 
 # ============================================================ 轨迹预测

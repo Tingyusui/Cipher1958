@@ -1,9 +1,4 @@
-# 《密信·1958》Godot 原型 —— 全局路由与状态（autoload 名：Game）
-#
-# 只做三件事，玩法规则一律不写在这里：
-#   1）场景名 → 场景路径的跳转（含失败兜底，避免路径写错就黑屏）；
-#   2）当前密信（队首）的读写与「上一封的临时上下文」（信封界面用）；
-#   3）界面文案的几个公共措辞（T-1：包装后的说法只在这里定义一次）。
+## 书桌导航与当前任务会话。玩法规则由任务场景维护。
 extends Node
 
 ## 场景名 → 场景文件。新增界面只改这张表。
@@ -21,12 +16,57 @@ enum LetterState { PICKUP, NARRATION, LETTER }
 
 ## 当前正在阅读的密信 id（1 基；0 表示未指定，由存档队首推导）
 var letter_id: int = 0
-## 关卡内当前的密信 id
+## 关卡内当前的密信 ID
 var level_id: int = 0
 ## 设置界面被打开前所在场景名（返回时用）
 var return_to: String = "menu"
-## 由自检脚本驱动：非空时进入关卡后按脚本发射（见 scripts/debug/auto_play.gd）
-var scripted_shots: Array = []
+var _mission_reported := false
+
+
+func _ready() -> void:
+	if not OS.has_feature("editor"):
+		return
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--mission="):
+			_preview.call_deferred(arg.trim_prefix("--mission="), false)
+			return
+		if arg.begins_with("--probe-mission="):
+			_preview.call_deferred(arg.trim_prefix("--probe-mission="), true)
+			return
+		if arg == "--demo":
+			_demo.call_deferred()
+			return
+
+
+func _demo() -> void:
+	var demo := load("res://scripts/data/levels.gd") as GDScript
+	Save.use_memory_only()
+	C1958Missions.use_fixture(demo.list())
+	goto("menu")
+
+
+func _preview(key: String, probe: bool) -> void:
+	var mission := C1958Missions.load_package(key)
+	if mission.is_empty():
+		get_tree().quit(1)
+		return
+	Save.use_memory_only()
+	C1958Missions.use_fixture([mission])
+	if not start_level(mission.id):
+		get_tree().quit(1)
+		return
+	if probe:
+		await get_tree().scene_changed
+		var tree := get_tree()
+		var scene := tree.current_scene
+		await tree.process_frame
+		await tree.physics_frame
+		if not is_instance_valid(scene) or tree.current_scene != scene:
+			push_error("任务入口未保持可用：%s" % key)
+			tree.quit(1)
+			return
+		print("MISSION_OK ", key)
+		tree.quit(0)
 
 
 # ============================================================ 跳转
@@ -37,7 +77,11 @@ func goto(scene_name: String) -> void:
 		push_error("未登记的场景：%s" % scene_name)
 		return
 	get_tree().paused = false
-	get_tree().change_scene_to_file(path)
+	var error := get_tree().change_scene_to_file(path)
+	if error != OK:
+		push_error("无法打开场景：%s (%s)" % [path, error_string(error)])
+	elif scene_name != "level":
+		level_id = 0
 
 
 ## 打开设置界面，并记住来处（设置里的「返回」要回到原界面）。
@@ -65,21 +109,54 @@ func current_letter_id() -> int:
 	return Save.queue_head()
 
 
-## 取一封密信的完整定义（叙事 + 构件），越界夹到合法范围。
+## 按稳定 ID 取来信资料。
 func letter(id: int) -> Dictionary:
-	return C1958Levels.get_level(id)
+	return C1958Missions.get_level(id)
 
 
-## 进入关卡：记下关卡与来处，直接切场景（E-14：一步进关，不插居中浮层）。
-func start_level(id: int) -> void:
-	var mission := C1958Levels.get_level(id)
+## 从书信、档案或开发预览打开任务包。
+func start_level(id: int) -> bool:
+	var mission := C1958Missions.get_level(id)
 	var path := str(mission.get("scene", ""))
-	if mission.is_empty() or path.is_empty() or not ResourceLoader.exists(path):
+	if path.is_empty() or not ResourceLoader.exists(path, "PackedScene"):
 		push_warning("任务不存在或场景不可用：%d" % id)
-		return
+		return false
+	var error := get_tree().change_scene_to_file(path)
+	if error != OK:
+		push_error("无法打开任务 %d：%s" % [id, error_string(error)])
+		return false
 	level_id = id
+	_mission_reported = false
 	get_tree().paused = false
-	get_tree().change_scene_to_file(path)
+	return true
+
+
+## 当前场景或它的子节点可提交一次结果。失败可记录尝试，只有成功才归档。
+func finish_mission(source: Node, won: bool, details: Dictionary = {}) -> Dictionary:
+	if _mission_reported or not _owns_mission(source):
+		return {}
+	_mission_reported = true
+	var result := {"won": won}
+	if C1958Missions.get_level(level_id).get("scored", false):
+		result["score"] = details.get("score", 0)
+		result["stars"] = details.get("stars", 0)
+	return Save.record_result(level_id, result)
+
+
+func restart_mission(source: Node) -> bool:
+	return _owns_mission(source) and start_level(level_id)
+
+
+func leave_mission(source: Node) -> void:
+	if _owns_mission(source):
+		goto("menu")
+
+
+func _owns_mission(source: Node) -> bool:
+	var scene := get_tree().current_scene
+	return level_id > 0 and is_instance_valid(source) and scene != null \
+		and (source == scene or scene.is_ancestor_of(source)) \
+		and scene.scene_file_path == C1958Missions.get_level(level_id).get("scene", "")
 
 
 ## 打开信封界面：只认存档队首（E-2）。
@@ -94,7 +171,7 @@ func open_envelope(id: int = 0) -> void:
 
 ## 「第 N 封密信」——禁止出现「第 N 关」
 static func letter_label(id: int) -> String:
-	var order := C1958Levels.ids().find(id) + 1
+	var order := C1958Missions.ids().find(id) + 1
 	return "第%s封密信" % _cn_number(order if order > 0 else id)
 
 
