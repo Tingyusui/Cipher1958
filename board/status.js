@@ -5,7 +5,7 @@ window.BOARD_STATUS = {
     "subtitle": "A Secret Letter from the Gobi",
     "standard": "README.md · 正式版 UI 与叙事契约",
     "standardNote": "正式 Godot 工程：cipher-1958/；并行任务规范见 DEVELOPMENT_PLAN.md",
-    "updatedAt": "2026-11-10",
+    "updatedAt": "2026-11-24",
     "generatedNote": "本页数字分两类：① 人工自评（模块进度、契约状态、风险）来自本文件；② 事实类（git、台账、测试、关卡验证）由 node tools/board-gen.js 现场跑出来。"
   },
   "headline": "正式版框架已启动。rongjin、qp0901、flyto 各自开发独立任务包，集成只排列发行投递顺序。正式版默认投递一封签收样板，原五关 Demo 可单独运行。",
@@ -56,11 +56,12 @@ window.BOARD_STATUS = {
       "name": "任务目录与正式内容",
       "weight": 30,
       "progress": 20,
-      "status": "正式任务待团队制作",
+      "status": "《一车红砖》已验收，待编排发行顺序",
       "facts": [
         "最简《交接回执》可签收、结算、归档并回忆；各作者仍可独立预览自己的任务",
         "玩法脚本、资源、密信和回函随包维护；发行顺序单独编排",
-        "任务包校验包含标识、叙事字段、草稿、静态资源边界；Godot 可逐包启动检查"
+        "任务包校验包含标识、叙事字段、草稿、静态资源边界；Godot 可逐包启动检查",
+        "《一车红砖》含密信、回函和两步弹弓机关，红砖独立碰撞，整车抵达卸砖处并停稳后方可归档"
       ],
       "evidence": [
         "npm run catalog:check",
@@ -117,7 +118,7 @@ window.BOARD_STATUS = {
       {
         "action": "各作者制作正式任务及来信与回函",
         "clauses": "E-11,B-2",
-        "status": "todo",
+        "status": "partial",
         "where": "missions/<作者>/<任务>/"
       }
     ]

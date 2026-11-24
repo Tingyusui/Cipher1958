@@ -1,23 +1,24 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-11-10T09:17:06.196Z",
-  "generatedAtLocal": "2026/11/10 17:17:06",
+  "generatedAt": "2026-11-24T11:37:42.695Z",
+  "generatedAtLocal": "2026/11/24 19:37:42",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 144,
+    "totalCommits": 146,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "0053572",
-      "date": "2026-11-10",
-      "subject": "fix(cipher-1958): 分离正式版和五关 Demo 的 Godot 工程"
+      "sha": "8ee36c5",
+      "date": "2026-11-24",
+      "subject": "narrative(cipher-1958): 新增一车红砖弹弓任务"
     },
     "branch": "levels/rongjin",
-    "dirty": 1,
-    "commitsLast7Days": 8,
+    "dirty": 2,
+    "commitsLast7Days": 1,
     "byType": {
+      "narrative": 1,
+      "docs": 12,
       "fix": 22,
-      "docs": 11,
       "feat": 49,
       "ui": 12,
       "refactor": 4,
@@ -28,6 +29,16 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "8ee36c5",
+        "date": "2026-11-24",
+        "subject": "narrative(cipher-1958): 新增一车红砖弹弓任务"
+      },
+      {
+        "sha": "091eb9a",
+        "date": "2026-11-10",
+        "subject": "docs: 回填工程分离台账并刷新看板"
+      },
       {
         "sha": "0053572",
         "date": "2026-11-10",
@@ -77,16 +88,6 @@ window.BOARD_GENERATED = {
         "sha": "0d3ebb6",
         "date": "2026-10-29",
         "subject": "ui(cipher-1958-demo): 档案内页单页回复已完成任务"
-      },
-      {
-        "sha": "e8fb8b5",
-        "date": "2026-10-29",
-        "subject": "refactor(cipher-1958-demo): 按稳定任务标识路由独立玩法"
-      },
-      {
-        "sha": "8a02a6e",
-        "date": "2026-10-29",
-        "subject": "refactor(tooling): 停止 H5 维护与跨端验收"
       }
     ]
   },
@@ -94,7 +95,7 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 117,
+      "entries": 123,
       "exempt": 11,
       "featureCommits": 75,
       "registered": 75,
@@ -104,6 +105,115 @@ window.BOARD_GENERATED = {
       "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0123",
+        "date": "2026-11-24",
+        "type": "fix",
+        "area": "cipher-1958",
+        "summary": "《一车红砖》在板车与车轮停稳后结算，卸砖区提供滚动阻力，移动车辆的货损延后显示",
+        "clauses": [
+          "L-1",
+          "L-2",
+          "L-3"
+        ],
+        "commits": [
+          "8ee36c5"
+        ],
+        "evidence": "npm run godot:verify + 越线仍滚动、停稳成功、移动车辆货损延后结算验收",
+        "pending": false
+      },
+      {
+        "id": "CHG-0122",
+        "date": "2026-11-24",
+        "type": "feat",
+        "area": "cipher-1958",
+        "summary": "《一车红砖》车载红砖改为独立刚体，实际掉砖才触发货损失败，先放车时允许补射搭桥",
+        "clauses": [
+          "E-11",
+          "L-1",
+          "L-2",
+          "T-2"
+        ],
+        "commits": [
+          "8ee36c5"
+        ],
+        "evidence": "npm run godot:verify + 顺序与倒序运砖、最后一发放桥、倒序击偏后撒砖及单砖掉落验收",
+        "pending": false
+      },
+      {
+        "id": "CHG-0121",
+        "date": "2026-11-24",
+        "type": "fix",
+        "area": "cipher-1958",
+        "summary": "《一车红砖》为前景工地道具补齐实体碰撞，桥板接触可见对岸，挡木断裂后的碎木继续与地面和板车碰撞",
+        "clauses": [
+          "E-11",
+          "L-2",
+          "T-2"
+        ],
+        "commits": [
+          "8ee36c5"
+        ],
+        "evidence": "npm run godot:verify + 工地实射碰撞、桥板接地、碎木碰撞和两发通关验收",
+        "pending": false
+      },
+      {
+        "id": "CHG-0120",
+        "date": "2026-11-24",
+        "type": "refactor",
+        "area": "cipher-1958",
+        "summary": "《一车红砖》采用与 Demo 对齐的 Godot 2D 刚体弹弓，桥板、挡木、板车和车轮由物理体及铰链求解",
+        "clauses": [
+          "L-1",
+          "L-2",
+          "T-2"
+        ],
+        "commits": [
+          "8ee36c5"
+        ],
+        "evidence": "npm run godot:verify + 撞车回弹、落桥、两发运砖及顺序错误自检",
+        "pending": false
+      },
+      {
+        "id": "CHG-0119",
+        "date": "2026-11-24",
+        "type": "fix",
+        "area": "cipher-1958",
+        "summary": "修正《一车红砖》陶丸穿过板车的问题，统一瞄准预览和弹丸碰撞，挡木露出砖垛并配套修订密信",
+        "clauses": [
+          "E-11",
+          "L-2",
+          "T-2"
+        ],
+        "commits": [
+          "8ee36c5"
+        ],
+        "evidence": "npm run godot:verify + 原低弹道撞车回弹与越过砖垛两发通关验收",
+        "pending": false
+      },
+      {
+        "id": "CHG-0118",
+        "date": "2026-11-24",
+        "type": "feat",
+        "area": "cipher-1958",
+        "summary": "新增《一车红砖》可玩草稿和密信，三颗红陶丸先搭桥再放板车，支持成败结算、重开与回函",
+        "clauses": [
+          "G-1",
+          "E-11",
+          "E-12",
+          "B-2",
+          "B-6",
+          "L-1",
+          "L-2",
+          "L-3",
+          "T-2"
+        ],
+        "commits": [
+          "8ee36c5"
+        ],
+        "evidence": "npm run godot:verify + 拆信、搭桥、运砖、失败、重开及归档试玩验收",
+        "pending": false
+      },
       {
         "id": "CHG-0117",
         "date": "2026-11-10",
@@ -2017,17 +2127,17 @@ window.BOARD_GENERATED = {
     "godotMain": {
       "label": "cipher-1958（主工程）",
       "scripts": {
-        "files": 43,
-        "lines": 7428
+        "files": 45,
+        "lines": 8303
       },
       "scenes": {
-        "files": 14,
-        "lines": 1617
+        "files": 15,
+        "lines": 1677
       }
     },
     "board": {
       "files": 4,
-      "lines": 1449
+      "lines": 1450
     }
   },
   "checks": {

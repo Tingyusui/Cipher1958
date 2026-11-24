@@ -52,6 +52,15 @@
 
 ## [未发布]
 
+### 2026-11-24
+
+- CHG-0118 | feat | cipher-1958 | 新增《一车红砖》可玩草稿和密信，三颗红陶丸先搭桥再放板车，支持成败结算、重开与回函 | clauses=G-1,E-11,E-12,B-2,B-6,L-1,L-2,L-3,T-2 | commit=8ee36c5 | evidence=npm run godot:verify + 拆信、搭桥、运砖、失败、重开及归档试玩验收
+- CHG-0119 | fix | cipher-1958 | 修正《一车红砖》陶丸穿过板车的问题，统一瞄准预览和弹丸碰撞，挡木露出砖垛并配套修订密信 | clauses=E-11,L-2,T-2 | commit=8ee36c5 | evidence=npm run godot:verify + 原低弹道撞车回弹与越过砖垛两发通关验收
+- CHG-0120 | refactor | cipher-1958 | 《一车红砖》采用与 Demo 对齐的 Godot 2D 刚体弹弓，桥板、挡木、板车和车轮由物理体及铰链求解 | clauses=L-1,L-2,T-2 | commit=8ee36c5 | evidence=npm run godot:verify + 撞车回弹、落桥、两发运砖及顺序错误自检
+- CHG-0121 | fix | cipher-1958 | 《一车红砖》为前景工地道具补齐实体碰撞，桥板接触可见对岸，挡木断裂后的碎木继续与地面和板车碰撞 | clauses=E-11,L-2,T-2 | commit=8ee36c5 | evidence=npm run godot:verify + 工地实射碰撞、桥板接地、碎木碰撞和两发通关验收
+- CHG-0122 | feat | cipher-1958 | 《一车红砖》车载红砖改为独立刚体，实际掉砖才触发货损失败，先放车时允许补射搭桥 | clauses=E-11,L-1,L-2,T-2 | commit=8ee36c5 | evidence=npm run godot:verify + 顺序与倒序运砖、最后一发放桥、倒序击偏后撒砖及单砖掉落验收
+- CHG-0123 | fix | cipher-1958 | 《一车红砖》在板车与车轮停稳后结算，卸砖区提供滚动阻力，移动车辆的货损延后显示 | clauses=L-1,L-2,L-3 | commit=8ee36c5 | evidence=npm run godot:verify + 越线仍滚动、停稳成功、移动车辆货损延后结算验收
+
 ### 2026-11-10
 
 - CHG-0117 | fix | cipher-1958 | 正式工程落在 cipher-1958/，Godot 运行直达书桌与签收样板；cipher-1958-demo/ 独立启动原五关，协作和导出入口指向正式目录 | clauses=M-5,E-14,E-16,B-2,L-3 | commit=0053572 | evidence=npm run godot:verify + 两工程默认启动 + npm run godot:pack
