@@ -1,0 +1,164 @@
+{
+  "id": 20000,
+  "replayable": true,
+  "scored": true,
+  "reply": {
+    "received": "关于风口四处标识的来信已收悉，所托之事现已办妥。",
+    "completed": "高钢架与右侧石梁上的四处标识均已落地，大风间隙里完成了复核，无一遗漏。",
+    "note": "办理经过已按逐次风向记录留存，随本函一并归档；站志可补一句：大风，工作照常。"
+  },
+  "title": {
+    "zh": "黑风口",
+    "en": "The Black Wind Gap"
+  },
+  "background": {
+    "zh": [
+      "风口是戈壁上有名的地方：一年到头，大风从山口灌进来，帐篷能被连根拔起，仪器要用身体护着。",
+      "1958 年之后，一批批科研人员在这样的风里建站、架线、立塔。风向一乱，测绘就得停下；风一小，大家就连夜赶工。",
+      "那时没有精细的预报，看风全靠经验：看沙往哪边贴地飞，看风向袋是垂着还是绷直。老队员说，读懂风，活才干得下去。",
+      "很多年后，站志里只留下一句平淡的话：某日大风，工作照常。"
+    ],
+    "en": [
+      "The wind gap was a well-known place on the Gobi: wind poured through the mountain pass all year, tents could be torn out by the roots, and instruments had to be shielded with one's own body.",
+      "After 1958, wave after wave of researchers built stations, strung lines and raised towers in that wind. When the wind turned erratic, surveying stopped; when it eased, everyone worked through the night.",
+      "There was no fine forecasting back then. Reading the wind was all experience: which way the sand flew close to the ground, whether the windsock hung slack or stood straight. The veterans said that only those who could read the wind could get the work done.",
+      "Years later, the station log kept only one plain line: high wind that day; work as usual."
+    ]
+  },
+  "mission": {
+    "zh": "在三次投掷机会之内，让风口两侧的四面靶标全部落地：两面在高钢架上，两面在右侧石梁上。每一发的水平风与垂直气流都不一样；最后一发起沙尘，瞄准辅助全部消失，只能凭预告和经验修正。",
+    "en": "Within three throws, bring down all four targets on both sides of the wind gap: two on the high steel frame and two on the stone beam to the right. The horizontal wind and vertical draft change with every throw. The last throw brings a sandstorm that removes every aiming aid, leaving only the forecast and your own judgement."
+  },
+  "strategy": {
+    "zh": [
+      "第一发是两级逆风，带微弱上升气流：满力、55°，越过前景钢板后命中高钢架左段，让两面靶标沿不可破坏的钢梁滑落。",
+      "第二发是一级逆风，上升气流稍强：仍然满力，把角度抬到 58°，越过中间钢墙，撞向石梁左侧的靶标，带倒玻璃支撑。",
+      "若仍有残靶，第三发转为六级顺风与下沉气流并起沙尘：所有瞄准辅助消失，满力后在 45°～65° 间按残靶位置重新选角，不能照搬第二发。"
+    ],
+    "en": [
+      "The first throw has a level-two headwind with a slight updraft: full power at 55°, clearing the foreground steel plate and striking the left side of the high frame so both targets slide off its indestructible beam.",
+      "The second throw has a level-one headwind with a stronger updraft: keep full power but raise the angle to 58°, clearing the middle steel wall to hit the left target on the stone beam and bring down its glass supports.",
+      "If any target remains, the last throw turns to a level-six tailwind with a downdraft and a sandstorm: every aiming aid disappears; use full power and choose a fresh angle between 45° and 65° for the remaining target instead of copying the second throw."
+    ]
+  },
+  "shots": 3,
+  "starScores": [
+    1400,
+    1900,
+    2050
+  ],
+  "wind": {
+    "shots": [
+      {
+        "ax": -80.0,
+        "ay": -10.0,
+        "storm": false
+      },
+      {
+        "ax": -40.0,
+        "ay": -35.0,
+        "storm": false
+      },
+      {
+        "ax": 520.0,
+        "ay": 100.0,
+        "storm": true
+      }
+    ]
+  },
+  "bodies": [
+    {
+      "shape": "box",
+      "x": 640.0,
+      "y": 510.0,
+      "w": 34.0,
+      "h": 220.0,
+      "material": "steel"
+    },
+    {
+      "shape": "box",
+      "x": 760.0,
+      "y": 480.0,
+      "w": 40.0,
+      "h": 280.0,
+      "material": "steel"
+    },
+    {
+      "shape": "box",
+      "x": 920.0,
+      "y": 480.0,
+      "w": 40.0,
+      "h": 280.0,
+      "material": "steel"
+    },
+    {
+      "shape": "box",
+      "x": 840.0,
+      "y": 325.0,
+      "w": 200.0,
+      "h": 30.0,
+      "material": "steel"
+    },
+    {
+      "shape": "circle",
+      "x": 790.0,
+      "y": 288.0,
+      "r": 22.0,
+      "material": "target"
+    },
+    {
+      "shape": "circle",
+      "x": 890.0,
+      "y": 288.0,
+      "r": 22.0,
+      "material": "target"
+    },
+    {
+      "shape": "box",
+      "x": 1000.0,
+      "y": 485.0,
+      "w": 28.0,
+      "h": 270.0,
+      "material": "steel"
+    },
+    {
+      "shape": "box",
+      "x": 1100.0,
+      "y": 560.0,
+      "w": 28.0,
+      "h": 120.0,
+      "material": "glass"
+    },
+    {
+      "shape": "box",
+      "x": 1200.0,
+      "y": 560.0,
+      "w": 28.0,
+      "h": 120.0,
+      "material": "glass"
+    },
+    {
+      "shape": "box",
+      "x": 1150.0,
+      "y": 486.0,
+      "w": 200.0,
+      "h": 28.0,
+      "material": "stone"
+    },
+    {
+      "shape": "circle",
+      "x": 1110.0,
+      "y": 450.0,
+      "r": 22.0,
+      "material": "target"
+    },
+    {
+      "shape": "circle",
+      "x": 1190.0,
+      "y": 450.0,
+      "r": 22.0,
+      "material": "target"
+    }
+  ],
+  "draft": false
+}
