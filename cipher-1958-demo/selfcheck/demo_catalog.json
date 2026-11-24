@@ -95,28 +95,28 @@
       ]
     },
     "mission": {
-      "zh": "在三次投掷机会之内，让风口两侧的四面靶标全部落地：两面在高钢架上，两面在右侧石梁上。每一发的风都不一样，最后一发起沙尘，弹道只能看清前一段。",
-      "en": "Within three throws, bring down all four targets on both sides of the wind gap: two on the high steel frame and two on the stone beam to the right. The wind changes with every throw, and the last throw brings a sandstorm that hides all but the first stretch of the arc."
+      "zh": "在三次投掷机会之内，让风口两侧的四面靶标全部落地：两面在高钢架上，两面在右侧石梁上。每一发的水平风与垂直气流都不一样；最后一发起沙尘，瞄准辅助全部消失，只能凭预告和经验修正。",
+      "en": "Within three throws, bring down all four targets on both sides of the wind gap: two on the high steel frame and two on the stone beam to the right. The horizontal wind and vertical draft change with every throw. The last throw brings a sandstorm that removes every aiming aid, leaving only the forecast and your own judgement."
     },
     "strategy": {
       "zh": [
-        "第一发是两级逆风：满力、55°，越过前景钢板后命中高钢架左段，让两面靶标沿不可破坏的钢梁滑落。",
-        "第二发逆风减弱为一级：仍然满力，把角度抬高到 60°，越过中间钢墙，撞塌右侧石梁下的玻璃支撑。",
-        "若仍有残靶，第三发转为六级顺风并起沙尘：满力后在 50°～65° 间按残靶位置重新选角；预览只剩前段，不能照搬第二发。"
+        "第一发是两级逆风，带微弱上升气流：满力、55°，越过前景钢板后命中高钢架左段，让两面靶标沿不可破坏的钢梁滑落。",
+        "第二发是一级逆风，上升气流稍强：仍然满力，把角度压到 58°，越过中间钢墙，撞塌右侧石梁下的玻璃支撑。",
+        "若仍有残靶，第三发转为六级顺风与下沉气流并起沙尘：所有瞄准辅助消失，满力后在 45°～65° 间按残靶位置重新选角，不能照搬第二发。"
       ],
       "en": [
-        "The first throw has a level-two headwind: full power at 55°, clearing the foreground steel plate and striking the left side of the high frame so both targets slide off its indestructible beam.",
-        "The second headwind eases to level one: keep full power but raise the angle to 60°, clearing the middle steel wall and breaking the glass supports beneath the stone beam.",
-        "If any target remains, the last throw turns to a level-six tailwind with a sandstorm: use full power and choose a fresh angle between 50° and 65° for the remaining target; the short preview cannot be aimed by copying the second throw."
+        "The first throw has a level-two headwind with a slight updraft: full power at 55°, clearing the foreground steel plate and striking the left side of the high frame so both targets slide off its indestructible beam.",
+        "The second throw has a level-one headwind with a stronger updraft: keep full power but lower the angle to 58°, clearing the middle steel wall and breaking the glass supports beneath the stone beam.",
+        "If any target remains, the last throw turns to a level-six tailwind with a downdraft and a sandstorm: every aiming aid disappears; use full power and choose a fresh angle between 45° and 65° for the remaining target instead of copying the second throw."
       ]
     },
     "shots": 3,
     "starScores": [1400, 1900, 2050],
     "wind": {
       "shots": [
-        { "ax": -80.0, "storm": false },
-        { "ax": -40.0, "storm": false },
-        { "ax": 520.0, "storm": true }
+        { "ax": -80.0, "ay": -10.0, "storm": false },
+        { "ax": -40.0, "ay": -35.0, "storm": false },
+        { "ax": 520.0, "ay": 100.0, "storm": true }
       ]
     },
     "bodies": [

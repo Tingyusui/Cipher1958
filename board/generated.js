@@ -1,37 +1,82 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-11-11T14:51:04.200Z",
-  "generatedAtLocal": "2026/11/11 22:51:04",
+  "generatedAt": "2026-11-12T05:46:05.011Z",
+  "generatedAtLocal": "2026/11/12 13:46:05",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 138,
+    "totalCommits": 147,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "739b13f",
+      "sha": "8ae768c",
       "date": "2026-11-11",
-      "subject": "feat :增添新关，大风"
+      "subject": "Merge branch 'main' of https://git.intl.llco.xyz/QFR-Studio/Cipher1958"
     },
     "branch": "main",
-    "dirty": 210,
-    "commitsLast7Days": 1,
+    "dirty": 6,
+    "commitsLast7Days": 10,
     "byType": {
-      "other": 5,
-      "fix": 21,
-      "docs": 7,
+      "other": 6,
+      "docs": 12,
+      "fix": 22,
+      "feat": 49,
       "ui": 12,
       "refactor": 4,
       "chore": 39,
-      "feat": 47,
       "merge": 1,
       "docx": 1,
       "delete": 1
     },
     "recent": [
       {
+        "sha": "8ae768c",
+        "date": "2026-11-11",
+        "subject": "Merge branch 'main' of https://git.intl.llco.xyz/QFR-Studio/Cipher1958"
+      },
+      {
         "sha": "739b13f",
         "date": "2026-11-11",
         "subject": "feat :增添新关，大风"
+      },
+      {
+        "sha": "091eb9a",
+        "date": "2026-11-10",
+        "subject": "docs: 回填工程分离台账并刷新看板"
+      },
+      {
+        "sha": "0053572",
+        "date": "2026-11-10",
+        "subject": "fix(cipher-1958): 分离正式版和五关 Demo 的 Godot 工程"
+      },
+      {
+        "sha": "5d54fa4",
+        "date": "2026-11-10",
+        "subject": "docs: 回填样板台账并刷新界面验收看板"
+      },
+      {
+        "sha": "230ebb6",
+        "date": "2026-11-10",
+        "subject": "feat(cipher-1958-demo): 共用 Demo 界面并加入正式版样板"
+      },
+      {
+        "sha": "9162239",
+        "date": "2026-11-10",
+        "subject": "docs: 补充团队关卡分支操作步骤"
+      },
+      {
+        "sha": "b526abe",
+        "date": "2026-11-10",
+        "subject": "docs: 协作分支统一使用 levels 前缀"
+      },
+      {
+        "sha": "088a8b5",
+        "date": "2026-11-10",
+        "subject": "docs: 回填正式版台账并刷新验收看板"
+      },
+      {
+        "sha": "07530da",
+        "date": "2026-11-10",
+        "subject": "feat(cipher-1958-demo): 启动正式版与并行任务框架"
       },
       {
         "sha": "85cf35e",
@@ -42,51 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "9334f6c",
         "date": "2026-10-29",
         "subject": "docs: 回填提交台账并保存验收记录"
-      },
-      {
-        "sha": "0d3ebb6",
-        "date": "2026-10-29",
-        "subject": "ui(cipher-1958-demo): 档案内页单页回复已完成任务"
-      },
-      {
-        "sha": "e8fb8b5",
-        "date": "2026-10-29",
-        "subject": "refactor(cipher-1958-demo): 按稳定任务标识路由独立玩法"
-      },
-      {
-        "sha": "8a02a6e",
-        "date": "2026-10-29",
-        "subject": "refactor(tooling): 停止 H5 维护与跨端验收"
-      },
-      {
-        "sha": "8442fa6",
-        "date": "2026-10-29",
-        "subject": "fix(cipher-1958-demo): 修复界面返回与档案转场"
-      },
-      {
-        "sha": "ec30663",
-        "date": "2026-10-29",
-        "subject": "fix(h5-demo): 补齐 Esc 分层返回"
-      },
-      {
-        "sha": "32f238f",
-        "date": "2026-10-29",
-        "subject": "fix(cipher-1958-demo): 隔离自检与玩家存档"
-      },
-      {
-        "sha": "88cdfc2",
-        "date": "2026-10-27",
-        "subject": "chore: 回填美术改动提交号并刷新看板"
-      },
-      {
-        "sha": "13729c0",
-        "date": "2026-10-27",
-        "subject": "chore: 忽略散落参考文件和重复过程截图"
-      },
-      {
-        "sha": "a56167c",
-        "date": "2026-10-27",
-        "subject": "fix(cipher-1958-demo): 修正包口和右侧壁对纸张的遮挡"
       }
     ]
   },
@@ -94,16 +94,34 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 120,
+      "entries": 121,
       "exempt": 11,
-      "featureCommits": 72,
-      "registered": 72,
+      "featureCommits": 75,
+      "registered": 75,
       "unregistered": 0,
-      "pending": 0,
+      "pending": 1,
       "errors": 0,
-      "warnings": 0
+      "warnings": 1
     },
     "entries": [
+      {
+        "id": "CHG-0121",
+        "date": "2026-11-12",
+        "type": "feat",
+        "area": "cipher-1958-demo",
+        "summary": "黑风口改为逐发二维风：弱逆风上升、一级逆风上升与六级顺风下沉，物理和预测同步计入 ay；所有非零风都有随强度增密的沙粒，沙尘发隐藏全部瞄准辅助，黄沙蒙版从边缘向弹弓渐浅并保持弹弓周围清晰；参考路径调整为 55°/100%→58°/100%",
+        "clauses": [
+          "W-1",
+          "W-2",
+          "W-3",
+          "T-2"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "两次常速 2370 分/2 发/3 星；55°→62°→55° 三发沙尘修正通关；实渲染弱风与沙尘截图，STORM_AIDS visible=false、points=0；godot-check 46 脚本、SELFCHECK 104、SMOKE 119 通过",
+        "pending": true
+      },
       {
         "id": "CHG-0120",
         "date": "2026-11-11",
@@ -2033,9 +2051,20 @@ window.BOARD_GENERATED = {
       }
     ],
     "unregistered": [],
-    "pending": [],
+    "pending": [
+      {
+        "id": "CHG-0121",
+        "summary": "黑风口改为逐发二维风：弱逆风上升、一级逆风上升与六级顺风下沉，物理和预测同步计入 ay；所有非零风都有随强度增密的沙粒，沙尘发隐藏全部瞄准辅助，黄沙蒙版从边缘向弹弓渐浅并保持弹弓周围清晰；参考路径调整为 55°/100%→58°/100%",
+        "line": 57
+      }
+    ],
     "errors": [],
-    "warnings": []
+    "warnings": [
+      {
+        "line": 57,
+        "message": "CHG-0121 尚未提交（commit=pending）：提交后请回填 sha"
+      }
+    ]
   },
   "code": {
     "h5": {
@@ -2059,7 +2088,7 @@ window.BOARD_GENERATED = {
       "label": "cipher-1958-demo",
       "scripts": {
         "files": 46,
-        "lines": 7580
+        "lines": 7606
       },
       "scenes": {
         "files": 15,

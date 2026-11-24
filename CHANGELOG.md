@@ -52,6 +52,10 @@
 
 ## [未发布]
 
+### 2026-11-12
+
+- CHG-0121 | feat | cipher-1958-demo | 黑风口改为逐发二维风：弱逆风上升、一级逆风上升与六级顺风下沉，物理和预测同步计入 ay；所有非零风都有随强度增密的沙粒，沙尘发隐藏全部瞄准辅助，黄沙蒙版从边缘向弹弓渐浅并保持弹弓周围清晰；参考路径调整为 55°/100%→58°/100% | clauses=W-1,W-2,W-3,T-2 | commit=pending | evidence=两次常速 2370 分/2 发/3 星；55°→62°→55° 三发沙尘修正通关；实渲染弱风与沙尘截图，STORM_AIDS visible=false、points=0；godot-check 46 脚本、SELFCHECK 104、SMOKE 119 通过
+
 ### 2026-11-11
 
 - CHG-0118 | docs | docs | 新增黑风口风力关卡契约 W-1~W-3：独立场景与确定风序列、同步长风力弹道预测、当前/下一发预告及沙尘暴截短预览 | clauses=W-1,W-2,W-3 | commit=739b13f | evidence=README 4.4 与验收清单；godot-check 43 脚本通过

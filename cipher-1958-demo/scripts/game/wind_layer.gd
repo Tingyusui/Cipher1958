@@ -1,16 +1,17 @@
 # 《密信·1958》Godot 原型 —— 黑风口的风向预告与沙尘视觉（W-3）
-#
-# 纯代码绘制的 Node2D 层，由 C1958SandstormLevel 创建，不改动原有关卡 HUD：
-#   · 顶部居中：风向袋 + 当前发 / 下一发的风向风力文字预告；
-#   · 沙尘暴发次：半透明沙色纱幕 + 顺风向漂移的沙线，HUD（CanvasLayer）在其上不受影响；
-#   · 所有漂移都是时间的确定函数，不引入随机，不干扰 W-1 的可复现要求。
 extends Node2D
 
 var host: C1958SandstormLevel
 var _time := 0.0
+var _storm_mask: Texture2D
 
 const INK := Color(0.96, 0.90, 0.78)
 const PANEL := Color(0.12, 0.08, 0.05, 0.55)
+const MASK_SIZE := Vector2i(320, 180)
+
+
+func _ready() -> void:
+	_build_storm_mask()
 
 
 func _process(delta: float) -> void:
@@ -19,64 +20,94 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	if host == null:
+	if host == null or host.phase == "won" or host.phase == "lost":
 		return
 	var wind := host.current_wind()
-	if host.phase == "won" or host.phase == "lost":
-		return
 	if host.is_storm(wind):
-		_draw_storm(host.wind_ax(wind))
+		draw_texture_rect(_storm_mask, Rect2(Vector2.ZERO, C1958Constants.WORLD), false)
+	_draw_sand(wind)
 	_draw_forecast(wind, host.next_wind())
 
 
-# ============================================================ 沙尘（不遮 HUD，不完全遮画面）
+func _build_storm_mask() -> void:
+	var image := Image.create(MASK_SIZE.x, MASK_SIZE.y, false, Image.FORMAT_RGBA8)
+	for y in MASK_SIZE.y:
+		for x in MASK_SIZE.x:
+			var point := Vector2(
+				(float(x) + 0.5) / MASK_SIZE.x * C1958Constants.WORLD.x,
+				(float(y) + 0.5) / MASK_SIZE.y * C1958Constants.WORLD.y
+			)
+			var edge_distance := minf(minf(point.x, C1958Constants.WORLD.x - point.x), minf(point.y, C1958Constants.WORLD.y - point.y))
+			var edge := 1.0 - clampf(edge_distance / 260.0, 0.0, 1.0)
+			var clear := smoothstep(110.0, 300.0, point.distance_to(host.anchor))
+			var alpha := (0.07 + 0.50 * edge * edge) * clear
+			image.set_pixel(x, y, Color(0.76, 0.61, 0.38, alpha))
+	_storm_mask = ImageTexture.create_from_image(image)
 
-func _draw_storm(ax: float) -> void:
-	draw_rect(Rect2(Vector2.ZERO, C1958Constants.WORLD), Color(0.86, 0.72, 0.50, 0.10))
-	var dir := 1.0 if ax >= 0.0 else -1.0
-	for i in 36:
-		var y := fmod(i * 97.0, C1958Constants.WORLD.y)
-		var speed := (240.0 + 40.0 * (i % 5)) * dir
-		var x := fmod(i * 173.0 + _time * speed + 3000.0, 1500.0) - 110.0
-		var length := 40.0 + 12.0 * (i % 4)
-		var alpha := 0.08 + 0.02 * (i % 4)
-		draw_line(Vector2(x, y), Vector2(x + length * dir, y + 6.0 * dir),
-			Color(0.62, 0.50, 0.34, alpha), 1.5 + 0.5 * (i % 3), true)
 
+func _draw_sand(wind: Dictionary) -> void:
+	var vector := host.wind_vector(wind)
+	if vector.is_zero_approx():
+		return
+	var storm := host.is_storm(wind)
+	var strength := clampf(vector.length() / 520.0, 0.0, 1.0)
+	var direction := vector.normalized()
+	var count := roundi(lerpf(18.0, 44.0, strength)) + (32 if storm else 0)
+	for i in count:
+		var speed := 100.0 + 340.0 * strength + 18.0 * (i % 5)
+		var start := Vector2(fmod(i * 173.0, 1500.0) - 110.0, fmod(i * 97.0, 840.0) - 60.0)
+		var drift := direction * (_time * speed + i * 37.0)
+		var point := Vector2(
+			fposmod(start.x + drift.x + 120.0, 1520.0) - 120.0,
+			fposmod(start.y + drift.y + 100.0, 920.0) - 100.0
+		)
+		if storm and point.distance_to(host.anchor) < 180.0:
+			continue
+		var length := 16.0 + 44.0 * strength + 8.0 * (i % 4)
+		var alpha := 0.18 + 0.18 * strength + (0.06 if storm else 0.0)
+		draw_line(point, point + direction * length, Color(0.52, 0.42, 0.28, alpha), 1.0 + 1.5 * strength, true)
 
-# ============================================================ 风向袋 + 逐发预告
 
 func _draw_forecast(wind: Dictionary, next: Dictionary) -> void:
 	var rect := Rect2(430, 10, 420, 58)
 	draw_rect(rect, PANEL)
 	draw_rect(rect, Color(0.86, 0.70, 0.45, 0.6), false, 1.0)
 	var font: Font = C1958Fonts.body()
-	draw_string(font, Vector2(448, 34), "本发  " + _wind_text(wind),
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 18, INK)
+	draw_string(font, Vector2(448, 34), "本发  " + _wind_text(wind), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, INK)
 	var next_text := "下一发  " + (_wind_text(next) if not next.is_empty() else "已是最后一发")
-	draw_string(font, Vector2(448, 57), next_text,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(INK, 0.8))
-	_draw_sock(Vector2(826, 16), host.wind_ax(wind), host.is_storm(wind))
+	draw_string(font, Vector2(448, 57), next_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(INK, 0.8))
+	_draw_sock(Vector2(826, 16), host.wind_vector(wind), host.is_storm(wind))
 
 
-## 风向袋：杆顶小三角，指向风的去向；沙尘暴时染成警示红。
-func _draw_sock(top: Vector2, ax: float, storm: bool) -> void:
+func _draw_sock(top: Vector2, wind: Vector2, storm: bool) -> void:
 	draw_line(top, top + Vector2(0, 44), INK, 2.0, true)
-	var dir := 1.0 if ax >= 0.0 else -1.0
+	var direction := wind.normalized() if not wind.is_zero_approx() else Vector2.RIGHT
+	var across := Vector2(-direction.y, direction.x)
+	var base := top + Vector2(0, 10)
 	var color := Color(0.86, 0.42, 0.26) if storm else Color(0.92, 0.80, 0.55)
-	var tip := top + Vector2(26 * dir, 8)
-	draw_colored_polygon(PackedVector2Array([top + Vector2(0, 2), top + Vector2(0, 18), tip]), color)
+	draw_colored_polygon(PackedVector2Array([base - across * 8.0, base + across * 8.0, base + direction * 26.0]), color)
 
 
 func _wind_text(wind: Dictionary) -> String:
-	if wind.is_empty():
+	var vector := host.wind_vector(wind)
+	if vector.is_zero_approx():
 		return "无风"
-	var ax := host.wind_ax(wind)
-	if is_zero_approx(ax):
-		return "无风"
-	var arrow := "→" if ax > 0.0 else "←"
-	var level := clampi(int(round(absf(ax) / 50.0)), 1, 6)
-	var text := "%s %d 级 · %s" % [arrow, level, "顺风" if ax > 0.0 else "逆风"]
+	var arrow := ""
+	var labels: Array[String] = []
+	if vector.x > 5.0:
+		arrow += "→"
+		labels.append("顺风")
+	elif vector.x < -5.0:
+		arrow += "←"
+		labels.append("逆风")
+	if vector.y < -5.0:
+		arrow += "↑"
+		labels.append("上升")
+	elif vector.y > 5.0:
+		arrow += "↓"
+		labels.append("下沉")
+	var level := clampi(int(round(vector.length() / 50.0)), 1, 6)
+	var text := "%s %d 级 · %s" % [arrow, level, " / ".join(labels)]
 	if host.is_storm(wind):
 		text += " · 沙尘暴"
 	return text
