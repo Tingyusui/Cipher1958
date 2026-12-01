@@ -320,7 +320,7 @@ func _finish(won: bool, failure_title: String) -> void:
 
 
 func _show_stock() -> void:
-	_stock.text = "红陶丸  ·  %d" % _remaining
+	_stock.text = "石子  ·  %d" % _remaining
 
 
 func _update_status() -> void:
@@ -396,7 +396,7 @@ func _draw() -> void:
 		for point in _trail:
 			draw_circle(point, 2.0, Color(0.51, 0.26, 0.17, 0.30))
 		if is_instance_valid(_projectile):
-			_draw_clay(_projectile.position)
+			_draw_stone(_projectile.position)
 
 	if _room.failure_flash > 0.0:
 		draw_rect(Rect2(Vector2.ZERO, SIZE), Color(0.82, 0.12, 0.05, 0.16 * _room.failure_flash))
@@ -942,7 +942,7 @@ func _draw_sling() -> void:
 	]), Color("ae7a4c"), 4.0, true)
 	draw_polyline(PackedVector2Array([fork_left, cup, fork_right]), Color("793f2b"), 5.0, true)
 	if _state == ShotState.READY or _state == ShotState.AIMING:
-		_draw_clay(cup)
+		_draw_stone(cup)
 
 
 func _draw_ellipse_shadow(center: Vector2, radius: Vector2) -> void:
@@ -952,11 +952,29 @@ func _draw_ellipse_shadow(center: Vector2, radius: Vector2) -> void:
 	draw_colored_polygon(points, Color(0.20, 0.12, 0.08, 0.22))
 
 
-func _draw_clay(center: Vector2) -> void:
-	draw_circle(center, Room.PROJECTILE_R, Color("692f24"), true, -1.0, true)
-	draw_circle(center + Vector2(-1.0, -1.0), 9.7, Color("b35235"), true, -1.0, true)
-	draw_circle(center + Vector2(-3.0, -4.0), 3.2, Color("da8f58"), true, -1.0, true)
-	draw_circle(center + Vector2(3.0, 4.0), 1.6, Color("843e2c"), true, -1.0, true)
+func _draw_stone(center: Vector2) -> void:
+	var outer := PackedVector2Array([
+		center + Vector2(-15.0, -4.0),
+		center + Vector2(-9.0, -13.0),
+		center + Vector2(2.0, -15.5),
+		center + Vector2(12.0, -10.0),
+		center + Vector2(15.0, 1.0),
+		center + Vector2(9.0, 12.0),
+		center + Vector2(-2.0, 15.0),
+		center + Vector2(-12.0, 10.0),
+	])
+	draw_colored_polygon(outer, Color("5f5c53"))
+	draw_colored_polygon(PackedVector2Array([
+		center + Vector2(-10.0, -4.0),
+		center + Vector2(-4.0, -10.0),
+		center + Vector2(5.0, -10.0),
+		center + Vector2(9.0, -2.0),
+		center + Vector2(2.0, 8.0),
+		center + Vector2(-7.0, 8.0),
+	]), Color("807b6e"))
+	draw_line(center + Vector2(-8.0, -7.0), center + Vector2(3.0, -10.0), Color(0.78, 0.74, 0.63, 0.55), 1.4)
+	draw_line(center + Vector2(4.0, 7.0), center + Vector2(9.0, 2.0), Color(0.28, 0.27, 0.23, 0.55), 1.2)
+	draw_circle(center + Vector2(8.0, 11.0), 2.0, Color("4c4a42"))
 
 
 func _text(pos: Vector2, text: String, font_size: int, color: Color) -> void:
