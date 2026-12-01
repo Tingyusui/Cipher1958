@@ -62,7 +62,7 @@ func _ready() -> void:
 
 
 func launch(spawn: Vector2, velocity: Vector2) -> RigidBody2D:
-	var shot := _rigid_body("RedClay", spawn, LAYER_PROJECTILE, LAYER_SOLID)
+	var shot := _rigid_body("LeadSlug", spawn, LAYER_PROJECTILE, LAYER_SOLID)
 	shot.mass = PI * PROJECTILE_R * PROJECTILE_R * 0.005
 	shot.physics_material_override = _material(0.34, 0.50)
 	shot.linear_damp = 0.0
@@ -210,7 +210,7 @@ func _remove_target(key: String) -> void:
 
 
 func _build_room() -> void:
-	# 地板、天花板和左右墙：托住打偏的陶丸，不参与画面构图。
+	# 地板、天花板和左右墙：托住打偏的空铅，不参与画面构图。
 	var floor := _static_body("Floor", _material(0.06, 0.78))
 	_add_rect(floor, Rect2(640.0 - 700.0, FLOOR_Y, 1400.0, 200.0))
 	add_child(floor)
