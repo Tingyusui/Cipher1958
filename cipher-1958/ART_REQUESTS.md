@@ -118,14 +118,20 @@
 
 ### 1989《第一束光》 · `first-light/`
 
-- `bg_synchrotron_hall_1989.png`：合肥光源储存环大厅，管线和磁铁。
-- `prop_beam_shutter_1989.png`：光束线快门，铰链开合。
-- `prop_mirror_1989.png`：反射镜，可调俯仰。
-- `prop_console_1989.png`：老式控制台、示波器、按钮。
-- `prop_o_ring_launcher_1989.png`：真空 O 形圈 + 陶瓷珠发射器（不是弹弓）。
-- `prop_ceramic_bead_1989.png`：陶瓷珠弹药。
-- `overlay_first_light_1989.png`：第一次出光的光斑/闪光。
-- `prop_cooling_pipes_1989.png`：冷却水管，可做前景遮挡。
+这一关已实现，弹药是光脉冲，没有实体弹丸。当前 `_draw()` 里最值得替换的：
+
+- `bg_beamline_hall_1989.png`：光束线大厅，墙面、顶棚桥架、地面、底部输运管线；不含光学平台和仪器。
+- `prop_laser_table_1989.png`：光学平台 + 准直激光器（含导轨、弹簧、夹具），发射口朝向右侧。
+- `prop_mirror_1989.png`：45° 反射镜，镜架 + 调节旋钮；两面镜复用同一张。
+- `prop_fluorescence_screen_1989.png`：荧光靶立架，含靶面和光束斑发光态。
+- `prop_shutter_1989.png`：光束线光闸，红色阀轮，开/关两态。
+- `prop_monochromator_1989.png`：单色器机箱，含光栅条纹、波长表盘和指示绿灯。
+- `prop_station_1989.png`：铅砖墙后的实验站，含出光口和出光指示灯。
+- `prop_lead_bricks_1989.png`：铅砖屏蔽墙，可平铺砖纹。
+- `prop_vacuum_port_1989.png`：真空腔观察窗，完好/裂纹两态。
+- `prop_console_1989.png`：老式控制柜（示波器、仪表、指示灯）。
+- `overlay_first_light_1989.png`：第一次出光的光晕/闪光叠加层，代码控制淡入与扩散。
+- `overlay_photon_pulse_1989.png`：光脉冲头部的辉光，可选；现在用几个圆叠出来。
 
 ### 2016《墨子号》 · `micius/`
 
