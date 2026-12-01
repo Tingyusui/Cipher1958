@@ -9,7 +9,7 @@ const MAX_DRAG := Room.MAX_DRAG
 const MAX_SPEED := Room.MAX_SPEED
 const WINDOW_PIN := Room.WINDOW_PIN
 const FAN_PIN := Room.FAN_PIN
-const DRUM_PIN := Room.DRUM_PIN
+const MEMORY_PIN := Room.MEMORY_PIN
 const POWER_HANDLE := Room.POWER_HANDLE
 const TAPE_LEVER := Room.TAPE_LEVER
 
@@ -197,9 +197,9 @@ func _on_projectile_contact(body: Node) -> void:
 		"fan":
 			Sfx.play("break_wood")
 			_show_toast("风扇转起来了", 2.0)
-		"drum":
+		"memory":
 			Sfx.play("break_stone")
-			_show_toast("运输锁落下，磁鼓能转了", 2.2)
+			_show_toast("运输锁落下，磁芯存储器能读了", 2.2)
 		"power":
 			Sfx.play("click")
 			if _room.window_open:
@@ -340,7 +340,7 @@ func _update_status() -> void:
 		text = "先开高窗"
 	elif not _room.fan_on:
 		text = "高窗已开 · 启风扇"
-	elif not _room.drum_unlocked:
+	elif not _room.memory_unlocked:
 		text = "通风已复 · 拆运输锁"
 	else:
 		text = "运输锁已拆 · 可合闸"
@@ -565,7 +565,7 @@ func _draw_rack(x: float, index: int) -> void:
 	draw_line(meter, meter + Vector2.from_angle(needle) * 8.0, Color("7a3225"), 1.5)
 	draw_circle(meter, 2.0, Color("3a291b"))
 	if index == 4:
-		_draw_drum(x)
+		_draw_core_memory(x)
 	else:
 		for row in 7:
 			var vy := 345.0 + float(row) * 24.0
@@ -585,44 +585,49 @@ func _draw_rack(x: float, index: int) -> void:
 	draw_line(Vector2(x + 54.0, 550.0), Vector2(x + 74.0, 550.0), Color("b08a55"), 3.0)
 	draw_rect(Rect2(x + 16.0, 578.0, 60.0, 14.0), Color("b89a6a"))
 	if index == 4:
-		_text(Vector2(x + 23.0, 589.0), "磁鼓", 12, Color("3a2415"))
+		_text(Vector2(x + 28.0, 589.0), "磁芯体", 12, Color("3a2415"))
 	draw_rect(Rect2(x + 6.0, 596.0, 80.0, 14.0), Color("262019"))
 	draw_line(Vector2(x + 6.0, 596.0), Vector2(x + 86.0, 596.0), Color("5a4a37"), 2.0)
 	draw_rect(Rect2(x + 10.0, 610.0, 12.0, 8.0), Color("211b15"))
 	draw_rect(Rect2(x + 70.0, 610.0, 12.0, 8.0), Color("211b15"))
 
 
-func _draw_drum(x: float) -> void:
+func _draw_core_memory(x: float) -> void:
 	var c := Vector2(x + 46.0, 420.0)
-	draw_circle(c, 42.0, Color("211c17"))
-	draw_circle(c, 38.0, Color("5c5b52"))
-	draw_circle(c, 34.0, Color("1d1a16"))
-	draw_circle(c, 28.0, Color("5f4a32"))
-	for i in 4:
-		var a := _room.drum_angle + float(i) * PI / 2.0
-		draw_line(c + Vector2.from_angle(a) * 10.0, c + Vector2.from_angle(a) * 26.0,
-			Color("b89a6a"), 2.0)
-	draw_circle(c, 9.0, Color("2c2118"))
-	draw_circle(c, 4.0, Color("c9a55f"))
-	draw_circle(c + Vector2.from_angle(_room.drum_angle) * 24.0, 2.5, Color("f0d7a8"))
-	draw_arc(c, 36.0, 0.0, TAU, 32, Color("8e7a5a"), 2.0, true)
-	draw_arc(c, 40.0, 0.0, TAU, 32, Color("2b241c"), 4.0, true)
-	if not _room.drum_unlocked:
-		draw_line(Vector2(720.0, 420.0), Vector2(812.0, 420.0), Color("6f6c64"), 10.0)
-		draw_line(Vector2(722.0, 417.0), Vector2(810.0, 417.0), Color("a9a394"), 2.0)
-		if _room.targets.has("drum"):
-			draw_circle(DRUM_PIN, 6.0, Color("c69b5e"))
-		draw_circle(Vector2(812.0, 420.0), 4.0, Color("5c4a35"))
-		_text(Vector2(733.0, 404.0), "运输锁", 12, Color("e6c08a"))
+	# 磁芯体：四层磁芯板叠在存储机柜里，不是磁鼓。
+	draw_rect(Rect2(c.x - 38.0, c.y - 44.0, 76.0, 88.0), Color("211c17"))
+	draw_rect(Rect2(c.x - 34.0, c.y - 40.0, 68.0, 80.0), Color("35342c"))
+	for plane in 4:
+		var py := c.y - 34.0 + float(plane) * 18.0
+		draw_rect(Rect2(c.x - 30.0, py, 60.0, 14.0),
+			Color("2d3e45") if plane % 2 == 0 else Color("35474f"))
+		for row in 2:
+			for dot in 7:
+				var p := Vector2(c.x - 26.0 + float(dot) * 8.0, py + 4.0 + float(row) * 5.0)
+				var lit := _room.power_on and _room.memory_unlocked and sin(_room.memory_phase * 2.6 + float(plane) + float(dot)) > 0.35
+				draw_circle(p, 1.1, Color("f0c078") if lit else Color("8a6a45"))
+		draw_line(Vector2(c.x - 30.0, py + 7.0), Vector2(c.x + 30.0, py + 7.0),
+			Color(0.70, 0.55, 0.35, 0.22), 1.0)
+	draw_line(Vector2(c.x - 36.0, c.y - 40.0), Vector2(c.x - 36.0, c.y + 40.0), Color("5a4a37"), 2.0)
+	draw_line(Vector2(c.x + 36.0, c.y - 40.0), Vector2(c.x + 36.0, c.y + 40.0), Color("5a4a37"), 2.0)
+	draw_circle(c, 3.0, Color("2c2118"))
+	if not _room.memory_unlocked:
+		# 运输锁横在磁芯机柜正面，锁销在左侧；铁条两端都不出柜框。
+		draw_line(Vector2(724.0, 420.0), Vector2(808.0, 420.0), Color("6f6c64"), 10.0)
+		draw_line(Vector2(726.0, 417.0), Vector2(806.0, 417.0), Color("a9a394"), 2.0)
+		if _room.targets.has("memory"):
+			draw_circle(MEMORY_PIN, 6.0, Color("c69b5e"))
+		draw_circle(Vector2(808.0, 420.0), 4.0, Color("5c4a35"))
+		_text(Vector2(748.0, 370.0), "运输锁", 12, Color("e6c08a"))
 	elif _room.bar_fall < 1.0:
 		var y := 420.0 + _room.bar_fall * 120.0
-		var xf := Transform2D(_room.bar_fall * 0.35, Vector2(720.0, y))
+		var xf := Transform2D(_room.bar_fall * 0.35, Vector2(724.0, y))
 		var corners := PackedVector2Array([
-			xf * Vector2(0.0, -5.0), xf * Vector2(92.0, -5.0),
-			xf * Vector2(92.0, 5.0), xf * Vector2(0.0, 5.0),
+			xf * Vector2(0.0, -5.0), xf * Vector2(84.0, -5.0),
+			xf * Vector2(84.0, 5.0), xf * Vector2(0.0, 5.0),
 		])
 		draw_colored_polygon(corners, Color("6f6c64"))
-		draw_line(xf * Vector2(2.0, -2.0), xf * Vector2(90.0, -2.0), Color("a9a394"), 2.0)
+		draw_line(xf * Vector2(2.0, -2.0), xf * Vector2(82.0, -2.0), Color("a9a394"), 2.0)
 
 
 func _draw_fan() -> void:
@@ -737,7 +742,7 @@ func _draw_tape() -> void:
 	draw_rect(box.grow(-4.0), Color("474238"))
 	draw_rect(Rect2(1032.0, 440.0, 116.0, 50.0), Color("191612"))
 	draw_rect(Rect2(1024.0, 508.0, 132.0, 16.0), Color("b99b6b"))
-	_text(Vector2(1030.0, 520.0), "读带机", 12, Color("3a2415"))
+	_text(Vector2(1030.0, 520.0), "发报机", 12, Color("3a2415"))
 
 	var left := Vector2(1030.0, 455.0)
 	var right := Vector2(1150.0, 455.0)

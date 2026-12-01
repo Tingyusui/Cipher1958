@@ -17,13 +17,13 @@ const FLOOR_Y := 620.0
 
 const WINDOW_PIN := Vector2(730, 222)
 const FAN_PIN := Vector2(180, 390)
-const DRUM_PIN := Vector2(720, 420)
+const MEMORY_PIN := Vector2(720, 420)
 const POWER_HANDLE := Vector2(990, 405)
 const TAPE_LEVER := Vector2(1010, 540)
 
 const WINDOW_PIN_SIZE := Vector2(16, 30)
 const FAN_PIN_SIZE := Vector2(18, 28)
-const DRUM_PIN_SIZE := Vector2(18, 26)
+const MEMORY_PIN_SIZE := Vector2(18, 26)
 const POWER_HANDLE_SIZE := Vector2(22, 40)
 const TAPE_LEVER_SIZE := Vector2(22, 46)
 
@@ -31,7 +31,7 @@ const SHOT_TIMEOUT := 7.0
 
 var window_open := false
 var fan_on := false
-var drum_unlocked := false
+var memory_unlocked := false
 var power_on := false
 var power_failed := false
 var switch_failed := false
@@ -46,7 +46,7 @@ var shutter_open := 0.0
 var blade_angle := 0.0
 var switch_progress := 0.0
 var spark := 0.0
-var drum_angle := 0.0
+var memory_phase := 0.0
 var bar_fall := 0.0
 var tape_feed := 0.0
 var failure_flash := 0.0
@@ -115,8 +115,8 @@ func advance(delta: float) -> String:
 	shutter_open = move_toward(shutter_open, 1.0 if window_open else 0.0, delta * 1.7)
 	blade_angle = fmod(blade_angle + delta * (22.0 if fan_on else 0.0), TAU)
 	switch_progress = move_toward(switch_progress, 1.0 if power_on else (0.16 if switch_failed else 0.0), delta * 4.0)
-	drum_angle = fmod(drum_angle + delta * (6.5 if (power_on and drum_unlocked) else 0.0), TAU)
-	if drum_unlocked:
+	memory_phase = fmod(memory_phase + delta * (6.5 if (power_on and memory_unlocked) else 0.0), TAU)
+	if memory_unlocked:
 		bar_fall = minf(1.0, bar_fall + delta * 3.2)
 	if tape_running:
 		tape_feed = minf(1.0, tape_feed + delta / 1.4)
@@ -148,7 +148,7 @@ func targets_left() -> int:
 		left += 1
 	if not fan_on:
 		left += 1
-	if not drum_unlocked:
+	if not memory_unlocked:
 		left += 1
 	if not power_on and not power_failed:
 		left += 1
@@ -171,10 +171,10 @@ func _activate(key: String) -> Dictionary:
 			fan_on = true
 			_remove_target(key)
 			return {"target": key, "ok": true}
-		"drum":
-			if drum_unlocked:
+		"memory":
+			if memory_unlocked:
 				return {}
-			drum_unlocked = true
+			memory_unlocked = true
 			_remove_target(key)
 			return {"target": key, "ok": true}
 		"power":
@@ -187,13 +187,13 @@ func _activate(key: String) -> Dictionary:
 				spark = 1.0
 				_remove_target(key)
 				return {"target": key, "ok": false, "failure": "风扇未转，保险丝烧断"}
-			if not drum_unlocked:
+			if not memory_unlocked:
 				power_failed = true
 				switch_failed = true
 				failure_flash = 1.0
 				spark = 1.0
 				_remove_target(key)
-				return {"target": key, "ok": false, "failure": "运输锁未拆，磁鼓卡死"}
+				return {"target": key, "ok": false, "failure": "运输锁未拆，磁芯存储器卡死"}
 			power_on = true
 			spark = 1.0
 			_remove_target(key)
@@ -233,7 +233,7 @@ func _build_room() -> void:
 func _build_targets() -> void:
 	_add_target("window", WINDOW_PIN, WINDOW_PIN_SIZE)
 	_add_target("fan", FAN_PIN, FAN_PIN_SIZE)
-	_add_target("drum", DRUM_PIN, DRUM_PIN_SIZE)
+	_add_target("memory", MEMORY_PIN, MEMORY_PIN_SIZE)
 	_add_target("power", POWER_HANDLE, POWER_HANDLE_SIZE)
 	_add_target("tape", TAPE_LEVER, TAPE_LEVER_SIZE)
 
