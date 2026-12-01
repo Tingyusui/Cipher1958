@@ -763,9 +763,7 @@ func _draw_plane() -> void:
 			Color("777a56"), 1.4)
 		draw_line(Vector2(opening.end.x, opening.position.y), Vector2(opening.position.x, opening.end.y),
 			Color(0.18, 0.20, 0.14, 0.5), 1.0)
-	# 机身上的标识与货运标签
-	_text(Vector2(1004.0, 440.0), "民航", 12, Color("e0d6b8"))
-	_text(Vector2(1004.0, 478.0), "运-5", 8, Color("d0c096"))
+	# 机身货运标签。史料只记「小飞机」，不写机型与航空公司。
 	draw_rect(Rect2(1032.0, 426.0, 44.0, 16.0), Color("e0d6b8"))
 	_text(Vector2(1036.0, 437.0), "合肥", 7, Color("6a3a26"))
 	draw_line(Vector2(1032.0, 430.0), Vector2(1034.0, 430.0), Color("6a3a26"), 2.0)
