@@ -482,7 +482,7 @@ func _draw_schematic() -> void:
 				"%d" % (index + 1), 8, Color("5a4a34"))
 			_text(Vector2(box.position.x + 14.0, box.position.y + 24.0),
 				names[index], 7, Color("6b5a40"))
-	_text(Vector2(1008.0, 246.0), "电子管 1280  ·  磁芯 1024", 7, Color("6b5a40"))
+	_text(Vector2(1008.0, 246.0), "电子管 1280余  ·  磁芯 1024", 7, Color("6b5a40"))
 	_text(Vector2(1008.0, 260.0), "每秒 250 次", 7, Color("6b5a40"))
 
 
