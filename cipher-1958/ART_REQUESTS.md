@@ -114,7 +114,7 @@
 
 ## P1 · 后续五关
 
-这些关卡还没做，先列会需要的核心图；等做到那一关再细化尺寸和枢轴。
+已实现的关卡（1989、2016）按当前 `_draw()` 的分层列出替换点；未实现的关卡先列核心图，等做到那一关再细化尺寸和枢轴。
 
 ### 1989《第一束光》 · `first-light/`
 
@@ -135,14 +135,19 @@
 
 ### 2016《墨子号》 · `micius/`
 
-- `bg_ground_station_night_2016.png`：地面站夜景， dome、远山、星轨。
-- `prop_dome_2016.png`：圆顶，开合两态或分片。
-- `prop_telescope_2016.png`：望远镜，俯仰枢轴。
-- `prop_control_desk_2016.png`：控制台、屏幕、信标灯。
-- `prop_spring_launcher_2016.png`：圆顶弹簧发射器。
-- `prop_rivet_2016.png`：铝铆钉弹药。
-- `overlay_satellite_pass_2016.png`：卫星过境轨迹/信标锁定。
-- `prop_beacon_2016.png`：信标灯，亮/灭。
+这一关已实现，弹药是光束跟踪，没有实体弹丸。当前 `_draw()` 里最值得替换的：
+
+- `bg_dome_interior_2016.png`：圆顶内景，穹顶肋架、下沿墙、地面；不含星空、仪器和控制台。
+- `overlay_sky_stars_2016.png`：星空层，含银河微光与亮星十字星芒；按观测缝开合被裁切。
+- `prop_dome_shutter_2016.png`：观测缝与两侧滑移百叶，开合中间态按位移复用。
+- `prop_telescope_2016.png`：一米望远镜，镜筒 + 配重 + 叉式底座，绕枢轴俯仰；出光口在镜筒侧面。
+- `prop_console_2016.png`：右侧控制台，星图屏、链路屏、键盘、圆顶开关（亮/灭两态）。
+- `prop_apd_rack_2016.png`：左侧探测器机架，APD 面板、温度读数、制冷开关（亮/灭两态）。
+- `prop_satellite_2016.png`：墨子号卫星，本体 + 双翼；绿信标闪烁态另外叠。
+- `prop_plaque_2016.png`：站名牌与时钟牌，可选。
+- `overlay_beacon_red_2016.png`：红信标光束，辉光 + 末端抖动；代码控制方向与长度。
+- `overlay_link_dots_2016.png`：建链下传的绿色光点流，代码控制流速与淡出。
+- `ui_lock_meter_2016.png`：底部“光路对准”进度条底槽与填充，可选。
 
 ### 2020《空教室》 · `empty-classroom/`
 
