@@ -294,7 +294,7 @@ func _finish(won: bool, failure_title: String) -> void:
 
 
 func _show_stock() -> void:
-	_stock.text = "红陶丸  ·  %d" % _remaining
+	_stock.text = "螺帽  ·  %d" % _remaining
 
 
 func _update_status() -> void:
@@ -370,7 +370,7 @@ func _draw() -> void:
 		for point in _trail:
 			draw_circle(point, 2.0, Color(0.51, 0.26, 0.17, 0.30))
 		if is_instance_valid(_projectile):
-			_draw_clay(_projectile.position)
+			_draw_nut(_projectile.position)
 
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	draw_rect(Rect2(0.0, 0.0, size.x, 72.0), Color(0.055, 0.045, 0.032, 0.92))
@@ -758,7 +758,7 @@ func _draw_sling() -> void:
 	]), Color("ae7a4c"), 4.0, true)
 	draw_polyline(PackedVector2Array([fork_left, cup, fork_right]), Color("793f2b"), 5.0, true)
 	if _state == ShotState.READY or _state == ShotState.AIMING:
-		_draw_clay(cup)
+		_draw_nut(cup)
 
 
 func _draw_effects() -> void:
@@ -800,11 +800,18 @@ func _draw_ellipse_shadow(center: Vector2, radius: Vector2) -> void:
 	draw_colored_polygon(points, Color(0.12, 0.10, 0.06, 0.22))
 
 
-func _draw_clay(center: Vector2) -> void:
-	draw_circle(center, Room.PROJECTILE_R, Color("692f24"), true, -1.0, true)
-	draw_circle(center + Vector2(-1.0, -1.0), 9.7, Color("b35235"), true, -1.0, true)
-	draw_circle(center + Vector2(-3.0, -4.0), 3.2, Color("da8f58"), true, -1.0, true)
-	draw_circle(center + Vector2(3.0, 4.0), 1.6, Color("843e2c"), true, -1.0, true)
+func _draw_nut(center: Vector2) -> void:
+	var outer := PackedVector2Array()
+	var inner := PackedVector2Array()
+	for i in 6:
+		var angle := float(i) * TAU / 6.0 + PI / 6.0
+		outer.append(center + Vector2.from_angle(angle) * Room.PROJECTILE_R)
+		inner.append(center + Vector2.from_angle(angle) * 11.4)
+	draw_colored_polygon(outer, Color("4f5452"))
+	draw_colored_polygon(inner, Color("858b86"))
+	draw_circle(center, 5.4, Color("2a2e2c"))
+	draw_line(center + Vector2(-9.0, -4.0), center + Vector2(5.0, -11.0), Color(0.82, 0.85, 0.80, 0.70), 1.4)
+	draw_line(center + Vector2(9.0, 4.0), center + Vector2(-5.0, 11.0), Color(0.30, 0.33, 0.31, 0.60), 1.2)
 
 
 func _text(pos: Vector2, text: String, font_size: int, color: Color) -> void:
