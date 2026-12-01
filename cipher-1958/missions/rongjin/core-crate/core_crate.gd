@@ -72,7 +72,7 @@ func _ready() -> void:
 
 
 func launch(spawn: Vector2, velocity: Vector2) -> RigidBody2D:
-	var shot := _rigid_body("RedClay", spawn, LAYER_PROJECTILE, LAYER_SOLID)
+	var shot := _rigid_body("BallBearing", spawn, LAYER_PROJECTILE, LAYER_SOLID)
 	shot.mass = PI * PROJECTILE_R * PROJECTILE_R * 0.005
 	shot.physics_material_override = _material(0.34, 0.50)
 	shot.linear_damp = 0.0
@@ -227,7 +227,7 @@ func _hit_core() -> Dictionary:
 	failed = true
 	damaged = true
 	flash = 1.0
-	return {"target": "core", "ok": false, "failure": "陶丸撞了磁芯体"}
+	return {"target": "core", "ok": false, "failure": "滚珠撞了磁芯体"}
 
 
 func _remove_target(key: String) -> void:
