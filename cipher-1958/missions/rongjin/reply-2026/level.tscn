@@ -42,7 +42,7 @@ custom_minimum_size = Vector2(190, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.76, 0.58, 1)
 theme_override_font_sizes/font_size = 22
-text = "展签  ·  0 / 5"
+text = "年代 · 二〇二六"
 
 [node name="Status" type="Label" parent="Header"]
 unique_name_in_owner = true
@@ -50,7 +50,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.94, 0.86, 0.71, 1)
 theme_override_font_sizes/font_size = 19
-text = "把记忆卡放回年份 · 还差 5 张"
+text = "拖动 / ← 往回走 · 到一九五八"
 
 [node name="Restart" type="Button" parent="Header"]
 unique_name_in_owner = true

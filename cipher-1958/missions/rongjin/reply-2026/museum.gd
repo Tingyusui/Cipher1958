@@ -1,171 +1,117 @@
-# 《密信·1958》2026 回信 —— 校史馆临时展的数据与状态
+# 《密信·1958》2026 回信 —— 倒序校史长廊的展柜数据
 extends Node2D
 
 const SIZE := Vector2(1280, 720)
-const BOARD_RECT := Rect2(292, 116, 688, 300)
-const BOARD_INNER := Rect2(300, 124, 672, 286)
-const PIN_POINTS: Array[Vector2] = [
-	Vector2(356, 238),
-	Vector2(462, 238),
-	Vector2(568, 238),
-	Vector2(674, 238),
-	Vector2(780, 238),
-	Vector2(886, 238),
-]
-const FINAL_PIN := Vector2(944, 238)
-const PIN_YEARS: Array[int] = [1958, 1978, 1989, 2016, 2020, 2025]
-const SLOT_SIZE := Vector2(96, 132)
-const TABLE_RECTS: Array[Rect2] = [
-	Rect2(224, 548, 116, 146),
-	Rect2(364, 548, 116, 146),
-	Rect2(504, 548, 116, 146),
-	Rect2(644, 548, 116, 146),
-	Rect2(784, 548, 116, 146),
-]
-const TABLE_ORDER: Array[String] = [
-	"micius",
-	"cooling",
-	"first_class",
-	"empty_classroom",
-	"first_light",
-]
-const CASE_RECT := Rect2(1004, 292, 216, 316)
-const CASE_LETTER := Rect2(1048, 372, 128, 96)
-const LETTER_PICK := Rect2(1036, 352, 152, 136)
-const LETTER_RECT := Rect2(340, 132, 600, 468)
-const SEAL_CENTER := Vector2(640, 556)
-const SEAL_PICK := 44.0
-const BELL_CENTER := Vector2(936, 566)
-const BELL_PICK := 48.0
-const DRAG_PICK := 62.0
-const PIN_DROP := 78.0
-const SEGMENT_IDS: Array[String] = [
-	"first_class",
-	"first_light",
-	"micius",
-	"empty_classroom",
-	"cooling",
+const HEADER_H := 72.0
+const WORLD_W := 6680.0
+const SCROLL_MAX := WORLD_W - SIZE.x
+const BAY_SPACING := 680.0
+const BAY_CENTERS: Array[float] = [560.0, 1240.0, 1920.0, 2600.0, 3280.0, 3960.0, 4640.0, 5320.0, 6000.0]
+
+const LETTER_BAY := 0
+const LETTER_GLASS := Rect2(374.0, 180.0, 372.0, 326.0)
+const LETTER_PICK := Rect2(356.0, 160.0, 408.0, 366.0)
+const LETTER_GLOW := Rect2(378.0, 184.0, 364.0, 318.0)
+
+const SECTION_SIGNS := [
+	{"x": 900.0, "text": "弦歌继起 · 一九七〇 — 一九九二"},
+	{"x": 2940.0, "text": "世纪新章 · 一九九三 — 二〇〇八"},
+	{"x": 3620.0, "text": "专题展区 · 二〇〇九 — 二〇二六"},
 ]
 
-const CARDS := [
+const BAYS := [
 	{
-		"id": "first_class",
-		"year": 1978,
+		"year": "一九五八",
+		"year_num": 1958,
+		"tag": "国运所系 · 第一展厅",
+		"title": "开学",
+		"story": "九月二十日开学，从提议到开学只隔了一百一十一天。一九五九年，郭沫若校长把版税两万元捐给学校。",
+		"kind": "letter",
+		"puzzle": "",
+		"hint": "",
+	},
+	{
+		"year": "一九七〇",
+		"year_num": 1970,
+		"tag": "南迁重建",
+		"title": "二次创业",
+		"story": "学校从北京迁到合肥。仪器在路上损失了大半，师生自己脱坯烧砖，把实验室重新盖起来。",
+		"kind": "crate",
+		"puzzle": "",
+		"hint": "",
+	},
+	{
+		"year": "一九七八",
+		"year_num": 1978,
+		"tag": "少年班 · 第一课",
 		"title": "第一课",
-		"sub": "少年班",
-		"icon": "chalk",
-		"color": "b08a58",
-		"line": "一九七八年三月八日，二十一个孩子走进教室，第一课开始了。",
+		"story": "三月八日，少年班开课。二十一个孩子，四个女生，平均十四岁，最小的十一岁。",
+		"kind": "chalkboard",
+		"puzzle": "chalk",
+		"hint": "把粉笔放回黑板",
 	},
 	{
-		"id": "first_light",
-		"year": 1989,
+		"year": "一九八九",
+		"year_num": 1989,
+		"tag": "同步辐射 · 合肥光源",
 		"title": "第一束光",
-		"sub": "同步辐射",
-		"icon": "light",
-		"color": "4f8f96",
-		"line": "一九八九年四月二十六日凌晨，合肥的光第一次亮起来。",
+		"story": "四月二十六日，合肥同步辐射装置第一次出光。从注入到出光，用了二十三个小时。",
+		"kind": "ring",
+		"puzzle": "mirror",
+		"hint": "把反射镜架回光路",
 	},
 	{
-		"id": "micius",
-		"year": 2016,
+		"year": "二〇〇八",
+		"year_num": 2008,
+		"tag": "五十周年 · 校史馆",
+		"title": "祥云",
+		"story": "建校五十周年，校史馆迁入二一九楼。校友李曙光把祥云火炬送回母校。",
+		"kind": "torch",
+		"puzzle": "",
+		"hint": "",
+	},
+	{
+		"year": "二〇一六",
+		"year_num": 2016,
+		"tag": "量子科学实验卫星",
 		"title": "墨子号",
-		"sub": "量子卫星",
-		"icon": "satellite",
-		"color": "5f8f6a",
-		"line": "二〇一六年八月十六日，墨子号从酒泉升空，星地链路把密钥送下来。",
+		"story": "八月十六日凌晨，酒泉。世界第一颗量子科学实验卫星升空，进入五百公里太阳同步轨道。",
+		"kind": "satellite",
+		"puzzle": "beacon",
+		"hint": "把红色信标对准卫星",
 	},
 	{
-		"id": "empty_classroom",
-		"year": 2020,
+		"year": "二〇二〇",
+		"year_num": 2020,
+		"tag": "线上开学",
 		"title": "空教室",
-		"sub": "线上开学",
-		"icon": "laptop",
-		"color": "567fa8",
-		"line": "二〇二〇年二月十七日，空教室里的一根网线，把课送到各地。",
+		"story": "二月十七日，线上开学。校园空着，第一个星期，七百七十个课堂在线上开起来。",
+		"kind": "laptop",
+		"puzzle": "cable",
+		"hint": "把网线插进网口",
 	},
 	{
-		"id": "cooling",
-		"year": 2025,
+		"year": "二〇二五",
+		"year_num": 2025,
+		"tag": "祖冲之三号",
 		"title": "降温",
-		"sub": "祖冲之三号",
-		"icon": "chip",
-		"color": "b08a3e",
-		"line": "二〇二五年三月三日，十毫开尔文，祖冲之三号的数据上了封面。",
+		"story": "三月三日，祖冲之三号登上《物理评论快报》封面。十毫开尔文，一百零五个可读比特。",
+		"kind": "chip",
+		"puzzle": "cooling",
+		"hint": "点掉热噪 · 再点芯片采样",
+	},
+	{
+		"year": "二〇二六",
+		"year_num": 2026,
+		"tag": "专题展区 · 闭馆前",
+		"title": "回信",
+		"story": "布展的最后一天。展厅尽头留着一张空白的信纸，等一个从二〇二六年走回来的人。",
+		"kind": "poster",
+		"puzzle": "",
+		"hint": "",
 	},
 ]
 
-var placed: Dictionary = {}
+const ARCHIVE_LETTER := "郁文同志：\n　　由于《沫若文集》的出版，版税积累不少。我现捐赠科技大学两万元，作为同志们的福利金，特为帮助衣被不足的同学。\n　　附上兑票乙纸，请查收并予处理，为荷。\n　　顺致敬礼！\n郭沫若\n一九五九年十一月二十三日"
 
-
-func reset() -> void:
-	placed.clear()
-
-
-func card_by_id(id: String) -> Dictionary:
-	for card in CARDS:
-		var data: Dictionary = card
-		if str(data["id"]) == id:
-			return data
-	return {}
-
-
-func year_for(id: String) -> int:
-	return int(card_by_id(id).get("year", 0))
-
-
-func line_for(id: String) -> String:
-	return str(card_by_id(id).get("line", ""))
-
-
-func card_at_table(point: Vector2) -> String:
-	for i in TABLE_RECTS.size():
-		var rect: Rect2 = TABLE_RECTS[i]
-		if not rect.has_point(point):
-			continue
-		var id := TABLE_ORDER[i]
-		if not placed.has(id):
-			return id
-	return ""
-
-
-func place(id: String) -> bool:
-	if id.is_empty() or placed.has(id):
-		return false
-	placed[id] = true
-	return true
-
-
-func all_placed() -> bool:
-	return placed.size() == CARDS.size()
-
-
-func placed_count() -> int:
-	return placed.size()
-
-
-func pin_index_for_year(year: int) -> int:
-	return PIN_YEARS.find(year)
-
-
-func card_rect_for(id: String) -> Rect2:
-	var year := year_for(id)
-	var index := pin_index_for_year(year)
-	if index < 0:
-		return Rect2()
-	var pin: Vector2 = PIN_POINTS[index]
-	return Rect2(pin.x - SLOT_SIZE.x * 0.5, pin.y, SLOT_SIZE.x, SLOT_SIZE.y)
-
-
-func table_rect_for(id: String) -> Rect2:
-	var index := TABLE_ORDER.find(id)
-	if index < 0:
-		return Rect2()
-	var rect: Rect2 = TABLE_RECTS[index]
-	return rect
-
-
-func segment_lit(index: int) -> bool:
-	if index >= SEGMENT_IDS.size():
-		return all_placed()
-	return placed.has(SEGMENT_IDS[index])
+const REPLY_TEXT := "郭校长：\n　　展信佳。\n　　二〇二六年的秋天，我从校史馆的最后一间展厅往回走。灯一盏一盏暗下去，日子一年一年退回去；先辈们的名字，却一盏一盏亮起来。\n　　一九五九年，您把《沫若文集》的版税两万元捐给学校，用来帮助衣被不足的同学。您说，这是同志们的福利金。今天，我们不再缺衣被；可这句话我们记着：学校办得好不好，要看每一个学生有没有被照顾好。\n　　这些年，您和先生们种下的东西一直在长。一九七八年，二十一个孩子走进少年班的教室；一九八九年，合肥的光第一次亮起来；二〇一六年，墨子号从酒泉升空；二〇二〇年，空教室里的一根网线把课送到各地；二〇二五年，祖冲之三号在十毫开尔文里算出了新的答案。\n　　您当年问，学校办起来了，往后会是什么样。我们不知道明天会是什么样。但我们知道，只要还有人愿意坐冷板凳、愿意把问题问到底，这所学校就会一直办下去。\n　　这封回信，写给一九五八年的您，也写给今天的我们。\n二〇二六年秋\n中国科学技术大学　一名学生"
