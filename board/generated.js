@@ -1,26 +1,26 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-11-24T11:37:42.695Z",
-  "generatedAtLocal": "2026/11/24 19:37:42",
+  "generatedAt": "2026-12-02T02:34:29.931Z",
+  "generatedAtLocal": "2026/12/2 10:34:29",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 146,
+    "totalCommits": 182,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "8ee36c5",
-      "date": "2026-11-24",
-      "subject": "narrative(cipher-1958): 新增一车红砖弹弓任务"
+      "sha": "80278c1",
+      "date": "2026-12-02",
+      "subject": "docs: 按校史长廊更新 2026 美术需求"
     },
     "branch": "levels/rongjin",
-    "dirty": 2,
-    "commitsLast7Days": 1,
+    "dirty": 1,
+    "commitsLast7Days": 35,
     "byType": {
-      "narrative": 1,
-      "docs": 12,
+      "docs": 21,
+      "narrative": 27,
+      "ui": 13,
       "fix": 22,
       "feat": 49,
-      "ui": 12,
       "refactor": 4,
       "chore": 39,
       "merge": 1,
@@ -30,64 +30,64 @@ window.BOARD_GENERATED = {
     },
     "recent": [
       {
-        "sha": "8ee36c5",
-        "date": "2026-11-24",
-        "subject": "narrative(cipher-1958): 新增一车红砖弹弓任务"
+        "sha": "80278c1",
+        "date": "2026-12-02",
+        "subject": "docs: 按校史长廊更新 2026 美术需求"
       },
       {
-        "sha": "091eb9a",
-        "date": "2026-11-10",
-        "subject": "docs: 回填工程分离台账并刷新看板"
+        "sha": "ac85594",
+        "date": "2026-12-02",
+        "subject": "narrative(cipher-1958): 重做 2026 回信为倒序校史长廊玩法"
       },
       {
-        "sha": "0053572",
-        "date": "2026-11-10",
-        "subject": "fix(cipher-1958): 分离正式版和五关 Demo 的 Godot 工程"
+        "sha": "41bab01",
+        "date": "2026-12-02",
+        "subject": "docs: 按已实现的 2026 关卡更新美术需求"
       },
       {
-        "sha": "5d54fa4",
-        "date": "2026-11-10",
-        "subject": "docs: 回填样板台账并刷新界面验收看板"
+        "sha": "40dd62c",
+        "date": "2026-12-02",
+        "subject": "narrative(cipher-1958): 添加 2026 回信任务包"
       },
       {
-        "sha": "230ebb6",
-        "date": "2026-11-10",
-        "subject": "feat(cipher-1958-demo): 共用 Demo 界面并加入正式版样板"
+        "sha": "593cf59",
+        "date": "2026-12-02",
+        "subject": "docs: 更新 2025 美术需求并补充音乐清单"
       },
       {
-        "sha": "9162239",
-        "date": "2026-11-10",
-        "subject": "docs: 补充团队关卡分支操作步骤"
+        "sha": "1f17f29",
+        "date": "2026-12-02",
+        "subject": "narrative(cipher-1958): 添加 2025 降温任务包"
       },
       {
-        "sha": "b526abe",
-        "date": "2026-11-10",
-        "subject": "docs: 协作分支统一使用 levels 前缀"
+        "sha": "eb3802f",
+        "date": "2026-12-02",
+        "subject": "ui(cipher-1958): 移除占位合成音效"
       },
       {
-        "sha": "088a8b5",
-        "date": "2026-11-10",
-        "subject": "docs: 回填正式版台账并刷新验收看板"
+        "sha": "0ccabfe",
+        "date": "2026-12-01",
+        "subject": "docs: 按已实现的 2020 关卡更新美术需求"
       },
       {
-        "sha": "07530da",
-        "date": "2026-11-10",
-        "subject": "feat(cipher-1958-demo): 启动正式版与并行任务框架"
+        "sha": "affb49c",
+        "date": "2026-12-01",
+        "subject": "narrative(cipher-1958): 添加 2020 空教室任务包"
       },
       {
-        "sha": "85cf35e",
-        "date": "2026-11-03",
-        "subject": "fix: 更改文件显示和问题字体颜色"
+        "sha": "7c3d06e",
+        "date": "2026-12-01",
+        "subject": "docs: 按已实现的 2016 关卡更新美术需求"
       },
       {
-        "sha": "9334f6c",
-        "date": "2026-10-29",
-        "subject": "docs: 回填提交台账并保存验收记录"
+        "sha": "cf93e6a",
+        "date": "2026-12-01",
+        "subject": "narrative(cipher-1958): 添加 2016 墨子号任务包"
       },
       {
-        "sha": "0d3ebb6",
-        "date": "2026-10-29",
-        "subject": "ui(cipher-1958-demo): 档案内页单页回复已完成任务"
+        "sha": "b6f1755",
+        "date": "2026-12-01",
+        "subject": "docs: 按已实现的 1989 关卡更新美术需求"
       }
     ]
   },
@@ -2127,17 +2127,17 @@ window.BOARD_GENERATED = {
     "godotMain": {
       "label": "cipher-1958（主工程）",
       "scripts": {
-        "files": 45,
-        "lines": 8303
+        "files": 67,
+        "lines": 20412
       },
       "scenes": {
-        "files": 15,
-        "lines": 1677
+        "files": 26,
+        "lines": 2658
       }
     },
     "board": {
       "files": 4,
-      "lines": 1450
+      "lines": 1467
     }
   },
   "checks": {
