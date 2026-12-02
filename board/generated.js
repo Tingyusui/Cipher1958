@@ -1,22 +1,22 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-12-02T02:34:29.931Z",
-  "generatedAtLocal": "2026/12/2 10:34:29",
+  "generatedAt": "2026-12-02T02:37:05.337Z",
+  "generatedAtLocal": "2026/12/2 10:37:05",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 182,
+    "totalCommits": 183,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "80278c1",
+      "sha": "e37f8a0",
       "date": "2026-12-02",
-      "subject": "docs: 按校史长廊更新 2026 美术需求"
+      "subject": "docs: 刷新看板反映校史主线十二关进展"
     },
     "branch": "levels/rongjin",
     "dirty": 1,
-    "commitsLast7Days": 35,
+    "commitsLast7Days": 36,
     "byType": {
-      "docs": 21,
+      "docs": 22,
       "narrative": 27,
       "ui": 13,
       "fix": 22,
@@ -29,6 +29,11 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "e37f8a0",
+        "date": "2026-12-02",
+        "subject": "docs: 刷新看板反映校史主线十二关进展"
+      },
       {
         "sha": "80278c1",
         "date": "2026-12-02",
@@ -83,11 +88,6 @@ window.BOARD_GENERATED = {
         "sha": "cf93e6a",
         "date": "2026-12-01",
         "subject": "narrative(cipher-1958): 添加 2016 墨子号任务包"
-      },
-      {
-        "sha": "b6f1755",
-        "date": "2026-12-01",
-        "subject": "docs: 按已实现的 1989 关卡更新美术需求"
       }
     ]
   },
@@ -2137,7 +2137,7 @@ window.BOARD_GENERATED = {
     },
     "board": {
       "files": 4,
-      "lines": 1467
+      "lines": 1482
     }
   },
   "checks": {
