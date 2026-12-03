@@ -4,7 +4,7 @@ extends Node2D
 # 输入、瞄准、发射与画面由 level.gd 控制，和《创刊号》《屋顶电台》分工一致。
 const GRAVITY_SCALE := 1560.0 / 980.0
 const MAX_DRAG := 132.0
-const MAX_SPEED := 1280.0
+const MAX_SPEED := 1500.0
 const MIN_DRAG := 10.0
 const PROJECTILE_R := 13.0
 const LAYER_SOLID := 1
