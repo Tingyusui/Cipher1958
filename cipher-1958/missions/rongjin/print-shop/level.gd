@@ -58,6 +58,10 @@ var _toast_tween: Tween
 @onready var _status: Label = %Status
 @onready var _toast: Label = %Toast
 @onready var _result: C1958MissionResult = $Result
+@onready var _soundscape := Sfx.attach_soundscape(
+	self,
+	preload("res://assets/audio/bgm/bgm_early_campus.ogg")
+)
 
 
 func _ready() -> void:
@@ -174,7 +178,7 @@ func _on_projectile_contact(body: Node) -> void:
 	var hit := _room.strike(body)
 	if hit.is_empty():
 		if _projectile.linear_velocity.length() > 90.0:
-			Sfx.play("impact", 0.55)
+			Sfx.play("impact_steel", 0.55)
 		return
 	_struck = true
 	var target := str(hit.get("target", ""))
@@ -258,7 +262,6 @@ func _end_shot() -> void:
 		_won_pending = false
 		_state = ShotState.ENDING
 		_result_timer = RESULT_DELAY
-		Sfx.play("lose")
 	else:
 		_state = ShotState.READY
 		queue_redraw()
@@ -296,6 +299,7 @@ func _finish(won: bool, failure_title: String) -> void:
 		_status.text = "送纸歪了 · 印张报废"
 	else:
 		_status.text = "机会用尽 · 创刊号未付印"
+	_soundscape.settle()
 	_result.show_result(outcome)
 
 

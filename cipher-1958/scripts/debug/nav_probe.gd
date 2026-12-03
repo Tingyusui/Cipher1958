@@ -322,9 +322,9 @@ class _Driver extends Node:
 		print("--------------------------------------------------")
 		if _failures.is_empty():
 			print("NAV_OK %d 项端到端导航检查全部通过" % _checks)
-			get_tree().quit(0)
+			Game.quit(0)
 			return
 		print("NAV_FAIL %d/%d 项未通过：" % [_failures.size(), _checks])
 		for failure in _failures:
 			print("  ✗ %s" % failure)
-		get_tree().quit(1)
+		Game.quit(1)

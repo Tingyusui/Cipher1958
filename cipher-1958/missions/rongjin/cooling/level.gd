@@ -43,6 +43,7 @@ var _won := false
 var _failure := ""
 var _result_timer := 0.0
 var _sample_timer := 0.0
+var _sample_seconds := 0
 var _elapsed := 0.0
 var _scene_scale := 1.0
 var _scene_offset := Vector2.ZERO
@@ -58,6 +59,11 @@ var _flash_timer := 0.0
 @onready var _status: Label = %Status
 @onready var _toast: Label = %Toast
 @onready var _result: C1958MissionResult = $Result
+@onready var _soundscape := Sfx.attach_soundscape(
+	self,
+	preload("res://assets/audio/bgm/bgm_cooling_2025.ogg"),
+	preload("res://assets/audio/ambience/amb_lab_night_2025.ogg")
+)
 
 
 func _ready() -> void:
@@ -135,7 +141,8 @@ func _begin_sampling() -> void:
 		return
 	_phase = Phase.SAMPLING
 	_sample_timer = SAMPLE_DURATION
-	Sfx.play("open")
+	_sample_seconds = ceili(SAMPLE_DURATION)
+	Sfx.play("target", 0.55)
 	_show_toast("采样开始 · 105 个比特跑随机线路", 2.6)
 	_update_status()
 
@@ -145,7 +152,6 @@ func _win() -> void:
 	_won = true
 	_failure = ""
 	_result_timer = ENDING_WIN
-	Sfx.play("win")
 	_show_toast("采样跑完 · 封面论文的数据齐了", 2.8)
 	_show_stock()
 	_update_status()
@@ -179,13 +185,17 @@ func _physics_process(delta: float) -> void:
 		if _room.active.size() > _last_active:
 			if _first_heat:
 				_first_heat = false
-				Sfx.play("impact", 0.18)
+				Sfx.play("impact_wood", 0.18)
 				_show_toast("热噪起来了 · 点掉它，降温才不会变慢", 2.6)
 		_last_active = _room.active.size()
 		_show_stock()
 		_update_status()
 	elif _phase == Phase.SAMPLING:
 		_sample_timer -= delta
+		var seconds_left := ceili(_sample_timer)
+		if seconds_left > 0 and seconds_left < _sample_seconds:
+			Sfx.play("cooling_tick", 0.60)
+			_sample_seconds = seconds_left
 		_show_stock()
 		_update_status()
 		if _sample_timer <= 0.0:
@@ -210,6 +220,7 @@ func _finish(won: bool, failure_title: String) -> void:
 	}, true)
 	Sfx.play("win" if won else "lose")
 	_toast.hide()
+	_soundscape.settle()
 	_result.show_result(outcome)
 
 

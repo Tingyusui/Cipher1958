@@ -88,6 +88,11 @@ var _toast_tween: Tween
 @onready var _status: Label = %Status
 @onready var _toast: Label = %Toast
 @onready var _result: C1958MissionResult = $Result
+@onready var _soundscape := Sfx.attach_soundscape(
+	self,
+	preload("res://assets/audio/bgm/bgm_reply_2026.ogg"),
+	preload("res://assets/audio/ambience/amb_museum_room_2026.ogg")
+)
 
 
 func _ready() -> void:
@@ -349,6 +354,7 @@ func _solve_active() -> void:
 		return
 	var index := _active_bay
 	_solved[index] = true
+	Sfx.play("target", 0.65)
 	_active_bay = -1
 	_active_puzzle = ""
 	_drag_puzzle = ""
@@ -509,6 +515,7 @@ func _open_letter() -> void:
 	if _phase != Phase.WALK or _scroll > 46.0 or not _all_solved():
 		return
 	_phase = Phase.LETTER
+	Sfx.play("letter", 0.85)
 	_letter_time = 0.0
 	_visible_chars = 0
 	_typing_done = false
@@ -585,6 +592,7 @@ func _seal_reply() -> void:
 	if _phase != Phase.LETTER or not _typing_done:
 		return
 	_phase = Phase.SEAL
+	Sfx.paper()
 	_seal_time = 0.0
 	_show_toast("回信已封 · 闭馆", 2.4)
 	_update_status()
@@ -616,6 +624,8 @@ func _finish(won: bool) -> void:
 		"failure_title": "",
 	}, true)
 	_toast.hide()
+	Sfx.play("win" if won else "lose")
+	_soundscape.settle()
 	_result.show_result(outcome)
 
 

@@ -37,4 +37,4 @@ func _ready() -> void:
 	await get_tree().create_timer(0.5).timeout
 	get_viewport().get_texture().get_image().save_png("user://screen_shots/debug_option_states.png")
 	print("OPTION_DEBUG_DONE")
-	get_tree().quit()
+	Game.quit()

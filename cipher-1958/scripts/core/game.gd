@@ -21,9 +21,11 @@ var level_id: int = 0
 ## 设置界面被打开前所在场景名（返回时用）
 var return_to: String = "menu"
 var _mission_reported := false
+var _quitting := false
 
 
 func _ready() -> void:
+	get_tree().auto_accept_quit = false
 	if not OS.has_feature("editor"):
 		return
 	for arg in OS.get_cmdline_user_args():
@@ -33,9 +35,42 @@ func _ready() -> void:
 		if arg.begins_with("--probe-mission="):
 			_preview.call_deferred(arg.trim_prefix("--probe-mission="), true)
 			return
+		if arg == "--probe-entry":
+			_probe_entry.call_deferred()
+			return
 		if arg == "--demo":
 			_demo.call_deferred()
 			return
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		quit.call_deferred()
+
+
+func quit(exit_code := 0) -> void:
+	if _quitting:
+		return
+	_quitting = true
+	var tree := get_tree()
+	Sfx.stop_all()
+	tree.unload_current_scene()
+	# 停播指令由音频线程异步消费，关闭前给它时间释放播放资源。
+	await tree.create_timer(0.10, true, false, true).timeout
+	tree.quit(exit_code)
+
+
+func _probe_entry() -> void:
+	var tree := get_tree()
+	for _frame in 12:
+		await tree.process_frame
+	var scene := tree.current_scene
+	if scene == null or scene.scene_file_path != SCENES["menu"]:
+		push_error("正式版未进入默认主场景")
+		quit(1)
+		return
+	print("ENTRY_OK ", scene.scene_file_path)
+	quit()
 
 
 func _demo() -> void:
@@ -48,12 +83,12 @@ func _demo() -> void:
 func _preview(key: String, probe: bool) -> void:
 	var mission := C1958Missions.load_package(key)
 	if mission.is_empty():
-		get_tree().quit(1)
+		quit(1)
 		return
 	Save.use_memory_only()
 	C1958Missions.use_fixture([mission])
 	if not start_level(mission.id):
-		get_tree().quit(1)
+		quit(1)
 		return
 	if probe:
 		await get_tree().scene_changed
@@ -63,13 +98,10 @@ func _preview(key: String, probe: bool) -> void:
 		await tree.physics_frame
 		if not is_instance_valid(scene) or tree.current_scene != scene:
 			push_error("任务入口未保持可用：%s" % key)
-			tree.quit(1)
+			quit(1)
 			return
-		tree.unload_current_scene()
-		# 让音频线程先处理场景卸载产生的停播指令。
-		await tree.create_timer(0.10).timeout
 		print("MISSION_OK ", key)
-		tree.quit(0)
+		quit()
 
 
 # ============================================================ 跳转

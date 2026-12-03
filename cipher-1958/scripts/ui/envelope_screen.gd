@@ -73,8 +73,7 @@ func _draw() -> void:
 func _on_envelope_clicked() -> void:
 	if state != "sealed":
 		return
-	Sfx.play("open")
-	Sfx.paper()
+	Sfx.play("letter")
 	_play_open()
 	_run_open()
 

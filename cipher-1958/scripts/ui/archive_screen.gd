@@ -262,7 +262,7 @@ func _open_story(level_id: int) -> void:
 		return
 
 	state = "pulling"
-	Sfx.open()
+	Sfx.play("letter")
 	_set_story_buttons_enabled(false)
 	story_scroll.scroll_vertical = 0
 	text_layer.modulate.a = 0.0

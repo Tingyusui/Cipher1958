@@ -48,6 +48,10 @@ var _scene_offset := Vector2.ZERO
 @onready var _worksite: Worksite = $Worksite
 @onready var _stock: Label = %Stock
 @onready var _result: C1958MissionResult = $Result
+@onready var _soundscape := Sfx.attach_soundscape(
+	self,
+	preload("res://assets/audio/bgm/bgm_early_campus.ogg")
+)
 
 
 func _ready() -> void:
@@ -163,7 +167,7 @@ func _on_projectile_contact(body: Node) -> void:
 	elif body == _worksite.chock and _incoming_speed >= MECHANISM_HIT_SPEED:
 		_release_cart.call_deferred()
 	elif _projectile.linear_velocity.length() > REST_SPEED:
-		Sfx.play("impact", 0.65)
+		Sfx.play("impact_stone", 0.65)
 
 
 func _drop_bridge() -> void:
@@ -286,6 +290,7 @@ func _finish(won: bool, failure_title: String) -> void:
 		return
 	outcome.merge({"won": won, "scored": false, "failure_title": failure_title}, true)
 	Sfx.play("win" if won else "lose")
+	_soundscape.settle()
 	_result.show_result(outcome)
 
 

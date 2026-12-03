@@ -231,7 +231,7 @@
 
 ## 音乐与音效
 
-1978《第一课》已接入《永恒的东风》钢琴版。环境声、机关拟音和结算短曲随音效音量调节。素材出处见 [任务音频说明](missions/rongjin/first-class/README.md#音频)。
+书桌、信封、档案和设置共用一段连续配乐。十二关均有局内配乐和事件音效，六个年代场景另有环境声。设置中背景音量控制音乐，音效音量控制环境声、拟音和结算短曲。录音出处与授权见 [音频素材说明](assets/audio/README.md)。
 
 ### 通用规范
 
@@ -239,7 +239,7 @@
 - 短句 / 音效：WAV 或 OGG，44.1 kHz，单声道；峰值不超过 -3 dBFS。
 - 响度：BGM 约 -18 LUFS，短句约 -14 LUFS；不要压满，给环境声留空间。
 - 请附授权说明（原创 / 可商用 / 署名要求）。
-- 统一放在 `cipher-1958/assets/audio/`：`bgm/`、`stingers/`、`sfx/`。
+- 共享素材放在 `cipher-1958/assets/audio/` 的 `bgm/`、`stingers/`、`sfx/`。任务专属素材可随任务包维护。
 - 循环点请标出 sample 位置，或直接给已经无缝的循环文件。
 
 ### 背景音乐
@@ -263,18 +263,20 @@
 | `stinger_fail.ogg` | 任务失败 | 2–3 秒 | 低沉、克制，不要卡通化的沮丧。 |
 | `stinger_letter.ogg` | 拆信 / 回函 | 1–2 秒 | 纸声与封泥开启；可选，也可以归到音效。 |
 
-### 环境声（可选，第二阶段）
+### 环境声
 
 - `amb_classroom_dawn_1978.ogg`：清晨鸟声、远处校园。
 - `amb_lab_night_2025.ogg`：制冷机低频、风扇、偶尔的阀门声。
 - `amb_observatory_night_2016.ogg`：山顶风、圆顶电机。
 - `amb_museum_room_2026.ogg`：展厅空调、脚步回声。
+- `amb_beamline_night_1989.ogg`：实验大厅送风、机柜低频。
+- `amb_empty_classroom_2020.ogg`：空教室底噪、远处纸声。
 
 都是 30–60 秒循环，音量压在 BGM 下面。
 
-### 音效（第二阶段，真实音源）
+### 音效
 
-现在所有音效调用都是空操作，但语义名都还在。按下面的文件名放到 `assets/audio/sfx/`，我统一在 `sfx.gd` 里映射：
+共享音效仍沿用 `Sfx.*` 接口。跨关通用素材放到 `assets/audio/sfx/`，关卡专属拟音放到各任务的子目录。
 
 - 界面：`sfx_click.ogg`、`sfx_hover.ogg`、`sfx_paper.ogg`、`sfx_envelope.ogg`
 - 发射器：`sfx_stretch.ogg`、`sfx_launch.ogg`
@@ -282,13 +284,7 @@
 - 碎裂：`sfx_break_wood.ogg`、`sfx_break_glass.ogg`、`sfx_break_stone.ogg`
 - 玩法：`sfx_target.ogg`（命中目标 / 采样完成）、`sfx_bell.ogg`（手铃）、`sfx_cooling_tick.ogg`（降温计时）
 
-音效不要太密；同一种声音连续触发时我会做限频和随机音高。
-
-### 建议顺序
-
-1. **第一批**：`bgm_desk.ogg`、`bgm_cooling_2025.ogg`，以及上面 2025 的美术图。
-2. **第二批**：1978 / 1989 / 2016 / 2020 / 2026 的 BGM；2026 的美术图。
-3. **第三批**：早期六关美术、`bgm_early_campus.ogg`、环境声与真实音效。
+同一种音效连续触发时限频和轻微变调。成败短曲在结算时播放一次。
 
 ---
 

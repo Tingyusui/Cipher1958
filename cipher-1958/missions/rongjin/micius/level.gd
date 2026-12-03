@@ -51,6 +51,11 @@ var _last_warn := false
 @onready var _status: Label = %Status
 @onready var _toast: Label = %Toast
 @onready var _result: C1958MissionResult = $Result
+@onready var _soundscape := Sfx.attach_soundscape(
+	self,
+	preload("res://assets/audio/bgm/bgm_micius_2016.ogg"),
+	preload("res://assets/audio/ambience/amb_observatory_night_2016.ogg")
+)
 
 
 func _ready() -> void:
@@ -152,7 +157,7 @@ func _open_dome() -> void:
 	if _dome_open:
 		return
 	_dome_open = true
-	Sfx.play("open")
+	Sfx.play("impact_steel", 0.72)
 	_show_toast("圆顶正在打开", 2.0)
 	_update_status()
 
@@ -184,12 +189,11 @@ func _on_pass_missed() -> void:
 		_won = false
 		_phase = Phase.ENDING
 		_result_timer = 1.9
-		Sfx.play("lose")
 		_show_toast(_failure, 3.0)
 	else:
 		_phase = Phase.GAP
 		_gap_timer = GAP_DELAY
-		Sfx.play("impact", 0.35)
+		Sfx.play("impact_wood", 0.35)
 		_show_toast("这一轨没锁上 · 等下一轨", 2.2)
 	_update_status()
 
@@ -201,7 +205,7 @@ func _on_locked() -> void:
 	_phase = Phase.ENDING
 	_link_time = 0.0
 	_result_timer = LINK_DELAY
-	Sfx.play("win")
+	Sfx.play("target")
 	_show_toast("星地光路锁定 · 量子密钥开始下传", 3.0)
 	_update_status()
 
@@ -267,6 +271,7 @@ func _finish(won: bool, failure_title: String) -> void:
 	}, true)
 	Sfx.play("win" if won else "lose")
 	_toast.hide()
+	_soundscape.settle()
 	_result.show_result(outcome)
 
 

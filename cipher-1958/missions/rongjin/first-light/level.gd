@@ -56,6 +56,11 @@ var _toast_tween: Tween
 @onready var _status: Label = %Status
 @onready var _toast: Label = %Toast
 @onready var _result: C1958MissionResult = $Result
+@onready var _soundscape := Sfx.attach_soundscape(
+	self,
+	preload("res://assets/audio/bgm/bgm_first_light_1989.ogg"),
+	preload("res://assets/audio/ambience/amb_beamline_night_1989.ogg")
+)
 
 
 func _ready() -> void:
@@ -169,7 +174,7 @@ func _handle_event(event: Dictionary) -> void:
 		Sfx.play("click", 0.3)
 		return
 	if event.has("absorb"):
-		Sfx.play("impact", 0.45)
+		Sfx.play("impact_glass", 0.45)
 		_end_shot()
 		return
 	var target := str(event.get("target", ""))
@@ -198,7 +203,7 @@ func _handle_event(event: Dictionary) -> void:
 			Sfx.play("target")
 			_show_toast("单色器对上波长", 2.4)
 		"station":
-			Sfx.play("open")
+			Sfx.play("target")
 			_show_toast("第一束光 · 一九八九年四月二十六日", 3.0)
 			_won_pending = true
 			_pending_failure = ""
@@ -247,7 +252,6 @@ func _end_shot() -> void:
 		_won_pending = false
 		_state = ShotState.ENDING
 		_result_timer = RESULT_DELAY
-		Sfx.play("lose")
 	else:
 		_state = ShotState.READY
 		queue_redraw()
@@ -277,6 +281,7 @@ func _finish(won: bool, failure_title: String) -> void:
 		_status.text = "观察窗裂了 · 调试中断"
 	else:
 		_status.text = "光脉冲用尽 · 实验站没亮"
+	_soundscape.settle()
 	_result.show_result(outcome)
 
 

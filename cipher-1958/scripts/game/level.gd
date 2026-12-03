@@ -384,7 +384,7 @@ func _on_block_impacted(payload: Dictionary) -> void:
 		return
 	var strength := minf(1.0, speed / 900.0)
 	if _sound_budget > 0:
-		Sfx.hit(speed)
+		Sfx.hit(speed, str(payload.get("material", "wood")))
 		_sound_budget -= 1
 	particles.call("dust", payload.get("position", Vector2.ZERO), strength * 0.8)
 	if strength > 0.55:

@@ -94,6 +94,11 @@ var _last_warn := false
 @onready var _status: Label = %Status
 @onready var _toast: Label = %Toast
 @onready var _result: C1958MissionResult = $Result
+@onready var _soundscape := Sfx.attach_soundscape(
+	self,
+	preload("res://assets/audio/bgm/bgm_empty_classroom_2020.ogg"),
+	preload("res://assets/audio/ambience/amb_empty_classroom_2020.ogg")
+)
 
 
 func _ready() -> void:
@@ -197,7 +202,7 @@ func _release_cable() -> void:
 			if other == cable:
 				continue
 			if point.distance_to(PORT_POINTS[other]) <= PORT_RADIUS:
-				Sfx.play("impact", 0.2)
+				Sfx.play("impact_wood", 0.2)
 				_show_toast("那是「%s」口，插不进去" % PORT_LABELS[other], 1.8)
 				break
 	_update_status()
@@ -226,14 +231,14 @@ func _try_start() -> void:
 	if _phase != Phase.PREP:
 		return
 	if not _room.all_connected():
-		Sfx.play("impact", 0.2)
+		Sfx.play("impact_wood", 0.2)
 		var names := PackedStringArray()
 		for cable in _room.missing():
 			names.append(CABLE_NAMES[cable])
 		_show_toast("还差：%s" % "、".join(names), 2.2)
 		return
 	if not _light_on:
-		Sfx.play("impact", 0.2)
+		Sfx.play("impact_wood", 0.2)
 		_show_toast("天还没亮 · 先开补光灯", 2.2)
 		return
 	_begin_stream()
@@ -246,7 +251,7 @@ func _begin_stream() -> void:
 	_result_timer = ENDING_WIN
 	_ending_time = 0.0
 	_room.snap_to_bell()
-	Sfx.play("win")
+	Sfx.play("target")
 	_show_toast("开播 · 学生正在进直播间", 2.6)
 	_show_stock()
 	_update_status()
@@ -259,7 +264,7 @@ func _time_up() -> void:
 	_result_timer = ENDING_LOSE
 	_ending_time = 0.0
 	_bell_rung = true
-	Sfx.play("target", 0.5)
+	Sfx.play("bell", 0.65)
 	_show_toast(_failure, 2.6)
 	_show_stock()
 	_update_status()
@@ -303,6 +308,7 @@ func _finish(won: bool, failure_title: String) -> void:
 	}, true)
 	Sfx.play("win" if won else "lose")
 	_toast.hide()
+	_soundscape.settle()
 	_result.show_result(outcome)
 
 
