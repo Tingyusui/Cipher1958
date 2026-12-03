@@ -13,7 +13,7 @@
 
 正式版从 Demo 继承书桌、信封、动画、纸质结算、档案、设置和美术资源。两个 Godot 项目可独立导入和运行。关卡制作与交付在正式工程进行，原五关演示留在独立 Demo 工程。H5 冻结。
 
-- `npm run godot:formal` 或在 Godot 中运行项目，进入正式书桌。当前发行表投递 `framework/sample`（ID 9000），签收一次即可完成、归档和回忆。该样板保留在框架目录，由集成人随正式内容决定是否继续投递。
+- `npm run godot:formal` 或在 Godot 中运行项目，进入正式书桌。`levels/rongjin` 的发行表按十二关主线投递，用于分支整线试玩。框架样板 `framework/sample`（ID 9000）可通过 `npm run mission:preview -- framework/sample` 单独验收签收、归档和回忆。
 - `npm run godot:demo` 进入原 Demo，五封密信和弹弓玩法完整保留。Demo 使用独立的内存存档。
 
 ## 三人并行制作

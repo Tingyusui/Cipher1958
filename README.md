@@ -35,7 +35,7 @@ Godot 正式开发和交付使用 `cipher-1958/`。`cipher-1958-demo/` 独立保
 
 ### 0.3 正式版维护范围
 
-在 Godot 导入 `cipher-1958/project.godot` 运行正式版「密信·1958」。该工程保留 Demo 的书桌、信封、档案、设置和美术，默认投递一封样板密信。导入 `cipher-1958-demo/project.godot` 可独立运行原五关 Demo。正式任务、并行分支和验收规则见 [工程规范](DEVELOPMENT_PLAN.md)。
+在 Godot 导入 `cipher-1958/project.godot`，或运行 `npm run godot:formal` 进入书桌。`levels/rongjin` 的十二封试玩密信以《一车红砖》开场，再从 1958 年的机房展开校史，至 2026 年《回信》收束。完成后返回书桌可取下一封，已完成的回函和任务回忆在公文包里。导入 `cipher-1958-demo/project.godot` 可独立运行原五关 Demo。正式任务、并行分支和验收规则见 [工程规范](DEVELOPMENT_PLAN.md)。
 
 ---
 
