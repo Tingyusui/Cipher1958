@@ -52,6 +52,21 @@
 
 ## [未发布]
 
+### 2026-12-03
+
+- CHG-0131 | feat | cipher-1958 | 在 rongjin 分支整合十二封主线密信，以《一车红砖》开场，可连续游玩至《回信》并归档回忆 | clauses=G-8,M-5,E-2,E-16,E-17,B-6 | commit=0601b04 | evidence=npm run verify + 正式发行表十二关的投递、结算、归档与回忆验证
+- CHG-0132 | fix | cipher-1958 | 正式版和 Demo 结算页左侧回书桌、右侧重开，主线失败提示改用各任务的具体原因 | clauses=L-1,L-3,T-1 | commit=bd9a6e5 | evidence=npm run verify + Godot 结算布局与主线失败分支验证
+
+### 2026-12-02
+
+- CHG-0124 | ui | cipher-1958 | 重绘 Rongjin 十二关的年代场景、道具、机关和终章展品及信纸，统一任务提示的可读性并核对新图与操作区对位 | clauses=G-2,G-3,G-5,G-8,L-2 | commit=9c4fad9 | evidence=npm run godot:verify + Godot 十二关渲染检查 + 《回信》五段谜题、开信与封缄验证
+- CHG-0125 | feat | cipher-1958 | 为 1978《第一课》接入循环钢琴配乐、晨间鸟声、两句中文旁白、机关拟音与成败短曲，接通两项音量设置，入口探针卸载任务后再退出引擎 | clauses=G-8,L-1,L-2,S-1 | commit=4e267a9 | evidence=npm run verify + Godot 音频混音、机关触发、成败、重开与退出验证
+- CHG-0126 | fix | cipher-1958 | 提高《第一课》粉笔头速度上限，使原有挂钟和尺钉位置能在拖拽范围内命中 | clauses=L-2 | commit=cb0fe7b | evidence=Godot 实际拖拽发射，四个机关按原位置依次命中并完成归档
+- CHG-0127 | fix | cipher-1958 | 移除《第一课》的入场及成功旁白，配乐在结算时渐弱，保留文字提示及局内拟音 | clauses=L-1,L-2,S-1 | commit=4e267a9 | evidence=npm run verify + Godot 无旁白混音、成败、重开及音量验证
+- CHG-0128 | fix | cipher-1958 | 撤下《第一课》的循环背景音乐，保留教室环境声、机关拟音和成败短曲 | clauses=L-1,L-2,S-1 | commit=4e267a9 | evidence=npm run verify + Godot 环境声循环、机关触发、结算与静音验证
+- CHG-0129 | feat | cipher-1958 | 《第一课》接入曹荣昀版《永恒的东风》钢琴配乐，设置可独立调节背景音乐和环境声、拟音、结算短曲 | clauses=L-1,L-2,S-1 | commit=4e267a9 | evidence=npm run verify + Godot 设置滑杆、双路混音、循环与结算验证
+- CHG-0130 | feat | cipher-1958 | 补齐书桌和 Rongjin 十二关配乐、循环环境声、界面与机关拟音、成败及拆信短曲，接通独立音量并在转场和退出时清理播放资源 | clauses=B-8,E-5,L-1,L-2,S-1 | commit=ec868a2 | evidence=npm run verify + Godot 十二关音轨、设置静音、转场与取样检查
+
 ### 2026-11-24
 
 - CHG-0118 | feat | cipher-1958 | 新增《一车红砖》可玩草稿和密信，三颗红陶丸先搭桥再放板车，支持成败结算、重开与回函 | clauses=G-1,E-11,E-12,B-2,B-6,L-1,L-2,L-3,T-2 | commit=8ee36c5 | evidence=npm run godot:verify + 拆信、搭桥、运砖、失败、重开及归档试玩验收
