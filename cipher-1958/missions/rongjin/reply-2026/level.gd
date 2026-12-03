@@ -1,6 +1,32 @@
 # 《密信·1958》2026 回信 —— 倒着走完校史长廊，在第一展厅写下回信
 extends Control
 
+const ART_BACKGROUND = preload("res://assets/art/missions/reply-2026/bg_corridor_2026.webp")
+const ART_BANNER = preload("res://assets/art/missions/reply-2026/prop_section_banner_2026.png")
+const ART_SCONCE = preload("res://assets/art/missions/reply-2026/prop_sconce_2026.png")
+const ART_BENCH = preload("res://assets/art/missions/reply-2026/prop_bench_2026.png")
+const ART_END_1958 = preload("res://assets/art/missions/reply-2026/prop_corridor_end_1958_2026.png")
+const ART_END_2026 = preload("res://assets/art/missions/reply-2026/prop_corridor_end_2026_2026.png")
+const ART_DISPLAY_NICHE = preload("res://assets/art/missions/reply-2026/prop_display_niche_2026.png")
+const ART_LABEL_PLATE = preload("res://assets/art/missions/reply-2026/prop_label_plate_2026.png")
+const ART_VELVET_ROPE = preload("res://assets/art/missions/reply-2026/prop_velvet_rope_2026.png")
+const ART_PUZZLE_CHALK = preload("res://assets/art/missions/reply-2026/prop_puzzle_chalk_2026.png")
+const ART_PUZZLE_MIRROR = preload("res://assets/art/missions/reply-2026/prop_puzzle_mirror_2026.png")
+const ART_PUZZLE_BEACON = preload("res://assets/art/missions/reply-2026/prop_puzzle_beacon_2026.png")
+const ART_PUZZLE_CABLE = preload("res://assets/art/missions/reply-2026/prop_puzzle_plug_2026.png")
+const ART_LETTER = preload("res://assets/art/missions/reply-2026/prop_letter_1959_2026.png")
+const ART_CRATE = preload("res://assets/art/missions/reply-2026/prop_crate_1970_2026.png")
+const ART_CHALKBOARD = preload("res://assets/art/missions/reply-2026/prop_chalkboard_1978_2026.png")
+const ART_STORAGE_RING = preload("res://assets/art/missions/reply-2026/prop_storage_ring_1989_2026.png")
+const ART_TORCH = preload("res://assets/art/missions/reply-2026/prop_torch_2008_2026.png")
+const ART_SATELLITE = preload("res://assets/art/missions/reply-2026/prop_satellite_2016_2026.png")
+const ART_LAPTOP = preload("res://assets/art/missions/reply-2026/prop_laptop_2020_2026.png")
+const ART_CHIP = preload("res://assets/art/missions/reply-2026/prop_chip_2025_2026.png")
+const ART_POSTER = preload("res://assets/art/missions/reply-2026/prop_poster_2026_2026.png")
+const ART_ARCHIVE_PAGE = preload("res://assets/art/missions/reply-2026/overlay_archive_page_2026.png")
+const ART_REPLY_PAGE = preload("res://assets/art/missions/reply-2026/overlay_reply_page_2026.png")
+const ART_WAX_SEAL = preload("res://assets/art/missions/reply-2026/prop_wax_seal_2026.png")
+
 const Museum = preload("./museum.gd")
 const SIZE := Museum.SIZE
 const WORLD_W := Museum.WORLD_W
@@ -19,7 +45,7 @@ const WHEEL_STEP := 220.0
 const FINALE_HOLD := 4.8
 const SEAL_HOLD := 1.0
 const TYPING_START := 0.9
-const REPLY_FONT := 11
+const REPLY_FONT := 14
 const REPLY_LINE := 19.0
 const REPLY_WIDTH := 454.0
 const GATE_AHEAD := 80.0
@@ -672,30 +698,9 @@ func _draw() -> void:
 
 
 func _draw_corridor() -> void:
-	# 顶棚
-	draw_rect(Rect2(0.0, 72.0, WORLD_W, 46.0), Color("332d24"))
-	draw_rect(Rect2(0.0, 72.0, WORLD_W, 9.0), Color("272219"))
-	draw_rect(Rect2(0.0, 108.0, WORLD_W, 10.0), Color("453d30"))
-	draw_line(Vector2(0.0, 118.0), Vector2(WORLD_W, 118.0), Color(0.78, 0.65, 0.46, 0.22), 1.5)
-	# 墙面分三带，做出上亮下暗
-	draw_rect(Rect2(0.0, 118.0, WORLD_W, 180.0), Color("5d5544"))
-	draw_rect(Rect2(0.0, 298.0, WORLD_W, 180.0), Color("575040"))
-	draw_rect(Rect2(0.0, 478.0, WORLD_W, 126.0), Color("51493a"))
-	for i in 24:
-		var x := float(i) * 280.0
-		draw_line(Vector2(x, 118.0), Vector2(x, 604.0), Color(0.18, 0.15, 0.11, 0.05), 16.0)
-	# 墙裙与踢脚
-	draw_rect(Rect2(0.0, 604.0, WORLD_W, 42.0), Color("463726"))
-	draw_line(Vector2(0.0, 604.0), Vector2(WORLD_W, 604.0), Color(0.78, 0.63, 0.42, 0.24), 2.0)
-	draw_line(Vector2(0.0, 646.0), Vector2(WORLD_W, 646.0), Color("1f1710"), 4.0)
-	# 地面
-	draw_rect(Rect2(0.0, 646.0, WORLD_W, 74.0), Color("2a2118"))
-	for i in 34:
-		var y := 652.0 + float(i) * 2.2
-		draw_line(Vector2(0.0, y), Vector2(WORLD_W, y), Color(0.14, 0.11, 0.07, 0.18), 1.0)
-	for i in 38:
-		var x := float(i) * 180.0
-		draw_line(Vector2(x, 646.0), Vector2(x - 60.0, 720.0), Color(0.12, 0.09, 0.06, 0.26), 1.0)
+	const TILE_WIDTH := 1360.0
+	for tile in range(floori(_scroll / TILE_WIDTH), ceili((_scroll + SIZE.x) / TILE_WIDTH)):
+		draw_texture_rect(ART_BACKGROUND, Rect2(float(tile) * TILE_WIDTH, 0.0, TILE_WIDTH, SIZE.y), false)
 	# 柱与壁灯
 	for i in 10:
 		var x := 220.0 + float(i) * 680.0
@@ -717,10 +722,7 @@ func _draw_section_banner(x: float, text: String) -> void:
 	var years := parts[1].split(" — ") if parts.size() > 1 else PackedStringArray()
 	var banner := Rect2(x - 30.0, 172.0, 60.0, 296.0)
 	draw_rect(Rect2(banner.position + Vector2(4.0, 5.0), banner.size), Color(0.02, 0.02, 0.015, 0.4))
-	draw_rect(banner, Color("4c1f18"))
-	draw_rect(banner, Color(0.78, 0.62, 0.36, 0.55), false, 1.2)
-	draw_rect(Rect2(banner.position + Vector2(4.0, 4.0), banner.size - Vector2(8.0, 8.0)),
-		Color(0.86, 0.70, 0.42, 0.18), false, 1.0)
+	draw_texture_rect(ART_BANNER, banner, false)
 	var y := 216.0
 	for i in title.length():
 		_text_center(x, y, title[i], 21, Color(0.94, 0.84, 0.62), true)
@@ -746,8 +748,7 @@ func _draw_pilaster(x: float) -> void:
 
 func _draw_sconce(x: float) -> void:
 	var p := Vector2(x, 146.0)
-	draw_rect(Rect2(p.x - 12.0, p.y, 24.0, 14.0), Color("6b5332"))
-	draw_rect(Rect2(p.x - 15.0, p.y + 14.0, 30.0, 3.0), Color("a8885a"))
+	draw_texture_rect(ART_SCONCE, Rect2(p.x - 14.0, p.y - 10.0, 28.0, 30.0), false)
 	draw_circle(p + Vector2(0.0, 6.0), 24.0, Color(1.0, 0.84, 0.55, 0.035))
 	draw_colored_polygon(PackedVector2Array([
 		p + Vector2(-6.0, 20.0), p + Vector2(6.0, 20.0),
@@ -756,17 +757,14 @@ func _draw_sconce(x: float) -> void:
 
 
 func _draw_bench(x: float) -> void:
-	draw_rect(Rect2(x - 74.0, 548.0, 148.0, 11.0), Color("4b3522"))
-	draw_rect(Rect2(x - 74.0, 559.0, 148.0, 4.0), Color("2a1e14"))
-	for dx in [-62.0, 62.0]:
-		draw_line(Vector2(x + dx, 562.0), Vector2(x + dx, 594.0), Color("6a5034"), 5.0)
-	draw_line(Vector2(x - 58.0, 574.0), Vector2(x + 58.0, 574.0), Color("6a5034"), 2.0)
-	draw_line(Vector2(x - 74.0, 548.0), Vector2(x + 74.0, 548.0), Color(0.84, 0.68, 0.44, 0.22), 1.0)
+	draw_texture_rect(ART_BENCH, Rect2(x - 74.0, 548.0, 148.0, 47.0), false)
 
 
 func _draw_end_walls() -> void:
 	draw_rect(Rect2(0.0, 72.0, 26.0, 648.0), Color("191510"))
 	draw_rect(Rect2(WORLD_W - 26.0, 72.0, 26.0, 648.0), Color("191510"))
+	draw_texture_rect(ART_END_1958, Rect2(184.0, 152.0, 166.0, 472.0), false)
+	draw_texture_rect(ART_END_2026, Rect2(WORLD_W - 226.0, 120.0, 204.0, 508.0), false)
 	var left := Rect2(34.0, 168.0, 160.0, 340.0)
 	draw_rect(left, Color(0.075, 0.064, 0.048, 0.94))
 	draw_rect(left, Color(0.62, 0.50, 0.33, 0.55), false, 1.4)
@@ -812,19 +810,8 @@ func _draw_bay(index: int, cx: float) -> void:
 	draw_circle(Vector2(cx, 140.0), 30.0, Color(1.0, 0.86, 0.58, 0.03 if unsolved else 0.055))
 	# 展龛
 	draw_rect(Rect2(frame.position + Vector2(8.0, 10.0), frame.size), Color(0.02, 0.02, 0.015, 0.34))
-	draw_rect(frame, Color("2c2117"))
-	draw_rect(Rect2(frame.position + Vector2(8.0, 8.0), frame.size - Vector2(16.0, 16.0)),
-		Color("77664b"))
-	var inner := Rect2(frame.position + Vector2(16.0, 16.0), frame.size - Vector2(32.0, 32.0))
-	draw_rect(inner, Color("5a2a22") if special else Color("6f6450"))
-	for i in 8:
-		var x := inner.position.x + inner.size.x * float(i + 1) / 9.0
-		draw_line(Vector2(x, inner.position.y), Vector2(x, inner.end.y),
-			Color(0.12, 0.10, 0.07, 0.06), 1.0)
-	draw_rect(Rect2(inner.position, Vector2(inner.size.x, 16.0)), Color(0.0, 0.0, 0.0, 0.20))
-	draw_rect(Rect2(inner.position, Vector2(16.0, inner.size.y)), Color(0.0, 0.0, 0.0, 0.12))
-	draw_rect(Rect2(inner.end - Vector2(16.0, inner.size.y), Vector2(16.0, inner.size.y)),
-		Color(0.0, 0.0, 0.0, 0.12))
+	var inner := frame.grow(-16.0)
+	draw_texture_rect(ART_DISPLAY_NICHE, frame, false, Color.WHITE if special else Color(0.85, 0.79, 0.72))
 	# 展品
 	_draw_artifact(kind, cx, index)
 	if unsolved:
@@ -845,10 +832,7 @@ func _draw_bay(index: int, cx: float) -> void:
 	# 说明牌
 	var plate := Rect2(cx - 232.0, 504.0, 464.0, 100.0)
 	draw_rect(Rect2(plate.position + Vector2(5.0, 6.0), plate.size), Color(0.0, 0.0, 0.0, 0.28))
-	draw_rect(plate, Color(0.108, 0.090, 0.068, 0.96))
-	draw_rect(plate, Color(0.68, 0.54, 0.35, 0.58), false, 1.2)
-	draw_rect(Rect2(plate.position + Vector2(4.0, 4.0), plate.size - Vector2(8.0, 8.0)),
-		Color(0.86, 0.72, 0.48, 0.10), false, 1.0)
+	draw_texture_rect(ART_LABEL_PLATE, plate, false)
 	var tag_text := "%s · %s" % [str(data["year"]), str(data["tag"])]
 	if unsolved:
 		tag_text = "待亮 · %s · 第 %d 段" % [str(data["year"]), _puzzle_number(index)]
@@ -896,23 +880,7 @@ func _puzzle_number(index: int) -> int:
 func _draw_gate(index: int, cx: float) -> void:
 	var gx := cx - 340.0
 	var pulse := 0.5 + 0.5 * sin(_elapsed * 2.6)
-	for side in [-1.0, 1.0]:
-		var px := gx + (33.0 if side > 0.0 else 0.0)
-		draw_rect(Rect2(px - 4.0, 540.0, 8.0, 102.0), Color("8a6a3e"))
-		draw_rect(Rect2(px - 4.0, 540.0, 3.0, 102.0), Color("b78f55"))
-		draw_circle(Vector2(px, 540.0), 5.5, Color("c9a25e"))
-		draw_circle(Vector2(px, 540.0), 2.0, Color(0.98, 0.84, 0.58, 0.85))
-		draw_rect(Rect2(px - 7.0, 636.0, 14.0, 8.0), Color("6b4c2c"))
-	var p0 := Vector2(gx, 560.0)
-	var p1 := Vector2(gx + 33.0, 586.0)
-	var p2 := Vector2(gx + 66.0, 560.0)
-	var rope := PackedVector2Array()
-	for s in 13:
-		var t := float(s) / 12.0
-		rope.append(p0.lerp(p1, t).lerp(p1.lerp(p2, t), t))
-	draw_polyline(rope, Color(0.26, 0.07, 0.05, 0.95), 6.0, true)
-	draw_polyline(rope, Color(0.64, 0.16, 0.11, 0.95), 4.0, true)
-	draw_polyline(rope, Color(0.90, 0.44, 0.28, 0.22), 1.2, true)
+	draw_texture_rect(ART_VELVET_ROPE, Rect2(gx - 5.0, 539.0, 76.0, 110.0), false)
 	draw_line(Vector2(gx + 33.0, 588.0), Vector2(gx + 33.0, 598.0),
 		Color(0.74, 0.59, 0.38, 0.85), 1.2)
 	var tag := Rect2(gx + 33.0 - 38.0, 598.0, 76.0, 22.0)
@@ -1052,50 +1020,16 @@ func _draw_pulse_corner(rect: Rect2, color: Color) -> void:
 
 
 func _draw_prop(puzzle: String, rect: Rect2) -> void:
-	var c := rect.get_center()
+	var center := rect.get_center()
 	match puzzle:
 		"chalk":
-			draw_rect(Rect2(c - Vector2(18.0, 4.5), Vector2(36.0, 9.0)), Color("e8dfc8"))
-			draw_rect(Rect2(c - Vector2(18.0, 4.5), Vector2(36.0, 3.0)), Color(1.0, 0.98, 0.90, 0.65))
-			draw_rect(Rect2(c - Vector2(18.0, 4.5), Vector2(36.0, 9.0)),
-				Color(0.55, 0.50, 0.40, 0.65), false, 1.0)
-			draw_circle(c + Vector2(20.0, 0.0), 2.0, Color(0.94, 0.90, 0.80, 0.8))
+			draw_texture_rect(ART_PUZZLE_CHALK, Rect2(center - Vector2(21.0, 10.0), Vector2(42.0, 20.0)), false)
 		"mirror":
-			draw_rect(Rect2(c.x - 16.0, c.y + 8.0, 32.0, 4.0), Color("4a3826"))
-			for dx in [-11.0, 11.0]:
-				draw_line(Vector2(c.x + dx, c.y + 12.0), Vector2(c.x + dx, c.y + 17.0),
-					Color("6d5638"), 2.0)
-				draw_circle(Vector2(c.x + dx, c.y + 18.0), 2.2, Color("8a7048"))
-			var plate := PackedVector2Array([
-				c + Vector2(-5.0, -14.0), c + Vector2(15.0, -10.0),
-				c + Vector2(11.0, 9.0), c + Vector2(-9.0, 5.0),
-			])
-			draw_colored_polygon(plate, Color("b9d2d4"))
-			draw_polyline(PackedVector2Array([
-				plate[0], plate[1], plate[2], plate[3], plate[0],
-			]), Color("e8f4f2"), 1.2, true)
-			draw_line(c + Vector2(-2.0, -11.0), c + Vector2(8.0, -7.0),
-				Color(1.0, 1.0, 1.0, 0.65), 1.4)
+			draw_texture_rect(ART_PUZZLE_MIRROR, Rect2(center - Vector2(27.5, 21.5), Vector2(55.0, 43.0)), false)
 		"beacon":
-			draw_rect(Rect2(c.x - 12.0, c.y + 8.0, 24.0, 5.0), Color("4a3a28"))
-			draw_rect(Rect2(c.x - 8.0, c.y - 8.0, 16.0, 16.0), Color("7a2a20"))
-			draw_circle(c, 10.0, Color(0.96, 0.32, 0.22, 0.18))
-			draw_circle(c + Vector2(0.0, -2.0), 5.0, Color(0.94, 0.30, 0.22, 0.95))
-			draw_circle(c + Vector2(-1.5, -3.5), 2.2, Color(1.0, 0.62, 0.48, 0.85))
-			draw_line(c + Vector2(0.0, -10.0), c + Vector2(0.0, -15.0),
-				Color("a88a54"), 1.6)
+			draw_texture_rect(ART_PUZZLE_BEACON, Rect2(center - Vector2(16.0, 16.0), Vector2(32.0, 32.0)), false)
 		"cable":
-			var body := Rect2(c.x - 12.0, c.y - 8.0, 24.0, 16.0)
-			draw_rect(body, Color("4b514f"))
-			draw_rect(body, Color(0.68, 0.72, 0.68, 0.45), false, 1.0)
-			draw_rect(Rect2(body.position.x + 3.0, body.position.y + 3.0, 18.0, 4.0),
-				Color(0.82, 0.78, 0.60, 0.65))
-			draw_line(Vector2(body.end.x - 4.0, body.position.y + 8.0),
-				Vector2(body.end.x + 6.0, body.position.y + 14.0), Color(0.66, 0.76, 0.60, 0.9), 1.8)
-			draw_line(Vector2(body.end.x + 6.0, body.position.y + 14.0),
-				Vector2(body.end.x + 20.0, body.position.y + 12.0), Color(0.66, 0.76, 0.60, 0.9), 1.8)
-			draw_rect(Rect2(body.position.x - 3.0, body.position.y + 5.0, 4.0, 6.0),
-				Color("d0b878"))
+			draw_texture_rect(ART_PUZZLE_CABLE, Rect2(center - Vector2(24.0, 14.0), Vector2(48.0, 28.0)), false)
 
 
 # ------------------------------------------------------------ 展品
@@ -1125,75 +1059,23 @@ func _draw_artifact(kind: String, cx: float, index: int) -> void:
 func _draw_letter_artifact(cx: float) -> void:
 	var pulse := 0.5 + 0.5 * sin(_elapsed * 2.0)
 	draw_circle(Vector2(cx, 340.0), 120.0, Color(1.0, 0.82, 0.50, 0.05 + 0.03 * pulse))
-	# 信封
-	var env := Rect2(cx - 82.0, 390.0, 164.0, 82.0)
-	draw_rect(Rect2(env.position + Vector2(3.0, 4.0), env.size), Color(0.0, 0.0, 0.0, 0.25))
-	draw_rect(env, Color("d8c7a5"))
-	draw_line(env.position, env.position + Vector2(82.0, 40.0), Color(0.52, 0.43, 0.30, 0.55), 1.2)
-	draw_line(Vector2(env.end.x, env.position.y), env.position + Vector2(82.0, 40.0),
-		Color(0.52, 0.43, 0.30, 0.55), 1.2)
-	draw_circle(Vector2(cx, 430.0), 10.0, Color(0.52, 0.12, 0.09))
-	draw_circle(Vector2(cx - 2.0, 428.0), 6.5, Color(0.72, 0.20, 0.13))
-	# 信纸
-	var paper := PackedVector2Array([
-		Vector2(cx - 60.0, 322.0), Vector2(cx + 58.0, 314.0),
-		Vector2(cx + 66.0, 404.0), Vector2(cx - 52.0, 412.0),
-	])
-	draw_colored_polygon(paper, Color("e9ddc3"))
-	draw_polyline(PackedVector2Array([
-		Vector2(cx - 60.0, 322.0), Vector2(cx + 58.0, 314.0),
-		Vector2(cx + 66.0, 404.0), Vector2(cx - 52.0, 412.0), Vector2(cx - 60.0, 322.0),
-	]), Color(0.45, 0.36, 0.23, 0.45), 1.0, true)
-	for i in 5:
-		var y := 342.0 + float(i) * 11.0
-		draw_line(Vector2(cx - 46.0, y), Vector2(cx + 46.0, y - 2.0),
-			Color(0.33, 0.26, 0.17, 0.32), 1.0)
-	draw_circle(Vector2(cx + 36.0, 392.0), 11.0, Color(0.50, 0.10, 0.08))
-	draw_circle(Vector2(cx + 34.0, 390.0), 7.0, Color(0.72, 0.19, 0.13))
+	draw_texture_rect(ART_LETTER, Rect2(cx - 108.0, 233.0, 216.0, 234.0), false)
 	_text_center(cx, 478.0, "一九五九 · 郭沫若来信", 9, Color(0.94, 0.82, 0.60, 0.92))
 
 
 func _draw_crate(cx: float) -> void:
-	var box := Rect2(cx - 80.0, 348.0, 160.0, 132.0)
-	draw_rect(Rect2(box.position + Vector2(4.0, 5.0), box.size), Color(0.0, 0.0, 0.0, 0.28))
-	draw_rect(box, Color("6b4a2c"))
-	for i in 4:
-		var y := box.position.y + 8.0 + float(i) * 31.0
-		draw_line(Vector2(box.position.x + 4.0, y), Vector2(box.end.x - 4.0, y),
-			Color(0.36, 0.24, 0.14, 0.55), 1.4)
-	draw_rect(box, Color("3a2817"), false, 3.0)
-	draw_line(Vector2(cx - 12.0, box.position.y), Vector2(cx - 12.0, box.end.y),
-		Color("8d7245"), 5.0)
-	draw_line(Vector2(cx + 22.0, box.position.y), Vector2(cx + 22.0, box.end.y),
-		Color("8d7245"), 5.0)
-	draw_line(Vector2(box.position.x, 400.0), Vector2(box.end.x, 400.0), Color("8d7245"), 5.0)
+	draw_texture_rect(ART_CRATE, Rect2(cx - 136.0, 278.0, 272.0, 202.0), false)
 	var label := Rect2(cx - 48.0, 360.0, 96.0, 25.0)
 	draw_rect(label, Color("d8c7a5"))
 	_text_center(cx, 377.0, "北京 → 合肥", 8, Color(0.27, 0.20, 0.13))
-	# 两块自己烧的红砖
-	_draw_brick(cx - 130.0, 466.0)
-	_draw_brick(cx + 92.0, 472.0)
-	draw_line(Vector2(cx - 118.0, 454.0), Vector2(cx + 98.0, 460.0), Color(0.62, 0.48, 0.29, 0.55), 2.0)
 
 
-func _draw_brick(x: float, y: float) -> void:
-	var rect := Rect2(x, y, 34.0, 17.0)
-	draw_rect(rect, Color("8b3b2b"))
-	draw_rect(rect, Color("6d2b20"), false, 1.0)
-	draw_line(Vector2(x, y + 8.0), Vector2(x + 34.0, y + 8.0), Color(0.55, 0.26, 0.19, 0.7), 1.0)
-	draw_line(Vector2(x + 16.0, y), Vector2(x + 16.0, y + 8.0), Color(0.55, 0.26, 0.19, 0.7), 1.0)
 
 
 func _draw_chalkboard(cx: float, index: int) -> void:
 	var board := Rect2(cx - 106.0, 232.0, 212.0, 160.0)
 	draw_rect(Rect2(board.position + Vector2(5.0, 6.0), board.size), Color(0.0, 0.0, 0.0, 0.3))
-	draw_rect(board, Color("4a3521"))
-	draw_rect(Rect2(board.position + Vector2(7.0, 7.0), board.size - Vector2(14.0, 20.0)),
-		Color("2f4234"))
-	for i in 3:
-		var y := 268.0 + float(i) * 32.0
-		draw_line(Vector2(board.position.x + 18.0, y), Vector2(board.end.x - 18.0, y),
-			Color(0.82, 0.85, 0.75, 0.04), 1.0)
+	draw_texture_rect(ART_CHALKBOARD, board, false)
 	_text_center(cx, 298.0, "少年班 · 第一课", 18, Color(0.88, 0.87, 0.77, 0.92), true)
 	if _solved.has(index):
 		_text_center(cx, 331.0, "1978.3.8", 12, Color(0.92, 0.94, 0.84, 0.95))
@@ -1218,80 +1100,20 @@ func _draw_chalkboard(cx: float, index: int) -> void:
 
 
 func _draw_ring(cx: float, index: int) -> void:
-	var center := Vector2(cx, 340.0)
-	draw_circle(center, 96.0, Color(0.45, 0.55, 0.58, 0.04))
-	draw_arc(center, 90.0, 0.0, TAU, 72, Color(0.60, 0.65, 0.63, 0.75), 5.0, true)
-	draw_arc(center, 66.0, 0.0, TAU, 64, Color(0.70, 0.74, 0.70, 0.35), 1.5, true)
-	for i in 8:
-		var angle := TAU * float(i) / 8.0
-		var p := center + Vector2(cos(angle), sin(angle)) * 90.0
-		var box := Rect2(p - Vector2(10.0, 7.0), Vector2(20.0, 14.0))
-		draw_rect(box, Color("6d7272"))
-		draw_rect(box, Color("9a8a62"), false, 1.0)
-		draw_line(p, center + Vector2(cos(angle), sin(angle)) * 66.0,
-			Color(0.72, 0.74, 0.68, 0.28), 1.0)
-	draw_line(Vector2(cx - 168.0, 366.0), Vector2(cx - 96.0, 366.0),
-		Color(0.80, 0.68, 0.45, 0.75), 4.0)
-	draw_rect(Rect2(cx - 172.0, 354.0, 28.0, 24.0), Color("4a4f4d"))
+	draw_texture_rect(ART_STORAGE_RING, Rect2(cx - 172.0, 226.0, 344.0, 240.0), false)
 	if _solved.has(index):
-		var mirror := PackedVector2Array([
-			Vector2(cx - 26.0, 382.0), Vector2(cx - 18.0, 348.0),
-			Vector2(cx - 4.0, 350.0), Vector2(cx - 12.0, 384.0),
-		])
-		draw_colored_polygon(mirror, Color("cfe0e0"))
-		draw_polyline(PackedVector2Array([
-			mirror[0], mirror[1], mirror[2], mirror[3], mirror[0],
-		]), Color(1.0, 1.0, 1.0, 0.75), 1.2, true)
+		draw_texture_rect(ART_PUZZLE_MIRROR, Rect2(cx - 43.0, 338.0, 42.0, 45.0), false)
 		draw_line(Vector2(cx - 20.0, 366.0), Vector2(cx + 82.0, 282.0),
 			Color(0.96, 0.80, 0.50, 0.85), 4.0)
 		draw_circle(Vector2(cx + 82.0, 282.0), 4.0, Color(1.0, 0.90, 0.62, 0.75))
 		draw_line(Vector2(cx - 168.0, 366.0), Vector2(cx - 20.0, 366.0),
 			Color(0.96, 0.80, 0.50, 0.85), 4.0)
-	draw_circle(center, 5.0, Color(0.85, 0.82, 0.65, 0.8))
+	draw_circle(Vector2(cx, 340.0), 5.0, Color(0.85, 0.82, 0.65, 0.8))
 	_text_center(cx, 466.0, "800 MeV · 合肥光源", 9, Color(0.80, 0.72, 0.56, 0.86))
 
 
 func _draw_torch(cx: float) -> void:
-	# 展座
-	draw_rect(Rect2(cx - 54.0, 452.0, 108.0, 26.0), Color("3a2b1b"))
-	draw_rect(Rect2(cx - 54.0, 452.0, 108.0, 4.0), Color("8d7245"))
-	# 银色纸卷握柄
-	var grip := PackedVector2Array([
-		Vector2(cx - 12.0, 452.0), Vector2(cx - 14.0, 376.0),
-		Vector2(cx + 14.0, 376.0), Vector2(cx + 12.0, 452.0),
-	])
-	draw_colored_polygon(grip, Color("c9c4b6"))
-	draw_line(Vector2(cx - 12.0, 452.0), Vector2(cx - 14.0, 376.0),
-		Color(0.97, 0.95, 0.88, 0.85), 1.6)
-	draw_line(Vector2(cx + 14.0, 376.0), Vector2(cx + 12.0, 452.0),
-		Color(0.58, 0.54, 0.46, 0.70), 1.6)
-	for i in 3:
-		var y := 398.0 + float(i) * 16.0
-		draw_line(Vector2(cx - 11.5, y), Vector2(cx + 11.5, y), Color(0.68, 0.28, 0.20, 0.28), 1.0)
-	# 祥云纸卷
-	var crown := PackedVector2Array([
-		Vector2(cx - 15.0, 380.0), Vector2(cx - 22.0, 334.0),
-		Vector2(cx - 14.0, 311.0), Vector2(cx - 5.0, 304.0),
-		Vector2(cx + 2.0, 316.0), Vector2(cx + 10.0, 305.0),
-		Vector2(cx + 21.0, 330.0), Vector2(cx + 15.0, 380.0),
-	])
-	draw_colored_polygon(crown, Color("9d2419"))
-	draw_polyline(PackedVector2Array([
-		crown[0], crown[1], crown[2], crown[3], crown[4],
-		crown[5], crown[6], crown[7], crown[0],
-	]), Color(0.90, 0.75, 0.48, 0.75), 1.4, true)
-	draw_line(Vector2(cx - 15.0, 378.0), Vector2(cx + 15.0, 378.0),
-		Color(0.92, 0.78, 0.50, 0.85), 2.0)
-	# 云纹
-	draw_arc(Vector2(cx - 7.0, 346.0), 8.0, PI * 0.25, PI * 1.35, 14,
-		Color(0.96, 0.88, 0.70, 0.50), 1.3, true)
-	draw_arc(Vector2(cx + 7.0, 358.0), 6.0, PI * 1.15, PI * 2.25, 12,
-		Color(0.96, 0.88, 0.70, 0.42), 1.2, true)
-	draw_arc(Vector2(cx, 328.0), 9.0, PI * 1.05, PI * 1.95, 12,
-		Color(0.96, 0.88, 0.70, 0.35), 1.2, true)
-	# 顶端开槽
-	draw_line(Vector2(cx - 7.0, 309.0), Vector2(cx + 7.0, 309.0),
-		Color(0.96, 0.88, 0.68, 0.65), 1.2)
+	draw_texture_rect(ART_TORCH, Rect2(cx - 44.0, 225.0, 88.0, 233.0), false)
 	_text_center(cx, 474.0, "祥云 · 2008", 9, Color(0.94, 0.82, 0.60, 0.9))
 
 
@@ -1302,25 +1124,7 @@ func _draw_satellite(cx: float, index: int) -> void:
 		var angle := PI * (1.15 + 0.78 * float(i) / 8.0)
 		var p := center + Vector2(cos(angle), sin(angle)) * 142.0
 		draw_circle(p, 1.1, Color(0.85, 0.86, 0.78, 0.45))
-	# 太阳翼
-	for side in [-1.0, 1.0]:
-		var panel := Rect2(cx + (44.0 if side > 0.0 else -158.0), 322.0, 114.0, 48.0)
-		draw_rect(panel, Color("2b4a63"))
-		draw_rect(panel, Color("8b7b52"), false, 1.6)
-		for k in 3:
-			var x := panel.position.x + panel.size.x * float(k + 1) / 4.0
-			draw_line(Vector2(x, panel.position.y), Vector2(x, panel.end.y),
-				Color(0.55, 0.70, 0.80, 0.35), 1.0)
-		draw_line(Vector2(panel.position.x, panel.position.y + 16.0),
-			Vector2(panel.end.x, panel.position.y + 16.0), Color(0.55, 0.70, 0.80, 0.35), 1.0)
-		draw_line(Vector2(panel.position.x, panel.position.y + 32.0),
-			Vector2(panel.end.x, panel.position.y + 32.0), Color(0.55, 0.70, 0.80, 0.35), 1.0)
-	# 星体
-	draw_rect(Rect2(cx - 34.0, 302.0, 68.0, 92.0), Color("b08a4b"))
-	draw_rect(Rect2(cx - 34.0, 302.0, 68.0, 92.0), Color("6f5529"), false, 1.4)
-	draw_rect(Rect2(cx - 22.0, 320.0, 44.0, 12.0), Color("d8bd7e"))
-	draw_rect(Rect2(cx - 9.0, 274.0, 18.0, 10.0), Color("7a6440"))
-	draw_line(Vector2(cx, 274.0), Vector2(cx, 258.0), Color("8a744c"), 2.0)
+	draw_texture_rect(ART_SATELLITE, Rect2(cx - 156.0, 270.0, 312.0, 146.0), false)
 	if _solved.has(index):
 		draw_circle(Vector2(cx, 282.0), 6.0, Color(0.92, 0.28, 0.20, 0.95))
 		draw_circle(Vector2(cx - 1.5, 280.0), 2.4, Color(1.0, 0.62, 0.46, 0.85))
@@ -1335,11 +1139,7 @@ func _draw_satellite(cx: float, index: int) -> void:
 
 func _draw_laptop(cx: float, index: int) -> void:
 	var live := _solved.has(index)
-	# 课桌
-	draw_rect(Rect2(cx - 116.0, 438.0, 232.0, 11.0), Color("5a422a"))
-	draw_rect(Rect2(cx - 116.0, 438.0, 232.0, 3.0), Color("8b6b43"))
-	for dx in [-100.0, 100.0]:
-		draw_line(Vector2(cx + dx, 449.0), Vector2(cx + dx, 488.0), Color("3b2b1c"), 5.0)
+	draw_texture_rect(ART_LAPTOP, Rect2(cx - 126.0, 310.0, 252.0, 177.0), false)
 	# 屏幕
 	var screen := Rect2(cx - 72.0, 318.0, 144.0, 96.0)
 	draw_rect(Rect2(screen.position + Vector2(4.0, 5.0), screen.size), Color(0.0, 0.0, 0.0, 0.3))
@@ -1356,13 +1156,6 @@ func _draw_laptop(cx: float, index: int) -> void:
 				Color(0.55, 0.76, 0.70, 0.38 if live else 0.16), 1.0)
 	draw_circle(Vector2(screen.position.x + 12.0, screen.position.y + 5.0),
 		2.0, Color(0.42, 0.88, 0.62, 0.95 if live else 0.35))
-	# 键盘
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(cx - 74.0, 414.0), Vector2(cx + 74.0, 414.0),
-		Vector2(cx + 88.0, 432.0), Vector2(cx - 88.0, 432.0),
-	]), Color("3c3e3b"))
-	draw_line(Vector2(cx - 64.0, 426.0), Vector2(cx + 62.0, 426.0),
-		Color(0.70, 0.72, 0.66, 0.20), 1.0)
 	# 扩展坞与三口
 	var dock := Rect2(cx + 80.0, 394.0, 42.0, 48.0)
 	draw_rect(Rect2(dock.position + Vector2(3.0, 4.0), dock.size), Color(0.0, 0.0, 0.0, 0.30))
@@ -1389,36 +1182,16 @@ func _draw_laptop(cx: float, index: int) -> void:
 
 func _draw_chip(cx: float, index: int) -> void:
 	var cold := _solved.has(index)
+	var mount := Rect2(cx - 31.0, 350.0, 62.0, 92.0)
+	draw_rect(mount, Color("4b2c21"))
+	draw_rect(mount.grow(-2.0), Color("573726"))
+	draw_rect(Rect2(cx - 45.0, 442.0, 90.0, 10.0), Color("9f7c47"))
 	if cold:
-		draw_circle(Vector2(cx, 376.0), 104.0, Color(0.55, 0.80, 0.95, 0.07))
-		draw_circle(Vector2(cx, 372.0), 74.0, Color(0.60, 0.84, 0.98, 0.08))
+		draw_circle(Vector2(cx, 340.0), 90.0, Color(0.55, 0.80, 0.95, 0.07))
+		draw_circle(Vector2(cx, 340.0), 64.0, Color(0.60, 0.84, 0.98, 0.08))
 	else:
-		draw_circle(Vector2(cx, 376.0), 96.0, Color(0.95, 0.52, 0.28, 0.07))
-	for i in 3:
-		var width := 164.0 - float(i) * 32.0
-		var y := 434.0 - float(i) * 22.0
-		draw_rect(Rect2(cx - width * 0.5, y, width, 12.0), Color("b08a4b"))
-		draw_rect(Rect2(cx - width * 0.5, y, width, 12.0), Color("7a5c2a"), false, 1.0)
-		draw_line(Vector2(cx - width * 0.5, y + 3.0), Vector2(cx + width * 0.5, y + 3.0),
-			Color(0.96, 0.82, 0.52, 0.35), 1.0)
-	for side in [-1.0, 1.0]:
-		draw_line(Vector2(cx + side * 64.0, 386.0), Vector2(cx + side * 64.0, 452.0),
-			Color(0.68, 0.57, 0.36, 0.7), 3.0)
-	# 芯片
-	draw_rect(Rect2(cx - 26.0, 318.0, 52.0, 52.0), Color("8d9196"))
-	draw_rect(Rect2(cx - 26.0, 318.0, 52.0, 52.0), Color("c7cbd0"), false, 1.0)
-	draw_rect(Rect2(cx - 15.0, 329.0, 30.0, 30.0), Color("46545c"))
-	for i in 5:
-		var offset := -20.0 + float(i) * 10.0
-		draw_line(Vector2(cx + offset, 310.0), Vector2(cx + offset, 318.0),
-			Color(0.82, 0.74, 0.50, 0.8), 1.0)
-		draw_line(Vector2(cx + offset, 370.0), Vector2(cx + offset, 378.0),
-			Color(0.82, 0.74, 0.50, 0.8), 1.0)
-	for side in [-1.0, 1.0]:
-		draw_line(Vector2(cx + side * 26.0, 336.0), Vector2(cx + side * 44.0, 336.0),
-			Color(0.82, 0.74, 0.50, 0.8), 1.0)
-		draw_line(Vector2(cx + side * 26.0, 352.0), Vector2(cx + side * 44.0, 352.0),
-			Color(0.82, 0.74, 0.50, 0.8), 1.0)
+		draw_circle(Vector2(cx, 340.0), 90.0, Color(0.95, 0.52, 0.28, 0.07))
+	draw_texture_rect(ART_CHIP, Rect2(cx - 72.0, 228.0, 144.0, 131.0), false)
 	_text_center(cx, 468.0, "10 mK · 祖冲之三号" if cold else "300 mK · 待降温", 9,
 		Color(0.82, 0.74, 0.58, 0.88) if cold else Color(0.94, 0.62, 0.40, 0.85))
 
@@ -1426,9 +1199,7 @@ func _draw_chip(cx: float, index: int) -> void:
 func _draw_poster(cx: float) -> void:
 	var frame := Rect2(cx - 108.0, 214.0, 216.0, 282.0)
 	draw_rect(Rect2(frame.position + Vector2(5.0, 7.0), frame.size), Color(0.0, 0.0, 0.0, 0.3))
-	draw_rect(frame, Color("3d2c1b"))
-	draw_rect(Rect2(frame.position + Vector2(7.0, 7.0), frame.size - Vector2(14.0, 14.0)),
-		Color("e2d5b8"))
+	draw_texture_rect(ART_POSTER, frame, false)
 	# 空白信纸
 	var paper := Rect2(cx - 66.0, 246.0, 132.0, 174.0)
 	draw_rect(paper, Color("efe5cc"))
@@ -1518,15 +1289,8 @@ func _draw_letter_overlay() -> void:
 func _draw_page(page: Rect2, alpha: float) -> void:
 	draw_rect(Rect2(page.position + Vector2(10.0, 14.0), page.size),
 		Color(0.0, 0.0, 0.0, 0.45 * alpha))
-	draw_rect(Rect2(page.position - Vector2(2.0, 2.0), page.size + Vector2(4.0, 4.0)),
-		Color(0.62, 0.50, 0.34, 0.36 * alpha))
-	draw_rect(page, Color(0.89, 0.82, 0.67, alpha))
-	draw_rect(Rect2(page.position + Vector2(7.0, 7.0), page.size - Vector2(14.0, 14.0)),
-		Color(0.97, 0.91, 0.78, alpha), false, 1.0)
-	for i in 26:
-		var x := page.position.x + fmod(float(i) * 97.0, page.size.x)
-		var y := page.position.y + fmod(float(i) * 53.0, page.size.y)
-		draw_circle(Vector2(x, y), 0.7, Color(0.45, 0.36, 0.24, 0.05 * alpha))
+	var paper := ART_ARCHIVE_PAGE if page == LEFT_PAGE else ART_REPLY_PAGE
+	draw_texture_rect(paper, page, false, Color(1.0, 1.0, 1.0, alpha))
 	# 书脊阴影
 	draw_rect(Rect2(page.position.x, page.position.y, 10.0, page.size.y),
 		Color(0.32, 0.24, 0.15, 0.10 * alpha))
@@ -1535,7 +1299,7 @@ func _draw_page(page: Rect2, alpha: float) -> void:
 func _draw_archive_page(alpha: float) -> void:
 	var p := LEFT_PAGE
 	var faint := Color(0.46, 0.37, 0.25, 0.78 * alpha)
-	var ink := Color(0.25, 0.18, 0.11, alpha)
+	var ink := Color(0.20, 0.14, 0.09, alpha)
 	_text(Vector2(p.position.x + 36.0, p.position.y + 40.0), "馆藏 · 一九五九", 9, faint)
 	var stamp := Rect2(p.end.x - 118.0, p.position.y + 22.0, 82.0, 26.0)
 	draw_rect(stamp, Color(0.56, 0.14, 0.10, 0.62 * alpha), false, 1.2)
@@ -1545,7 +1309,7 @@ func _draw_archive_page(alpha: float) -> void:
 	draw_line(Vector2(p.position.x + 36.0, p.position.y + 94.0),
 		Vector2(p.end.x - 36.0, p.position.y + 94.0), Color(0.44, 0.34, 0.21, 0.42 * alpha), 1.0)
 	_draw_paragraphs(Museum.ARCHIVE_LETTER, p.position.x + 36.0, p.position.y + 128.0,
-		p.size.x - 72.0, 21.0, 12, ink)
+		p.size.x - 72.0, 23.0, 14, ink)
 	draw_line(Vector2(p.position.x + 36.0, p.end.y - 54.0),
 		Vector2(p.end.x - 36.0, p.end.y - 54.0), Color(0.48, 0.18, 0.14, 0.28 * alpha), 1.0)
 	_text(Vector2(p.position.x + 36.0, p.end.y - 30.0),
@@ -1555,7 +1319,7 @@ func _draw_archive_page(alpha: float) -> void:
 
 func _draw_reply_page(alpha: float) -> void:
 	var p := RIGHT_PAGE
-	var ink := Color(0.25, 0.18, 0.11, alpha)
+	var ink := Color(0.20, 0.14, 0.09, alpha)
 	var faint := Color(0.46, 0.37, 0.25, 0.78 * alpha)
 	_text(Vector2(p.position.x + 36.0, p.position.y + 40.0), "回信 · 二〇二六", 9, faint)
 	_text_center(p.get_center().x, p.position.y + 82.0, "回信", 26, ink, true)
@@ -1571,7 +1335,7 @@ func _draw_reply_page(alpha: float) -> void:
 		var cursor_pos: Vector2 = last["pos"]
 		var cursor_width: float = last["w"]
 		if fmod(_elapsed, 1.0) < 0.55:
-			draw_rect(Rect2(cursor_pos + Vector2(cursor_width + 1.0, -10.0), Vector2(2.0, 13.0)),
+			draw_rect(Rect2(cursor_pos + Vector2(cursor_width + 1.0, -13.0), Vector2(2.0, 16.0)),
 				Color(0.55, 0.20, 0.12, 0.72 * alpha))
 	if _typing_done or _phase == Phase.SEAL:
 		_draw_seal(alpha)
@@ -1598,9 +1362,7 @@ func _draw_seal(alpha: float) -> void:
 		draw_arc(center, radius + 5.0 + pulse * 4.0, 0.0, TAU, 36,
 			Color(0.72, 0.22, 0.14, 0.28 * alpha), 2.0, true)
 	draw_circle(center + Vector2(1.5, 2.5), radius + 1.0, Color(0.12, 0.03, 0.02, 0.42 * alpha))
-	draw_circle(center, radius, Color(0.46, 0.10, 0.08, 0.95 * alpha))
-	draw_circle(center, radius - 5.0, Color(0.69, 0.18, 0.12, 0.98 * alpha))
-	draw_arc(center, radius - 8.0, 0.0, TAU, 32, Color(0.42, 0.08, 0.06, 0.55 * alpha), 1.2, true)
+	draw_texture_rect(ART_WAX_SEAL, Rect2(center - Vector2.ONE * radius, Vector2.ONE * radius * 2.0), false, Color(1.0, 1.0, 1.0, alpha))
 	_text_center(center.x, center.y + 6.0, "回", 16, Color(0.98, 0.85, 0.64, 0.92 * alpha), true)
 
 

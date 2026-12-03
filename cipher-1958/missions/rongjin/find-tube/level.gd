@@ -1,5 +1,15 @@
 extends Control
 
+const ART_LAUNCHER_STAND = preload("res://assets/art/missions/find-tube/prop_launcher_stand.png")
+const ART_BACKGROUND = preload("res://assets/art/missions/find-tube/bg_tube_bench_1960.webp")
+const ART_NUT = preload("res://assets/art/missions/find-tube/prop_nut.png")
+const ART_CABINET = preload("res://assets/art/missions/find-tube/prop_cabinet.png")
+const ART_BENCH = preload("res://assets/art/missions/find-tube/prop_bench.png")
+const ART_TELETYPE = preload("res://assets/art/missions/find-tube/prop_teletype.png")
+const ART_TUBE_SOCKET = preload("res://assets/art/missions/find-tube/prop_tube_socket.png")
+const ART_SPARE_TUBE = preload("res://assets/art/missions/find-tube/prop_spare_tube.png")
+const ART_OSCILLOSCOPE = preload("res://assets/art/missions/find-tube/prop_oscilloscope.png")
+
 const Room = preload("./find_tube.gd")
 const SIZE := Room.SIZE
 const POUCH := Room.POUCH
@@ -378,36 +388,7 @@ func _draw() -> void:
 
 
 func _draw_wall() -> void:
-	draw_rect(Rect2(0.0, 0.0, SIZE.x, 620.0), Color("8b866d"))
-	for x in range(0, 1281, 96):
-		draw_line(Vector2(float(x), 72.0), Vector2(float(x), 468.0), Color(0.24, 0.22, 0.16, 0.07), 2.0)
-	draw_rect(Rect2(0.0, 468.0, SIZE.x, 152.0), Color("6d6954"))
-	for x in range(0, 1281, 60):
-		draw_line(Vector2(float(x), 470.0), Vector2(float(x), 620.0), Color(0.15, 0.14, 0.10, 0.12), 1.2)
-	draw_rect(Rect2(0.0, 462.0, SIZE.x, 9.0), Color("5a5641"))
-	draw_rect(Rect2(0.0, 462.0, SIZE.x, 2.0), Color("9a9276"))
-	draw_rect(Rect2(0.0, 612.0, SIZE.x, 8.0), Color("3a3529"))
-
-	# 地板与机柜下沿的电缆槽
-	draw_rect(Rect2(0.0, 620.0, SIZE.x, 100.0), Color("4a4132"))
-	for y in [652.0, 686.0, 714.0]:
-		draw_line(Vector2(0.0, y), Vector2(SIZE.x, y), Color(0.14, 0.12, 0.08, 0.40), 1.4)
-	for x in range(-40, 1320, 104):
-		draw_line(Vector2(float(x), 620.0), Vector2(float(x) + 30.0, 720.0), Color(0.14, 0.12, 0.08, 0.24), 1.0)
-	draw_rect(Rect2(280.0, 602.0, 704.0, 15.0), Color("333a30"))
-	draw_rect(Rect2(280.0, 602.0, 704.0, 3.0), Color("555c4a"))
-	for i in 7:
-		var cx := 300.0 + float(i) * 96.0
-		draw_line(Vector2(cx, 604.0), Vector2(cx + 62.0, 616.0), Color("1f241d"), 3.0)
-	# 墙角的扫帚与水桶
-	draw_line(Vector2(1244.0, 470.0), Vector2(1236.0, 612.0), Color("6b5436"), 3.0)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(1224.0, 528.0), Vector2(1248.0, 528.0), Vector2(1242.0, 596.0), Vector2(1230.0, 596.0),
-	]), Color("5a5a46"))
-	draw_rect(Rect2(1222.0, 596.0, 28.0, 10.0), Color("3e3e30"))
-	draw_rect(Rect2(1216.0, 146.0, 28.0, 34.0), Color("ddd2b6"))
-	_text(Vector2(1219.0, 160.0), "值", 9, Color("5a3a28"))
-	_text(Vector2(1219.0, 174.0), "班", 9, Color("5a3a28"))
+	draw_texture_rect(ART_BACKGROUND, Rect2(Vector2.ZERO, SIZE), false)
 
 
 func _draw_windows() -> void:
@@ -499,13 +480,7 @@ func _draw_cabinet(index: int) -> void:
 	var lit := _room.glow
 	var repaired := fault and (_room.module_open or _room.repairing or _room.repair_done)
 	draw_rect(Rect2(x + 6.0, top + 7.0, CABINET_W, CABINET_H), Color(0.18, 0.17, 0.12, 0.24))
-	draw_rect(Rect2(x, top, CABINET_W, CABINET_H), Color("30372d"))
-	draw_rect(Rect2(x + 4.0, top + 4.0, CABINET_W - 8.0, CABINET_H - 8.0), Color("59614d"))
-	draw_rect(Rect2(x + 8.0, top + 8.0, CABINET_W - 16.0, CABINET_H - 16.0), Color("4c5443"))
-	draw_rect(Rect2(x + 8.0, top + 8.0, CABINET_W - 16.0, 30.0), Color("3e463a"))
-	draw_line(Vector2(x + 10.0, top + 38.0), Vector2(x + CABINET_W - 10.0, top + 38.0),
-		Color("737b64"), 1.2)
-
+	draw_texture_rect(ART_CABINET, Rect2(x, top, CABINET_W, CABINET_H), false)
 	# 表头与铭牌
 	var meter_center := Vector2(x + 22.0, top + 24.0)
 	draw_circle(meter_center, 9.0, Color("22281f"))
@@ -578,9 +553,8 @@ func _draw_cabinet(index: int) -> void:
 		draw_rect(Rect2(tray.position - Vector2(0.0, slide * 2.0), tray.size), Color("5a5242"))
 		draw_rect(Rect2(tray.position - Vector2(0.0, slide * 2.0), Vector2(tray.size.x, 4.0)), Color("8a8068"))
 		var socket := tray.position + Vector2(tray.size.x / 2.0, 24.0)
-		draw_rect(Rect2(socket - Vector2(8.0, 4.0), Vector2(16.0, 8.0)), Color("2a2c24"))
-		draw_rect(Rect2(socket - Vector2(3.0, 18.0), Vector2(6.0, 15.0)), Color(0.72, 0.76, 0.66, 0.5))
-		draw_line(socket + Vector2(0.0, -14.0), socket + Vector2(0.0, -3.0), Color(1.0, 0.64, 0.28, 0.85), 1.2)
+		draw_texture_rect(ART_TUBE_SOCKET, Rect2(socket - Vector2(11.0, 6.0), Vector2(22.0, 10.0)), false)
+		draw_texture_rect(ART_SPARE_TUBE, Rect2(socket - Vector2(5.0, 21.0), Vector2(10.0, 19.0)), false)
 		draw_circle(socket + Vector2(0.0, -9.0), 8.0, Color(1.0, 0.72, 0.32, 0.10))
 		_text(Vector2(tray.position.x + 6.0, tray.position.y + 14.0), "备用管", 7, Color("d8c8a2"))
 	if fault and _room.repairing:
@@ -648,12 +622,7 @@ func _draw_switchboard() -> void:
 
 
 func _draw_bench() -> void:
-	draw_rect(Rect2(34.0, 545.0, 202.0, 13.0), Color("5a3e25"))
-	draw_rect(Rect2(34.0, 545.0, 202.0, 3.0), Color("96703f"))
-	draw_rect(Rect2(38.0, 558.0, 194.0, 7.0), Color("422c1b"))
-	for x in [50.0, 222.0]:
-		draw_line(Vector2(x, 565.0), Vector2(x, 620.0), Color("3a2819"), 6.0)
-	draw_line(Vector2(54.0, 596.0), Vector2(218.0, 596.0), Color("3a2819"), 2.0)
+	draw_texture_rect(ART_BENCH, Rect2(34.0, 545.0, 202.0, 75.0), false)
 	# 备用管木盒
 	draw_rect(Rect2(44.0, 508.0, 92.0, 37.0), Color("4a3320"))
 	draw_rect(Rect2(47.0, 511.0, 86.0, 31.0), Color("2d281e"))
@@ -663,6 +632,7 @@ func _draw_bench() -> void:
 		draw_line(Vector2(tx, 518.0), Vector2(tx, 528.0), Color(1.0, 0.66, 0.28, 0.45), 1.0)
 		draw_rect(Rect2(tx - 3.0, 531.0, 6.0, 3.0), Color("2a2c24"))
 	_text(Vector2(50.0, 547.0), "备用管", 8, Color("d8c49a"))
+	draw_texture_rect(ART_OSCILLOSCOPE, Rect2(157.0, 485.0, 76.0, 59.0), false)
 	# 检修记录本与铅笔
 	draw_rect(Rect2(148.0, 522.0, 54.0, 20.0), Color("d8c8a8"))
 	draw_rect(Rect2(150.0, 524.0, 50.0, 3.0), Color("b8a888"))
@@ -684,14 +654,7 @@ func _draw_teletype() -> void:
 	draw_rect(Rect2(1006.0, 520.0, 228.0, 3.0), Color("96703f"))
 	for x in [1020.0, 1214.0]:
 		draw_line(Vector2(x, 534.0), Vector2(x, 620.0), Color("3a2819"), 6.0)
-	# 机身
-	draw_rect(Rect2(1026.0, 438.0, 184.0, 82.0), Color("2f352c"))
-	draw_rect(Rect2(1030.0, 432.0, 176.0, 12.0), Color("485040"))
-	draw_rect(Rect2(1034.0, 444.0, 168.0, 24.0), Color("252b23"))
-	for row in 3:
-		for col in 7:
-			draw_circle(Vector2(1046.0 + float(col) * 21.0, 452.0 + float(row) * 6.0), 2.6,
-				Color("8a8c78") if (row + col) % 3 != 0 else Color("625e4a"))
+	draw_texture_rect(ART_TELETYPE, Rect2(1026.0, 432.0, 184.0, 88.0), false)
 	# 纸卷与输出
 	draw_circle(Vector2(1116.0, 434.0), 8.0, Color("e8dcc0"))
 	draw_circle(Vector2(1116.0, 434.0), 2.6, Color("6b5a40"))
@@ -746,16 +709,11 @@ func _tag(position: Vector2, text: String) -> void:
 
 
 func _draw_sling() -> void:
-	var foot := Vector2(250.0, 610.0)
 	var fork_left := Vector2(224.0, 430.0)
 	var fork_right := Vector2(276.0, 432.0)
 	var cup := _pull if _state == ShotState.AIMING else POUCH
 	_draw_ellipse_shadow(Vector2(250.0, 614.0), Vector2(38.0, 6.0))
-	draw_polyline(PackedVector2Array([fork_left, Vector2(250.0, 455.0), foot]), Color("65432b"), 14.0, true)
-	draw_line(Vector2(250.0, 455.0), fork_right, Color("65432b"), 12.0, true)
-	draw_polyline(PackedVector2Array([
-		fork_left + Vector2(2.0, 3.0), Vector2(250.0, 458.0), foot + Vector2(2.0, -1.0),
-	]), Color("ae7a4c"), 4.0, true)
+	draw_texture_rect(ART_LAUNCHER_STAND, Rect2(216.0, 423.0, 68.0, 190.0), false)
 	draw_polyline(PackedVector2Array([fork_left, cup, fork_right]), Color("793f2b"), 5.0, true)
 	if _state == ShotState.READY or _state == ShotState.AIMING:
 		_draw_nut(cup)
@@ -801,17 +759,7 @@ func _draw_ellipse_shadow(center: Vector2, radius: Vector2) -> void:
 
 
 func _draw_nut(center: Vector2) -> void:
-	var outer := PackedVector2Array()
-	var inner := PackedVector2Array()
-	for i in 6:
-		var angle := float(i) * TAU / 6.0 + PI / 6.0
-		outer.append(center + Vector2.from_angle(angle) * Room.PROJECTILE_R)
-		inner.append(center + Vector2.from_angle(angle) * 11.4)
-	draw_colored_polygon(outer, Color("4f5452"))
-	draw_colored_polygon(inner, Color("858b86"))
-	draw_circle(center, 5.4, Color("2a2e2c"))
-	draw_line(center + Vector2(-9.0, -4.0), center + Vector2(5.0, -11.0), Color(0.82, 0.85, 0.80, 0.70), 1.4)
-	draw_line(center + Vector2(9.0, 4.0), center + Vector2(-5.0, 11.0), Color(0.30, 0.33, 0.31, 0.60), 1.2)
+	draw_texture_rect(ART_NUT, Rect2(center - Vector2.ONE * Room.PROJECTILE_R, Vector2.ONE * Room.PROJECTILE_R * 2.0), false)
 
 
 func _text(pos: Vector2, text: String, font_size: int, color: Color) -> void:

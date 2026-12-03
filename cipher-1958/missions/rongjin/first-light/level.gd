@@ -1,5 +1,16 @@
 extends Control
 
+const ART_BACKGROUND = preload("res://assets/art/missions/first-light/bg_beamline_hall_1989.webp")
+const ART_FLUORESCENCE_SCREEN = preload("res://assets/art/missions/first-light/prop_fluorescence_screen_1989.png")
+const ART_SHUTTER = preload("res://assets/art/missions/first-light/prop_shutter_1989.png")
+const ART_MONOCHROMATOR = preload("res://assets/art/missions/first-light/prop_monochromator_1989.png")
+const ART_VACUUM_PORT = preload("res://assets/art/missions/first-light/prop_vacuum_port_1989.png")
+const ART_LEAD_BRICKS = preload("res://assets/art/missions/first-light/prop_lead_bricks_1989.png")
+const ART_STATION = preload("res://assets/art/missions/first-light/prop_station_1989.png")
+const ART_MIRROR = preload("res://assets/art/missions/first-light/prop_mirror_1989.png")
+const ART_LASER_TABLE = preload("res://assets/art/missions/first-light/prop_laser_table_1989.png")
+const ART_CONSOLE = preload("res://assets/art/missions/first-light/prop_console_1989.png")
+
 const Room = preload("./beamline.gd")
 const SIZE := Room.SIZE
 const POUCH := Room.POUCH
@@ -362,45 +373,7 @@ func _draw() -> void:
 
 
 func _draw_hall() -> void:
-	draw_rect(Rect2(0.0, 80.0, SIZE.x, 560.0), Color("747b73"))
-	draw_rect(Rect2(0.0, 80.0, SIZE.x, 90.0), Color(0.08, 0.10, 0.09, 0.12))
-	draw_rect(Rect2(0.0, 520.0, SIZE.x, 120.0), Color("59645d"))
-	for x in range(140, 1280, 180):
-		draw_line(Vector2(float(x), 90.0), Vector2(float(x), 640.0), Color(0.12, 0.14, 0.13, 0.10), 1.0)
-	draw_line(Vector2(0.0, 520.0), Vector2(SIZE.x, 520.0), Color(0.16, 0.18, 0.16, 0.30), 2.0)
-
-	# 顶棚
-	draw_rect(Rect2(0.0, 0.0, SIZE.x, 80.0), Color("232a29"))
-	draw_line(Vector2(0.0, 80.0), Vector2(SIZE.x, 80.0), Color("141a19"), 3.0)
-
-	# 桥架与电缆
-	draw_rect(Rect2(0.0, 118.0, SIZE.x, 9.0), Color("3d4742"))
-	for i in 4:
-		draw_line(Vector2(0.0, 122.0 + float(i) * 2.0), Vector2(SIZE.x, 122.0 + float(i) * 2.0),
-			[Color("2b2f2b"), Color("6b4a2e"), Color("3f4b44"), Color("2b2f2b")][i], 2.0)
-
-	# 地面
-	draw_rect(Rect2(0.0, 640.0, SIZE.x, 80.0), Color("4a4943"))
-	for x in range(0, 1280, 130):
-		draw_line(Vector2(float(x), 640.0), Vector2(float(x) + 40.0, 720.0), Color(0.12, 0.11, 0.10, 0.22), 1.0)
-
-	# 黄黑警戒线
-	draw_rect(Rect2(900.0, 632.0, 320.0, 8.0), Color("d8a531"))
-	for i in 12:
-		var x := 900.0 + float(i) * 27.0
-		draw_line(Vector2(x, 640.0), Vector2(x + 12.0, 632.0), Color(0.15, 0.13, 0.10, 0.85), 4.0)
-
-	# 墙面标牌
-	draw_rect(Rect2(300.0, 132.0, 300.0, 56.0), Color("2f3833"))
-	draw_rect(Rect2(303.0, 135.0, 294.0, 50.0), Color("3d4942"))
-	_text(Vector2(314.0, 158.0), "国家同步辐射实验室 · 光束线", 16, Color("dfe0cf"))
-	_text(Vector2(314.0, 178.0), "1989 · 出光调试", 12, Color("a8b09e"))
-
-	# 墙上挂钟
-	draw_circle(Vector2(880.0, 168.0), 24.0, Color("2f3833"))
-	draw_circle(Vector2(880.0, 168.0), 20.0, Color("e6e2cf"))
-	draw_line(Vector2(880.0, 168.0), Vector2(880.0, 156.0), Color("3a3a32"), 2.0)
-	draw_line(Vector2(880.0, 168.0), Vector2(889.0, 173.0), Color("3a3a32"), 1.5)
+	draw_texture_rect(ART_BACKGROUND, Rect2(Vector2.ZERO, SIZE), false)
 
 
 func _draw_beam_pipe() -> void:
@@ -422,27 +395,13 @@ func _draw_beam_pipe() -> void:
 
 
 func _draw_electronics() -> void:
-	# 左上机柜：电源、示波器、波形
-	draw_rect(Rect2(104.0, 150.0, 150.0, 270.0), Color("3b443e"))
-	draw_rect(Rect2(110.0, 156.0, 138.0, 258.0), Color("2c332f"))
-	for row in 2:
-		var top := 166.0 + float(row) * 84.0
-		draw_rect(Rect2(116.0, top, 126.0, 72.0), Color("565f56"))
-		draw_rect(Rect2(120.0, top + 4.0, 118.0, 24.0), Color("20261f"))
-		for col in 4:
-			draw_circle(Vector2(132.0 + float(col) * 22.0, top + 42.0), 5.0, Color("1e231d"))
-			draw_circle(Vector2(132.0 + float(col) * 22.0, top + 42.0), 3.0, Color("9aa392"))
-			draw_line(Vector2(132.0 + float(col) * 22.0, top + 42.0),
-				Vector2(132.0 + float(col) * 22.0, top + 37.0), Color("d8d6c0"), 1.0)
-		for lamp in 3:
-			draw_circle(Vector2(142.0 + float(lamp) * 28.0, top + 60.0), 2.4,
-				Color("88d06a") if (row + lamp) % 2 == 0 else Color("5a3a2a"))
+	draw_texture_rect(ART_CONSOLE, Rect2(104.0, 156.0, 150.0, 264.0), false)
 	# 示波器波形
-	draw_rect(Rect2(116.0, 338.0, 126.0, 64.0), Color("20261f"))
+	draw_rect(Rect2(132.0, 191.0, 63.0, 37.0), Color(0.07, 0.12, 0.09, 0.72))
 	var wave := PackedVector2Array()
 	for i in 34:
 		var t := float(i) / 33.0
-		wave.append(Vector2(124.0 + t * 110.0, 370.0 - sin(t * 12.0 + _room.elapsed * 2.2) * 10.0))
+		wave.append(Vector2(136.0 + t * 55.0, 210.0 - sin(t * 12.0 + _room.elapsed * 2.2) * 8.0))
 	draw_polyline(wave, Color("a6e07e"), 1.4, true)
 	draw_rect(Rect2(104.0, 150.0, 150.0, 6.0), Color("6d756a"))
 
@@ -465,19 +424,10 @@ func _draw_shield() -> void:
 	var left := 946.0
 	var top := 240.0
 	var width := 28.0
-	draw_rect(Rect2(left, top, width, 392.0), Color("3a3d36"))
-	draw_rect(Rect2(left + 2.0, top + 2.0, width - 4.0, 388.0), Color("6f7168"))
-	var row := 0
-	var y := top + 4.0
-	while y < 626.0:
-		var offset := 0.0 if row % 2 == 0 else 8.0
-		for col in 2:
-			var brick_y := y
-			var brick_x := left + 3.0 + offset + float(col) * 12.0
-			draw_rect(Rect2(brick_x, brick_y, 11.0, 15.0), Color("7c7e73"))
-			draw_rect(Rect2(brick_x, brick_y, 11.0, 2.0), Color("9a9c8f"))
-		y += 17.0
-		row += 1
+	var brick_size := ART_LEAD_BRICKS.get_size()
+	var strip := Rect2(brick_size * Vector2(0.35, 0.0), brick_size * Vector2(0.3, 1.0))
+	for row in 7:
+		draw_texture_rect_region(ART_LEAD_BRICKS, Rect2(left, top + float(row) * 56.0, width, 56.0), strip)
 	draw_rect(Rect2(left - 4.0, top - 8.0, width + 8.0, 8.0), Color("4a4d44"))
 	draw_rect(Rect2(left - 8.0, 628.0, width + 16.0, 10.0), Color("33362f"))
 	_text(Vector2(902.0, 232.0), "铅砖屏蔽", 11, Color("d8c9a4"))
@@ -485,11 +435,7 @@ func _draw_shield() -> void:
 
 
 func _draw_station() -> void:
-	# 屏蔽后的实验站小舱
-	draw_rect(Rect2(1074.0, 108.0, 126.0, 214.0), Color("39433e"))
-	draw_rect(Rect2(1080.0, 114.0, 114.0, 202.0), Color("4d5850"))
-	draw_rect(Rect2(1080.0, 114.0, 114.0, 8.0), Color("6d786c"))
-	draw_rect(Rect2(1084.0, 122.0, 60.0, 84.0), Color("2b332e"))
+	draw_texture_rect(ART_STATION, Rect2(1074.0, 108.0, 126.0, 214.0), false)
 	# 实验站荧光屏
 	var glow := _room.first_light
 	if glow > 0.0:
@@ -520,10 +466,9 @@ func _draw_station() -> void:
 
 
 func _draw_screen_target() -> void:
+	draw_texture_rect(ART_FLUORESCENCE_SCREEN, Rect2(SCREEN.x - 22.0, SCREEN.y - 26.0, 44.0, 52.0), false)
 	if not _room.screen_seen:
 		_target_ring(SCREEN)
-	draw_rect(Rect2(SCREEN.x - 22.0, SCREEN.y - 26.0, 44.0, 52.0), Color("4a5048"))
-	draw_rect(Rect2(SCREEN.x - 18.0, SCREEN.y - 22.0, 36.0, 44.0), Color("27302a"))
 	var lit := _room.screen_flash
 	if lit > 0.0:
 		draw_circle(SCREEN, 15.0 + 10.0 * lit, Color(0.56, 1.0, 0.66, 0.15 * lit))
@@ -540,13 +485,10 @@ func _draw_shutter_target() -> void:
 	# 阀体与手轮
 	draw_rect(Rect2(SHUTTER.x - 26.0, SHUTTER.y - 14.0, 52.0, 28.0), Color("4a554e"))
 	draw_rect(Rect2(SHUTTER.x - 22.0, SHUTTER.y - 10.0, 44.0, 20.0), Color("66736a"))
-	draw_circle(SHUTTER, 15.0, Color("332f2a"))
-	draw_circle(SHUTTER, 12.0, Color("a83828"))
 	var turn := _room.shutter_turn * PI * 0.9
-	for i in 5:
-		var angle := turn + float(i) / 5.0 * TAU
-		draw_line(SHUTTER, SHUTTER + Vector2.from_angle(angle) * 11.0, Color("e0b090"), 2.4)
-	draw_circle(SHUTTER, 3.4, Color("4a2a22"))
+	draw_set_transform(_scene_offset + SHUTTER * _scene_scale, turn, Vector2.ONE * _scene_scale)
+	draw_texture_rect(ART_SHUTTER, Rect2(-16.0, -16.0, 32.0, 32.0), false)
+	draw_set_transform(_scene_offset, 0.0, Vector2.ONE * _scene_scale)
 	draw_circle(Vector2(SHUTTER.x + 17.0, SHUTTER.y - 11.0), 2.6,
 		Color("8ce06e") if _room.shutter_open else Color("553a2a"))
 	# 支撑
@@ -560,9 +502,7 @@ func _draw_mono_target() -> void:
 		_target_ring(MONO)
 	# 吊架
 	draw_rect(Rect2(MONO.x - 3.0, 88.0, 6.0, MONO.y - 88.0), Color("3d453f"))
-	draw_rect(Rect2(MONO.x - 40.0, MONO.y - 26.0, 80.0, 52.0), Color("4c554d"))
-	draw_rect(Rect2(MONO.x - 36.0, MONO.y - 22.0, 72.0, 44.0), Color("6b7367"))
-	draw_rect(Rect2(MONO.x - 30.0, MONO.y - 16.0, 34.0, 32.0), Color("2a312b"))
+	draw_texture_rect(ART_MONOCHROMATOR, Rect2(MONO.x - 40.0, MONO.y - 26.0, 80.0, 52.0), false)
 	# 光栅刻线
 	var turn := _room.mono_turn
 	for i in 6:
@@ -580,11 +520,7 @@ func _draw_mono_target() -> void:
 
 func _draw_port_target() -> void:
 	# 真空腔观察窗：打裂就漏气
-	draw_rect(Rect2(PORT.x - 46.0, PORT.y - 26.0, 92.0, 52.0), Color("3f4942"))
-	draw_rect(Rect2(PORT.x - 42.0, PORT.y - 22.0, 84.0, 44.0), Color("5b665c"))
-	draw_circle(PORT, 17.0, Color("2b332e"))
-	draw_circle(PORT, 14.0, Color(0.62, 0.80, 0.78, 0.55))
-	draw_circle(PORT + Vector2(-4.0, -4.0), 3.0, Color(1.0, 1.0, 0.94, 0.35))
+	draw_texture_rect(ART_VACUUM_PORT, Rect2(PORT.x - 46.0, PORT.y - 26.0, 92.0, 52.0), false)
 	draw_line(Vector2(PORT.x - 32.0, PORT.y + 26.0), Vector2(PORT.x - 32.0, 640.0), Color("3d453f"), 6.0)
 	draw_line(Vector2(PORT.x + 32.0, PORT.y + 26.0), Vector2(PORT.x + 32.0, 640.0), Color("3d453f"), 6.0)
 	if _room.port_crack > 0.0:
@@ -600,21 +536,9 @@ func _draw_port_target() -> void:
 
 func _draw_mirror(position: Vector2, angle: float, stand: bool) -> void:
 	var normal := Vector2.from_angle(angle + PI / 2.0)
-	var along := Vector2.from_angle(angle)
-	var half := 65.0
-	var side := 5.0
-	var plate := PackedVector2Array([
-		position + along * half + normal * side,
-		position - along * half + normal * side,
-		position - along * half - normal * side,
-		position + along * half - normal * side,
-	])
-	draw_colored_polygon(plate, Color("cfd8d2"))
-	draw_line(position - along * half, position + along * half, Color("8fa39a"), 2.0, true)
-	draw_line(position - along * half + normal * 3.0, position + along * half + normal * 3.0,
-		Color(1.0, 1.0, 0.96, 0.45), 1.2)
-	draw_polyline(PackedVector2Array([plate[0], plate[1], plate[2], plate[3], plate[0]]),
-		Color("3a413b"), 2.2, true)
+	draw_set_transform(_scene_offset + position * _scene_scale, angle, Vector2.ONE * _scene_scale)
+	draw_texture_rect(ART_MIRROR, Rect2(-65.0, -5.0, 130.0, 10.0), false)
+	draw_set_transform(_scene_offset, 0.0, Vector2.ONE * _scene_scale)
 
 	if stand:
 		draw_rect(Rect2(position.x - 4.0, position.y + 18.0, 8.0, 640.0 - position.y - 18.0), Color("3d453f"))
@@ -629,17 +553,7 @@ func _draw_mirror(position: Vector2, angle: float, stand: bool) -> void:
 
 
 func _draw_laser() -> void:
-	# 光学平台
-	draw_rect(Rect2(120.0, 560.0, 220.0, 10.0), Color("5d6660"))
-	draw_rect(Rect2(120.0, 570.0, 220.0, 6.0), Color("343a37"))
-	for x in range(132, 330, 18):
-		draw_circle(Vector2(float(x), 548.0), 1.3, Color(0.10, 0.12, 0.11, 0.45))
-	for x in [136.0, 312.0]:
-		draw_rect(Rect2(x, 576.0, 9.0, 64.0), Color("2a2f2b"))
-		draw_rect(Rect2(x - 6.0, 636.0, 21.0, 5.0), Color("1f2421"))
-	draw_rect(Rect2(306.0, 528.0, 30.0, 32.0), Color("3d453f"))
-	draw_rect(Rect2(309.0, 531.0, 24.0, 12.0), Color("232925"))
-	draw_circle(Vector2(316.0, 550.0), 2.4, Color("88d06a"))
+	draw_texture_rect(ART_LASER_TABLE, Rect2(120.0, 530.0, 220.0, 110.0), false)
 
 	var direction := Vector2.RIGHT
 	if _state == ShotState.AIMING:

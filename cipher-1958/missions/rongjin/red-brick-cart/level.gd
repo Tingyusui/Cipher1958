@@ -1,5 +1,15 @@
 extends Control
 
+const ART_BACKGROUND = preload("res://assets/art/missions/red-brick-cart/bg_brickworks_1958.webp")
+const ART_TERRAIN = preload("res://assets/art/missions/red-brick-cart/terrain_brickworks_1958.webp")
+const ART_CLAY = preload("res://assets/art/missions/red-brick-cart/prop_clay.png")
+const ART_BRICK = preload("res://assets/art/missions/red-brick-cart/prop_brick.png")
+const ART_KILN = preload("res://assets/art/missions/red-brick-cart/prop_kiln.png")
+const ART_CART = preload("res://assets/art/missions/red-brick-cart/prop_cart.png")
+const ART_WHEEL = preload("res://assets/art/missions/red-brick-cart/prop_wheel.png")
+const ART_BRIDGE = preload("res://assets/art/missions/red-brick-cart/prop_bridge.png")
+const ART_SLING_STAND = preload("res://assets/art/missions/red-brick-cart/prop_sling_stand.png")
+
 const Worksite = preload("./worksite.gd")
 const WORKSITE := Worksite.SIZE
 const POUCH := Worksite.POUCH
@@ -307,21 +317,22 @@ func _draw() -> void:
 		if is_instance_valid(_projectile):
 			_draw_clay(_projectile.position)
 
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	draw_rect(Rect2(0.0, 0.0, size.x, 72.0), Color(0.072, 0.049, 0.032, 0.94))
+	draw_line(Vector2(0.0, 72.0), Vector2(size.x, 72.0), Color(0.70, 0.52, 0.32, 0.50), 1.5)
+
 
 func _draw_worksite() -> void:
-	draw_rect(Rect2(Vector2.ZERO, WORKSITE), Color("e5cc9f"))
-	draw_circle(Vector2(934, 176), 51, Color("f4ddb1"), true, -1.0, true)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(0, 342), Vector2(112, 290), Vector2(285, 316), Vector2(410, 257),
-		Vector2(545, 301), Vector2(714, 279), Vector2(857, 325), Vector2(1048, 265),
-		Vector2(1280, 315), Vector2(1280, 580), Vector2(0, 580),
-	]), Color("c9a87c"))
-	draw_rect(Rect2(0, 421, 1280, 299), Color("998060"))
-	draw_colored_polygon(PackedVector2Array(Worksite.TERRAIN_POINTS), Color("806045"))
-	draw_polyline(PackedVector2Array([Vector2(0, 565), Vector2(355, 565), Vector2(400, 480), NEAR_BANK]), Color("be9662"), 7, true)
+	draw_texture_rect(ART_BACKGROUND, Rect2(Vector2.ZERO, WORKSITE), false)
+	var terrain := PackedVector2Array(Worksite.TERRAIN_POINTS)
+	var uv := PackedVector2Array()
+	for point in terrain:
+		uv.append(Vector2(point.x / WORKSITE.x, (point.y - 480.0) / (WORKSITE.y - 480.0)))
+	draw_polygon(terrain, PackedColorArray([Color.WHITE]), uv, ART_TERRAIN)
+	draw_polyline(PackedVector2Array([Vector2(0, 565), Vector2(355, 565), Vector2(400, 480), NEAR_BANK]), Color("bd925d"), 3, true)
 	draw_polyline(PackedVector2Array([
 		FAR_BANK, Vector2(Worksite.FAR_LIP.x, FAR_BANK.y), Worksite.FAR_LIP, Worksite.FAR_APRON, Vector2(1280, 560),
-	]), Color("be9662"), 7, true)
+	]), Color("bd925d"), 3, true)
 	for x in range(int(UNLOADING), int(UNLOADING) + 165, 20):
 		draw_line(Vector2(x, FAR_BANK.y + 5), Vector2(x + 11, FAR_BANK.y + 5), Color("e3c398"), 2)
 	for mark in range(52):
@@ -338,9 +349,7 @@ func _draw_worksite() -> void:
 		var y := bank_top + 7 + float((mark * 47) % 89)
 		if y < WORKSITE.y:
 			draw_line(Vector2(x, y), Vector2(x + 7 + mark % 19, y + 3), Color("947052"), 2)
-	draw_rect(Worksite.KILN_BODY, Color("956847"))
-	draw_rect(Worksite.KILN_CHIMNEY, Color("956847"))
-	draw_rect(Worksite.KILN_DOOR, Color("4d3829"))
+	draw_texture_rect(ART_KILN, Worksite.KILN_BODY.merge(Worksite.KILN_CHIMNEY), false)
 	for index in _worksite.masonry_bricks.size():
 		_draw_brick(_worksite.masonry_bricks[index], index * 7)
 	for bar in Worksite.SCAFFOLD_BARS:
@@ -372,23 +381,16 @@ func _draw_chock() -> void:
 
 
 func _draw_brick(bounds: Rect2, shade: int) -> void:
-	var corner := bounds.position
-	var tint := Color("a95539").lightened(float(shade % 6) * 0.037)
-	draw_rect(bounds, Color("eac197"))
-	draw_rect(bounds.grow(-1), tint)
-	draw_line(corner + Vector2(2, 2), corner + Vector2(18, 2), tint.lightened(0.16), 1)
+	var tint := Color.WHITE.darkened(0.03 * float(shade % 6))
+	draw_texture_rect(ART_BRICK, bounds, false, tint)
 
 
 func _draw_bridge() -> void:
 	var pivot := _worksite.bridge.position
-	var direction := Vector2.from_angle(_worksite.bridge.rotation)
-	var start := pivot + direction * Worksite.BRIDGE_INSET
-	var end := pivot + direction * Worksite.BRIDGE_LENGTH
-	var highlight := direction.orthogonal() * -3.0
-	draw_line(pivot, start, Color("633c29"), 10, true)
-	draw_line(start, end, Color("593a25"), Worksite.BRIDGE_WIDTH, true)
-	draw_line(start, end, Color("ad794a"), 13, true)
-	draw_line(start + highlight, end + highlight, Color("d5a370"), 2, true)
+	var rotation := _worksite.bridge.rotation
+	draw_set_transform(_scene_offset + pivot * _scene_scale, rotation, Vector2.ONE * _scene_scale)
+	draw_texture_rect(ART_BRIDGE, Rect2(0.0, -Worksite.BRIDGE_WIDTH / 2.0, Worksite.BRIDGE_LENGTH, Worksite.BRIDGE_WIDTH), false)
+	draw_set_transform(_scene_offset, 0.0, Vector2.ONE * _scene_scale)
 	draw_circle(pivot, 10, Color("633c29"), true, -1.0, true)
 	draw_circle(pivot, 4, Color("cab19a"), true, -1.0, true)
 	if is_instance_valid(_worksite.latch):
@@ -402,11 +404,7 @@ func _draw_bridge() -> void:
 func _draw_cart() -> void:
 	var pose := _worksite.cart.transform
 	draw_set_transform(_scene_offset + pose.origin * _scene_scale, pose.get_rotation(), Vector2.ONE * _scene_scale)
-	draw_rect(Worksite.CART_BED, Color("533725"))
-	for rail: Rect2 in Worksite.CART_RAILS:
-		draw_rect(rail, Color("533725"))
-		draw_rect(rail.grow(-1.0), Color("a87349"))
-	draw_line(Vector2(-63, -25), Vector2(66, -25), Color("c4905c"), 4, true)
+	draw_texture_rect(ART_CART, Rect2(-74.0, -49.0, 150.0, 35.0), false)
 	var brick_bounds := Rect2(-Worksite.BRICK_SIZE / 2.0, Worksite.BRICK_SIZE)
 	for index in _worksite.cargo.size():
 		var brick := _worksite.cargo[index]
@@ -419,10 +417,10 @@ func _draw_cart() -> void:
 		var center := wheel.position
 		draw_circle(center, Worksite.WHEEL_RADIUS, Color("4d3425"), true, -1.0, true)
 		draw_circle(center, 12, Color("bb925e"), true, -1.0, true)
-		for spoke in range(4):
-			var direction := Vector2.from_angle(spoke * PI / 4.0 + wheel.rotation) * 10
-			draw_line(center - direction, center + direction, Color("65452e"), 1.6, true)
-		draw_circle(center, 3.5, Color("513726"), true, -1.0, true)
+		draw_set_transform(_scene_offset + wheel.position * _scene_scale, wheel.rotation,
+			Vector2.ONE * _scene_scale)
+		draw_texture_rect(ART_WHEEL, Rect2(-15.0, -15.0, 30.0, 30.0), false)
+	draw_set_transform(_scene_offset, 0.0, Vector2.ONE * _scene_scale)
 
 
 func _draw_ellipse_shadow(center: Vector2, radius: Vector2) -> void:
@@ -433,21 +431,15 @@ func _draw_ellipse_shadow(center: Vector2, radius: Vector2) -> void:
 
 
 func _draw_sling() -> void:
-	var foot := Worksite.SLING_FOOT
 	var fork_left := Vector2(192, 428)
 	var fork_right := Vector2(231, 430)
 	var cup := _pull if _state == ShotState.AIMING else POUCH
 	_draw_ellipse_shadow(Vector2(215, 564), Vector2(33, 5))
-	draw_polyline(PackedVector2Array([fork_left, Worksite.SLING_FORK, foot]), Color("65432b"), 14, true)
-	draw_line(Worksite.SLING_FORK, fork_right, Color("65432b"), 12, true)
-	draw_polyline(PackedVector2Array([fork_left + Vector2(2, 3), Vector2(217, 488), foot + Vector2(3, -1)]), Color("ae7a4c"), 4, true)
+	draw_texture_rect(ART_SLING_STAND, Rect2(186.0, 424.0, 52.0, 134.0), false)
 	draw_polyline(PackedVector2Array([fork_left, cup, fork_right]), Color("793f2b"), 5, true)
 	if _state == ShotState.READY or _state == ShotState.AIMING:
 		_draw_clay(cup)
 
 
 func _draw_clay(center: Vector2) -> void:
-	draw_circle(center, Worksite.PROJECTILE_R, Color("692f24"), true, -1.0, true)
-	draw_circle(center + Vector2(-1, -1), 9.7, Color("b35235"), true, -1.0, true)
-	draw_circle(center + Vector2(-3, -4), 3.2, Color("da8f58"), true, -1.0, true)
-	draw_circle(center + Vector2(3, 4), 1.6, Color("843e2c"), true, -1.0, true)
+	draw_texture_rect(ART_CLAY, Rect2(center - Vector2.ONE * Worksite.PROJECTILE_R, Vector2.ONE * Worksite.PROJECTILE_R * 2.0), false)

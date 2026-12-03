@@ -1,5 +1,16 @@
 extends Control
 
+const ART_BACKGROUND = preload("res://assets/art/missions/micius/bg_dome_interior_2016.webp")
+const ART_PLAQUE = preload("res://assets/art/missions/micius/prop_plaque_2016.png")
+const ART_APD_RACK = preload("res://assets/art/missions/micius/prop_apd_rack_2016.png")
+const ART_CONSOLE = preload("res://assets/art/missions/micius/prop_console_2016.png")
+const ART_KEYBOARD = preload("res://assets/art/missions/micius/prop_keyboard_2016.png")
+const ART_TELESCOPE_MOUNT = preload("res://assets/art/missions/micius/prop_telescope_mount_2016.png")
+const ART_TELESCOPE = preload("res://assets/art/missions/micius/prop_telescope_2016.png")
+const ART_SATELLITE = preload("res://assets/art/missions/micius/prop_satellite_2016.png")
+const ART_SKY = preload("res://assets/art/missions/micius/overlay_sky_stars_2016.webp")
+const ART_SHUTTER = preload("res://assets/art/missions/micius/prop_dome_shutter_2016.png")
+
 const Station = preload("./station.gd")
 const SIZE := Station.SIZE
 const PIVOT := Station.PIVOT
@@ -320,7 +331,6 @@ func _draw() -> void:
 	_draw_sky()
 	_draw_dome_frame()
 	_draw_wall_fixtures()
-	_draw_floor()
 	_draw_cryo_rack()
 	_draw_console()
 	_draw_prediction()
@@ -350,48 +360,19 @@ func _dome_bounds(y: float, scale_x: float) -> Vector2:
 
 
 func _draw_dome() -> void:
-	draw_rect(Rect2(0.0, 0.0, SIZE.x, 720.0), Color("10161d"))
-	for radius in [430.0, 520.0, 610.0]:
-		draw_arc(Vector2(640.0, 760.0), radius, PI, TAU, 64, Color(0.30, 0.36, 0.43, 0.30), 2.0, true)
-	for x in [120.0, 320.0, 960.0, 1160.0]:
-		draw_line(Vector2(640.0, 760.0), Vector2(x, 0.0), Color(0.26, 0.32, 0.38, 0.16), 1.2)
-	draw_rect(Rect2(0.0, 356.0, SIZE.x, 284.0), Color("141b23"))
-	draw_line(Vector2(0.0, 356.0), Vector2(SIZE.x, 356.0), Color(0.24, 0.30, 0.36, 0.55), 2.0)
-	for x in range(80, 1280, 160):
-		draw_line(Vector2(float(x), 356.0), Vector2(float(x), 640.0), Color(0.22, 0.27, 0.32, 0.10), 1.0)
+	draw_texture_rect(ART_BACKGROUND, Rect2(Vector2.ZERO, SIZE), false)
 
 
 func _draw_sky() -> void:
-	if _dome_anim <= 0.02:
-		return
-	var sky := _slit_at(_dome_anim)
-	draw_colored_polygon(sky, Color("0a1321"))
-	# 天光从上到下渐亮
-	for band in 8:
-		var y0 := 70.0 + float(band) * 35.0
-		var y1 := y0 + 35.0
-		var bounds0 := _dome_bounds(y0, _dome_anim)
-		var bounds1 := _dome_bounds(y1, _dome_anim)
-		var color := Color("0a1220").lerp(Color("1a2a3c"), float(band + 1) / 8.0)
-		var quad := PackedVector2Array([
-			Vector2(bounds0.x, y0), Vector2(bounds0.y, y0),
-			Vector2(bounds1.y, y1), Vector2(bounds1.x, y1),
-		])
-		draw_colored_polygon(quad, color)
-	# 星
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 20160816
-	for i in 96:
-		var p := Vector2(rng.randf_range(258.0, 1022.0), rng.randf_range(76.0, 344.0))
-		if not Geometry2D.is_point_in_polygon(p, sky):
-			continue
-		var radius := 0.5 + rng.randf() * 1.3
-		var alpha := 0.20 + rng.randf() * 0.55
-		draw_circle(p, radius, Color(0.82, 0.88, 1.0, alpha))
-	for star in [Vector2(430.0, 128.0), Vector2(718.0, 96.0), Vector2(846.0, 292.0)]:
-		draw_circle(star, 1.8, Color(0.92, 0.95, 1.0, 0.9))
-		draw_line(star + Vector2(-4.0, 0.0), star + Vector2(4.0, 0.0), Color(0.9, 0.94, 1.0, 0.35), 1.0)
-		draw_line(star + Vector2(0.0, -4.0), star + Vector2(0.0, 4.0), Color(0.9, 0.94, 1.0, 0.35), 1.0)
+	if _dome_anim > 0.02:
+		_draw_dome_surface(_slit_at(_dome_anim), ART_SKY)
+
+
+func _draw_dome_surface(points: PackedVector2Array, texture: Texture2D) -> void:
+	var uv := PackedVector2Array()
+	for point in points:
+		uv.append((point - Vector2(250.0, 70.0)) / Vector2(780.0, 280.0))
+	draw_polygon(points, PackedColorArray([Color.WHITE]), uv, texture)
 
 
 func _draw_dome_frame() -> void:
@@ -404,14 +385,8 @@ func _draw_dome_frame() -> void:
 		var open := _slit_at(_dome_anim)
 		var left_panel := PackedVector2Array([full[0], open[0], open[3], full[3]])
 		var right_panel := PackedVector2Array([open[1], full[1], full[2], open[2]])
-		draw_colored_polygon(left_panel, Color("1c252d"))
-		draw_colored_polygon(right_panel, Color("1c252d"))
-		for i in 6:
-			var y := 84.0 + float(i) * 44.0
-			var lb := _dome_bounds(y, 1.0)
-			var ob := _dome_bounds(y, _dome_anim)
-			draw_line(Vector2(lb.x + 4.0, y), Vector2(ob.x - 2.0, y), Color(0.36, 0.43, 0.49, 0.25), 2.0)
-			draw_line(Vector2(ob.y + 2.0, y), Vector2(lb.y - 4.0, y), Color(0.36, 0.43, 0.49, 0.25), 2.0)
+		_draw_dome_surface(left_panel, ART_SHUTTER)
+		_draw_dome_surface(right_panel, ART_SHUTTER)
 		draw_line(open[0], open[3], Color("56636d"), 4.0)
 		draw_line(open[1], open[2], Color("56636d"), 4.0)
 		if _dome_anim < 0.05:
@@ -425,8 +400,7 @@ func _draw_dome_frame() -> void:
 
 func _draw_wall_fixtures() -> void:
 	var plaque := Rect2(84.0, 292.0, 156.0, 54.0)
-	draw_rect(plaque, Color("232c33"))
-	draw_rect(Rect2(plaque.position + Vector2(3.0, 3.0), plaque.size - Vector2(6.0, 6.0)), Color("303b44"))
+	draw_texture_rect(ART_PLAQUE, plaque, false)
 	_text(Vector2(96.0, 316.0), "兴隆站 · 圆顶", 15, Color("cfd8dd"))
 	_text(Vector2(96.0, 334.0), "量子通信地面站", 10, Color("8d9aa3"))
 	var clock := Rect2(84.0, 366.0, 156.0, 42.0)
@@ -436,18 +410,10 @@ func _draw_wall_fixtures() -> void:
 	_text(Vector2(160.0, 392.0), "2016-08-16", 10, Color("6f8d99"))
 
 
-func _draw_floor() -> void:
-	draw_rect(Rect2(0.0, 640.0, SIZE.x, 80.0), Color("1a2026"))
-	draw_line(Vector2(0.0, 640.0), Vector2(SIZE.x, 640.0), Color(0.35, 0.40, 0.44, 0.35), 1.5)
-	for x in range(0, 1280, 120):
-		draw_line(Vector2(float(x), 640.0), Vector2(float(x) + 30.0, 720.0), Color(0.10, 0.12, 0.14, 0.35), 1.0)
-	draw_circle(Vector2(PIVOT.x, 650.0), 64.0, Color(0.05, 0.07, 0.09, 0.35))
-
 
 func _draw_cryo_rack() -> void:
 	var rack := Rect2(84.0, 420.0, 150.0, 220.0)
-	draw_rect(rack, Color("28313a"))
-	draw_rect(Rect2(90.0, 426.0, 138.0, 208.0), Color("1a2129"))
+	draw_texture_rect(ART_APD_RACK, rack, false)
 	draw_circle(Vector2(105.0, 440.0), 3.0, Color("6fd8ff") if _cryo_on else Color("6b5a3a"))
 	_text(Vector2(114.0, 445.0), "探测器", 12, Color("aebac2"))
 	var panel := Rect2(94.0, 456.0, 130.0, 56.0)
@@ -476,19 +442,11 @@ func _draw_cryo_rack() -> void:
 
 
 func _draw_console() -> void:
-	# 桌子
-	draw_rect(Rect2(936.0, 480.0, 300.0, 26.0), Color("3a444c"))
-	draw_rect(Rect2(936.0, 506.0, 300.0, 56.0), Color("2a333b"))
-	draw_rect(Rect2(948.0, 562.0, 16.0, 78.0), Color("232b32"))
-	draw_rect(Rect2(1208.0, 562.0, 16.0, 78.0), Color("232b32"))
+	draw_texture_rect(ART_CONSOLE, Rect2(936.0, 382.0, 300.0, 258.0), false)
 	# 两块屏
 	_draw_monitor(Rect2(950.0, 388.0, 120.0, 88.0), "星图", true)
 	_draw_monitor(Rect2(1086.0, 388.0, 120.0, 88.0), "链路", false)
-	# 键盘
-	draw_rect(Rect2(956.0, 486.0, 118.0, 12.0), Color("171d22"))
-	for i in 8:
-		draw_line(Vector2(960.0 + float(i) * 14.0, 488.0), Vector2(960.0 + float(i) * 14.0, 496.0),
-			Color(0.32, 0.38, 0.42, 0.5), 1.0)
+	draw_texture_rect(ART_KEYBOARD, Rect2(956.0, 482.0, 118.0, 19.0), false)
 	# 圆顶开关
 	var open := _dome_open
 	draw_circle(DOME_SWITCH, 17.0, Color("0c1116"))
@@ -536,25 +494,10 @@ func _draw_prediction() -> void:
 
 
 func _draw_telescope() -> void:
-	# 底座与叉架
-	draw_rect(Rect2(596.0, 596.0, 88.0, 44.0), Color("2a3138"))
-	draw_rect(Rect2(604.0, 588.0, 72.0, 12.0), Color("3a444c"))
-	draw_rect(Rect2(596.0, 640.0, 88.0, 6.0), Color("12171c"))
-	draw_circle(Vector2(PIVOT.x, 588.0), 14.0, Color("1c2228"))
-	# 镜筒
-	draw_set_transform(PIVOT, _tube_angle, Vector2.ONE)
-	draw_rect(Rect2(-58.0, -14.0, 208.0, 28.0), Color("d9d5c7"))
-	draw_rect(Rect2(-58.0, -14.0, 208.0, 6.0), Color("f2eee2"))
-	draw_rect(Rect2(-58.0, 8.0, 208.0, 6.0), Color("a9a598"))
-	draw_rect(Rect2(-30.0, -14.0, 8.0, 28.0), Color("8f8b7c"))
-	draw_rect(Rect2(60.0, -14.0, 8.0, 28.0), Color("8f8b7c"))
-	draw_rect(Rect2(120.0, -17.0, 30.0, 34.0), Color("31383e"))
-	draw_circle(Vector2(150.0, 0.0), 13.0, Color("0d1418"))
-	draw_circle(Vector2(150.0, 0.0), 9.0, Color(0.42, 0.58, 0.64, 0.55))
-	draw_rect(Rect2(-78.0, -12.0, 20.0, 24.0), Color("4a5258"))
-	draw_circle(Vector2(0.0, 0.0), 10.0, Color("20262b"))
-	draw_circle(Vector2(0.0, 0.0), 4.0, Color("c9a55f"))
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	draw_texture_rect(ART_TELESCOPE_MOUNT, Rect2(585.0, 527.0, 110.0, 118.0), false)
+	draw_set_transform(_scene_offset + PIVOT * _scene_scale, _tube_angle, Vector2.ONE * _scene_scale)
+	draw_texture_rect(ART_TELESCOPE, Rect2(-78.0, -24.0, 228.0, 48.0), false)
+	draw_set_transform(_scene_offset, 0.0, Vector2.ONE * _scene_scale)
 
 
 func _beam_origin() -> Vector2:
@@ -585,12 +528,7 @@ func _draw_satellite() -> void:
 	if not _room.satellite_visible:
 		return
 	var p := _room.satellite_position
-	draw_rect(Rect2(p.x - 28.0, p.y - 3.0, 17.0, 6.0), Color("3e4d63"))
-	draw_rect(Rect2(p.x + 11.0, p.y - 3.0, 17.0, 6.0), Color("3e4d63"))
-	draw_rect(Rect2(p.x - 28.0, p.y - 3.0, 17.0, 2.0), Color("5b6c84"))
-	draw_rect(Rect2(p.x + 11.0, p.y - 3.0, 17.0, 2.0), Color("5b6c84"))
-	draw_rect(Rect2(p.x - 8.0, p.y - 6.0, 16.0, 12.0), Color("d8d2b8"))
-	draw_rect(Rect2(p.x - 8.0, p.y - 6.0, 16.0, 3.0), Color("f2ecd2"))
+	draw_texture_rect(ART_SATELLITE, Rect2(p - Vector2(31.0, 12.0), Vector2(62.0, 24.0)), false)
 	var blink := 0.55 + 0.45 * sin(_elapsed * 6.0)
 	draw_circle(p, 10.0 + 7.0 * blink, Color(0.35, 1.0, 0.55, 0.10))
 	draw_circle(p, 4.6, Color(0.50, 1.0, 0.62, 0.40))

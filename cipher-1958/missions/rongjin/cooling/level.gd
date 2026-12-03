@@ -1,5 +1,13 @@
 extends Control
 
+const ART_BACKGROUND = preload("res://assets/art/missions/cooling/bg_dilution_lab_2025.webp")
+const ART_POSTER = preload("res://assets/art/missions/cooling/prop_poster_2025.png")
+const ART_MICROWAVE_RACK = preload("res://assets/art/missions/cooling/prop_microwave_rack_2025.png")
+const ART_GAS_CARTS = preload("res://assets/art/missions/cooling/prop_gas_carts_2025.png")
+const ART_DILUTION_FRIDGE = preload("res://assets/art/missions/cooling/prop_dilution_fridge_2025.png")
+const ART_CHIP = preload("res://assets/art/missions/cooling/prop_chip_2025.png")
+const ART_CONSOLE = preload("res://assets/art/missions/cooling/prop_console_2025.png")
+
 const Fridge = preload("./fridge.gd")
 const SIZE := Fridge.SIZE
 const ANCHOR_POINTS := {
@@ -27,8 +35,6 @@ const SCREEN_RECT := Rect2(904, 300, 252, 140)
 const SAMPLE_DURATION := 3.8
 const ENDING_WIN := 3.0
 const ENDING_LOSE := 2.4
-const PLATE_WIDTHS: Array[float] = [252.0, 226.0, 196.0, 166.0, 130.0]
-const PLATE_TOPS: Array[float] = [246.0, 298.0, 348.0, 396.0, 440.0]
 
 enum Phase { COOLING, SAMPLING, ENDING, FINISHED }
 
@@ -271,37 +277,13 @@ func _draw() -> void:
 
 
 func _draw_room() -> void:
-	draw_rect(Rect2(0.0, 72.0, SIZE.x, 344.0), Color("2a333a"))
-	for i in range(1, 7):
-		var x := float(i) * (SIZE.x / 7.0)
-		draw_line(Vector2(x, 72.0), Vector2(x, 416.0), Color(0.16, 0.20, 0.23, 0.45), 1.0)
-	draw_rect(Rect2(0.0, 416.0, SIZE.x, 54.0), Color("232b31"))
-	draw_line(Vector2(0.0, 416.0), Vector2(SIZE.x, 416.0), Color(0.14, 0.17, 0.20, 0.70), 1.5)
-	draw_rect(Rect2(0.0, 470.0, SIZE.x, 250.0), Color("171d21"))
-	draw_rect(Rect2(0.0, 84.0, SIZE.x, 14.0), Color("1c2429"))
-	for i in range(16):
-		var x := 40.0 + float(i) * 80.0
-		draw_line(Vector2(x, 84.0), Vector2(x, 98.0), Color(0.10, 0.12, 0.14, 0.80), 1.0)
-	for x in [320.0, 900.0]:
-		draw_rect(Rect2(x - 60.0, 80.0, 120.0, 5.0), Color(0.78, 0.86, 0.82, 0.55))
-		draw_circle(Vector2(x, 96.0), 120.0, Color(0.65, 0.78, 0.72, 0.020))
-	for i in range(1, 6):
-		var y := 470.0 + float(i) * 42.0
-		draw_line(Vector2(0.0, y), Vector2(SIZE.x, y), Color(0.10, 0.13, 0.15, 0.55), 1.0)
-	for x in [80.0, 220.0, 360.0, 500.0, 640.0, 780.0, 920.0, 1060.0, 1200.0]:
-		draw_line(Vector2(640.0 + (x - 640.0) * 0.35, 470.0), Vector2(x, 720.0),
-			Color(0.10, 0.13, 0.15, 0.45), 1.0)
-	draw_rect(Rect2(1204.0, 372.0, 48.0, 30.0), Color("20282d"))
-	for i in range(4):
-		draw_line(Vector2(1210.0, 377.0 + float(i) * 6.0), Vector2(1246.0, 377.0 + float(i) * 6.0),
-			Color(0.12, 0.15, 0.17, 0.80), 1.2)
+	draw_texture_rect(ART_BACKGROUND, Rect2(Vector2.ZERO, SIZE), false)
 
 
 func _draw_poster() -> void:
 	var frame := Rect2(86.0, 118.0, 148.0, 104.0)
 	draw_rect(Rect2(frame.position + Vector2(4.0, 5.0), frame.size), Color(0.0, 0.0, 0.0, 0.25))
-	draw_rect(frame, Color("3a3228"))
-	draw_rect(Rect2(92.0, 124.0, 136.0, 92.0), Color("e6ddc8"))
+	draw_texture_rect(ART_POSTER, frame, false)
 	draw_line(Vector2(98.0, 139.0), Vector2(222.0, 139.0), Color("2b2a26"), 2.0)
 	_text(Vector2(98.0, 134.0), "PRL", 17, Color("2b2a26"))
 	_text_center(160.0, 153.0, "PHYSICAL REVIEW LETTERS", 6, Color(0.25, 0.24, 0.22, 0.90))
@@ -315,12 +297,10 @@ func _draw_poster() -> void:
 
 func _draw_rack() -> void:
 	_ellipse(Vector2(162.0, 566.0), 102.0, 10.0, Color(0.0, 0.0, 0.0, 0.30))
-	draw_rect(Rect2(72.0, 244.0, 180.0, 316.0), Color("20282d"))
-	draw_rect(Rect2(72.0, 244.0, 180.0, 26.0), Color("171e22"))
+	draw_texture_rect(ART_MICROWAVE_RACK, Rect2(72.0, 244.0, 180.0, 322.0), false)
 	_text_center(162.0, 263.0, "微波测控", 13, Color(0.62, 0.72, 0.68, 0.95))
 	for unit in 4:
 		var top := 276.0 + float(unit) * 58.0
-		draw_rect(Rect2(80.0, top, 164.0, 50.0), Color("283137"))
 		draw_rect(Rect2(90.0, top + 8.0, 92.0, 30.0), Color("0a1512"))
 		var points := PackedVector2Array()
 		for i in 15:
@@ -344,20 +324,7 @@ func _draw_rack() -> void:
 func _draw_gas() -> void:
 	_ellipse(Vector2(328.0, 532.0), 54.0, 8.0, Color(0.0, 0.0, 0.0, 0.30))
 	_text_center(330.0, 314.0, "氦-3 / 氦-4", 12, Color(0.58, 0.66, 0.62, 0.90))
-	for cylinder in [
-		{"body": Rect2(288.0, 340.0, 36.0, 186.0), "cap": Vector2(306.0, 340.0), "r": 18.0},
-		{"body": Rect2(334.0, 356.0, 32.0, 170.0), "cap": Vector2(350.0, 356.0), "r": 16.0},
-	]:
-		var body: Rect2 = cylinder["body"]
-		var cap: Vector2 = cylinder["cap"]
-		draw_circle(cap, float(cylinder["r"]), Color("58685f"))
-		draw_rect(body, Color("58685f"))
-		draw_line(Vector2(body.position.x + 6.0, body.position.y),
-			Vector2(body.position.x + 6.0, body.end.y - 8.0), Color(0.78, 0.84, 0.80, 0.18), 3.0)
-		draw_rect(Rect2(cap.x - 6.0, cap.y - 26.0, 12.0, 14.0), Color("a98a4f"))
-		draw_circle(Vector2(cap.x, cap.y - 30.0), 5.0, Color("cfae66"))
-	draw_rect(Rect2(284.0, 524.0, 44.0, 8.0), Color("1a2226"))
-	draw_rect(Rect2(330.0, 524.0, 40.0, 8.0), Color("1a2226"))
+	draw_texture_rect(ART_GAS_CARTS, Rect2(280.0, 310.0, 94.0, 222.0), false)
 	_draw_hose(Vector2(306.0, 310.0), Vector2(410.0, 220.0))
 	_draw_hose(Vector2(350.0, 326.0), Vector2(412.0, 250.0))
 
@@ -367,77 +334,8 @@ func _draw_fridge() -> void:
 	_draw_hose(Vector2(534.0, 126.0), Vector2(470.0, 96.0))
 	_draw_hose(Vector2(586.0, 126.0), Vector2(650.0, 96.0))
 
-	draw_rect(Rect2(396.0, 196.0, 12.0, 390.0), Color("525f67"))
-	draw_rect(Rect2(712.0, 196.0, 12.0, 390.0), Color("525f67"))
-	for post_x in [396.0, 712.0]:
-		draw_line(Vector2(post_x + 2.0, 200.0), Vector2(post_x + 2.0, 582.0),
-			Color(0.75, 0.82, 0.82, 0.22), 1.6)
-	for y in [260.0, 380.0, 500.0]:
-		draw_circle(Vector2(402.0, y), 2.0, Color("9aa7ab"))
-		draw_circle(Vector2(718.0, y), 2.0, Color("9aa7ab"))
-
-	draw_rect(Rect2(392.0, 584.0, 336.0, 22.0), Color("2f383e"))
-	draw_line(Vector2(392.0, 584.0), Vector2(728.0, 584.0), Color("59666d"), 2.0)
-	draw_rect(Rect2(410.0, 606.0, 28.0, 12.0), Color("1b2227"))
-	draw_rect(Rect2(694.0, 606.0, 28.0, 12.0), Color("1b2227"))
-	draw_rect(Rect2(500.0, 589.0, 120.0, 12.0), Color("222a2f"))
-	_text_center(560.0, 599.0, "稀释制冷机", 9, Color(0.55, 0.60, 0.58, 0.85))
-
-	draw_rect(Rect2(534.0, 112.0, 52.0, 12.0), Color("6f7a81"))
-	draw_rect(Rect2(524.0, 122.0, 72.0, 64.0), Color("79858c"))
-	draw_rect(Rect2(548.0, 186.0, 24.0, 12.0), Color("68747b"))
-	for x in [534.0, 552.0, 572.0, 588.0]:
-		draw_line(Vector2(x, 128.0), Vector2(x, 180.0), Color(0.20, 0.25, 0.27, 0.45), 2.0)
-	draw_rect(Rect2(416.0, 198.0, 288.0, 16.0), Color("6a757e"))
-	draw_line(Vector2(416.0, 198.0), Vector2(704.0, 198.0), Color(0.86, 0.90, 0.90, 0.35), 1.6)
-	for i in 8:
-		draw_circle(Vector2(430.0 + float(i) * 36.0, 206.0), 2.6, Color("39434a"))
-
-	draw_rect(Rect2(556.0, 214.0, 8.0, 260.0), Color("8a6a36"))
-	for i in 2:
-		var side := -1.0 if i == 0 else 1.0
-		draw_line(Vector2(560.0 + side * 48.0, 214.0), Vector2(560.0 + side * 48.0, 468.0),
-			Color(0.72, 0.56, 0.30, 0.65), 3.0)
-	for i in 2:
-		var side := -1.0 if i == 0 else 1.0
-		for j in 3:
-			var x := 560.0 + side * (34.0 + float(j) * 6.0)
-			draw_line(Vector2(x, 214.0), Vector2(x, 470.0), Color(0.42, 0.60, 0.62, 0.30), 1.2)
-
-	for i in PLATE_WIDTHS.size():
-		var w := PLATE_WIDTHS[i]
-		var top := PLATE_TOPS[i]
-		var left := 560.0 - w * 0.5
-		draw_rect(Rect2(left + 4.0, top + 9.0, w - 8.0, 4.0), Color(0.0, 0.0, 0.0, 0.22))
-		draw_rect(Rect2(left, top, w, 9.0), Color("b98d4a"))
-		draw_line(Vector2(left + 4.0, top + 1.0), Vector2(left + w - 4.0, top + 1.0), Color("e4c07c"), 1.6)
-		draw_line(Vector2(left + 4.0, top + 8.0), Vector2(left + w - 4.0, top + 8.0), Color("7d5c2e"), 1.4)
-		draw_circle(Vector2(left + 3.0, top + 4.5), 3.2, Color("8f6b34"))
-		draw_circle(Vector2(left + w - 3.0, top + 4.5), 3.2, Color("8f6b34"))
-
-	draw_rect(Rect2(510.0, 474.0, 100.0, 28.0), Color("b98d4a"))
-	draw_line(Vector2(514.0, 476.0), Vector2(606.0, 476.0), Color("e4c07c"), 1.4)
-	draw_line(Vector2(514.0, 500.0), Vector2(606.0, 500.0), Color("7d5c2e"), 1.4)
-	draw_rect(Rect2(520.0, 502.0, 80.0, 8.0), Color("8a6a36"))
-	draw_rect(Rect2(557.0, 500.0, 6.0, 10.0), Color("8a6a36"))
-
-	draw_rect(Rect2(684.0, 294.0, 32.0, 24.0), Color("3b474e"))
-	draw_line(Vector2(684.0, 300.0), Vector2(668.0, 300.0), Color("56646b"), 2.0)
-	draw_line(Vector2(684.0, 312.0), Vector2(668.0, 312.0), Color("56646b"), 2.0)
-	draw_circle(Vector2(720.0, 420.0), 12.0, Color("4a565e"))
-	draw_circle(Vector2(720.0, 420.0), 6.0, Color("2a3338"))
-	draw_line(Vector2(710.0, 408.0), Vector2(730.0, 432.0), Color("8a969c"), 2.0)
-
-	draw_rect(Rect2(530.0, 508.0, 60.0, 36.0), Color("1d3a31"))
-	draw_rect(Rect2(530.0, 508.0, 60.0, 36.0), Color("cfae66"), false, 1.4)
-	for i in 5:
-		var x := 538.0 + float(i) * 10.0
-		draw_line(Vector2(x, 504.0), Vector2(x, 508.0), Color("cfae66"), 1.0)
-		draw_line(Vector2(x, 544.0), Vector2(x, 548.0), Color("cfae66"), 1.0)
-	draw_rect(Rect2(548.0, 518.0, 24.0, 16.0), Color("aebfc4"))
-	for i in 3:
-		draw_line(Vector2(552.0, 521.0 + float(i) * 4.0), Vector2(568.0, 521.0 + float(i) * 4.0),
-			Color(0.20, 0.30, 0.32, 0.80), 0.8)
+	draw_texture_rect(ART_DILUTION_FRIDGE, Rect2(392.0, 112.0, 336.0, 484.0), false)
+	draw_texture_rect(ART_CHIP, Rect2(CHIP_CENTER - Vector2(32.0, 22.0), Vector2(64.0, 44.0)), false)
 
 	var coldness := clampf((_room.progress - 0.55) / 0.45, 0.0, 1.0)
 	if coldness > 0.0:
@@ -516,16 +414,7 @@ func _draw_gauge() -> void:
 
 func _draw_console() -> void:
 	_ellipse(Vector2(1030.0, 584.0), 194.0, 12.0, Color(0.0, 0.0, 0.0, 0.30))
-	draw_rect(Rect2(842.0, 470.0, 376.0, 32.0), Color("2c353b"))
-	draw_line(Vector2(842.0, 470.0), Vector2(1218.0, 470.0), Color("4b585f"), 1.8)
-	draw_rect(Rect2(842.0, 502.0, 376.0, 58.0), Color("1e262b"))
-	draw_rect(Rect2(860.0, 560.0, 18.0, 20.0), Color("161c20"))
-	draw_rect(Rect2(1178.0, 560.0, 18.0, 20.0), Color("161c20"))
-
-	draw_rect(Rect2(1014.0, 448.0, 32.0, 16.0), Color("1b2328"))
-	draw_rect(Rect2(978.0, 464.0, 104.0, 6.0), Color("1b2328"))
-	draw_rect(Rect2(896.0, 292.0, 268.0, 156.0), Color("1a2227"))
-	draw_rect(Rect2(896.0, 292.0, 268.0, 156.0), Color("3a474e"), false, 1.4)
+	draw_texture_rect(ART_CONSOLE, Rect2(842.0, 286.0, 376.0, 294.0), false)
 	var screen := Rect2(904.0, 300.0, 252.0, 140.0)
 	draw_rect(screen, Color("07110d"))
 	draw_rect(screen, Color("2c3a38"), false, 1.0)
@@ -549,13 +438,7 @@ func _draw_console() -> void:
 			_text_center(pill.get_center().x, pill.get_center().y + 5.0, "点芯片开始采样", 12,
 				Color("d8f0e0"))
 
-	draw_circle(Vector2(1150.0, 300.0), 1.6, Color("4a5a60"))
-	draw_rect(Rect2(956.0, 478.0, 148.0, 20.0), Color("222a2f"))
-	draw_rect(Rect2(956.0, 478.0, 148.0, 20.0), Color("3b464c"), false, 1.0)
-	for i in range(4):
-		draw_line(Vector2(962.0, 483.0 + float(i) * 4.0), Vector2(1098.0, 483.0 + float(i) * 4.0),
-			Color(0.20, 0.25, 0.28, 0.70), 1.0)
-	draw_circle(Vector2(1122.0, 488.0), 5.0, Color("222a2f"))
+
 
 
 func _draw_temp_curve(screen: Rect2) -> void:

@@ -1,5 +1,13 @@
 extends Control
 
+const ART_LAUNCHER_STAND = preload("res://assets/art/missions/core-crate/prop_launcher_stand.png")
+const ART_BACKGROUND = preload("res://assets/art/missions/core-crate/bg_transport_apron_1970.webp")
+const ART_BEARING = preload("res://assets/art/missions/core-crate/prop_bearing.png")
+const ART_MAGNETIC_CORE = preload("res://assets/art/missions/core-crate/prop_magnetic_core.png")
+const ART_TRANSPORT_PLANE = preload("res://assets/art/missions/core-crate/prop_transport_plane.png")
+const ART_CRATE = preload("res://assets/art/missions/core-crate/prop_crate.png")
+const ART_CRATE_LID = preload("res://assets/art/missions/core-crate/prop_crate_lid.png")
+
 const Room = preload("./core_crate.gd")
 const SIZE := Room.SIZE
 const POUCH := Room.POUCH
@@ -383,55 +391,14 @@ func _draw() -> void:
 
 
 func _draw_sky() -> void:
-	var top := Color("101827")
-	var horizon := Color("d88a5a")
-	for i in 14:
-		var t := float(i) / 13.0
-		draw_rect(Rect2(0.0, float(i) * 33.0, SIZE.x, 34.0),
-			top.lerp(horizon, pow(t, 1.7) * 0.92))
-	# 启明星与残星
-	for star in [Vector2(190, 62), Vector2(342, 118), Vector2(468, 54), Vector2(706, 94), Vector2(914, 48)]:
-		draw_circle(star, 1.2, Color(1.0, 0.96, 0.86, 0.36))
-	draw_circle(Vector2(196, 66), 4.0, Color(1.0, 0.94, 0.78, 0.10))
-	# 月牙
-	draw_circle(Vector2(1108, 96), 26.0, Color(1.0, 0.94, 0.78, 0.72))
-	draw_circle(Vector2(1120, 88), 25.0, Color("101827").lerp(horizon, 0.18))
-	# 远处山脊与厂房剪影
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(0, 448), Vector2(90, 412), Vector2(180, 436), Vector2(290, 402), Vector2(410, 438),
-		Vector2(520, 414), Vector2(640, 442), Vector2(780, 408), Vector2(910, 438), Vector2(1040, 412),
-		Vector2(1160, 440), Vector2(1280, 418), Vector2(1280, 500), Vector2(0, 500),
-	]), Color("242a33"))
-	draw_rect(Rect2(56.0, 388.0, 176.0, 76.0), Color("1d232b"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(56, 388), Vector2(144, 360), Vector2(232, 388),
-	]), Color("181d24"))
-	draw_rect(Rect2(236.0, 352.0, 18.0, 112.0), Color("1a2028"))
-	draw_rect(Rect2(542.0, 376.0, 130.0, 88.0), Color("20262e"))
-	draw_rect(Rect2(556.0, 392.0, 22.0, 30.0), Color(1.0, 0.78, 0.48, 0.16))
-	draw_rect(Rect2(588.0, 392.0, 22.0, 30.0), Color(1.0, 0.78, 0.48, 0.10))
-	# 地平线暖光
-	draw_rect(Rect2(0.0, 452.0, SIZE.x, 34.0), Color(1.0, 0.70, 0.42, 0.10))
-	draw_circle(Vector2(1010, 470), 54.0, Color(1.0, 0.78, 0.48, 0.10))
-	draw_circle(Vector2(1010, 470), 24.0, Color(1.0, 0.88, 0.62, 0.16))
+	draw_texture_rect(ART_BACKGROUND, Rect2(Vector2.ZERO, SIZE), false)
 
 
 func _draw_airfield() -> void:
-	# 草带
-	draw_rect(Rect2(0.0, 472.0, SIZE.x, 42.0), Color("3c4536"))
-	for x in range(0, 1280, 26):
-		draw_line(Vector2(float(x), 478.0), Vector2(float(x) + 8.0, 470.0 + float(x % 5) * 2.0),
-			Color(0.24, 0.28, 0.20, 0.55), 1.0)
 	# 跑道与停机坪
-	draw_rect(Rect2(0.0, 506.0, SIZE.x, 54.0), Color("4a4b4a"))
-	draw_rect(Rect2(0.0, 506.0, SIZE.x, 4.0), Color("67696a"))
-	draw_rect(Rect2(0.0, 556.0, SIZE.x, 164.0), Color("3d3f40"))
-	for y in [574.0, 596.0, 618.0, 650.0, 684.0]:
-		draw_line(Vector2(0.0, y), Vector2(SIZE.x, y), Color(0.12, 0.13, 0.13, 0.28), 1.2)
-	for x in range(-30, 1310, 150):
-		draw_line(Vector2(float(x), 556.0), Vector2(float(x) + 84.0, 720.0), Color(0.12, 0.13, 0.13, 0.20), 1.0)
+	draw_rect(Rect2(0.0, 570.0, SIZE.x, 150.0), Color(0.10, 0.086, 0.068, 0.16))
 	for x in range(40, 1240, 120):
-		draw_rect(Rect2(float(x), 522.0, 58.0, 4.0), Color(0.86, 0.84, 0.72, 0.46))
+		draw_rect(Rect2(float(x), 582.0, 58.0, 2.0), Color(0.86, 0.84, 0.72, 0.38))
 	# 停机坪积水映着天光
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(748, 580), Vector2(844, 574), Vector2(866, 592), Vector2(760, 600),
@@ -582,11 +549,7 @@ func _draw_crate() -> void:
 	# 已合盖：前板封住箱口
 	if _room.lid_progress > 0.55:
 		var alpha := clampf((_room.lid_progress - 0.55) / 0.45, 0.0, 1.0)
-		draw_rect(Rect2(base.x + 14.0, base.y + 12.0, CRATE.size.x - 28.0, CRATE.size.y - 18.0),
-			Color(0.40, 0.28, 0.16, alpha))
-		for y in range(int(base.y) + 30, int(base.y + CRATE.size.y) - 20, 26):
-			draw_line(Vector2(base.x + 16.0, float(y)), Vector2(base.x + CRATE.size.x - 16.0, float(y)),
-				Color(0.18, 0.12, 0.07, 0.55 * alpha), 1.2)
+		draw_texture_rect(ART_CRATE, Rect2(base, CRATE.size), false, Color(1.0, 1.0, 1.0, alpha))
 		draw_rect(Rect2(base.x + 34.0, base.y + 32.0, CRATE.size.x - 68.0, 44.0),
 			Color(0.82, 0.76, 0.58, 0.86 * alpha))
 		_text(Vector2(base.x + 42.0, base.y + 48.0), "107 机 · 磁芯体", 10, Color(0.30, 0.22, 0.14, alpha))
@@ -601,12 +564,7 @@ func _draw_crate() -> void:
 	var lid_rect := Rect2(
 		lid_open_rect.position.lerp(lid_closed_rect.position, lid_t),
 		lid_open_rect.size.lerp(lid_closed_rect.size, lid_t))
-	draw_rect(lid_rect, Color("7a5632"))
-	draw_rect(lid_rect.grow(-3.0), Color("5e4026"))
-	for i in 3:
-		var lx := lid_rect.position.x + lid_rect.size.x * (0.2 + float(i) * 0.3)
-		draw_line(Vector2(lx, lid_rect.position.y + 3.0), Vector2(lx, lid_rect.end.y - 3.0),
-			Color(0.24, 0.16, 0.09, 0.55), 1.2)
+	draw_texture_rect(ART_CRATE_LID, lid_rect, false)
 	# 盖沿的合页
 	draw_circle(Vector2(base.x + CRATE.size.x - 8.0, CRATE.position.y - 10.0), 4.0, Color("3a352a"))
 	draw_circle(Vector2(base.x + CRATE.size.x - 8.0, CRATE.position.y - 2.0), 4.0, Color("3a352a"))
@@ -649,24 +607,7 @@ func _draw_inner_box() -> void:
 	# 磁芯体：一叠磁芯板与穿线
 	var core := Rect2(Vector2(-CORE_SIZE.x / 2.0, _room.core_y - box_top - CORE_SIZE.y / 2.0), CORE_SIZE)
 	draw_rect(core.grow(4.0), Color("1f2a36"))
-	draw_rect(core, Color("28394a"))
-	for i in 7:
-		var y := core.position.y + 3.0 + float(i) * 7.2
-		draw_line(Vector2(core.position.x + 2.0, y), Vector2(core.end.x - 2.0, y), Color("3e5a70"), 2.2)
-		draw_line(Vector2(core.position.x + 4.0, y - 1.0), Vector2(core.end.x - 5.0, y - 1.0),
-			Color(0.68, 0.48, 0.26, 0.38), 0.8)
-	for i in 8:
-		var x := core.position.x + 5.0 + float(i) * 10.1
-		draw_line(Vector2(x, core.position.y + 2.0), Vector2(x, core.end.y - 2.0), Color(0.60, 0.44, 0.24, 0.30), 0.8)
-	draw_rect(Rect2(core.position.x - 7.0, core.position.y + 4.0, 7.0, core.size.y - 8.0), Color("c8b896"))
-	draw_rect(Rect2(core.end.x, core.position.y + 4.0, 7.0, core.size.y - 8.0), Color("c8b896"))
-	draw_rect(Rect2(core.position.x - 4.0, core.position.y + 20.0, 4.0, 18.0), Color("8a3a2a"))
-	_text(Vector2(core.position.x + 16.0, core.position.y + 25.0), "磁芯 1024", 7, Color("cfd8de"))
-	if _room.damaged:
-		draw_line(core.position + Vector2(10.0, 4.0), core.position + Vector2(60.0, 42.0),
-			Color(0.92, 0.34, 0.20, 0.9), 2.0)
-		draw_line(core.position + Vector2(58.0, 6.0), core.position + Vector2(18.0, 44.0),
-			Color(0.92, 0.34, 0.20, 0.9), 1.6)
+	draw_texture_rect(ART_MAGNETIC_CORE, core, false)
 	# 内箱前框
 	draw_rect(Rect2(-56.0, 0.0, 10.0, 100.0), Color("7a5632"))
 	draw_rect(Rect2(46.0, 0.0, 10.0, 100.0), Color("7a5632"))
@@ -679,111 +620,42 @@ func _draw_inner_box() -> void:
 
 
 func _draw_plane() -> void:
-	var body_x := 900.0
-	# 机翼下的影子
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(880, 606), Vector2(1220, 590), Vector2(1260, 610), Vector2(900, 626),
 	]), Color(0.08, 0.08, 0.08, 0.28))
-	# 上翼与下翼
-	draw_rect(Rect2(930.0, 330.0, 258.0, 26.0), Color("4b5138"))
-	draw_rect(Rect2(930.0, 330.0, 258.0, 5.0), Color("7a7b58"))
-	draw_rect(Rect2(952.0, 486.0, 214.0, 18.0), Color("3e4430"))
-	for x in [974.0, 1136.0]:
-		draw_line(Vector2(x, 356.0), Vector2(x, 486.0), Color("5a5c42"), 5.0)
-		draw_line(Vector2(x + 4.0, 360.0), Vector2(x + 4.0, 482.0), Color("8a8660"), 2.0)
-		draw_line(Vector2(x, 360.0), Vector2(x - 22.0, 486.0), Color("3a3c2a"), 2.0)
-	# 机身
-	draw_rect(Rect2(body_x, 402.0, 286.0, 96.0), Color("555b3e"))
-	draw_rect(Rect2(body_x, 402.0, 286.0, 8.0), Color("828462"))
-	draw_rect(Rect2(body_x, 486.0, 286.0, 12.0), Color("3a3e2b"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(1186, 402), Vector2(1228, 414), Vector2(1236, 452), Vector2(1228, 488),
-		Vector2(1186, 498), Vector2(1186, 402),
-	]), Color("4e5439"))
-	# 机身中段的米色腰线
-	draw_rect(Rect2(body_x + 8.0, 448.0, 274.0, 12.0), Color("c8b88e"))
-	draw_rect(Rect2(body_x + 8.0, 460.0, 274.0, 3.0), Color("8a3a2a"))
-	# 驾驶舱
-	draw_rect(Rect2(1112.0, 410.0, 58.0, 26.0), Color("2c3a3c"))
-	draw_rect(Rect2(1116.0, 414.0, 22.0, 18.0), Color("8aa4a2"))
-	draw_rect(Rect2(1142.0, 414.0, 22.0, 18.0), Color("8aa4a2"))
-	draw_line(Vector2(1140.0, 410.0), Vector2(1140.0, 436.0), Color("1e282a"), 3.0)
-	# 发动机罩与螺旋桨
-	draw_rect(Rect2(1222.0, 406.0, 24.0, 86.0), Color("3c402c"))
-	draw_circle(Vector2(1242.0, 448.0), 14.0, Color("2c2e22"))
-	draw_circle(Vector2(1242.0, 448.0), 7.0, Color("8a8462"))
-	var spin := _room.prop_t * 18.0
-	if _room.hatch_closed and _room.lid_locked:
-		draw_circle(Vector2(1242.0, 448.0), 34.0, Color(0.86, 0.86, 0.76, 0.10))
-		for i in 4:
-			var a := spin + float(i) * PI / 2.0
-			draw_line(Vector2(1242.0, 448.0), Vector2(1242.0, 448.0) + Vector2.from_angle(a) * 44.0,
-				Color(0.84, 0.82, 0.68, 0.42), 2.0)
-	else:
-		for i in 4:
-			var a := float(i) * PI / 2.0 + 0.35
-			draw_line(Vector2(1242.0, 448.0), Vector2(1242.0, 448.0) + Vector2.from_angle(a) * 40.0,
-				Color("2a2a20"), 4.0)
-			draw_line(Vector2(1242.0, 448.0), Vector2(1242.0, 448.0) + Vector2.from_angle(a) * 40.0,
-				Color("6e6a50"), 1.6)
-	# 尾翼
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(880, 402), Vector2(918, 352), Vector2(936, 352), Vector2(922, 402),
-	]), Color("4a5036"))
-	draw_rect(Rect2(856.0, 430.0, 64.0, 12.0), Color("4a5036"))
-	draw_line(Vector2(918.0, 356.0), Vector2(918.0, 400.0), Color("7a7b58"), 2.0)
-	# 起落架
-	for wx in [950.0, 1118.0]:
-		draw_line(Vector2(wx, 498.0), Vector2(wx, 570.0), Color("3a3a30"), 6.0)
-		draw_circle(Vector2(wx, 580.0), 24.0, Color("1c1c18"))
-		draw_circle(Vector2(wx, 580.0), 16.0, Color("45453c"))
-		draw_circle(Vector2(wx, 580.0), 5.0, Color("8a8a78"))
-	draw_line(Vector2(874.0, 500.0), Vector2(874.0, 542.0), Color("3a3a30"), 4.0)
-	draw_circle(Vector2(874.0, 546.0), 10.0, Color("1c1c18"))
-	# 舱门：开门时吊在左侧
+	draw_texture_rect(ART_TRANSPORT_PLANE, Rect2(827.0, 414.0, 445.0, 188.0), false)
+	# 舱门沿后机身展开，拉杆保留原来的操作位置。
 	var door_open := 1.0 - _room.hatch_t
-	var opening := Rect2(908.0, 420.0, 76.0, 66.0)
-	draw_rect(opening, Color("1c2018"))
+	var opening := Rect2(931.0, 489.0, 64.0, 44.0)
+	draw_rect(opening, Color("292a20"))
+	draw_rect(opening.grow(-4.0), Color("1e221a"))
+	draw_rect(opening.grow(1.0), Color("a29b72"), false, 1.0)
+	var panel := Rect2(opening.position + Vector2(-46.0, 2.0) * door_open,
+		Vector2(lerpf(opening.size.x, 36.0, door_open), opening.size.y))
+	draw_rect(panel, Color("5d5f46"))
+	draw_rect(panel.grow(-3.0), Color("68694e"), false, 2.0)
+	draw_line(panel.position + Vector2(4.0, 4.0), Vector2(panel.end.x - 4.0, panel.position.y + 4.0),
+		Color(0.73, 0.69, 0.51, 0.63), 1.0)
 	if door_open > 0.02:
-		var door_top := opening.position + Vector2(0.0, -door_open * 6.0)
-		var door_bottom := opening.position + Vector2(-door_open * 44.0, opening.size.y + door_open * 18.0)
-		var door := PackedVector2Array([
-			door_top, door_top + Vector2(opening.size.x, 0.0),
-			door_bottom + Vector2(opening.size.x, 0.0), door_bottom,
-		])
-		draw_colored_polygon(door, Color("4a5036"))
-		draw_polyline(door, Color("777a56"), 2.0, true)
-		# 舱门拉杆
-		var lever := HATCH
-		draw_line(Vector2(opening.position.x - 8.0, opening.end.y - 12.0), lever, Color("2a2a22"), 3.0)
-		draw_circle(lever, 5.0, Color("8a3a2a"))
-		draw_circle(lever, 2.0, Color("d8a060"))
-	else:
-		draw_line(Vector2(opening.position.x, opening.position.y), Vector2(opening.end.x, opening.end.y),
-			Color("777a56"), 1.4)
-		draw_line(Vector2(opening.end.x, opening.position.y), Vector2(opening.position.x, opening.end.y),
-			Color(0.18, 0.20, 0.14, 0.5), 1.0)
+		draw_line(panel.position + Vector2(1.0, 15.0), HATCH, Color("383429"), 2.0)
+		draw_circle(HATCH, 5.0, Color("8a3a2a"))
+		draw_circle(HATCH, 2.0, Color("d8a060"))
 	# 机身货运标签。史料只记「小飞机」，不写机型与航空公司。
-	draw_rect(Rect2(1032.0, 426.0, 44.0, 16.0), Color("e0d6b8"))
-	_text(Vector2(1036.0, 437.0), "合肥", 7, Color("6a3a26"))
-	draw_line(Vector2(1032.0, 430.0), Vector2(1034.0, 430.0), Color("6a3a26"), 2.0)
+	draw_rect(Rect2(1005.0, 502.0, 42.0, 16.0), Color("dfd1ae"))
+	_text(Vector2(1011.0, 513.0), "合肥", 9, Color("6a3a26"))
 	if _room.hatch_closed and _room.lid_locked:
-		draw_circle(Vector2(988.0, 410.0), 4.0, Color("9fe08a"))
-		draw_circle(Vector2(988.0, 410.0), 8.0, Color(0.62, 0.82, 0.48, 0.10))
+		draw_circle(Vector2(988.0, 480.0), 4.0, Color("9fe08a"))
+		draw_circle(Vector2(988.0, 480.0), 8.0, Color(0.62, 0.82, 0.48, 0.10))
 	# 装卸跳板
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(720, 600), Vector2(900, 560), Vector2(900, 574), Vector2(730, 616),
-	]), Color("5a4630"))
-	draw_line(Vector2(724.0, 603.0), Vector2(898.0, 565.0), Color("8a704a"), 2.0)
-	for i in 6:
-		var t := float(i) / 6.0
-		draw_line(Vector2(736.0 + t * 156.0, 598.0 - t * 31.0), Vector2(736.0 + t * 156.0, 610.0 - t * 31.0),
-			Color(0.22, 0.17, 0.10, 0.55), 1.2)
+	var ramp := PackedVector2Array([
+		Vector2(720, 600), Vector2(940, 529), Vector2(940, 543), Vector2(730, 616),
+	])
+	var ramp_uv := PackedVector2Array([Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN])
+	draw_polygon(ramp, PackedColorArray([Color("b6a280")]), ramp_uv, ART_CRATE_LID)
 	# 轮挡
-	for x in [928.0, 1140.0]:
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(x, 602.0), Vector2(x + 22.0, 602.0), Vector2(x + 16.0, 592.0), Vector2(x + 4.0, 592.0),
-		]), Color("6a3f26"))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(1136, 602), Vector2(1155, 602), Vector2(1151, 593), Vector2(1141, 593),
+	]), Color("6a3f26"))
 
 
 func _draw_targets() -> void:
@@ -834,16 +706,11 @@ func _tag(position: Vector2, text: String) -> void:
 
 
 func _draw_sling() -> void:
-	var foot := Vector2(250.0, 610.0)
 	var fork_left := Vector2(224.0, 430.0)
 	var fork_right := Vector2(276.0, 432.0)
 	var cup := _pull if _state == ShotState.AIMING else POUCH
 	_draw_ellipse_shadow(Vector2(250.0, 614.0), Vector2(38.0, 6.0))
-	draw_polyline(PackedVector2Array([fork_left, Vector2(250.0, 455.0), foot]), Color("5f4029"), 14.0, true)
-	draw_line(Vector2(250.0, 455.0), fork_right, Color("5f4029"), 12.0, true)
-	draw_polyline(PackedVector2Array([
-		fork_left + Vector2(2.0, 3.0), Vector2(250.0, 458.0), foot + Vector2(2.0, -1.0),
-	]), Color("a57448"), 4.0, true)
+	draw_texture_rect(ART_LAUNCHER_STAND, Rect2(216.0, 423.0, 68.0, 190.0), false)
 	draw_polyline(PackedVector2Array([fork_left, cup, fork_right]), Color("703c2a"), 5.0, true)
 	if _state == ShotState.READY or _state == ShotState.AIMING:
 		_draw_bearing(cup)
@@ -887,11 +754,7 @@ func _draw_ellipse_shadow(center: Vector2, radius: Vector2) -> void:
 
 
 func _draw_bearing(center: Vector2) -> void:
-	draw_circle(center, Room.PROJECTILE_R, Color("454c50"), true, -1.0, true)
-	draw_circle(center + Vector2(-1.0, -1.0), 13.8, Color("899398"), true, -1.0, true)
-	draw_circle(center + Vector2(-4.0, -5.0), 5.6, Color("d2dadd"), true, -1.0, true)
-	draw_circle(center + Vector2(4.0, 6.0), 3.0, Color("687277"), true, -1.0, true)
-	draw_arc(center, Room.PROJECTILE_R - 2.2, 0.4, 2.4, 12, Color(0.78, 0.86, 0.88, 0.55), 1.3, true)
+	draw_texture_rect(ART_BEARING, Rect2(center - Vector2.ONE * Room.PROJECTILE_R, Vector2.ONE * Room.PROJECTILE_R * 2.0), false)
 
 
 func _text(pos: Vector2, text: String, font_size: int, color: Color) -> void:

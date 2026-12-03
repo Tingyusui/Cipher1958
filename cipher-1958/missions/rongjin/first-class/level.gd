@@ -1,5 +1,34 @@
 extends Control
 
+const ART_BACKGROUND = preload("res://assets/art/missions/first-class/bg_classroom_1978.webp")
+const ART_BLACKBOARD = preload("res://assets/art/missions/first-class/prop_blackboard_1978.png")
+const ART_BOARD_ERASER = preload("res://assets/art/missions/first-class/prop_board_eraser_1978.png")
+const ART_CLOCK = preload("res://assets/art/missions/first-class/prop_clock_1978.png")
+const ART_CLOCK_KEY = preload("res://assets/art/missions/first-class/prop_clock_key_1978.png")
+const ART_WINDOW_SASH = preload("res://assets/art/missions/first-class/prop_window_sash_lower_1978.png")
+const ART_WINDOW_FRAME = preload("res://assets/art/missions/first-class/prop_window_frame_1978.png")
+const ART_CURTAIN_LEFT = preload("res://assets/art/missions/first-class/prop_curtain_left_1978.png")
+const ART_CURTAIN_RIGHT = preload("res://assets/art/missions/first-class/prop_curtain_right_1978.png")
+const ART_WINDOW_LATCH = preload("res://assets/art/missions/first-class/prop_window_latch_1978.png")
+const ART_RULER = preload("res://assets/art/missions/first-class/prop_ruler_1978.png")
+const ART_RULER_NAIL = preload("res://assets/art/missions/first-class/prop_ruler_nail_1978.png")
+const ART_DOOR_FRAME = preload("res://assets/art/missions/first-class/prop_door_frame_1978.png")
+const ART_DOOR_PANEL = preload("res://assets/art/missions/first-class/prop_door_panel_1978.png")
+const ART_DOOR_SIGN = preload("res://assets/art/missions/first-class/prop_door_sign_1978.png")
+const ART_STUDENTS = preload("res://assets/art/missions/first-class/students_1978_group.png")
+const ART_TEACHER_DESK = preload("res://assets/art/missions/first-class/prop_teacher_desk_1978.png")
+const ART_NOTEBOOK = preload("res://assets/art/missions/first-class/prop_notebook_1978.png")
+const ART_NOTEBOOK_STAINED = preload("res://assets/art/missions/first-class/prop_notebook_1978_stained.png")
+const ART_TEXTBOOKS = preload("res://assets/art/missions/first-class/prop_textbooks_1978.png")
+const ART_CHALK_BOX = preload("res://assets/art/missions/first-class/prop_chalk_box_1978.png")
+const ART_INK_PUDDLE = preload("res://assets/art/missions/first-class/prop_ink_puddle_1978.png")
+const ART_INK_BOTTLE = preload("res://assets/art/missions/first-class/prop_ink_bottle_1978.png")
+const ART_BELL = preload("res://assets/art/missions/first-class/prop_bell_1978.png")
+const ART_COMPASS = preload("res://assets/art/missions/first-class/prop_compass_1978.png")
+const ART_CHALK = preload("res://assets/art/missions/first-class/prop_chalk_stub_1978.png")
+const ART_WINDOW_SKY = preload("res://assets/art/missions/first-class/prop_window_sky_1978.webp")
+const ART_BANNER = preload("res://assets/art/missions/first-class/prop_banner_1978.png")
+
 const Room = preload("./classroom.gd")
 const SIZE := Room.SIZE
 const POUCH := Room.POUCH
@@ -62,7 +91,7 @@ func _ready() -> void:
 	_fit_scene()
 	_show_stock()
 	_update_status()
-	_show_toast("先开窗，再对钟；尺挂好，最后打铃", 3.2)
+	_show_toast("先开窗，再对钟；尺挂好，最后打铃", 4.0)
 
 
 func _fit_scene() -> void:
@@ -346,8 +375,9 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("120d09"))
 	draw_set_transform(_scene_offset, 0.0, Vector2.ONE * _scene_scale)
 
-	_draw_back_wall()
-	_draw_floor()
+	draw_texture_rect(ART_BACKGROUND, Rect2(Vector2.ZERO, SIZE), false)
+	draw_texture_rect(ART_BANNER, Rect2(438.0, 86.0, 478.0, 44.0), false)
+	_text(Vector2(598.0, 115.0), "好好学习　天天向上", 18, Color("efdbad"))
 	_draw_bulletin()
 	_draw_window()
 	_draw_blackboard()
@@ -355,7 +385,6 @@ func _draw() -> void:
 	_draw_ruler()
 	_draw_door()
 	_draw_teacher_desk()
-	_draw_student_desks()
 	_draw_targets()
 	_draw_compass()
 	_draw_effects()
@@ -382,49 +411,6 @@ func _draw() -> void:
 	draw_line(Vector2(0.0, 72.0), Vector2(size.x, 72.0), Color(0.66, 0.49, 0.28, 0.55), 1.5)
 
 
-func _draw_back_wall() -> void:
-	draw_rect(Rect2(0.0, 0.0, SIZE.x, 470.0), Color("d8c5a2"))
-	for x in range(0, 1281, 160):
-		draw_line(Vector2(float(x), 0.0), Vector2(float(x), 470.0), Color(0.55, 0.45, 0.32, 0.10), 1.0)
-	for y in [184.0, 288.0, 392.0]:
-		draw_line(Vector2(0.0, y), Vector2(SIZE.x, y), Color(0.55, 0.45, 0.32, 0.06), 1.0)
-	# 墙裙与压条
-	draw_rect(Rect2(0.0, 470.0, SIZE.x, 150.0), Color("6f7a62"))
-	draw_rect(Rect2(0.0, 466.0, SIZE.x, 8.0), Color("4e583f"))
-	draw_line(Vector2(0.0, 470.0), Vector2(SIZE.x, 470.0), Color("9aa38a"), 1.5)
-	for x in range(0, 1281, 96):
-		draw_line(Vector2(float(x), 474.0), Vector2(float(x), 620.0), Color(0.12, 0.16, 0.10, 0.18), 1.0)
-
-	# 黑板上的红布横幅
-	var banner := PackedVector2Array([
-		Vector2(486.0, 76.0), Vector2(954.0, 76.0), Vector2(958.0, 104.0),
-		Vector2(946.0, 112.0), Vector2(494.0, 110.0), Vector2(482.0, 102.0),
-	])
-	draw_colored_polygon(banner, Color("9c3226"))
-	draw_polyline(PackedVector2Array([
-		Vector2(486.0, 76.0), Vector2(954.0, 76.0), Vector2(958.0, 104.0),
-		Vector2(946.0, 112.0), Vector2(494.0, 110.0), Vector2(482.0, 102.0), Vector2(486.0, 76.0),
-	]), Color("6e2119"), 2.0, true)
-	_text(Vector2(604.0, 100.0), "好好学习  天天向上", 22, Color("f2e2c4"))
-	for x in [488.0, 952.0]:
-		draw_line(Vector2(x, 76.0), Vector2(x + (-4.0 if x < 700.0 else 4.0), 64.0), Color("8a2a20"), 2.0)
-		draw_circle(Vector2(x + (-4.0 if x < 700.0 else 4.0), 64.0), 3.0, Color("c9a55f"))
-
-
-func _draw_floor() -> void:
-	draw_rect(Rect2(0.0, 620.0, SIZE.x, 100.0), Color("8a5b3a"))
-	for y in [648.0, 678.0, 708.0]:
-		draw_line(Vector2(0.0, y), Vector2(SIZE.x, y), Color(0.24, 0.14, 0.08, 0.42), 1.4)
-	for x in range(-40, 1320, 110):
-		draw_line(Vector2(float(x), 620.0), Vector2(float(x) + 40.0, 720.0),
-			Color(0.24, 0.14, 0.08, 0.24), 1.0)
-	draw_rect(Rect2(0.0, 612.0, SIZE.x, 8.0), Color("5a3a24"))
-	if _room.window_swing > 0.05:
-		var light := 0.05 + 0.05 * _room.window_swing
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(190.0, 620.0), Vector2(520.0, 620.0),
-			Vector2(720.0, 720.0), Vector2(280.0, 720.0),
-		]), Color(1.0, 0.86, 0.58, light))
 
 
 func _draw_bulletin() -> void:
@@ -459,25 +445,8 @@ func _draw_window() -> void:
 	var outer := Rect2(58.0, 92.0, 194.0, 248.0)
 	draw_rect(outer.grow(8.0), Color(0.18, 0.12, 0.07, 0.22))
 	draw_rect(outer, Color("5a3e28"))
-	draw_rect(outer.grow(-8.0), Color("0e1822"))
 
-	# 窗外：清晨的天、远处的屋顶和树
-	for i in 8:
-		var t := float(i) / 7.0
-		draw_rect(Rect2(66.0, 100.0 + t * 232.0, 178.0, 232.0 / 7.0 + 1.0),
-			Color("a9c8d4").lerp(Color("ead8b8"), t))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(66.0, 250.0), Vector2(244.0, 250.0), Vector2(244.0, 286.0), Vector2(66.0, 286.0),
-	]), Color("8a9a8a"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(88.0, 250.0), Vector2(116.0, 228.0), Vector2(144.0, 250.0),
-	]), Color("5e5a48"))
-	draw_rect(Rect2(96.0, 250.0, 40.0, 30.0), Color("6e6650"))
-	draw_rect(Rect2(106.0, 258.0, 8.0, 8.0), Color("c9c0a0"))
-	draw_circle(Vector2(205.0, 238.0), 18.0, Color("6e7d5e"))
-	draw_rect(Rect2(203.0, 252.0, 4.0, 26.0), Color("5a4830"))
-	draw_circle(Vector2(190.0, 246.0), 12.0, Color("7a8a66"))
-	draw_circle(Vector2(220.0, 246.0), 13.0, Color("65745a"))
+	draw_texture_rect(ART_WINDOW_SKY, Rect2(66.0, 100.0, 178.0, 232.0), false)
 
 	# 上下两扇窗；开窗时下扇向上滑。玻璃只叠一层薄光，不能盖住窗外。
 	var lower_top := 210.0 - open * 86.0
@@ -485,43 +454,18 @@ func _draw_window() -> void:
 	if open > 0.02:
 		draw_rect(Rect2(66.0, lower_top + 110.0, 178.0, 232.0 - (lower_top + 110.0) + 6.0),
 			Color(0.98, 0.90, 0.70, 0.26))
-	draw_rect(Rect2(66.0, lower_top, 178.0, 118.0), Color(0.62, 0.78, 0.80, 0.07))
-	draw_line(Vector2(76.0, lower_top + 12.0), Vector2(130.0, lower_top + 74.0),
-		Color(1.0, 1.0, 0.94, 0.12), 2.0)
-	draw_line(Vector2(82.0, lower_top + 10.0), Vector2(112.0, lower_top + 54.0),
-		Color(1.0, 1.0, 0.94, 0.08), 1.0)
-
-	# 窗框与窗棂
-	draw_rect(Rect2(66.0, 100.0, 6.0, 232.0), Color("6b4a2e"))
-	draw_rect(Rect2(238.0, 100.0, 6.0, 232.0), Color("6b4a2e"))
-	draw_rect(Rect2(66.0, 100.0, 178.0, 6.0), Color("6b4a2e"))
-	draw_rect(Rect2(66.0, 326.0, 178.0, 6.0), Color("6b4a2e"))
-	draw_rect(Rect2(152.0, 100.0, 5.0, 110.0), Color("4e3624"))
-	draw_rect(Rect2(152.0, lower_top + 4.0, 5.0, 110.0), Color("4e3624"))
-	draw_rect(Rect2(66.0, 206.0, 178.0, 5.0), Color("4e3624"))
-	draw_rect(Rect2(70.0, lower_top + 112.0, 170.0, 5.0), Color("4e3624"))
-	draw_rect(Rect2(52.0, 338.0, 206.0, 10.0), Color("6b452b"))
-	draw_rect(Rect2(52.0, 338.0, 206.0, 3.0), Color("a07a4e"))
+	draw_texture_rect(ART_WINDOW_SASH, Rect2(66.0, lower_top, 178.0, 118.0), false)
+	draw_texture_rect(ART_WINDOW_FRAME, outer, false)
 
 	# 窗帘
 	var flutter := sin(_room.elapsed * 2.6) * (2.0 + 5.0 * open)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(48.0, 92.0), Vector2(70.0, 98.0), Vector2(66.0, 246.0),
-		Vector2(58.0 + flutter, 348.0), Vector2(42.0, 352.0), Vector2(38.0, 230.0),
-	]), Color("5c6f78"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(238.0, 92.0), Vector2(218.0, 98.0), Vector2(222.0, 246.0),
-		Vector2(230.0 - flutter, 348.0), Vector2(246.0, 352.0), Vector2(252.0, 230.0),
-	]), Color("5c6f78"))
-	draw_line(Vector2(52.0, 108.0), Vector2(48.0, 344.0), Color(0.18, 0.24, 0.26, 0.45), 1.2)
-	draw_line(Vector2(230.0, 108.0), Vector2(236.0, 344.0), Color(0.18, 0.24, 0.26, 0.45), 1.2)
+	draw_texture_rect(ART_CURTAIN_LEFT, Rect2(39.0 + flutter * 0.35, 94.0, 32.0, 256.0), false)
+	draw_texture_rect(ART_CURTAIN_RIGHT, Rect2(231.0 - flutter * 0.35, 94.0, 30.0, 256.0), false)
 	draw_rect(Rect2(38.0, 90.0, 214.0, 7.0), Color("4e3624"))
 
 	# 窗销：随下扇一起抬起
 	var latch_y := 320.0 - open * 86.0
-	draw_rect(Rect2(147.0, latch_y - 4.0, 18.0, 8.0), Color("2e2a22"))
-	draw_rect(Rect2(151.0, latch_y - 3.0, 10.0, 5.0), Color("c9a55f"))
-	draw_circle(Vector2(156.0, latch_y), 2.2, Color("6b4a2e"))
+	draw_texture_rect(ART_WINDOW_LATCH, Rect2(142.0, latch_y - 8.0, 26.0, 16.0), false)
 
 	if open > 0.02:
 		draw_colored_polygon(PackedVector2Array([
@@ -538,11 +482,7 @@ func _draw_window() -> void:
 func _draw_blackboard() -> void:
 	var frame := Rect2(462.0, 142.0, 536.0, 298.0)
 	draw_rect(Rect2(frame.position + Vector2(6.0, 8.0), frame.size), Color(0.18, 0.12, 0.07, 0.24))
-	draw_rect(frame, Color("5a3e28"))
-	draw_rect(frame.grow(-10.0), Color("2e4a3b"))
-	draw_rect(frame.grow(-10.0), Color(0.30, 0.42, 0.34, 0.18))
-	draw_rect(Rect2(474.0, 428.0, 512.0, 8.0), Color("4e3624"))
-	draw_rect(Rect2(474.0, 428.0, 512.0, 3.0), Color("8a633c"))
+	draw_texture_rect(ART_BLACKBOARD, frame, false)
 
 	# 黑板上的粉笔字
 	_text(Vector2(500.0, 206.0), "少年班", 24, Color(0.94, 0.91, 0.80, 0.78))
@@ -559,24 +499,15 @@ func _draw_blackboard() -> void:
 			Color(0.90, 0.87, 0.74, 0.15 + float(i) * 0.03), 1.0)
 
 	# 黑板槽里的板擦与粉笔
-	draw_rect(Rect2(892.0, 414.0, 54.0, 14.0), Color("3a2a1c"))
-	draw_rect(Rect2(896.0, 409.0, 46.0, 8.0), Color("5e4a34"))
-	draw_rect(Rect2(900.0, 411.0, 38.0, 4.0), Color("8a6a42"))
-	draw_rect(Rect2(486.0, 418.0, 22.0, 6.0), Color("e8dfc8"))
-	draw_rect(Rect2(514.0, 419.0, 14.0, 5.0), Color("d8cdb4"))
+	draw_texture_rect(ART_BOARD_ERASER, Rect2(894.0, 406.0, 50.0, 22.0), false)
+	draw_texture_rect(ART_CHALK, Rect2(486.0, 416.0, 22.0, 9.0), false)
+	draw_texture_rect(ART_CHALK, Rect2(514.0, 418.0, 14.0, 7.0), false, Color("e0d7c1"))
 
 
 func _draw_clock() -> void:
 	var center := Vector2(1050.0, 180.0)
 	draw_circle(center + Vector2(4.0, 6.0), 46.0, Color(0.18, 0.12, 0.07, 0.24))
-	draw_circle(center, 44.0, Color("4e3624"))
-	draw_circle(center, 38.0, Color("8a633c"))
-	draw_circle(center, 35.0, Color("efe5cd"))
-	draw_circle(center, 33.0, Color("f4ecd8"))
-	for i in 12:
-		var angle := -PI / 2.0 + float(i) * TAU / 12.0
-		draw_line(center + Vector2.from_angle(angle) * 26.0, center + Vector2.from_angle(angle) * 31.0,
-			Color("5a4630"), 1.6)
+	draw_texture_rect(ART_CLOCK, Rect2(center - Vector2(44.0, 44.0), Vector2(88.0, 88.0)), false)
 	var minute_total := 40.0 + (_room.clock_time / 60.0 if _room.clock_set else 0.0)
 	var hour_angle := -PI / 2.0 + (7.0 + minute_total / 60.0) / 12.0 * TAU
 	var minute_angle := -PI / 2.0 + fmod(minute_total, 60.0) / 60.0 * TAU
@@ -588,11 +519,7 @@ func _draw_clock() -> void:
 	draw_circle(center, 2.8, Color("8a3225"))
 
 	# 钟面下的上弦钥匙
-	var key_y := 228.0
-	draw_rect(Rect2(1046.0, 214.0, 8.0, 16.0), Color("4e3a24"))
-	draw_circle(Vector2(1050.0, key_y), 7.0, Color("c9a55f"))
-	draw_circle(Vector2(1050.0, key_y), 4.0, Color("4e3a24"))
-	draw_circle(Vector2(1050.0, key_y), 2.0, Color("f0d4a2"))
+	draw_texture_rect(ART_CLOCK_KEY, Rect2(1041.0, 214.0, 18.0, 22.0), false)
 	if _room.clock_set:
 		draw_circle(Vector2(1068.0, 214.0), 3.0, Color("9fe08a"))
 
@@ -600,34 +527,20 @@ func _draw_clock() -> void:
 func _draw_ruler() -> void:
 	var nail := RULER_NAIL
 	draw_circle(nail + Vector2(2.0, 3.0), 6.0, Color(0.18, 0.12, 0.07, 0.20))
-	draw_circle(nail, 5.0, Color("2e2a22"))
-	draw_circle(nail + Vector2(-1.0, -1.0), 2.0, Color("b8b49c"))
+	draw_texture_rect(ART_RULER_NAIL, Rect2(nail - Vector2(7.0, 7.0), Vector2(14.0, 14.0)), false)
 
 	var fall := _room.ruler_fall
 	var top := Vector2(720.0, 126.0).lerp(Vector2(620.0, 430.0), fall)
-	var direction := Vector2.from_angle(lerpf(PI / 2.0, 0.0, fall))
-	var bottom := top + direction * 170.0
-	var side := Vector2(-direction.y, direction.x)
-	draw_line(top + side * 3.0, bottom + side * 3.0, Color(0.18, 0.12, 0.07, 0.20), 24.0, true)
-	draw_line(top, bottom, Color("6b4a2e"), 22.0, true)
-	draw_line(top, bottom, Color("b08a55"), 16.0, true)
-	draw_line(top + side * 7.0, bottom + side * 7.0, Color("d0aa72"), 2.0, true)
-	draw_line(top - side * 8.0, bottom - side * 8.0, Color("4e3624"), 2.0, true)
-	for i in range(1, 11):
-		var mark := top + direction * (float(i) * 15.0)
-		var length := 7.0 if i % 5 == 0 else 4.0
-		draw_line(mark - side * length, mark + side * length, Color(0.22, 0.14, 0.08, 0.55), 1.2)
-	if fall < 0.02:
-		draw_line(nail + Vector2(0.0, 5.0), top + side * 2.0, Color("7a5a3a"), 1.2)
-		draw_circle(top + direction * 5.0, 3.0, Color("4e3624"))
+	var angle := -fall * PI / 2.0
+	draw_set_transform(_scene_offset + top * _scene_scale, angle, Vector2.ONE * _scene_scale)
+	draw_texture_rect(ART_RULER, Rect2(-11.0, -5.0, 22.0, 170.0), false)
+	draw_set_transform(_scene_offset, 0.0, Vector2.ONE * _scene_scale)
 
 
 func _draw_door() -> void:
 	var frame := Rect2(1108.0, 248.0, 136.0, 372.0)
 	draw_rect(Rect2(frame.position + Vector2(6.0, -4.0), frame.size), Color(0.18, 0.12, 0.07, 0.22))
-	draw_rect(frame.grow(7.0), Color("4e3624"))
-	draw_rect(frame, Color("6b4a2e"))
-	draw_rect(frame.grow(-8.0), Color("d8c9a8"))
+	draw_rect(frame, Color("4d3b27"))
 
 	var open := _room.door_open
 	if open > 0.03:
@@ -640,23 +553,13 @@ func _draw_door() -> void:
 				Color(0.62, 0.52, 0.34, 0.12), 1.0)
 		_draw_students(open)
 
+	draw_texture_rect(ART_DOOR_FRAME, frame.grow(6.0), false)
 	var panel_width := 120.0 * (1.0 - clampf(open / 0.95, 0.0, 1.0))
 	if panel_width > 2.0:
-		draw_rect(Rect2(1116.0, 256.0, panel_width, 356.0), Color("6b4a2e"))
-		if panel_width > 10.0:
-			draw_rect(Rect2(1122.0, 262.0, panel_width - 12.0, 344.0), Color("7d5836"))
-		if panel_width > 52.0:
-			draw_rect(Rect2(1128.0, 274.0, panel_width - 24.0, 84.0), Color("c9d2c8"))
-			draw_rect(Rect2(1128.0, 274.0, panel_width - 24.0, 84.0), Color(0.92, 0.90, 0.78, 0.18))
+		draw_texture_rect(ART_DOOR_PANEL, Rect2(1116.0, 256.0, panel_width, 356.0), false)
 		if panel_width > 62.0:
-			draw_rect(Rect2(1136.0, 374.0, panel_width - 40.0, 32.0), Color("efe2c4"))
+			draw_texture_rect(ART_DOOR_SIGN, Rect2(1136.0, 374.0, panel_width - 40.0, 32.0), false)
 			_text(Vector2(1146.0, 396.0), "少年班", 15, Color("5a3e28"))
-		draw_circle(Vector2(1116.0 + panel_width - 16.0, 480.0), 4.5, Color("c9a55f"))
-		draw_circle(Vector2(1115.0 + panel_width - 16.0, 479.0), 1.8, Color("f0d4a2"))
-	else:
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(1232.0, 256.0), Vector2(1250.0, 268.0), Vector2(1250.0, 600.0), Vector2(1232.0, 610.0),
-		]), Color("6b4a2e"))
 	if open > 0.03:
 		draw_colored_polygon(PackedVector2Array([
 			Vector2(1108.0, 620.0), Vector2(1250.0, 620.0),
@@ -670,131 +573,34 @@ func _draw_students(open: float) -> void:
 		return
 	draw_circle(Vector2(1176.0, 470.0), 92.0, Color(1.0, 0.92, 0.70, 0.06 * reveal))
 	draw_rect(Rect2(1122.0, 604.0, 108.0, 12.0), Color(0.30, 0.22, 0.13, 0.18 * reveal))
-	var palettes := [
-		Color("6b7f8a"), Color("8a5a4a"), Color("5e6b4e"),
-		Color("7a6a8a"), Color("a8845a"), Color("5e5a6e"),
-	]
-	# 门里的人群只画头肩、压暗后退；前排三个亮色孩子走出门来
-	var crowd := [
-		{"head_y": 352.0, "head": 8.6, "width": 20.0, "xs": [1134.0, 1157.0, 1180.0, 1202.0]},
-		{"head_y": 344.0, "head": 7.8, "width": 18.0, "xs": [1128.0, 1150.0, 1172.0, 1194.0, 1216.0]},
-		{"head_y": 337.0, "head": 7.2, "width": 17.0, "xs": [1136.0, 1158.0, 1180.0, 1202.0, 1222.0]},
-		{"head_y": 331.0, "head": 6.6, "width": 15.0, "xs": [1142.0, 1164.0, 1186.0, 1208.0]},
-	]
-	var seed := 0
-	for row in crowd:
-		var xs: Array = row["xs"]
-		for x in xs:
-			var tint: Color = palettes[seed % palettes.size()].darkened(0.45)
-			tint.a = reveal * 0.72
-			var head_y := float(row["head_y"])
-			var head_r := float(row["head"])
-			draw_line(Vector2(float(x), head_y + head_r * 0.8), Vector2(float(x), 606.0), tint,
-				float(row["width"]), true)
-			draw_circle(Vector2(float(x), head_y), head_r, Color(0.74, 0.58, 0.45, reveal * 0.85))
-			draw_circle(Vector2(float(x), head_y - head_r * 0.28), head_r * 0.95,
-				Color(0.22, 0.16, 0.12, reveal * 0.85))
-			seed += 1
-	_draw_student(1148.0, 614.0, 246.0, 27.0, 12.5, palettes[0], reveal * 0.94, true, true)
-	_draw_student(1178.0, 614.0, 252.0, 26.0, 12.5, palettes[1], reveal * 0.94, false, false)
-	_draw_student(1208.0, 614.0, 256.0, 27.0, 12.5, palettes[4], reveal * 0.94, true, true)
+	draw_texture_rect(ART_STUDENTS, Rect2(1118.0, 306.0, 116.0, 308.0), false, Color(1.0, 1.0, 1.0, reveal))
 
-
-func _draw_student(x: float, foot: float, height: float, body_w: float, head_r: float,
-		body_color: Color, alpha: float, scarf: bool, detail: bool) -> void:
-	var skin := Color(0.88, 0.72, 0.56, alpha)
-	var hair := Color(0.16, 0.12, 0.10, alpha)
-	var head := Vector2(x, foot - height)
-	var neck := head.y + head_r * 0.85
-	var hip := foot - height * 0.34
-	var shade := Color(body_color.r * 0.70, body_color.g * 0.70, body_color.b * 0.70, alpha)
-	draw_line(Vector2(x, neck + 2.0), Vector2(x, hip + 3.0),
-		Color(body_color.r, body_color.g, body_color.b, alpha), body_w, true)
-	var leg_w := maxf(3.2, body_w * 0.26)
-	draw_line(Vector2(x - body_w * 0.20, hip), Vector2(x - body_w * 0.22, foot), shade, leg_w, true)
-	draw_line(Vector2(x + body_w * 0.20, hip), Vector2(x + body_w * 0.22, foot), shade, leg_w, true)
-	draw_line(Vector2(x - body_w * 0.32, foot), Vector2(x - body_w * 0.04, foot), hair, 3.2, true)
-	draw_line(Vector2(x + body_w * 0.04, foot), Vector2(x + body_w * 0.32, foot), hair, 3.2, true)
-	draw_circle(head, head_r, skin)
-	draw_circle(head + Vector2(0.0, -head_r * 0.30), head_r * 0.94, hair)
-	if detail:
-		draw_circle(head + Vector2(-head_r * 0.34, head_r * 0.20), maxf(1.4, head_r * 0.13), hair)
-		draw_circle(head + Vector2(head_r * 0.34, head_r * 0.20), maxf(1.4, head_r * 0.13), hair)
-	if scarf:
-		draw_circle(head + Vector2(-head_r * 0.95, head_r * 0.15), head_r * 0.34, hair)
-		draw_circle(head + Vector2(head_r * 0.95, head_r * 0.15), head_r * 0.34, hair)
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(x - body_w * 0.30, neck + 1.0), Vector2(x + body_w * 0.30, neck + 1.0),
-			Vector2(x, neck + head_r * 0.75),
-		]), Color(0.72, 0.18, 0.14, alpha))
-	draw_line(Vector2(x + body_w * 0.40, neck + 3.0), Vector2(x + body_w * 0.40, hip),
-		Color(1.0, 0.90, 0.70, 0.12 * alpha), 2.0, true)
 
 
 func _draw_teacher_desk() -> void:
 	var desk := Rect2(140.0, 520.0, 330.0, 100.0)
 	draw_rect(Rect2(desk.position + Vector2(8.0, 10.0), Vector2(desk.size.x, 18.0)),
 		Color(0.18, 0.12, 0.07, 0.22))
-	draw_rect(desk, Color("5e3e28"))
-	draw_rect(Rect2(140.0, 520.0, 330.0, 12.0), Color("8a633c"))
-	draw_rect(Rect2(140.0, 520.0, 330.0, 3.0), Color("b0875a"))
-	for x in [152.0, 458.0]:
-		draw_rect(Rect2(x, 532.0, 18.0, 88.0), Color("4e3624"))
-	draw_rect(Rect2(170.0, 548.0, 214.0, 40.0), Color("4e3624"))
-	draw_rect(Rect2(176.0, 553.0, 202.0, 30.0), Color("6b4a2e"))
-	draw_circle(Vector2(277.0, 570.0), 5.0, Color("c9a55f"))
-	draw_circle(Vector2(276.0, 569.0), 2.0, Color("f0d4a2"))
+	draw_texture_rect(ART_TEACHER_DESK, desk, false)
 	_text(Vector2(238.0, 606.0), "备课笔记", 10, Color("d8c49a"))
 
-	# 摊开的备课本
-	draw_rect(Rect2(310.0, 498.0, 62.0, 20.0), Color("d8c8a8"))
-	draw_line(Vector2(341.0, 499.0), Vector2(341.0, 517.0), Color(0.45, 0.36, 0.24, 0.45), 1.0)
-	for i in 3:
-		draw_line(Vector2(315.0, 503.0 + float(i) * 4.0), Vector2(337.0, 503.0 + float(i) * 4.0),
-			Color(0.30, 0.24, 0.18, 0.40), 0.7)
-		draw_line(Vector2(346.0, 503.0 + float(i) * 4.0), Vector2(368.0, 503.0 + float(i) * 4.0),
-			Color(0.30, 0.24, 0.18, 0.40), 0.7)
-	draw_line(Vector2(370.0, 496.0), Vector2(380.0, 512.0), Color("a83828"), 2.0)
-
-	# 二十一本课本
-	for i in 6:
-		draw_rect(Rect2(284.0 + float(i), 490.0 - float(i) * 4.0, 32.0, 5.0),
-			[Color("4f6470"), Color("6b4a3a"), Color("5a6650"), Color("7a6a52")][i % 4])
-	draw_rect(Rect2(284.0, 466.0, 38.0, 7.0), Color("e8dcc0"))
-	_text(Vector2(292.0, 472.0), "21", 7, Color("6b4a2e"))
-
-	# 粉笔盒
-	draw_rect(Rect2(224.0, 500.0, 34.0, 18.0), Color("7a5a3a"))
-	draw_rect(Rect2(226.0, 502.0, 30.0, 12.0), Color("c9b48a"))
-	for i in 4:
-		draw_line(Vector2(228.0 + float(i) * 7.0, 503.0), Vector2(230.0 + float(i) * 7.0, 512.0),
-			Color("f0e8d6"), 3.0)
-	_text(Vector2(228.0, 520.0), "粉笔", 8, Color("6b4a2e"))
+	var paper := ART_NOTEBOOK_STAINED if _room.ink_spilled else ART_NOTEBOOK
+	draw_texture_rect(paper, Rect2(310.0, 498.0, 62.0, 20.0), false)
+	draw_texture_rect(ART_TEXTBOOKS, Rect2(284.0, 466.0, 38.0, 30.0), false)
+	_text(Vector2(291.0, 482.0), "21", 8, Color("eee1c8"))
+	draw_texture_rect(ART_CHALK_BOX, Rect2(224.0, 500.0, 34.0, 18.0), false)
 
 	if _room.ink_spilled:
 		var spread := _room.ink_tilt
-		var puddle := PackedVector2Array()
-		for i in 14:
-			var angle := float(i) / 14.0 * TAU
-			puddle.append(Vector2(360.0, 518.0) + Vector2(cos(angle) * (8.0 + 34.0 * spread),
-				sin(angle) * (3.0 + 9.0 * spread)))
-		draw_colored_polygon(puddle, Color(0.08, 0.12, 0.17, 0.82))
-		draw_circle(Vector2(360.0, 518.0), 4.0 + 6.0 * spread, Color(0.12, 0.20, 0.28, 0.68))
-		draw_line(Vector2(350.0, 520.0), Vector2(340.0, 536.0), Color(0.08, 0.12, 0.17, 0.55), 2.0)
-		draw_rect(Rect2(318.0, 502.0, 40.0, 12.0), Color(0.12, 0.18, 0.24, 0.55))
+		var spill_size := Vector2(16.0 + 64.0 * spread, 6.0 + 18.0 * spread)
+		draw_texture_rect(ART_INK_PUDDLE, Rect2(Vector2(360.0, 518.0) - spill_size * 0.5, spill_size), false)
 
 	# 墨水瓶
 	var bottle_angle := -0.55 * _room.ink_tilt
 	var bottle_shift := Vector2(5.0, 3.0) * _room.ink_tilt
 	draw_set_transform(_scene_offset + (INK_BOTTLE + bottle_shift) * _scene_scale, bottle_angle,
 		Vector2.ONE * _scene_scale)
-	draw_rect(Rect2(-7.0, -13.0, 14.0, 24.0), Color("1b2733"))
-	draw_rect(Rect2(-5.0, -11.0, 10.0, 20.0), Color("26384a"))
-	draw_rect(Rect2(-4.0, -20.0, 8.0, 8.0), Color("1b2733"))
-	draw_rect(Rect2(-5.0, -22.0, 10.0, 4.0), Color("8a6a42"))
-	draw_rect(Rect2(-4.0, -14.0, 8.0, 6.0), Color("d8c8a8"))
-	_text(Vector2(-3.0, -9.0), "墨", 7, Color("2a1c13"))
-	draw_line(Vector2(-5.0, -5.0), Vector2(-2.0, -5.0), Color(0.6, 0.7, 0.8, 0.35), 1.0)
+	draw_texture_rect(ART_INK_BOTTLE, Rect2(-8.0, -20.0, 16.0, 31.0), false)
 	draw_set_transform(_scene_offset, 0.0, Vector2.ONE * _scene_scale)
 
 	# 铃绳：三样没齐时系在桌钩上，齐了才解开
@@ -809,36 +615,9 @@ func _draw_teacher_desk() -> void:
 	# 手铃：以铃柄为轴摆动
 	draw_set_transform(_scene_offset + BELL_HANDLE * _scene_scale, _room.bell_swing,
 		Vector2.ONE * _scene_scale)
-	draw_rect(Rect2(-3.5, 0.0, 7.0, 16.0), Color("6b452b"))
-	draw_rect(Rect2(-5.0, 12.0, 10.0, 4.0), Color("4e3624"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(-4.0, 16.0), Vector2(4.0, 16.0), Vector2(12.0, 38.0), Vector2(18.0, 46.0),
-		Vector2(-18.0, 46.0), Vector2(-12.0, 38.0),
-	]), Color("c9a55f"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(-2.0, 18.0), Vector2(2.0, 18.0), Vector2(9.0, 38.0), Vector2(13.0, 43.0),
-		Vector2(-13.0, 43.0), Vector2(-9.0, 38.0),
-	]), Color("e0bd7a"))
-	draw_rect(Rect2(-19.0, 44.0, 38.0, 4.0), Color("8a6a3e"))
-	draw_circle(Vector2(0.0, 48.0), 3.0, Color("4e3a24"))
-	draw_line(Vector2(-15.0, 20.0), Vector2(-9.0, 40.0), Color(1.0, 0.92, 0.68, 0.35), 1.5)
+	draw_texture_rect(ART_BELL, Rect2(-19.0, 0.0, 38.0, 52.0), false)
 	draw_set_transform(_scene_offset, 0.0, Vector2.ONE * _scene_scale)
 
-
-func _draw_student_desks() -> void:
-	for i in 3:
-		var x := 520.0 + float(i) * 194.0
-		draw_rect(Rect2(x + 5.0, 682.0, 166.0, 9.0), Color(0.18, 0.12, 0.07, 0.22))
-		draw_rect(Rect2(x, 670.0, 166.0, 12.0), Color("6b4a2e"))
-		draw_rect(Rect2(x, 670.0, 166.0, 3.0), Color("9a744a"))
-		draw_rect(Rect2(x + 8.0, 682.0, 150.0, 38.0), Color("4e3624"))
-		for leg_x in [x + 12.0, x + 148.0]:
-			draw_rect(Rect2(leg_x, 690.0, 8.0, 30.0), Color("3a2819"))
-		draw_rect(Rect2(x + 26.0, 664.0, 50.0, 6.0), Color("d8c8a8"))
-		draw_rect(Rect2(x + 30.0, 661.0, 42.0, 4.0), Color("e8dcc0"))
-		draw_circle(Vector2(x + 116.0, 666.0), 3.2, Color("2a2721"))
-		draw_rect(Rect2(x + 112.0, 658.0, 8.0, 8.0), Color("2a2721"))
-		draw_line(Vector2(x + 140.0, 664.0), Vector2(x + 152.0, 668.0), Color("a83828"), 1.4)
 
 
 func _draw_targets() -> void:
@@ -877,27 +656,12 @@ func _tag(position: Vector2, text: String, tint := Color("e6cfa2")) -> void:
 
 
 func _draw_compass() -> void:
-	var hinge := POUCH
 	var left_tip := Vector2(216.0, 402.0)
 	var right_tip := Vector2(284.0, 404.0)
 	var cup := _pull if _state == ShotState.AIMING else POUCH
 	_draw_ellipse_shadow(Vector2(250.0, 524.0), Vector2(44.0, 7.0))
 
-	draw_line(hinge, left_tip, Color("464a45"), 9.0, true)
-	draw_line(hinge, right_tip, Color("464a45"), 9.0, true)
-	draw_line(hinge + Vector2(-1.0, 0.0), left_tip + Vector2(-1.0, 0.0), Color("9a9e92"), 3.0, true)
-	draw_line(hinge + Vector2(1.0, 0.0), right_tip + Vector2(1.0, 0.0), Color("9a9e92"), 3.0, true)
-	draw_line(left_tip, left_tip + Vector2(-2.0, -14.0), Color("b9bdb2"), 3.0, true)
-	draw_line(right_tip, right_tip + Vector2(3.0, -15.0), Color("6b4a2e"), 5.0, true)
-	draw_circle(left_tip + Vector2(-2.0, -14.0), 2.0, Color("d8dcd0"))
-
-	draw_circle(hinge, 13.0, Color("2e312c"))
-	draw_circle(hinge, 9.0, Color("c9a55f"))
-	draw_circle(hinge, 4.0, Color("5a4a2e"))
-	for i in 8:
-		var angle := float(i) / 8.0 * TAU
-		draw_line(hinge + Vector2.from_angle(angle) * 10.0, hinge + Vector2.from_angle(angle) * 13.0,
-			Color("8a8e82"), 1.2)
+	draw_texture_rect(ART_COMPASS, Rect2(211.0, 388.0, 78.0, 100.0), false)
 
 	draw_polyline(PackedVector2Array([left_tip, cup, right_tip]), Color("7a4a2a"), 5.0, true)
 	draw_polyline(PackedVector2Array([left_tip, cup, right_tip]), Color("b98a58"), 2.0, true)
@@ -907,16 +671,9 @@ func _draw_compass() -> void:
 
 
 func _draw_chalk(center: Vector2, angle: float) -> void:
-	var dir := Vector2.from_angle(angle)
-	var start := center - dir * 7.0
-	var finish := center + dir * 7.0
-	draw_line(start, finish, Color(0.18, 0.14, 0.10, 0.20), 15.0, true)
-	draw_line(start, finish, Color("f0e8d6"), 13.0, true)
-	draw_line(start, finish, Color("fffaf0"), 6.0, true)
-	draw_circle(finish, 6.5, Color("e8dfc8"))
-	draw_circle(finish, 4.8, Color("f5eedd"))
-	draw_circle(start, 5.5, Color("d8ceb8"))
-	draw_circle(center + dir * 2.0, 1.6, Color(1.0, 0.99, 0.94, 0.55))
+	draw_set_transform(_scene_offset + center * _scene_scale, angle, Vector2.ONE * _scene_scale)
+	draw_texture_rect(ART_CHALK, Rect2(-15.0, -7.5, 30.0, 15.0), false)
+	draw_set_transform(_scene_offset, 0.0, Vector2.ONE * _scene_scale)
 
 
 func _draw_effects() -> void:

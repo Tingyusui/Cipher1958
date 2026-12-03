@@ -1,5 +1,16 @@
 extends Control
 
+const ART_LAUNCHER_STAND = preload("res://assets/art/missions/roof-radio/prop_launcher_stand.png")
+const ART_BACKGROUND = preload("res://assets/art/missions/roof-radio/bg_beijing_rooftops_1958.webp")
+const ART_STONE = preload("res://assets/art/missions/roof-radio/prop_stone.png")
+const ART_TOOLBOX = preload("res://assets/art/missions/roof-radio/prop_toolbox.png")
+const ART_GENERATOR = preload("res://assets/art/missions/roof-radio/prop_generator.png")
+const ART_TRANSMITTER = preload("res://assets/art/missions/roof-radio/prop_transmitter.png")
+const ART_HORN = preload("res://assets/art/missions/roof-radio/prop_horn.png")
+const ART_STAIRWELL = preload("res://assets/art/missions/roof-radio/prop_stairwell.png")
+const ART_AERIAL_MAST = preload("res://assets/art/missions/roof-radio/prop_aerial_mast.png")
+const ART_MAST_WEDGE = preload("res://assets/art/missions/roof-radio/prop_mast_wedge.png")
+
 const Room = preload("./roof_radio.gd")
 const SIZE := Room.SIZE
 const POUCH := Room.POUCH
@@ -374,8 +385,8 @@ func _draw() -> void:
 	draw_set_transform(_scene_offset, 0.0, Vector2.ONE * _scene_scale)
 
 	_draw_sky()
-	_draw_city()
 	_draw_roof()
+	_draw_horn(Vector2(116.0, 420.0), 0.8)
 	_draw_box()
 	_draw_generator()
 	_draw_transmitter()
@@ -407,161 +418,22 @@ func _draw() -> void:
 
 
 func _draw_sky() -> void:
-	var bands := 28
-	for i in bands:
-		var t := float(i) / float(bands - 1)
-		var col := Color("132235").lerp(Color("d08a5e"), pow(t, 1.55))
-		draw_rect(Rect2(0.0, 72.0 + t * 390.0, SIZE.x, 390.0 / float(bands) + 2.0), col)
-	# 落日与晚霞
-	for k in 4:
-		draw_circle(Vector2(938.0, 452.0), 70.0 - float(k) * 14.0, Color(1.0, 0.55, 0.28, 0.030))
-	draw_circle(Vector2(938.0, 456.0), 31.0, Color(0.96, 0.66, 0.36, 0.85))
-	draw_circle(Vector2(938.0, 456.0), 24.0, Color("efb070"))
-	# 云与风
-	_draw_cloud(Vector2(190.0 + fmod(_room.elapsed * 2.2, 80.0), 212.0), 1.15, 0.55)
-	_draw_cloud(Vector2(575.0 + fmod(_room.elapsed * 1.4, 60.0), 158.0), 0.9, 0.40)
-	_draw_cloud(Vector2(1030.0 + fmod(_room.elapsed * 1.8, 70.0), 252.0), 1.35, 0.48)
-	# 星与月
-	var stars := [
-		Vector2(120.0, 112.0), Vector2(245.0, 88.0), Vector2(355.0, 140.0),
-		Vector2(470.0, 104.0), Vector2(612.0, 126.0), Vector2(748.0, 92.0),
-		Vector2(866.0, 148.0), Vector2(1008.0, 112.0), Vector2(1178.0, 172.0),
-		Vector2(1246.0, 96.0), Vector2(548.0, 96.0), Vector2(914.0, 176.0),
-	]
-	for i in stars.size():
-		var star: Vector2 = stars[i]
-		var twinkle := 0.60 + 0.20 * sin(_room.elapsed * 1.1 + float(i))
-		draw_circle(star, 1.5, Color(0.92, 0.88, 0.74, twinkle))
-	draw_circle(Vector2(1122.0, 130.0), 26.0, Color(0.94, 0.88, 0.70, 0.07))
-	draw_circle(Vector2(1122.0, 130.0), 17.0, Color("e6d7b2"))
-	draw_circle(Vector2(1116.0, 125.0), 15.0, Color("1a2a3e"))
-	draw_circle(Vector2(1126.0, 137.0), 2.0, Color(0.80, 0.72, 0.56, 0.45))
-	# 远山
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(0.0, 462.0), Vector2(0.0, 432.0), Vector2(120.0, 418.0), Vector2(250.0, 438.0),
-		Vector2(390.0, 424.0), Vector2(520.0, 445.0), Vector2(660.0, 430.0), Vector2(800.0, 448.0),
-		Vector2(940.0, 434.0), Vector2(1080.0, 446.0), Vector2(1190.0, 428.0), Vector2(1280.0, 440.0),
-		Vector2(1280.0, 462.0),
-	]), Color("2a2b33"))
-	# 风线
-	for i in 5:
-		var y := 160.0 + float(i) * 54.0
-		var x := fmod(_room.elapsed * (92.0 + float(i) * 13.0) + float(i) * 260.0, 1400.0) - 120.0
-		draw_line(Vector2(x, y), Vector2(x + 96.0, y - 4.0), Color(0.86, 0.82, 0.72, 0.10), 1.6)
+	draw_texture_rect(ART_BACKGROUND, Rect2(Vector2.ZERO, SIZE), false)
 
 
-func _draw_cloud(center: Vector2, scale_value: float, alpha: float) -> void:
-	var col := Color(0.80, 0.62, 0.52, alpha)
-	for i in 4:
-		draw_circle(center + Vector2(-58.0 + float(i) * 38.0, sin(float(i) * 1.7) * 8.0) * scale_value,
-			(20.0 + float(i % 2) * 9.0) * scale_value, col)
-	draw_rect(Rect2(center.x - 78.0 * scale_value, center.y + 4.0, 156.0 * scale_value, 12.0 * scale_value),
-		Color(0.80, 0.62, 0.52, alpha * 0.7))
-
-
-func _draw_city() -> void:
-	var blocks := [
-		Rect2(-12.0, 408.0, 74.0, 64.0), Rect2(68.0, 424.0, 44.0, 48.0),
-		Rect2(118.0, 396.0, 58.0, 76.0), Rect2(182.0, 430.0, 52.0, 42.0),
-		Rect2(240.0, 414.0, 36.0, 58.0), Rect2(282.0, 436.0, 70.0, 36.0),
-		Rect2(360.0, 404.0, 52.0, 68.0), Rect2(420.0, 426.0, 44.0, 46.0),
-		Rect2(472.0, 392.0, 62.0, 80.0), Rect2(542.0, 420.0, 38.0, 52.0),
-		Rect2(588.0, 408.0, 56.0, 64.0), Rect2(652.0, 430.0, 46.0, 42.0),
-		Rect2(706.0, 400.0, 40.0, 72.0), Rect2(754.0, 424.0, 60.0, 48.0),
-		Rect2(822.0, 412.0, 44.0, 60.0), Rect2(874.0, 432.0, 52.0, 40.0),
-		Rect2(934.0, 398.0, 48.0, 74.0), Rect2(990.0, 420.0, 66.0, 52.0),
-		Rect2(1064.0, 406.0, 42.0, 66.0), Rect2(1114.0, 428.0, 50.0, 44.0),
-		Rect2(1172.0, 388.0, 58.0, 84.0), Rect2(1238.0, 416.0, 54.0, 56.0),
-	]
-	for index in blocks.size():
-		var block: Rect2 = blocks[index]
-		var shade := 0.16 + 0.04 * float(index % 3)
-		draw_rect(block, Color(0.10, 0.12, 0.14, 0.92).lerp(Color(0.20, 0.18, 0.18, 0.94), shade))
-		draw_rect(Rect2(block.position.x, block.position.y, block.size.x, 3.0), Color(0.26, 0.23, 0.22, 0.8))
-		var cols := maxi(1, int(block.size.x / 17.0))
-		var rows := maxi(1, int(block.size.y / 20.0))
-		for cx in cols:
-			for cy in rows:
-				var lit := (index * 7 + cx * 3 + cy * 5) % 9 < 4
-				var alpha := 0.18
-				if lit:
-					alpha = 0.22 + 0.34 * _room.broadcast
-				if lit and ((index + cx + cy) % 5 == 0):
-					alpha += 0.08
-				draw_rect(Rect2(block.position.x + 5.0 + float(cx) * 17.0,
-					block.position.y + 9.0 + float(cy) * 20.0, 6.0, 8.0),
-					Color(0.96, 0.72, 0.40, alpha))
-	# 水塔与远处烟囱
-	draw_line(Vector2(188.0, 398.0), Vector2(188.0, 356.0), Color(0.16, 0.17, 0.19), 4.0)
-	draw_rect(Rect2(174.0, 344.0, 28.0, 16.0), Color(0.18, 0.19, 0.21))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(170.0, 344.0), Vector2(206.0, 344.0), Vector2(198.0, 334.0), Vector2(178.0, 334.0),
-	]), Color(0.20, 0.20, 0.22))
-	draw_line(Vector2(1118.0, 398.0), Vector2(1118.0, 352.0), Color(0.14, 0.15, 0.17), 5.0)
-	for i in 3:
-		var sx := 1124.0 + float(i) * 10.0 + sin(_room.elapsed * 0.4 + float(i)) * 5.0
-		draw_circle(Vector2(sx, 336.0 - float(i) * 12.0), 9.0 + float(i) * 3.0,
-			Color(0.56, 0.52, 0.48, 0.055))
-	# 校区喇叭
-	_draw_horn(Vector2(84.0, 388.0), 1.0)
-	_draw_horn(Vector2(1210.0, 366.0), 0.86)
-	# 屋顶下方近处的屋脊
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(0.0, 466.0), Vector2(0.0, 454.0), Vector2(170.0, 440.0), Vector2(330.0, 458.0),
-		Vector2(520.0, 446.0), Vector2(700.0, 462.0), Vector2(900.0, 448.0), Vector2(1100.0, 458.0),
-		Vector2(1280.0, 444.0), Vector2(1280.0, 466.0),
-	]), Color(0.10, 0.10, 0.11, 0.9))
 
 
 func _draw_horn(base: Vector2, scale_value: float) -> void:
-	var top := base + Vector2(0.0, -68.0 * scale_value)
-	draw_line(base, top, Color(0.16, 0.16, 0.17), 4.0 * scale_value)
-	draw_line(base + Vector2(-12.0, 0.0), base + Vector2(12.0, 0.0), Color(0.15, 0.15, 0.16), 3.0)
-	draw_colored_polygon(PackedVector2Array([
-		top + Vector2(-7.0, 6.0) * scale_value, top + Vector2(-27.0, -12.0) * scale_value,
-		top + Vector2(-27.0, 18.0) * scale_value, top + Vector2(7.0, 10.0) * scale_value,
-	]), Color(0.25, 0.24, 0.22))
-	draw_line(top + Vector2(7.0, 8.0) * scale_value, top + Vector2(13.0, 8.0) * scale_value,
-		Color(0.34, 0.30, 0.24), 3.0 * scale_value)
-	if _room.broadcast > 0.05:
-		var a := _room.broadcast
-		for i in 3:
-			draw_arc(top + Vector2(-30.0, 2.0) * scale_value, 14.0 + float(i) * 12.0,
-				PI * 0.65, PI * 1.35, 16, Color(1.0, 0.78, 0.42, 0.22 * a), 2.0, true)
-		draw_circle(top + Vector2(10.0, 8.0) * scale_value, 3.0, Color(1.0, 0.78, 0.40, 0.85 * a))
+	draw_texture_rect(ART_HORN, Rect2(base - Vector2(30.0, 34.0) * scale_value, Vector2(60.0, 34.0) * scale_value), false)
 
 
 func _draw_roof() -> void:
-	# 后侧女儿墙
-	draw_rect(Rect2(0.0, 466.0, SIZE.x, 56.0), Color("4a3529"))
-	draw_rect(Rect2(0.0, 466.0, SIZE.x, 5.0), Color("201711"))
-	for row in 3:
-		for col in 26:
-			var x := float(col) * 51.0 + (25.5 if row % 2 == 1 else 0.0)
-			var y := 472.0 + float(row) * 17.0
-			draw_line(Vector2(x, y), Vector2(x, y + 16.0), Color(0.14, 0.10, 0.08, 0.35), 1.2)
-		draw_line(Vector2(0.0, 472.0 + float(row) * 17.0), Vector2(SIZE.x, 472.0 + float(row) * 17.0),
-			Color(0.14, 0.10, 0.08, 0.28), 1.2)
-	draw_rect(Rect2(0.0, 518.0, SIZE.x, 7.0), Color("201711"))
-	draw_rect(Rect2(0.0, 458.0, SIZE.x, 10.0), Color("6b5340"))
-	draw_rect(Rect2(0.0, 458.0, SIZE.x, 3.0), Color("937557"))
 	# 站牌
 	draw_rect(Rect2(932.0, 488.0, 142.0, 26.0), Color("d8c49a"))
 	draw_rect(Rect2(930.0, 486.0, 146.0, 3.0), Color("7a5d3c"))
 	_text(Vector2(946.0, 508.0), "校广播站", 18, Color("4a2c18"))
 	draw_circle(Vector2(1056.0, 501.0), 3.2, Color("a8362a"))
 
-	# 屋顶面
-	draw_rect(Rect2(0.0, 522.0, SIZE.x, 198.0), Color("2a241e"))
-	for i in 9:
-		var t := float(i) / 8.0
-		draw_rect(Rect2(0.0, 522.0 + t * 190.0, SIZE.x, 22.0),
-			Color("2a241e").lerp(Color("211b16"), t))
-	for y in range(548, 720, 34):
-		draw_line(Vector2(0.0, float(y)), Vector2(SIZE.x, float(y)), Color(0.09, 0.07, 0.055, 0.30), 1.2)
-	for x in range(0, 1280, 74):
-		draw_line(Vector2(float(x), 522.0), Vector2(float(x) + 26.0, 720.0),
-			Color(0.10, 0.075, 0.06, 0.16), 1.0)
 	# 屋面积水与碎砾
 	for puddle in [Rect2(52.0, 566.0, 94.0, 10.0), Rect2(1128.0, 588.0, 78.0, 8.0)]:
 		draw_colored_polygon(PackedVector2Array([
@@ -574,35 +446,12 @@ func _draw_roof() -> void:
 		var px := 310.0 + fmod(float(i) * 97.0, 940.0)
 		var py := 544.0 + fmod(float(i) * 53.0, 156.0)
 		draw_circle(Vector2(px, py), 1.2, Color(0.56, 0.50, 0.42, 0.16))
-	draw_rect(Rect2(0.0, 620.0, SIZE.x, 100.0), Color("241d17"))
-	for y in [652.0, 690.0]:
-		draw_line(Vector2(0.0, y), Vector2(SIZE.x, y), Color(0.11, 0.08, 0.06, 0.50), 1.5)
-	draw_rect(Rect2(0.0, 618.0, SIZE.x, 4.0), Color(0.60, 0.44, 0.28, 0.18))
 	_draw_stairwell()
 	_draw_chimney()
 
 
 func _draw_stairwell() -> void:
-	var body := Rect2(56.0, 470.0, 134.0, 150.0)
-	draw_rect(Rect2(body.position.x - 4.0, 614.0, body.size.x + 8.0, 10.0), Color(0.02, 0.02, 0.015, 0.30))
-	draw_rect(body, Color("4b382b"))
-	for row in 6:
-		for col in 3:
-			var x := body.position.x + 4.0 + float(col) * 43.0 + (21.0 if row % 2 == 1 else 0.0)
-			var y := body.position.y + 4.0 + float(row) * 24.0
-			draw_rect(Rect2(x, y, 38.0, 20.0), Color("54402f"))
-			draw_line(Vector2(x, y + 20.0), Vector2(x + 38.0, y + 20.0), Color(0.13, 0.09, 0.07, 0.35), 1.2)
-	draw_rect(Rect2(54.0, 464.0, 138.0, 8.0), Color("6d5440"))
-	# 门与门灯
-	draw_rect(Rect2(101.0, 526.0, 56.0, 94.0), Color("2a211a"))
-	draw_rect(Rect2(106.0, 532.0, 46.0, 88.0), Color("392c21"))
-	draw_line(Vector2(129.0, 532.0), Vector2(129.0, 620.0), Color(0.12, 0.09, 0.06, 0.55), 2.0)
-	draw_circle(Vector2(144.0, 576.0), 3.0, Color("b08a55"))
-	draw_line(Vector2(129.0, 514.0), Vector2(129.0, 524.0), Color("1b1410"), 3.0)
-	draw_circle(Vector2(129.0, 512.0), 7.0, Color("e8b46e"))
-	for k in 3:
-		draw_circle(Vector2(129.0, 512.0), 14.0 + float(k) * 9.0, Color(1.0, 0.72, 0.38, 0.05))
-	_text(Vector2(100.0, 500.0), "上天台", 12, Color("dcc7a4"))
+	draw_texture_rect(ART_STAIRWELL, Rect2(19.0, 387.0, 249.0, 235.0), false)
 
 
 func _draw_chimney() -> void:
@@ -628,12 +477,7 @@ func _draw_chimney() -> void:
 func _draw_box() -> void:
 	var body := Rect2(340.0, 500.0, 120.0, 120.0)
 	draw_rect(Rect2(336.0, 614.0, 128.0, 10.0), Color(0.02, 0.02, 0.015, 0.28))
-	draw_rect(body, Color("5a4028"))
-	draw_rect(body.grow(-4.0), Color("6f5134"))
-	for y in [516.0, 548.0, 580.0, 606.0]:
-		draw_line(Vector2(344.0, y), Vector2(456.0, y), Color(0.16, 0.11, 0.07, 0.45), 1.5)
-	for x in [352.0, 448.0]:
-		draw_line(Vector2(x, 504.0), Vector2(x, 616.0), Color(0.16, 0.11, 0.07, 0.30), 1.2)
+	draw_texture_rect(ART_TOOLBOX, body, false)
 	draw_rect(Rect2(352.0, 520.0, 96.0, 22.0), Color("3a2a1c"))
 	_text(Vector2(362.0, 537.0), "天线馈线", 14, Color("d6bd91"))
 	# 箱盖
@@ -667,13 +511,7 @@ func _draw_generator() -> void:
 	var body := Rect2(468.0, 540.0, 104.0, 80.0)
 	var shake := sin(_room.elapsed * 41.0) * (1.2 if _room.generator_on else 0.0)
 	draw_rect(Rect2(464.0, 614.0, 112.0, 10.0), Color(0.02, 0.02, 0.015, 0.28))
-	draw_rect(Rect2(body.position.x + shake, body.position.y, body.size.x, body.size.y), Color("3e403a"))
-	draw_rect(Rect2(body.position.x + 4.0 + shake, body.position.y + 4.0, body.size.x - 8.0, body.size.y - 8.0),
-		Color("56594f"))
-	# 油箱
-	draw_rect(Rect2(474.0, 518.0, 92.0, 26.0), Color("5e4a30"))
-	draw_rect(Rect2(474.0, 518.0, 92.0, 4.0), Color("8a6c45"))
-	draw_circle(Vector2(566.0, 526.0), 4.0, Color("2b2118"))
+	draw_texture_rect(ART_GENERATOR, Rect2(body.position + Vector2(shake, -22.0), body.size + Vector2(0.0, 22.0)), false)
 	_text(Vector2(486.0, 554.0), "发电机", 13, Color("d8c49a"))
 	# 飞轮
 	var wheel := Vector2(548.0, 584.0)
@@ -719,8 +557,7 @@ func _draw_transmitter() -> void:
 	draw_line(Vector2(600.0, 566.0), Vector2(700.0, 566.0), Color("3a291c"), 4.0)
 	# 发射机
 	var box := Rect2(600.0, 380.0, 100.0, 120.0)
-	draw_rect(box, Color("2e302b"))
-	draw_rect(box.grow(-4.0), Color("45463e"))
+	draw_texture_rect(ART_TRANSMITTER, box, false)
 	draw_rect(Rect2(608.0, 388.0, 84.0, 20.0), Color("1f211d"))
 	_text(Vector2(616.0, 402.0), "发射机", 12, Color("d8c49a"))
 	# 信号表
@@ -806,34 +643,16 @@ func _draw_mast() -> void:
 	draw_circle(Vector2(800.0, 596.0), 5.0, Color("8a6b45"))
 	_text(Vector2(770.0, 604.0), "天线杆", 10, Color("d8c49a"))
 	if _room.targets.has("mast"):
-		draw_rect(Rect2(MAST_WEDGE.x - 8.0, MAST_WEDGE.y - 10.0, 16.0, 20.0), Color("4a3a28"))
-		draw_circle(MAST_WEDGE, 7.0, Color("c69b5e"))
-		draw_circle(MAST_WEDGE + Vector2(-1.0, -2.0), 2.5, Color("f0d4a2"))
-		draw_line(Vector2(MAST_WEDGE.x - 13.0, MAST_WEDGE.y + 12.0),
-			Vector2(MAST_WEDGE.x + 13.0, MAST_WEDGE.y + 12.0), Color("7a5530"), 3.0)
+		draw_texture_rect(ART_MAST_WEDGE, Rect2(MAST_WEDGE - Vector2(11.0, 14.0), Vector2(22.0, 28.0)), false)
 	# 杆身
 	var height := _mast_height()
 	var angle := _mast_angle()
 	var up := Vector2.UP.rotated(angle)
 	var side := Vector2.RIGHT.rotated(angle)
 	var top := base + up * height
-	var left := base - side * 7.0
-	var right := base + side * 7.0
-	draw_line(base + Vector2(-12.0, 2.0), base + up * 8.0, Color(0.10, 0.08, 0.06, 0.30), 3.0)
-	draw_line(left, top - side * 7.0, Color("3a2f23"), 5.0)
-	draw_line(right, top + side * 7.0, Color("3a2f23"), 5.0)
-	draw_line(left, top - side * 7.0, Color("9a7a52"), 1.5)
-	draw_line(right, top + side * 7.0, Color("9a7a52"), 1.5)
-	var rungs := maxi(2, int(height / 34.0))
-	for i in range(1, rungs + 1):
-		var t := float(i) / float(rungs)
-		var y := base + up * (height * t)
-		var l := y - side * 7.0
-		var r := y + side * 7.0
-		draw_line(l, r, Color("54432e"), 2.0)
-		var p0 := y - side * 7.0 - up * 8.0
-		var p1 := y + side * 7.0 - up * 8.0
-		draw_line(p0, p1, Color(0.42, 0.34, 0.24, 0.55), 1.3)
+	draw_set_transform(_scene_offset + base * _scene_scale, angle, Vector2.ONE * _scene_scale)
+	draw_texture_rect(ART_AERIAL_MAST, Rect2(-14.0, -height, 28.0, height), false)
+	draw_set_transform(_scene_offset, 0.0, Vector2.ONE * _scene_scale)
 	# 天线横担
 	var cross := top - up * 14.0
 	draw_line(cross - side * 46.0, cross + side * 46.0, Color("3a2f23"), 4.0)
@@ -930,16 +749,11 @@ func _target_ring(position: Vector2) -> void:
 
 
 func _draw_sling() -> void:
-	var foot := Vector2(250.0, 610.0)
 	var fork_left := Vector2(224.0, 430.0)
 	var fork_right := Vector2(276.0, 432.0)
 	var cup := _pull if _state == ShotState.AIMING else POUCH
 	_draw_ellipse_shadow(Vector2(250.0, 614.0), Vector2(38.0, 6.0))
-	draw_polyline(PackedVector2Array([fork_left, Vector2(250.0, 455.0), foot]), Color("65432b"), 14.0, true)
-	draw_line(Vector2(250.0, 455.0), fork_right, Color("65432b"), 12.0, true)
-	draw_polyline(PackedVector2Array([
-		fork_left + Vector2(2.0, 3.0), Vector2(250.0, 458.0), foot + Vector2(2.0, -1.0),
-	]), Color("ae7a4c"), 4.0, true)
+	draw_texture_rect(ART_LAUNCHER_STAND, Rect2(216.0, 423.0, 68.0, 190.0), false)
 	draw_polyline(PackedVector2Array([fork_left, cup, fork_right]), Color("793f2b"), 5.0, true)
 	if _state == ShotState.READY or _state == ShotState.AIMING:
 		_draw_stone(cup)
@@ -953,28 +767,7 @@ func _draw_ellipse_shadow(center: Vector2, radius: Vector2) -> void:
 
 
 func _draw_stone(center: Vector2) -> void:
-	var outer := PackedVector2Array([
-		center + Vector2(-15.0, -4.0),
-		center + Vector2(-9.0, -13.0),
-		center + Vector2(2.0, -15.5),
-		center + Vector2(12.0, -10.0),
-		center + Vector2(15.0, 1.0),
-		center + Vector2(9.0, 12.0),
-		center + Vector2(-2.0, 15.0),
-		center + Vector2(-12.0, 10.0),
-	])
-	draw_colored_polygon(outer, Color("5f5c53"))
-	draw_colored_polygon(PackedVector2Array([
-		center + Vector2(-10.0, -4.0),
-		center + Vector2(-4.0, -10.0),
-		center + Vector2(5.0, -10.0),
-		center + Vector2(9.0, -2.0),
-		center + Vector2(2.0, 8.0),
-		center + Vector2(-7.0, 8.0),
-	]), Color("807b6e"))
-	draw_line(center + Vector2(-8.0, -7.0), center + Vector2(3.0, -10.0), Color(0.78, 0.74, 0.63, 0.55), 1.4)
-	draw_line(center + Vector2(4.0, 7.0), center + Vector2(9.0, 2.0), Color(0.28, 0.27, 0.23, 0.55), 1.2)
-	draw_circle(center + Vector2(8.0, 11.0), 2.0, Color("4c4a42"))
+	draw_texture_rect(ART_STONE, Rect2(center - Vector2.ONE * Room.PROJECTILE_R, Vector2.ONE * Room.PROJECTILE_R * 2.0), false)
 
 
 func _text(pos: Vector2, text: String, font_size: int, color: Color) -> void:

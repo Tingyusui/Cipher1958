@@ -1,5 +1,15 @@
 extends Control
 
+const ART_LAUNCHER_STAND = preload("res://assets/art/missions/print-shop/prop_launcher_stand.png")
+const ART_BACKGROUND = preload("res://assets/art/missions/print-shop/bg_letterpress_shop_1958.webp")
+const ART_LEAD = preload("res://assets/art/missions/print-shop/prop_lead.png")
+const ART_COMPOSITORS_BENCH = preload("res://assets/art/missions/print-shop/prop_compositors_bench.png")
+const ART_PRESS = preload("res://assets/art/missions/print-shop/prop_press.png")
+const ART_TYPE_CASE = preload("res://assets/art/missions/print-shop/prop_type_case.png")
+const ART_PLATEN = preload("res://assets/art/missions/print-shop/prop_platen.png")
+const ART_FEED_TRAY = preload("res://assets/art/missions/print-shop/prop_feed_tray.png")
+const ART_FLYWHEEL = preload("res://assets/art/missions/print-shop/prop_flywheel.png")
+
 const Room = preload("./print_shop.gd")
 const SIZE := Room.SIZE
 const POUCH := Room.POUCH
@@ -380,32 +390,7 @@ func _draw() -> void:
 
 
 func _draw_wall() -> void:
-	draw_rect(Rect2(0.0, 0.0, SIZE.x, 620.0), Color("251a12"))
-	for x in range(0, 1281, 84):
-		draw_line(Vector2(float(x), 72.0), Vector2(float(x), 474.0), Color(0.08, 0.052, 0.034, 0.35), 2.0)
-		draw_line(Vector2(float(x) + 3.0, 72.0), Vector2(float(x) + 3.0, 474.0),
-			Color(0.25, 0.17, 0.11, 0.10), 1.0)
-	draw_rect(Rect2(0.0, 474.0, SIZE.x, 146.0), Color("2e2015"))
-	for x in range(0, 1281, 48):
-		draw_line(Vector2(float(x), 474.0), Vector2(float(x), 620.0), Color(0.09, 0.06, 0.04, 0.45), 1.2)
-	draw_rect(Rect2(0.0, 468.0, SIZE.x, 8.0), Color("442e1d"))
-	draw_rect(Rect2(0.0, 468.0, SIZE.x, 2.0), Color("6b4b2d"))
-	draw_rect(Rect2(0.0, 612.0, SIZE.x, 8.0), Color("140d08"))
-
-	draw_rect(Rect2(0.0, 620.0, SIZE.x, 100.0), Color("19110c"))
-	for y in [648.0, 678.0, 708.0]:
-		draw_line(Vector2(0.0, y), Vector2(SIZE.x, y), Color(0.09, 0.06, 0.04, 0.55), 1.4)
-	for x in range(-40, 1320, 92):
-		draw_line(Vector2(float(x), 620.0), Vector2(float(x) + 34.0, 720.0),
-			Color(0.08, 0.055, 0.035, 0.30), 1.0)
-	for scrap in [Rect2(64.0, 646.0, 26.0, 10.0), Rect2(206.0, 682.0, 18.0, 7.0),
-			Rect2(1180.0, 664.0, 24.0, 9.0), Rect2(1218.0, 700.0, 16.0, 6.0)]:
-		draw_rect(scrap, Color("cfc0a0").lerp(Color("2a1c13"), 0.35))
-	# 靠墙的一摞旧报
-	draw_rect(Rect2(28.0, 586.0, 74.0, 8.0), Color("3a291c"))
-	for i in 4:
-		draw_rect(Rect2(30.0 + float(i), 578.0 - float(i) * 4.0, 70.0, 4.0),
-			Color("cfc0a0").lerp(Color("6a5238"), 0.25 + float(i) * 0.08))
+	draw_texture_rect(ART_BACKGROUND, Rect2(Vector2.ZERO, SIZE), false)
 
 
 func _draw_window() -> void:
@@ -513,12 +498,7 @@ func _draw_lamp() -> void:
 
 
 func _draw_type_cases() -> void:
-	draw_rect(Rect2(306.0, 288.0, 274.0, 204.0), Color(0.02, 0.015, 0.01, 0.28))
-	draw_rect(Rect2(300.0, 276.0, 274.0, 206.0), Color("3c2a1b"))
-	draw_rect(Rect2(304.0, 280.0, 266.0, 198.0), Color("4b3523"))
-	draw_rect(Rect2(294.0, 268.0, 286.0, 10.0), Color("5c422b"))
-	draw_rect(Rect2(294.0, 268.0, 286.0, 3.0), Color("8a6642"))
-
+	draw_texture_rect(ART_TYPE_CASE, Rect2(294.0, 268.0, 286.0, 220.0), false)
 	# 字架顶上的校样与墨瓶
 	draw_rect(Rect2(316.0, 250.0, 66.0, 18.0), Color("d8c8a8"))
 	draw_rect(Rect2(318.0, 252.0, 62.0, 3.0), Color("b8a888"))
@@ -530,36 +510,11 @@ func _draw_type_cases() -> void:
 	draw_rect(Rect2(502.0, 240.0, 12.0, 3.0), Color("6b5639"))
 
 	var labels := ["宋体", "黑体", "字号", "标点", "西文", "数字"]
-	for row in 2:
-		for col in 3:
-			var tray := Rect2(310.0 + float(col) * 86.0, 290.0 + float(row) * 86.0, 78.0, 76.0)
-			draw_rect(tray, Color("241a11"))
-			draw_rect(tray.grow(-3.0), Color("6b4c2e"))
-			draw_rect(Rect2(tray.position.x + 4.0, tray.position.y + 4.0, 70.0, 12.0), Color("3a2819"))
-			_text(Vector2(tray.position.x + 7.0, tray.position.y + 13.0),
-				labels[row * 3 + col], 8, Color("e0c89c"))
-			for gy in 3:
-				for gx in 3:
-					var cell := Rect2(tray.position.x + 5.0 + float(gx) * 23.0,
-						tray.position.y + 19.0 + float(gy) * 17.0, 21.0, 15.0)
-					draw_rect(cell, Color("3a2819"))
-					draw_rect(cell.grow(-2.0), Color("503a25"))
-					if (row * 9 + gy * 3 + gx) % 3 != 0:
-						draw_rect(Rect2(cell.position.x + 3.0, cell.position.y + 3.0, 8.0, 4.0),
-							Color("b8ab8c").lerp(Color("6b5a40"), 0.30))
-						draw_rect(Rect2(cell.position.x + 4.0, cell.position.y + 8.0, 6.0, 3.0),
-							Color("8c7d62").lerp(Color("4a3a26"), 0.35))
-	draw_rect(Rect2(302.0, 470.0, 270.0, 8.0), Color("2c1f14"))
-	_text(Vector2(314.0, 500.0), "铅字架", 11, Color("b99c70"))
+
 
 
 func _draw_bench() -> void:
-	draw_rect(Rect2(282.0, 500.0, 310.0, 14.0), Color("5a3e25"))
-	draw_rect(Rect2(282.0, 500.0, 310.0, 3.0), Color("8a633c"))
-	draw_rect(Rect2(286.0, 514.0, 302.0, 8.0), Color("422c1b"))
-	for x in [296.0, 570.0]:
-		draw_line(Vector2(x, 522.0), Vector2(x, 620.0), Color("3a2819"), 7.0)
-	draw_line(Vector2(300.0, 566.0), Vector2(566.0, 566.0), Color("3a2819"), 3.0)
+	draw_texture_rect(ART_COMPOSITORS_BENCH, Rect2(282.0, 500.0, 310.0, 120.0), false)
 	# 排字手托与铅字
 	draw_rect(Rect2(314.0, 516.0, 148.0, 20.0), Color("2a2b25"))
 	draw_rect(Rect2(318.0, 518.0, 140.0, 16.0), Color("6b6a5c"))
@@ -581,28 +536,8 @@ func _draw_bench() -> void:
 
 
 func _draw_press() -> void:
-	var base := Rect2(646.0, 552.0, 518.0, 68.0)
 	draw_rect(Rect2(638.0, 612.0, 534.0, 12.0), Color(0.02, 0.015, 0.01, 0.30))
-	draw_rect(base, Color("2b2d29"))
-	draw_rect(Rect2(base.position.x + 4.0, base.position.y + 4.0, base.size.x - 8.0, base.size.y - 8.0),
-		Color("3a3c36"))
-	draw_rect(Rect2(base.position.x, base.position.y, base.size.x, 4.0), Color("5a5c50"))
-	for x in [664.0, 1128.0]:
-		draw_rect(Rect2(x, 610.0, 30.0, 10.0), Color("1a1b18"))
-
-	# 两侧立柱与横梁
-	for x in [660.0, 1078.0]:
-		draw_rect(Rect2(x, 318.0, 42.0, 236.0), Color("2a2c27"))
-		draw_rect(Rect2(x + 4.0, 322.0, 34.0, 228.0), Color("474a42"))
-		draw_line(Vector2(x + 7.0, 326.0), Vector2(x + 7.0, 546.0), Color("66695c"), 1.4)
-		for y in [330.0, 544.0]:
-			draw_circle(Vector2(x + 10.0, y), 2.2, Color("8a8c7a"))
-			draw_circle(Vector2(x + 32.0, y), 2.2, Color("8a8c7a"))
-	draw_rect(Rect2(660.0, 304.0, 460.0, 28.0), Color("2a2c27"))
-	draw_rect(Rect2(660.0, 304.0, 460.0, 4.0), Color("5e6052"))
-	draw_rect(Rect2(790.0, 310.0, 200.0, 17.0), Color("20221e"))
-	_text(Vector2(858.0, 323.0), "排字房 · 印刷机", 10, Color("cbbd98"))
-
+	draw_texture_rect(ART_PRESS, Rect2(646.0, 302.0, 518.0, 318.0), false)
 	# 印版与版框
 	draw_rect(Rect2(760.0, 500.0, 210.0, 38.0), Color("262822"))
 	draw_rect(Rect2(760.0, 500.0, 210.0, 5.0), Color("585a4e"))
@@ -625,12 +560,7 @@ func _draw_press() -> void:
 	for x in [766.0, 960.0]:
 		draw_rect(Rect2(x, 386.0, 4.0, 124.0), Color("6a6d60"))
 	var platen_y := 392.0 + _room.platen * 86.0
-	draw_rect(Rect2(758.0, platen_y - 4.0, 214.0, 8.0), Color("20221d"))
-	draw_rect(Rect2(764.0, platen_y, 202.0, 30.0), Color("3d403a"))
-	draw_rect(Rect2(770.0, platen_y + 4.0, 190.0, 22.0), Color("56594f"))
-	draw_rect(Rect2(774.0, platen_y + 24.0, 182.0, 5.0), Color("22241f"))
-	for x in [786.0, 946.0]:
-		draw_circle(Vector2(x, platen_y + 8.0), 2.0, Color("7a7c6c"))
+	draw_texture_rect(ART_PLATEN, Rect2(758.0, platen_y - 4.0, 214.0, 34.0), false)
 
 	# 墨辊
 	var roller_color := Color("181714") if _room.inked else Color("5e5a50")
@@ -661,10 +591,7 @@ func _draw_press() -> void:
 	draw_circle(handle_mid + Vector2(-1.0, -2.0), 2.0, Color("f0d4a2"))
 
 	# 送纸台与送纸柄
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(742.0, 516.0), Vector2(946.0, 522.0), Vector2(946.0, 540.0), Vector2(742.0, 534.0),
-	]), Color("4a3320"))
-	draw_line(Vector2(744.0, 518.0), Vector2(944.0, 524.0), Color("7a5a3a"), 1.6)
+	draw_texture_rect(ART_FEED_TRAY, Rect2(741.0, 508.0, 207.0, 34.0), false)
 	for i in 3:
 		if not _room.paper_fed or i > 0:
 			draw_rect(Rect2(750.0 + float(i), 516.0 - float(i) * 4.0, 86.0, 4.0), Color("d8c8a8"))
@@ -696,23 +623,9 @@ func _draw_press() -> void:
 	var wheel := Vector2(1140.0, 508.0)
 	draw_circle(wheel, 58.0, Color(0.02, 0.015, 0.01, 0.30))
 	draw_line(Vector2(1118.0, 508.0), Vector2(1140.0, 508.0), Color("2a2c27"), 10.0)
-	draw_circle(wheel, 54.0, Color("24251f"))
-	draw_circle(wheel, 50.0, Color("55574c"))
-	draw_circle(wheel, 44.0, Color("2c2d27"))
-	for i in 6:
-		var a := _room.flywheel + float(i) * TAU / 6.0
-		draw_line(wheel + Vector2.from_angle(a) * 9.0, wheel + Vector2.from_angle(a) * 43.0,
-			Color("9a9c88"), 3.0)
-	draw_circle(wheel, 12.0, Color("3a3b33"))
-	draw_circle(wheel, 7.0, Color("c9a55f"))
-	var crank := wheel + Vector2.from_angle(_room.flywheel + 1.1) * 32.0
-	draw_line(crank, pivot, Color("2a2c27"), 3.0)
-	draw_circle(crank, 4.0, Color("b8b49c"))
-	if _room.printing or _room.print_done:
-		for i in 3:
-			var a := _room.flywheel + float(i) * TAU / 3.0
-			draw_circle(wheel + Vector2.from_angle(a) * 46.0, 1.6,
-				Color(0.92, 0.86, 0.68, 0.35))
+	draw_set_transform(_scene_offset + wheel * _scene_scale, _room.flywheel, Vector2.ONE * _scene_scale)
+	draw_texture_rect(ART_FLYWHEEL, Rect2(-54.0, -54.0, 108.0, 108.0), false)
+	draw_set_transform(_scene_offset, 0.0, Vector2.ONE * _scene_scale)
 
 
 func _draw_delivery() -> void:
@@ -783,16 +696,11 @@ func _tag(position: Vector2, text: String) -> void:
 
 
 func _draw_sling() -> void:
-	var foot := Vector2(250.0, 610.0)
 	var fork_left := Vector2(224.0, 430.0)
 	var fork_right := Vector2(276.0, 432.0)
 	var cup := _pull if _state == ShotState.AIMING else POUCH
 	_draw_ellipse_shadow(Vector2(250.0, 614.0), Vector2(38.0, 6.0))
-	draw_polyline(PackedVector2Array([fork_left, Vector2(250.0, 455.0), foot]), Color("65432b"), 14.0, true)
-	draw_line(Vector2(250.0, 455.0), fork_right, Color("65432b"), 12.0, true)
-	draw_polyline(PackedVector2Array([
-		fork_left + Vector2(2.0, 3.0), Vector2(250.0, 458.0), foot + Vector2(2.0, -1.0),
-	]), Color("ae7a4c"), 4.0, true)
+	draw_texture_rect(ART_LAUNCHER_STAND, Rect2(216.0, 423.0, 68.0, 190.0), false)
 	draw_polyline(PackedVector2Array([fork_left, cup, fork_right]), Color("793f2b"), 5.0, true)
 	if _state == ShotState.READY or _state == ShotState.AIMING:
 		_draw_lead(cup)
@@ -831,22 +739,7 @@ func _draw_ellipse_shadow(center: Vector2, radius: Vector2) -> void:
 
 
 func _draw_lead(center: Vector2) -> void:
-	var edge := 13.0
-	var outer := PackedVector2Array([
-		center + Vector2(-edge + 3.0, -edge),
-		center + Vector2(edge - 3.0, -edge),
-		center + Vector2(edge, -edge + 3.0),
-		center + Vector2(edge, edge - 3.0),
-		center + Vector2(edge - 3.0, edge),
-		center + Vector2(-edge + 3.0, edge),
-		center + Vector2(-edge, edge - 3.0),
-		center + Vector2(-edge, -edge + 3.0),
-	])
-	draw_colored_polygon(outer, Color("555c61"))
-	draw_rect(Rect2(center + Vector2(-10.0, -10.0), Vector2(20.0, 20.0)), Color("767f85"))
-	draw_line(center + Vector2(-9.0, -8.0), center + Vector2(9.0, -8.0), Color(0.78, 0.83, 0.86, 0.65), 1.2)
-	draw_rect(Rect2(center + Vector2(-4.0, -2.0), Vector2(8.0, 4.0)), Color("454b4f"))
-	draw_line(center + Vector2(-8.0, 6.0), center + Vector2(8.0, 6.0), Color(0.30, 0.34, 0.37, 0.75), 2.0)
+	draw_texture_rect(ART_LEAD, Rect2(center - Vector2.ONE * 13.0, Vector2.ONE * 13.0 * 2.0), false)
 
 
 func _text(pos: Vector2, text: String, font_size: int, color: Color) -> void:

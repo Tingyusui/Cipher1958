@@ -1,5 +1,18 @@
 extends Control
 
+const ART_BACKGROUND = preload("res://assets/art/missions/empty-classroom/bg_classroom_empty_2020.webp")
+const ART_PODIUM = preload("res://assets/art/missions/empty-classroom/prop_podium_2020.png")
+const ART_OUTLET = preload("res://assets/art/missions/empty-classroom/prop_wall_outlet_2020.png")
+const ART_RING_LIGHT = preload("res://assets/art/missions/empty-classroom/prop_ring_light_2020.png")
+const ART_WEBCAM = preload("res://assets/art/missions/empty-classroom/prop_webcam_tripod_2020.png")
+const ART_MICROPHONE = preload("res://assets/art/missions/empty-classroom/prop_mic_2020.png")
+const ART_HUB = preload("res://assets/art/missions/empty-classroom/prop_port_hub_2020.png")
+const ART_LAPTOP = preload("res://assets/art/missions/empty-classroom/prop_laptop_2020.png")
+const ART_PLUG_POWER = preload("res://assets/art/missions/empty-classroom/prop_plug_power_2020.png")
+const ART_PLUG_NET = preload("res://assets/art/missions/empty-classroom/prop_plug_net_2020.png")
+const ART_PLUG_USB = preload("res://assets/art/missions/empty-classroom/prop_plug_usb_2020.png")
+const ART_PLUG_AUDIO = preload("res://assets/art/missions/empty-classroom/prop_plug_audio_2020.png")
+
 const Classroom = preload("./classroom.gd")
 const SIZE := Classroom.SIZE
 const CABLE_TYPES := Classroom.CABLE_TYPES
@@ -340,13 +353,9 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("12161a"))
 	draw_set_transform(_scene_offset, 0.0, Vector2.ONE * _scene_scale)
 
-	_draw_wall()
-	_draw_window()
-	_draw_blackboard()
+	draw_texture_rect(ART_BACKGROUND, Rect2(Vector2.ZERO, SIZE), false)
 	_draw_clock()
 	_draw_bell()
-	_draw_floor()
-	_draw_empty_desks()
 	_draw_light_glow()
 	_draw_teacher_desk()
 	_draw_wall_outlet()
@@ -364,45 +373,7 @@ func _draw() -> void:
 	draw_line(Vector2(0.0, 72.0), Vector2(size.x, 72.0), Color(0.50, 0.58, 0.62, 0.40), 1.5)
 
 
-func _draw_wall() -> void:
-	draw_rect(Rect2(0.0, 72.0, SIZE.x, 344.0), Color("39434c"))
-	draw_rect(Rect2(0.0, 416.0, SIZE.x, 54.0), Color("2c343c"))
-	draw_line(Vector2(0.0, 416.0), Vector2(SIZE.x, 416.0), Color(0.20, 0.25, 0.29, 0.6), 1.5)
-	for i in range(1, 6):
-		var x := float(i) * 213.0
-		draw_line(Vector2(x, 72.0), Vector2(x, 416.0), Color(0.17, 0.21, 0.25, 0.35), 1.0)
-	draw_line(Vector2(0.0, 470.0), Vector2(SIZE.x, 470.0), Color(0.10, 0.12, 0.14, 0.9), 3.0)
 
-
-func _draw_window() -> void:
-	var frame := Rect2(58.0, 150.0, 168.0, 190.0)
-	draw_rect(frame.grow(6.0), Color("4e463a"))
-	var sky := Rect2(64.0, 156.0, 156.0, 178.0)
-	var progress := clampf((_room.minutes - float(Classroom.START_MINUTES)) / 14.0, 0.0, 1.0)
-	var top := Color("141d30").lerp(Color("1b2a44"), progress)
-	var bottom := Color("34405a").lerp(Color("6b5b58"), progress)
-	var bands := 10
-	for i in bands:
-		var t := float(i) / float(bands - 1)
-		draw_rect(Rect2(sky.position.x, sky.position.y + sky.size.y / float(bands) * float(i),
-			sky.size.x, sky.size.y / float(bands) + 1.0), top.lerp(bottom, t))
-	draw_rect(Rect2(sky.position.x, sky.end.y - 18.0, sky.size.x, 18.0), Color(0.85, 0.62, 0.42, 0.10))
-	draw_line(Vector2(sky.position.x + sky.size.x * 0.5, sky.position.y), Vector2(sky.position.x + sky.size.x * 0.5, sky.end.y), Color("3a342b"), 4.0)
-	draw_line(Vector2(sky.position.x, sky.position.y + sky.size.y * 0.48), Vector2(sky.end.x, sky.position.y + sky.size.y * 0.48), Color("3a342b"), 4.0)
-	draw_rect(frame, Color("3a342b"), false, 3.0)
-
-
-func _draw_blackboard() -> void:
-	draw_rect(Rect2(330.0, 152.0, 620.0, 282.0), Color("6b5138"))
-	draw_rect(Rect2(340.0, 162.0, 600.0, 262.0), Color("1d2a25"))
-	draw_line(Vector2(382.0, 222.0), Vector2(520.0, 214.0), Color(0.80, 0.85, 0.80, 0.035), 12.0)
-	draw_line(Vector2(722.0, 382.0), Vector2(862.0, 374.0), Color(0.80, 0.85, 0.80, 0.035), 12.0)
-	_text_center(640.0, 258.0, "开学第一课", 46, Color(0.92, 0.90, 0.83, 0.92))
-	_text_center(640.0, 312.0, "2020 · 2 · 17", 20, Color(0.80, 0.78, 0.70, 0.70))
-	draw_rect(Rect2(340.0, 424.0, 600.0, 7.0), Color("4a3a2c"))
-	draw_line(Vector2(470.0, 421.0), Vector2(492.0, 421.0), Color("dcd8c8"), 4.0)
-	draw_line(Vector2(500.0, 421.0), Vector2(514.0, 421.0), Color("dcd8c8"), 4.0)
-	_text_center(640.0, 138.0, "红专并进 · 理实交融", 20, Color(0.72, 0.66, 0.55, 0.85))
 
 
 func _draw_clock() -> void:
@@ -438,37 +409,7 @@ func _draw_bell() -> void:
 				Color(1.0, 0.85, 0.55, 0.35 - 0.10 * float(i)), 1.6)
 
 
-func _draw_floor() -> void:
-	draw_rect(Rect2(0.0, 470.0, SIZE.x, 250.0), Color("242a2e"))
-	for i in range(1, 6):
-		var y := 470.0 + float(i) * 42.0
-		draw_line(Vector2(0.0, y), Vector2(SIZE.x, y), Color(0.16, 0.19, 0.21, 0.5), 1.0)
-	for x in [80.0, 220.0, 360.0, 500.0, 640.0, 780.0, 920.0, 1060.0, 1200.0]:
-		draw_line(Vector2(640.0 + (x - 640.0) * 0.35, 470.0), Vector2(x, 720.0),
-			Color(0.16, 0.19, 0.21, 0.35), 1.0)
 
-
-func _draw_empty_desks() -> void:
-	_draw_desk(Vector2(132.0, 498.0), 0.78)
-	_draw_desk(Vector2(224.0, 498.0), 0.78)
-	_draw_desk(Vector2(116.0, 556.0), 1.0)
-	_draw_desk(Vector2(220.0, 556.0), 1.0)
-	_draw_desk(Vector2(1150.0, 498.0), 0.78)
-	_draw_desk(Vector2(1234.0, 498.0), 0.78)
-	_draw_desk(Vector2(1148.0, 556.0), 1.0)
-	_draw_desk(Vector2(1236.0, 556.0), 1.0)
-
-
-func _draw_desk(pos: Vector2, s: float) -> void:
-	var w := 86.0 * s
-	var h := 14.0 * s
-	draw_rect(Rect2(pos.x - w * 0.30, pos.y - 34.0 * s, w * 0.60, 20.0 * s), Color("2c2620"))
-	draw_line(Vector2(pos.x - w * 0.26, pos.y - 14.0 * s), Vector2(pos.x - w * 0.26, pos.y), Color("2c2620"), 3.0 * s)
-	draw_line(Vector2(pos.x + w * 0.26, pos.y - 14.0 * s), Vector2(pos.x + w * 0.26, pos.y), Color("2c2620"), 3.0 * s)
-	draw_rect(Rect2(pos.x - w * 0.5, pos.y, w, h), Color("3d332a"))
-	draw_line(Vector2(pos.x - w * 0.5, pos.y), Vector2(pos.x + w * 0.5, pos.y), Color("57493a"), 1.6 * s)
-	draw_line(Vector2(pos.x - w * 0.5 + 6.0 * s, pos.y + h), Vector2(pos.x - w * 0.5 + 4.0 * s, pos.y + h + 26.0 * s), Color("2a241e"), 3.0 * s)
-	draw_line(Vector2(pos.x + w * 0.5 - 6.0 * s, pos.y + h), Vector2(pos.x + w * 0.5 - 4.0 * s, pos.y + h + 26.0 * s), Color("2a241e"), 3.0 * s)
 
 
 func _draw_light_glow() -> void:
@@ -479,47 +420,17 @@ func _draw_light_glow() -> void:
 
 
 func _draw_teacher_desk() -> void:
-	var surface := PackedVector2Array([
-		Vector2(360.0, 490.0), Vector2(920.0, 490.0), Vector2(980.0, 640.0), Vector2(300.0, 640.0),
-	])
-	draw_colored_polygon(surface, Color("4a3b2b"))
-	draw_line(Vector2(360.0, 490.0), Vector2(920.0, 490.0), Color("6a563f"), 3.0)
-	draw_line(Vector2(300.0, 640.0), Vector2(980.0, 640.0), Color("2a2119"), 2.0)
-	for i in 4:
-		var y := 512.0 + float(i) * 28.0
-		draw_line(Vector2(330.0 + float(i) * 6.0, y), Vector2(950.0 - float(i) * 4.0, y + 6.0),
-			Color(0.30, 0.23, 0.15, 0.25), 1.2)
-	var front := PackedVector2Array([
-		Vector2(300.0, 640.0), Vector2(980.0, 640.0), Vector2(1000.0, 700.0), Vector2(280.0, 700.0),
-	])
-	draw_colored_polygon(front, Color("33291f"))
-	draw_line(Vector2(300.0, 640.0), Vector2(280.0, 700.0), Color("241c15"), 2.0)
-	draw_line(Vector2(980.0, 640.0), Vector2(1000.0, 700.0), Color("241c15"), 2.0)
-	for x in [420.0, 640.0, 860.0]:
-		draw_line(Vector2(x, 648.0), Vector2(x - 14.0, 698.0), Color(0.12, 0.09, 0.07, 0.6), 1.2)
-	for x in [500.0, 780.0]:
-		draw_line(Vector2(x - 26.0, 668.0), Vector2(x + 26.0, 664.0), Color("5c4a36"), 2.4)
+	draw_texture_rect(ART_PODIUM, Rect2(280.0, 490.0, 720.0, 210.0), false)
 
 
 func _draw_wall_outlet() -> void:
-	var r := Rect2(104.0, 372.0, 46.0, 34.0)
-	draw_rect(r, Color("cfc9b8"))
-	draw_rect(Rect2(107.0, 375.0, 40.0, 28.0), Color("b8b2a2"))
-	draw_rect(Rect2(112.0, 380.0, 14.0, 11.0), Color("2c3238"))
-	draw_line(Vector2(114.0, 383.0), Vector2(124.0, 383.0), Color("8a949c"), 1.2)
-	draw_line(Vector2(114.0, 386.0), Vector2(124.0, 386.0), Color("8a949c"), 1.2)
-	draw_circle(Vector2(137.0, 386.0), 4.5, Color("2c3238"))
-	draw_line(Vector2(135.0, 384.5), Vector2(135.0, 387.5), Color("8a949c"), 1.2)
-	draw_line(Vector2(139.0, 384.5), Vector2(139.0, 387.5), Color("8a949c"), 1.2)
+	draw_texture_rect(ART_OUTLET, Rect2(103.0, 370.0, 47.0, 38.0), false)
 
 
 func _draw_ring_light() -> void:
-	draw_line(Vector2(415.0, 466.0), Vector2(415.0, 522.0), Color("3a3f44"), 5.0)
-	draw_line(Vector2(391.0, 525.0), Vector2(439.0, 525.0), Color("2b2f33"), 7.0)
-	var ring_color := Color("ffe9b4") if _light_on else Color("b9b5a8")
-	draw_arc(RING_CENTER, 33.0, 0.0, TAU, 48, ring_color, 9.0, true)
-	draw_arc(RING_CENTER, 33.0, 0.0, TAU, 48, Color(1.0, 1.0, 1.0, 0.16 if _light_on else 0.05), 3.0, true)
+	draw_texture_rect(ART_RING_LIGHT, Rect2(RING_CENTER.x - 40.0, RING_CENTER.y - 40.0, 80.0, 139.0), false)
 	if _light_on:
+		draw_arc(RING_CENTER, 33.0, 0.0, TAU, 48, Color("ffe9b4"), 5.0, true)
 		draw_circle(RING_CENTER, 27.0, Color(1.0, 0.93, 0.72, 0.10))
 		draw_circle(RING_CENTER, 15.0, Color(1.0, 0.97, 0.86, 0.16))
 	draw_rect(Rect2(403.0, 486.0, 24.0, 16.0), Color("2b2f33"))
@@ -527,28 +438,13 @@ func _draw_ring_light() -> void:
 
 
 func _draw_camera() -> void:
-	draw_line(Vector2(1024.0, 424.0), Vector2(992.0, 544.0), Color("2f3438"), 4.0)
-	draw_line(Vector2(1024.0, 424.0), Vector2(1056.0, 544.0), Color("2f3438"), 4.0)
-	draw_line(Vector2(1024.0, 424.0), Vector2(1024.0, 548.0), Color("2f3438"), 4.0)
-	draw_line(Vector2(1005.0, 500.0), Vector2(1043.0, 500.0), Color("24282c"), 3.0)
-	draw_rect(Rect2(1010.0, 400.0, 28.0, 12.0), Color("2f3438"))
-	draw_rect(Rect2(1006.0, 392.0, 36.0, 18.0), Color("3a4046"))
-	draw_circle(Vector2(1024.0, 401.0), 9.0, Color("14181c"))
-	draw_circle(Vector2(1024.0, 401.0), 5.0, Color("4a6f8c"))
-	draw_circle(Vector2(1024.0, 401.0), 2.0, Color("9fc4dc"))
+	draw_texture_rect(ART_WEBCAM, Rect2(990.0, 388.0, 68.0, 160.0), false)
 	var live := _phase == Phase.ENDING and _won
 	draw_circle(Vector2(1036.0, 396.0), 2.0, Color("7fe0a0") if live else Color("8a2f24"))
 
 
 func _draw_microphone() -> void:
-	draw_line(Vector2(846.0, 556.0), Vector2(886.0, 556.0), Color("2b2f33"), 5.0)
-	draw_line(Vector2(866.0, 556.0), Vector2(866.0, 516.0), Color("2f3438"), 4.0)
-	draw_circle(Vector2(866.0, 494.0), 8.0, Color("3a4046"))
-	draw_rect(Rect2(858.0, 494.0, 16.0, 14.0), Color("3a4046"))
-	draw_circle(Vector2(866.0, 508.0), 8.0, Color("3a4046"))
-	for i in 3:
-		draw_line(Vector2(859.0, 496.0 + float(i) * 4.0), Vector2(873.0, 496.0 + float(i) * 4.0),
-			Color(0.12, 0.15, 0.17, 0.7), 1.0)
+	draw_texture_rect(ART_MICROPHONE, Rect2(843.0, 485.0, 46.0, 74.0), false)
 
 
 func _draw_adapter() -> void:
@@ -586,28 +482,17 @@ func _draw_cable(source: Vector2, target: Vector2, color: Color, sag: float) -> 
 func _draw_plug(cable: String, p: Vector2) -> void:
 	match cable:
 		"power":
-			draw_rect(Rect2(p.x - 6.0, p.y - 5.0, 12.0, 12.0), Color("23272b"))
-			draw_line(Vector2(p.x - 3.0, p.y - 5.0), Vector2(p.x - 3.0, p.y - 11.0), Color("9aa4aa"), 2.0)
-			draw_line(Vector2(p.x + 3.0, p.y - 5.0), Vector2(p.x + 3.0, p.y - 11.0), Color("9aa4aa"), 2.0)
+			draw_texture_rect(ART_PLUG_POWER, Rect2(p - Vector2(15.0, 22.0) * 0.5, Vector2(15.0, 22.0)), false)
 		"net":
-			draw_rect(Rect2(p.x - 7.0, p.y - 5.0, 14.0, 10.0), Color("9fb4bd"))
-			draw_rect(Rect2(p.x - 4.0, p.y - 8.0, 8.0, 4.0), Color("8a9ea7"))
-			draw_line(Vector2(p.x - 7.0, p.y + 5.0), Vector2(p.x + 7.0, p.y + 5.0), Color("7c8f98"), 1.6)
+			draw_texture_rect(ART_PLUG_NET, Rect2(p - Vector2(17.0, 18.0) * 0.5, Vector2(17.0, 18.0)), false)
 		"usb":
-			draw_rect(Rect2(p.x - 7.0, p.y - 4.0, 12.0, 8.0), Color("c9d6e4"))
-			draw_rect(Rect2(p.x + 5.0, p.y - 2.0, 4.0, 4.0), Color("9fb4c8"))
+			draw_texture_rect(ART_PLUG_USB, Rect2(p - Vector2(14.0, 20.0) * 0.5, Vector2(14.0, 20.0)), false)
 		"audio":
-			draw_circle(p, 4.5, Color("c9cfd2"))
-			draw_line(Vector2(p.x, p.y - 4.0), Vector2(p.x, p.y - 9.0), Color("b8bec2"), 2.0)
+			draw_texture_rect(ART_PLUG_AUDIO, Rect2(p - Vector2(10.0, 19.0) * 0.5, Vector2(10.0, 19.0)), false)
 
 
 func _draw_hub() -> void:
-	draw_rect(HUB_RECT, Color("1c2126"))
-	draw_rect(HUB_RECT, Color("3a4248"), false, 1.6)
-	for i in range(1, 4):
-		var x := HUB_RECT.position.x + HUB_RECT.size.x / 4.0 * float(i)
-		draw_line(Vector2(x, HUB_RECT.position.y + 4.0), Vector2(x, HUB_RECT.end.y - 18.0),
-			Color(0.24, 0.28, 0.32, 0.8), 1.0)
+	draw_texture_rect(ART_HUB, HUB_RECT, false)
 	for cable in CABLE_TYPES:
 		var p: Vector2 = PORT_POINTS[cable]
 		var cell := Rect2(p.x - 23.0, HUB_RECT.position.y + 2.0, 46.0, HUB_RECT.size.y - 4.0)
@@ -644,7 +529,7 @@ func _draw_port_icon(cable: String, p: Vector2, color: Color) -> void:
 
 
 func _draw_laptop() -> void:
-	draw_rect(SCREEN_RECT, Color("14181c"))
+	draw_texture_rect(ART_LAPTOP, Rect2(LAPTOP_BASE.position.x, SCREEN_RECT.position.y, LAPTOP_BASE.size.x, LAPTOP_BASE.end.y - SCREEN_RECT.position.y), false)
 	draw_rect(SCREEN_INNER, Color("0a0f13"))
 	if _phase == Phase.ENDING and _won:
 		_draw_live_room(SCREEN_INNER)
@@ -654,10 +539,7 @@ func _draw_laptop() -> void:
 		_draw_screen_hint(SCREEN_INNER, "补光灯未开\n\n天还没亮")
 	else:
 		_draw_screen_hint(SCREEN_INNER, "直播未开始\n\n线还没接齐")
-	draw_rect(LAPTOP_BASE, Color("3a424a"))
-	draw_rect(Rect2(LAPTOP_BASE.position.x, LAPTOP_BASE.position.y, LAPTOP_BASE.size.x, 4.0), Color("4b545d"))
-	draw_line(Vector2(LAPTOP_BASE.position.x + 30.0, LAPTOP_BASE.end.y - 6.0),
-		Vector2(LAPTOP_BASE.end.x - 30.0, LAPTOP_BASE.end.y - 6.0), Color("565f68"), 2.0)
+
 
 
 func _draw_screen_hint(screen: Rect2, text: String) -> void:

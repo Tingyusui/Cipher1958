@@ -1,5 +1,16 @@
 extends Control
 
+const ART_LAUNCHER_STAND = preload("res://assets/art/missions/machine-room/prop_launcher_stand.png")
+const ART_BACKGROUND = preload("res://assets/art/missions/machine-room/bg_computer_room_1960.webp")
+const ART_NUT = preload("res://assets/art/missions/machine-room/prop_nut.png")
+const ART_CABINET = preload("res://assets/art/missions/machine-room/prop_cabinet.png")
+const ART_CORE_MEMORY = preload("res://assets/art/missions/machine-room/prop_core_memory.png")
+const ART_POWER_BOX = preload("res://assets/art/missions/machine-room/prop_power_box.png")
+const ART_TELEPRINTER = preload("res://assets/art/missions/machine-room/prop_teleprinter.png")
+const ART_HIGH_WINDOW = preload("res://assets/art/missions/machine-room/prop_high_window.png")
+const ART_FAN_GUARD = preload("res://assets/art/missions/machine-room/prop_fan_guard.png")
+const ART_TAPE_REEL = preload("res://assets/art/missions/machine-room/prop_tape_reel.png")
+
 const Room = preload("./machine_room.gd")
 const SIZE := Room.SIZE
 const POUCH := Room.POUCH
@@ -410,27 +421,7 @@ func _draw() -> void:
 
 
 func _draw_room() -> void:
-	for i in 20:
-		var t := float(i) / 20.0
-		draw_rect(Rect2(0.0, 60.0 + t * 560.0, SIZE.x, 560.0 / 20.0 + 1.0),
-			Color("2b221c").lerp(Color("4a3b30"), t))
-	draw_rect(Rect2(0.0, 0.0, SIZE.x, 62.0), Color("211914"))
-	draw_rect(Rect2(0.0, 58.0, SIZE.x, 8.0), Color("120d0a"))
-	draw_line(Vector2(0.0, 38.0), Vector2(SIZE.x, 38.0), Color("3d3027"), 8.0)
-	draw_line(Vector2(0.0, 34.0), Vector2(SIZE.x, 34.0), Color("5a4635"), 2.0)
-	for x in range(90, 1280, 210):
-		draw_rect(Rect2(float(x), 52.0, 14.0, 10.0), Color("2a201a"))
-	for x in range(80, 1280, 160):
-		draw_line(Vector2(float(x), 62.0), Vector2(float(x), 620.0), Color(0.08, 0.06, 0.04, 0.20), 2.0)
-	for y in range(160, 620, 110):
-		draw_line(Vector2(0.0, float(y)), Vector2(SIZE.x, float(y)), Color(0.08, 0.06, 0.04, 0.14), 1.5)
-	draw_rect(Rect2(0.0, 586.0, SIZE.x, 34.0), Color("2c2019"))
-	draw_rect(Rect2(0.0, 620.0, SIZE.x, 100.0), Color("241a15"))
-	for y in [650.0, 690.0]:
-		draw_line(Vector2(0.0, y), Vector2(SIZE.x, y), Color(0.12, 0.08, 0.06, 0.45), 1.5)
-	for x in range(0, 1280, 90):
-		draw_line(Vector2(float(x), 620.0), Vector2(float(x), 720.0), Color(0.12, 0.08, 0.06, 0.32), 1.0)
-	draw_rect(Rect2(0.0, 620.0, SIZE.x, 5.0), Color(0.55, 0.38, 0.22, 0.20))
+	draw_texture_rect(ART_BACKGROUND, Rect2(Vector2.ZERO, SIZE), false)
 	_draw_lamp()
 	if _room.glow > 0.01:
 		draw_rect(Rect2(0.0, 62.0, SIZE.x, 558.0), Color(1.0, 0.58, 0.28, 0.035 * _room.glow))
@@ -458,14 +449,7 @@ func _draw_window() -> void:
 	draw_rect(rect.grow(4.0), Color("6b4b30"))
 	draw_rect(rect, Color("3a2b20"))
 	var sky := rect.grow(-6.0)
-	draw_rect(sky, Color("4f5b66"))
-	draw_circle(Vector2(775.0, 108.0), 14.0, Color("ded4bd"))
-	draw_circle(Vector2(770.0, 103.0), 12.0, Color("f0e5ca"))
-	for star in [Vector2(650.0, 95.0), Vector2(690.0, 130.0), Vector2(735.0, 88.0), Vector2(795.0, 158.0)]:
-		draw_circle(star, 1.4, Color(0.90, 0.86, 0.72, 0.80))
-	draw_line(Vector2(715.0, 76.0), Vector2(715.0, 214.0), Color("5a3e28"), 5.0)
-	draw_line(Vector2(616.0, 144.0), Vector2(814.0, 144.0), Color("5a3e28"), 5.0)
-	draw_line(Vector2(614.0, 74.0), Vector2(816.0, 74.0), Color("a37a4b"), 2.0)
+	draw_texture_rect(ART_HIGH_WINDOW, sky, false)
 	if _room.shutter_open > 0.01:
 		var a := _room.shutter_open
 		draw_colored_polygon(PackedVector2Array([
@@ -555,8 +539,7 @@ func _draw_rack(x: float, index: int) -> void:
 				Color(1.0, 0.55, 0.25, 0.035 * _room.glow))
 	draw_rect(Rect2(x - 4.0, RACK_BOTTOM - 3.0, RACK_WIDTH + 8.0, 10.0), Color(0.03, 0.02, 0.015, 0.30))
 	var body := Rect2(x, RACK_TOP, RACK_WIDTH, RACK_BOTTOM - RACK_TOP)
-	draw_rect(body, Color("2f2b23"))
-	draw_rect(body.grow(-3.0), Color("4b4538"))
+	draw_texture_rect(ART_CABINET, body, false)
 	draw_rect(Rect2(x + 8.0, 292.0, 76.0, 36.0), Color("353027"))
 	var meter := Vector2(x + 46.0, 310.0)
 	draw_circle(meter, 13.0, Color("211c17"))
@@ -595,8 +578,7 @@ func _draw_rack(x: float, index: int) -> void:
 func _draw_core_memory(x: float) -> void:
 	var c := Vector2(x + 46.0, 420.0)
 	# 磁芯体：四层磁芯板叠在存储机柜里，不是磁鼓。
-	draw_rect(Rect2(c.x - 38.0, c.y - 44.0, 76.0, 88.0), Color("211c17"))
-	draw_rect(Rect2(c.x - 34.0, c.y - 40.0, 68.0, 80.0), Color("35342c"))
+	draw_texture_rect(ART_CORE_MEMORY, Rect2(c.x - 38.0, c.y - 44.0, 76.0, 88.0), false)
 	for plane in 4:
 		var py := c.y - 34.0 + float(plane) * 18.0
 		draw_rect(Rect2(c.x - 30.0, py, 60.0, 14.0),
@@ -635,10 +617,6 @@ func _draw_fan() -> void:
 	draw_line(Vector2(34.0, 270.0), Vector2(72.0, 270.0), Color("4e463a"), 8.0)
 	draw_rect(Rect2(66.0, 246.0, 12.0, 48.0), Color("5a5041"))
 	draw_circle(center, 64.0, Color(0.38, 0.34, 0.27, 0.22))
-	for i in 10:
-		var a := float(i) / 10.0 * TAU
-		draw_line(center + Vector2.from_angle(a) * 10.0, center + Vector2.from_angle(a) * 62.0,
-			Color(0.62, 0.56, 0.45, 0.45), 1.2)
 	if _room.fan_on:
 		draw_circle(center, 57.0, Color(0.85, 0.76, 0.58, 0.07))
 	for i in 3:
@@ -647,10 +625,7 @@ func _draw_fan() -> void:
 		var p1 := center + Vector2.from_angle(a + 0.48) * 52.0
 		var p2 := center + Vector2.from_angle(a + 0.92) * 20.0
 		draw_colored_polygon(PackedVector2Array([p0, p1, p2]), Color("b8a078"))
-	draw_circle(center, 10.0, Color("2c251d"))
-	draw_circle(center, 4.0, Color("c9a55f"))
-	draw_arc(center, 62.0, 0.0, TAU, 40, Color("6d6352"), 5.0, true)
-	draw_arc(center, 58.0, 0.0, TAU, 40, Color(0.42, 0.38, 0.30, 0.55), 1.5, true)
+	draw_texture_rect(ART_FAN_GUARD, Rect2(69.0, 202.0, 132.0, 145.0), false)
 	draw_circle(Vector2(88.0, 315.0), 4.0, Color("2a221a"))
 	if _room.fan_on:
 		draw_circle(Vector2(88.0, 315.0), 2.4, Color("9fe08a"))
@@ -669,12 +644,7 @@ func _draw_fan() -> void:
 
 func _draw_power() -> void:
 	var board := Rect2(940.0, 220.0, 160.0, 200.0)
-	draw_rect(board, Color("3b2b1d"))
-	draw_rect(board.grow(-5.0), Color("523a25"))
-	draw_rect(Rect2(948.0, 228.0, 144.0, 184.0), Color("46311f"), false, 2.0)
-	for corner in [Vector2(956.0, 236.0), Vector2(1084.0, 236.0), Vector2(956.0, 404.0), Vector2(1084.0, 404.0)]:
-		draw_circle(corner, 6.0, Color("d9c9a8"))
-		draw_circle(corner, 3.0, Color("8a6b45"))
+	draw_texture_rect(ART_POWER_BOX, board, false)
 	draw_rect(Rect2(952.0, 234.0, 46.0, 18.0), Color("b99b6b"))
 	_text(Vector2(956.0, 248.0), "总闸", 13, Color("3a2415"))
 
@@ -738,9 +708,7 @@ func _draw_tape() -> void:
 	draw_line(Vector2(1210.0, 516.0), Vector2(1210.0, 620.0), Color("3a291c"), 8.0)
 	draw_line(Vector2(990.0, 590.0), Vector2(1210.0, 590.0), Color("3a291c"), 5.0)
 	var box := Rect2(1020.0, 430.0, 140.0, 70.0)
-	draw_rect(box, Color("302c25"))
-	draw_rect(box.grow(-4.0), Color("474238"))
-	draw_rect(Rect2(1032.0, 440.0, 116.0, 50.0), Color("191612"))
+	draw_texture_rect(ART_TELEPRINTER, box, false)
 	draw_rect(Rect2(1024.0, 508.0, 132.0, 16.0), Color("b99b6b"))
 	_text(Vector2(1030.0, 520.0), "发报机", 12, Color("3a2415"))
 
@@ -777,13 +745,9 @@ func _draw_tape() -> void:
 
 func _draw_spool(center: Vector2, radius: float, spin: float) -> void:
 	draw_circle(center, radius, Color("3b342a"))
-	draw_circle(center, radius - 3.0, Color("8a6f4b"))
-	draw_circle(center, radius - 8.0, Color("302a22"))
-	for i in 4:
-		var a := spin + float(i) * PI / 2.0
-		draw_line(center + Vector2.from_angle(a) * 4.0, center + Vector2.from_angle(a) * (radius - 9.0),
-			Color("5a432b"), 2.0)
-	draw_circle(center, 3.0, Color("c9a55f"))
+	draw_set_transform(_scene_offset + center * _scene_scale, spin, Vector2.ONE * _scene_scale)
+	draw_texture_rect(ART_TAPE_REEL, Rect2(-Vector2.ONE * radius, Vector2.ONE * radius * 2.0), false)
+	draw_set_transform(_scene_offset, 0.0, Vector2.ONE * _scene_scale)
 
 
 func _tape_point(t: float) -> Vector2:
@@ -795,16 +759,11 @@ func _tape_point(t: float) -> Vector2:
 
 
 func _draw_sling() -> void:
-	var foot := Vector2(250.0, 610.0)
 	var fork_left := Vector2(224.0, 430.0)
 	var fork_right := Vector2(276.0, 432.0)
 	var cup := _pull if _state == ShotState.AIMING else POUCH
 	_draw_ellipse_shadow(Vector2(250.0, 614.0), Vector2(38.0, 6.0))
-	draw_polyline(PackedVector2Array([fork_left, Vector2(250.0, 455.0), foot]), Color("65432b"), 14.0, true)
-	draw_line(Vector2(250.0, 455.0), fork_right, Color("65432b"), 12.0, true)
-	draw_polyline(PackedVector2Array([
-		fork_left + Vector2(2.0, 3.0), Vector2(250.0, 458.0), foot + Vector2(2.0, -1.0),
-	]), Color("ae7a4c"), 4.0, true)
+	draw_texture_rect(ART_LAUNCHER_STAND, Rect2(216.0, 423.0, 68.0, 190.0), false)
 	draw_polyline(PackedVector2Array([fork_left, cup, fork_right]), Color("793f2b"), 5.0, true)
 	if _state == ShotState.READY or _state == ShotState.AIMING:
 		_draw_nut(cup)
@@ -818,17 +777,7 @@ func _draw_ellipse_shadow(center: Vector2, radius: Vector2) -> void:
 
 
 func _draw_nut(center: Vector2) -> void:
-	var outer := PackedVector2Array()
-	var inner := PackedVector2Array()
-	for i in 6:
-		var angle := float(i) * TAU / 6.0 + PI / 6.0
-		outer.append(center + Vector2.from_angle(angle) * Room.PROJECTILE_R)
-		inner.append(center + Vector2.from_angle(angle) * 11.4)
-	draw_colored_polygon(outer, Color("4f5452"))
-	draw_colored_polygon(inner, Color("858b86"))
-	draw_circle(center, 5.4, Color("2a2e2c"))
-	draw_line(center + Vector2(-9.0, -4.0), center + Vector2(5.0, -11.0), Color(0.82, 0.85, 0.80, 0.70), 1.4)
-	draw_line(center + Vector2(9.0, 4.0), center + Vector2(-5.0, 11.0), Color(0.30, 0.33, 0.31, 0.60), 1.2)
+	draw_texture_rect(ART_NUT, Rect2(center - Vector2.ONE * Room.PROJECTILE_R, Vector2.ONE * Room.PROJECTILE_R * 2.0), false)
 
 
 func _text(pos: Vector2, text: String, font_size: int, color: Color) -> void:
