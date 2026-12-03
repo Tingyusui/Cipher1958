@@ -1,26 +1,26 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-12-02T02:37:05.337Z",
-  "generatedAtLocal": "2026/12/2 10:37:05",
+  "generatedAt": "2026-12-03T13:31:12.250Z",
+  "generatedAtLocal": "2026/12/3 21:31:12",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 183,
+    "totalCommits": 191,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "e37f8a0",
-      "date": "2026-12-02",
-      "subject": "docs: 刷新看板反映校史主线十二关进展"
+      "sha": "e53f5ff",
+      "date": "2026-12-03",
+      "subject": "docs: 回填 Rongjin 变更台账并同步看板状态"
     },
     "branch": "levels/rongjin",
-    "dirty": 1,
-    "commitsLast7Days": 36,
+    "dirty": 0,
+    "commitsLast7Days": 44,
     "byType": {
-      "docs": 22,
+      "docs": 24,
+      "fix": 24,
+      "feat": 52,
+      "ui": 14,
       "narrative": 27,
-      "ui": 13,
-      "fix": 22,
-      "feat": 49,
       "refactor": 4,
       "chore": 39,
       "merge": 1,
@@ -29,6 +29,46 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "e53f5ff",
+        "date": "2026-12-03",
+        "subject": "docs: 回填 Rongjin 变更台账并同步看板状态"
+      },
+      {
+        "sha": "bd9a6e5",
+        "date": "2026-12-03",
+        "subject": "fix(cipher-1958): 对调结算按钮并显示各关失败原因"
+      },
+      {
+        "sha": "0601b04",
+        "date": "2026-12-03",
+        "subject": "feat(cipher-1958): 编排 Rongjin 十二封主线试玩密信"
+      },
+      {
+        "sha": "ec868a2",
+        "date": "2026-12-03",
+        "subject": "feat(cipher-1958): 补齐书桌与主线音频并接通独立音量"
+      },
+      {
+        "sha": "4e267a9",
+        "date": "2026-12-03",
+        "subject": "feat(cipher-1958): 为《第一课》接入钢琴配乐和课堂拟音"
+      },
+      {
+        "sha": "cb0fe7b",
+        "date": "2026-12-03",
+        "subject": "fix(cipher-1958): 恢复《第一课》挂钟与尺钉的可达弹道"
+      },
+      {
+        "sha": "9c4fad9",
+        "date": "2026-12-03",
+        "subject": "ui(cipher-1958): 重绘 Rongjin 主线十二关的场景与道具"
+      },
+      {
+        "sha": "9079ee1",
+        "date": "2026-12-02",
+        "subject": "docs: 补全看板契约矩阵 E-4、E-5、G-2 条目"
+      },
       {
         "sha": "e37f8a0",
         "date": "2026-12-02",
@@ -48,46 +88,6 @@ window.BOARD_GENERATED = {
         "sha": "41bab01",
         "date": "2026-12-02",
         "subject": "docs: 按已实现的 2026 关卡更新美术需求"
-      },
-      {
-        "sha": "40dd62c",
-        "date": "2026-12-02",
-        "subject": "narrative(cipher-1958): 添加 2026 回信任务包"
-      },
-      {
-        "sha": "593cf59",
-        "date": "2026-12-02",
-        "subject": "docs: 更新 2025 美术需求并补充音乐清单"
-      },
-      {
-        "sha": "1f17f29",
-        "date": "2026-12-02",
-        "subject": "narrative(cipher-1958): 添加 2025 降温任务包"
-      },
-      {
-        "sha": "eb3802f",
-        "date": "2026-12-02",
-        "subject": "ui(cipher-1958): 移除占位合成音效"
-      },
-      {
-        "sha": "0ccabfe",
-        "date": "2026-12-01",
-        "subject": "docs: 按已实现的 2020 关卡更新美术需求"
-      },
-      {
-        "sha": "affb49c",
-        "date": "2026-12-01",
-        "subject": "narrative(cipher-1958): 添加 2020 空教室任务包"
-      },
-      {
-        "sha": "7c3d06e",
-        "date": "2026-12-01",
-        "subject": "docs: 按已实现的 2016 关卡更新美术需求"
-      },
-      {
-        "sha": "cf93e6a",
-        "date": "2026-12-01",
-        "subject": "narrative(cipher-1958): 添加 2016 墨子号任务包"
       }
     ]
   },
@@ -95,16 +95,175 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 123,
+      "entries": 132,
       "exempt": 11,
-      "featureCommits": 75,
-      "registered": 75,
+      "featureCommits": 80,
+      "registered": 80,
       "unregistered": 0,
       "pending": 0,
       "errors": 0,
       "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0132",
+        "date": "2026-12-03",
+        "type": "fix",
+        "area": "cipher-1958",
+        "summary": "正式版和 Demo 结算页左侧回书桌、右侧重开，主线失败提示改用各任务的具体原因",
+        "clauses": [
+          "L-1",
+          "L-3",
+          "T-1"
+        ],
+        "commits": [
+          "bd9a6e5"
+        ],
+        "evidence": "npm run verify + Godot 结算布局与主线失败分支验证",
+        "pending": false
+      },
+      {
+        "id": "CHG-0131",
+        "date": "2026-12-03",
+        "type": "feat",
+        "area": "cipher-1958",
+        "summary": "在 rongjin 分支整合十二封主线密信，以《一车红砖》开场，可连续游玩至《回信》并归档回忆",
+        "clauses": [
+          "G-8",
+          "M-5",
+          "E-2",
+          "E-16",
+          "E-17",
+          "B-6"
+        ],
+        "commits": [
+          "0601b04"
+        ],
+        "evidence": "npm run verify + 正式发行表十二关的投递、结算、归档与回忆验证",
+        "pending": false
+      },
+      {
+        "id": "CHG-0130",
+        "date": "2026-12-02",
+        "type": "feat",
+        "area": "cipher-1958",
+        "summary": "补齐书桌和 Rongjin 十二关配乐、循环环境声、界面与机关拟音、成败及拆信短曲，接通独立音量并在转场和退出时清理播放资源",
+        "clauses": [
+          "B-8",
+          "E-5",
+          "L-1",
+          "L-2",
+          "S-1"
+        ],
+        "commits": [
+          "ec868a2"
+        ],
+        "evidence": "npm run verify + Godot 十二关音轨、设置静音、转场与取样检查",
+        "pending": false
+      },
+      {
+        "id": "CHG-0129",
+        "date": "2026-12-02",
+        "type": "feat",
+        "area": "cipher-1958",
+        "summary": "《第一课》接入曹荣昀版《永恒的东风》钢琴配乐，设置可独立调节背景音乐和环境声、拟音、结算短曲",
+        "clauses": [
+          "L-1",
+          "L-2",
+          "S-1"
+        ],
+        "commits": [
+          "4e267a9"
+        ],
+        "evidence": "npm run verify + Godot 设置滑杆、双路混音、循环与结算验证",
+        "pending": false
+      },
+      {
+        "id": "CHG-0128",
+        "date": "2026-12-02",
+        "type": "fix",
+        "area": "cipher-1958",
+        "summary": "撤下《第一课》的循环背景音乐，保留教室环境声、机关拟音和成败短曲",
+        "clauses": [
+          "L-1",
+          "L-2",
+          "S-1"
+        ],
+        "commits": [
+          "4e267a9"
+        ],
+        "evidence": "npm run verify + Godot 环境声循环、机关触发、结算与静音验证",
+        "pending": false
+      },
+      {
+        "id": "CHG-0127",
+        "date": "2026-12-02",
+        "type": "fix",
+        "area": "cipher-1958",
+        "summary": "移除《第一课》的入场及成功旁白，配乐在结算时渐弱，保留文字提示及局内拟音",
+        "clauses": [
+          "L-1",
+          "L-2",
+          "S-1"
+        ],
+        "commits": [
+          "4e267a9"
+        ],
+        "evidence": "npm run verify + Godot 无旁白混音、成败、重开及音量验证",
+        "pending": false
+      },
+      {
+        "id": "CHG-0126",
+        "date": "2026-12-02",
+        "type": "fix",
+        "area": "cipher-1958",
+        "summary": "提高《第一课》粉笔头速度上限，使原有挂钟和尺钉位置能在拖拽范围内命中",
+        "clauses": [
+          "L-2"
+        ],
+        "commits": [
+          "cb0fe7b"
+        ],
+        "evidence": "Godot 实际拖拽发射，四个机关按原位置依次命中并完成归档",
+        "pending": false
+      },
+      {
+        "id": "CHG-0125",
+        "date": "2026-12-02",
+        "type": "feat",
+        "area": "cipher-1958",
+        "summary": "为 1978《第一课》接入循环钢琴配乐、晨间鸟声、两句中文旁白、机关拟音与成败短曲，接通两项音量设置，入口探针卸载任务后再退出引擎",
+        "clauses": [
+          "G-8",
+          "L-1",
+          "L-2",
+          "S-1"
+        ],
+        "commits": [
+          "4e267a9"
+        ],
+        "evidence": "npm run verify + Godot 音频混音、机关触发、成败、重开与退出验证",
+        "pending": false
+      },
+      {
+        "id": "CHG-0124",
+        "date": "2026-12-02",
+        "type": "ui",
+        "area": "cipher-1958",
+        "summary": "重绘 Rongjin 十二关的年代场景、道具、机关和终章展品及信纸，统一任务提示的可读性并核对新图与操作区对位",
+        "clauses": [
+          "G-2",
+          "G-3",
+          "G-5",
+          "G-8",
+          "L-2"
+        ],
+        "commits": [
+          "9c4fad9"
+        ],
+        "evidence": "npm run godot:verify + Godot 十二关渲染检查 + 《回信》五段谜题、开信与封缄验证",
+        "pending": false
+      },
       {
         "id": "CHG-0123",
         "date": "2026-11-24",
@@ -2127,17 +2286,17 @@ window.BOARD_GENERATED = {
     "godotMain": {
       "label": "cipher-1958（主工程）",
       "scripts": {
-        "files": 67,
-        "lines": 20412
+        "files": 69,
+        "lines": 19284
       },
       "scenes": {
         "files": 26,
-        "lines": 2658
+        "lines": 2695
       }
     },
     "board": {
       "files": 4,
-      "lines": 1482
+      "lines": 1484
     }
   },
   "checks": {
@@ -2149,8 +2308,8 @@ window.BOARD_GENERATED = {
     "ran": true,
     "static": {
       "ok": true,
-      "count": 100,
-      "total": 100,
+      "count": 111,
+      "total": 111,
       "failures": [],
       "errors": 0
     },
