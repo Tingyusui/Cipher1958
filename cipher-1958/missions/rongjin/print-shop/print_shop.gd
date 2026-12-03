@@ -140,19 +140,6 @@ func advance(delta: float) -> String:
 	return ""
 
 
-func targets_left() -> int:
-	var left := 0
-	if not plate_locked:
-		left += 1
-	if not inked:
-		left += 1
-	if not paper_fed and not feed_failed:
-		left += 1
-	if not printing and not press_failed:
-		left += 1
-	return left
-
-
 func _activate(key: String) -> Dictionary:
 	match key:
 		"plate":

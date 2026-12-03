@@ -312,9 +312,6 @@ func _finish(won: bool, failure_title: String) -> void:
 		"scored": false,
 		"failure_title": failure_title,
 	}, true)
-	var left := _room.targets_left()
-	if left > 0 and not won:
-		outcome["targets_left"] = left
 	_sound.finish(won)
 	_toast.hide()
 	if won:

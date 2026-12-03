@@ -267,7 +267,7 @@ func _end_shot() -> void:
 	_clear_projectile()
 	_previous = _trail.duplicate()
 	if _remaining == 0:
-		_pending_failure = "机会用尽"
+		_pending_failure = "螺帽用完了，机器还没恢复"
 		_won_pending = false
 		_state = ShotState.ENDING
 		_result_timer = RESULT_DELAY
@@ -302,7 +302,7 @@ func _finish(won: bool, failure_title: String) -> void:
 	elif _room.trip_failed:
 		_status.text = "合闸又跳了 · 机器停着"
 	else:
-		_status.text = "机会用尽 · 机器停着"
+		_status.text = failure_title
 	_soundscape.settle()
 	_result.show_result(outcome)
 

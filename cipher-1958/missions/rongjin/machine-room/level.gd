@@ -290,7 +290,7 @@ func _end_shot() -> void:
 	_clear_projectile()
 	_previous = _trail.duplicate()
 	if _remaining == 0:
-		_pending_failure = "机会用尽"
+		_pending_failure = "螺帽用完了，纸带还没走起来"
 		_won_pending = false
 		_state = ShotState.ENDING
 		_result_timer = RESULT_DELAY
@@ -325,7 +325,6 @@ func _finish(won: bool, failure_title: String) -> void:
 		"stars": stars,
 		"score": score,
 		"failure_title": failure_title,
-		"targets_left": _room.targets_left(),
 	}, true)
 	Sfx.play("win" if won else "lose")
 	_toast.hide()

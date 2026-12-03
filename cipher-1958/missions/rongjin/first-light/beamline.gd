@@ -188,19 +188,6 @@ func _advance_photon(delta: float) -> void:
 		return
 
 
-func targets_left() -> int:
-	var left := 0
-	if not screen_seen:
-		left += 1
-	if not shutter_open:
-		left += 1
-	if not mono_set:
-		left += 1
-	if not station_lit:
-		left += 1
-	return left
-
-
 func _activate(key: String) -> Dictionary:
 	match key:
 		"screen":

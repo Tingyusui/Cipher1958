@@ -151,21 +151,6 @@ func advance(delta: float) -> String:
 	return ""
 
 
-func targets_left() -> int:
-	var left := 0
-	if not box_open:
-		left += 1
-	if not mast_up:
-		left += 1
-	if not guy_anchored:
-		left += 1
-	if not generator_on:
-		left += 1
-	if not transmitter_on and not transmitter_failed:
-		left += 1
-	return left
-
-
 func _activate(key: String) -> Dictionary:
 	match key:
 		"box":

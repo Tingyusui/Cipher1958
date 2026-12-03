@@ -19,7 +19,10 @@ func _ready() -> void:
 func show_result(result: Dictionary) -> void:
 	var won := bool(result.get("won", false))
 	var scored := bool(result.get("scored", true))
-	title.text = "任务达成" if won else str(result.get("failure_title", "机会用尽"))
+	var failure_title := str(result.get("failure_title", "")).strip_edges()
+	if failure_title.is_empty():
+		failure_title = "任务未完成"
+	title.text = "任务达成" if won else failure_title
 	title.add_theme_color_override("font_color", Color("8b4513") if won else Color("5d4037"))
 	stars.visible = won and scored
 	score.visible = scored
@@ -28,8 +31,6 @@ func show_result(result: Dictionary) -> void:
 		score.text = "战果 %s" % Game.format_number(float(result.get("score", 0)))
 
 	var notes := PackedStringArray()
-	if not won and result.has("targets_left"):
-		notes.append("还有 %d 处设施未摧毁" % int(result.targets_left))
 	if won:
 		if scored and result.get("is_new_best", false):
 			notes.append("新的最好成绩")
@@ -39,6 +40,10 @@ func show_result(result: Dictionary) -> void:
 			notes.append("桌上多了一封新密信（%s）" % Game.letter_label(next_id))
 		elif Save.all_delivered():
 			notes.append("密信已全部送达")
+	else:
+		var failure_note := str(result.get("failure_note", "")).strip_edges()
+		if not failure_note.is_empty():
+			notes.append(failure_note)
 	note.text = " · ".join(notes)
 	note.visible = not notes.is_empty()
 

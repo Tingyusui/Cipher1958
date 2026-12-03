@@ -142,21 +142,6 @@ func advance(delta: float) -> String:
 	return ""
 
 
-func targets_left() -> int:
-	var left := 0
-	if not window_open:
-		left += 1
-	if not fan_on:
-		left += 1
-	if not memory_unlocked:
-		left += 1
-	if not power_on and not power_failed:
-		left += 1
-	if not tape_running and not tape_done:
-		left += 1
-	return left
-
-
 func _activate(key: String) -> Dictionary:
 	match key:
 		"window":

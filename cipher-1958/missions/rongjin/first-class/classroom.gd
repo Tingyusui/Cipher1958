@@ -124,19 +124,6 @@ func advance(delta: float) -> String:
 	return ""
 
 
-func targets_left() -> int:
-	var left := 0
-	if not window_open:
-		left += 1
-	if not clock_set:
-		left += 1
-	if not ruler_set:
-		left += 1
-	if not bell_rung:
-		left += 1
-	return left
-
-
 func _activate(key: String) -> Dictionary:
 	match key:
 		"window":

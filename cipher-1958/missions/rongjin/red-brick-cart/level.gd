@@ -274,7 +274,7 @@ func _end_shot() -> void:
 	_waiting_for_bridge = false
 	_previous = _trail.duplicate()
 	if _remaining == 0:
-		_wait_to_fail("机会用尽")
+		_wait_to_fail("红陶丸用完了，红砖还没送到")
 	else:
 		_state = ShotState.READY
 		queue_redraw()

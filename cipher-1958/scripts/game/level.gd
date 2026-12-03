@@ -420,14 +420,17 @@ func _lose() -> void:
 		return
 	_ended = true
 	phase = "lost"
+	var targets_left := blocks.targets_left()
 	result = {
 		"won": false,
+		"failure_title": "机会用尽",
+		"failure_note": "还有 %d 处设施未摧毁" % targets_left if targets_left > 0 else "",
 		"score": score,
 		"stars": 0,
 		"shots_used": shots_used,
 		"shots_left": 0,
 		"targets_destroyed": targets_destroyed,
-		"targets_left": blocks.targets_left(),
+		"targets_left": targets_left,
 		"blocks_destroyed": blocks_destroyed,
 	}
 	Sfx.play("lose")
