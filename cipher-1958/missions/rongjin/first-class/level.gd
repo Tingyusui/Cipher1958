@@ -30,6 +30,7 @@ const ART_WINDOW_SKY = preload("res://assets/art/missions/first-class/prop_windo
 const ART_BANNER = preload("res://assets/art/missions/first-class/prop_banner_1978.png")
 
 const Room = preload("./classroom.gd")
+const ClassroomAudio = preload("./classroom_audio.gd")
 const SIZE := Room.SIZE
 const POUCH := Room.POUCH
 const PULL_FLOOR := Room.PULL_FLOOR
@@ -79,6 +80,7 @@ var _toast_tween: Tween
 @onready var _status: Label = %Status
 @onready var _toast: Label = %Toast
 @onready var _result: C1958MissionResult = $Result
+@onready var _sound: ClassroomAudio = $ClassroomAudio
 
 
 func _ready() -> void:
@@ -134,7 +136,7 @@ func _pointer_button(pointer: int, position: Vector2, pressed: bool, canceled :=
 		_state = ShotState.AIMING
 		_pointer = pointer
 		_aim_at(point)
-		Sfx.play("stretch")
+		_sound.cue(&"stretch")
 	elif _state == ShotState.AIMING and pointer == _pointer:
 		if canceled:
 			_cancel_aim()
@@ -186,7 +188,7 @@ func _release() -> void:
 	_remaining -= 1
 	_show_stock()
 	_update_status()
-	Sfx.play("launch")
+	_sound.cue(&"launch")
 
 
 func _on_projectile_contact(body: Node) -> void:
@@ -195,12 +197,12 @@ func _on_projectile_contact(body: Node) -> void:
 	var hit := _room.strike(body)
 	if hit.is_empty():
 		if _projectile.linear_velocity.length() > 90.0:
-			Sfx.play("impact", 0.55)
+			_sound.impact()
 		return
 	_struck = true
 	var target := str(hit.get("target", ""))
 	if hit.has("locked"):
-		Sfx.play("click")
+		_sound.cue(&"locked")
 		_show_toast(str(hit.get("message", "铃绳还锁着")), 2.4)
 		_update_status()
 		return
@@ -210,22 +212,22 @@ func _on_projectile_contact(body: Node) -> void:
 		_won_pending = false
 		_state = ShotState.ENDING
 		_result_timer = RESULT_DELAY
-		Sfx.play("break_glass")
+		_sound.cue(&"ink")
 		_show_toast(failure, 2.8)
 		_update_status()
 		return
 	match target:
 		"window":
-			Sfx.play("paper")
+			_sound.open_window()
 			_show_toast("高窗开了，晨风灌进来", 2.4)
 		"clock":
-			Sfx.play("click")
+			_sound.cue(&"wind_clock")
 			_show_toast("挂钟上了弦，秒针走起来了", 2.4)
 		"ruler":
-			Sfx.play("break_wood")
+			_sound.cue(&"ruler")
 			_show_toast("黑板尺落到槽里了", 2.4)
 		"bell":
-			Sfx.play("target")
+			_sound.cue(&"bell")
 			_show_toast("铃响了 · 二十一个孩子走进来", 2.6)
 			_won_pending = true
 			_pending_failure = ""
@@ -246,6 +248,8 @@ func _physics_process(delta: float) -> void:
 			_finish(_won_pending, _pending_failure)
 		return
 
+	if _room.clock_set:
+		_sound.tick(_room.clock_time)
 	if _state == ShotState.ACTIVE:
 		_flight_time += delta
 		_sample_projectile()
@@ -284,7 +288,6 @@ func _end_shot() -> void:
 		_won_pending = false
 		_state = ShotState.ENDING
 		_result_timer = RESULT_DELAY
-		Sfx.play("lose")
 	else:
 		_state = ShotState.READY
 		queue_redraw()
@@ -312,7 +315,7 @@ func _finish(won: bool, failure_title: String) -> void:
 	var left := _room.targets_left()
 	if left > 0 and not won:
 		outcome["targets_left"] = left
-	Sfx.play("win" if won else "lose")
+	_sound.finish(won)
 	_toast.hide()
 	if won:
 		_status.text = "第一课开始了"

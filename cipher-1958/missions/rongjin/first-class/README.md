@@ -53,10 +53,25 @@
 
 - `level.tscn` / `level.gd`：输入、瞄准、发射、判定和画面。
 - `classroom.gd`：固定碰撞、五处机关、铃响后的开门状态。
+- `classroom_audio.gd`：钢琴配乐、环境声、机关拟音、结算短曲和音量。
 - `mission.json`：ID、标题、背景、任务、策略、回函。
 - `README.md`：本文件。
 
-画面目前全部由 `_draw()` 现场绘制；需要替换成美术素材时，见 [`../../../ART_REQUESTS.md`](../../../ART_REQUESTS.md)。
+场景美术由贴图和实时绘制叠加。尺寸与枢轴见 [美术需求](../../../ART_REQUESTS.md#p0--1978第一课)。
+
+## 音频
+
+- 入场后循环播放《永恒的东风》钢琴版，使用「背景音量」调节，结算时淡出。OGG 保留完整演奏，修剪了开头的静空并平滑首尾。
+- 开窗后，54 秒循环的晨间鸟声渐强。环境声是 44.1 kHz 立体声 OGG，自首帧循环，共 2,381,400 个采样帧。
+- 入场与结算的提示以文字呈现。结算短曲响起时，环境声渐弱。环境声、拟音和结算短曲跟随音效音量。
+- 钟上弦后按秒响起，尺落槽有木质碰撞，手铃之后接开门和脚步。打到锁着的铃绳会发出闷响，打翻墨水瓶会听见玻璃磕桌和墨水浸纸。耗尽粉笔与墨水洒落共用失败短曲。重开和返回书桌时，旧场景的音轨随场景释放。
+
+### 素材出处
+
+- 《永恒的东风》由吕骥作曲，钢琴版由曹荣昀改编并演奏。录音取自校方发布页所链接的试听版本，发行前复核录音使用授权。[中国科大新闻网](https://news.ustc.edu.cn/info/1055/56194.htm) · [网易云音乐](https://music.163.com/#/song?id=34731036)
+- 结算短曲使用 Alexander Holm 的 *Salamander Grand Piano* 钢琴采样，取自 Tone.js 发布的音符采样。原录音按 CC BY 3.0 分发，本关重新编曲、变调、修音及混音。[采样来源与署名](https://github.com/Tonejs/audio/blob/master/salamander/README) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- 鸟声取自 paul.h 的 *dawn_birds.wav*，经截取、滤波和首尾交叠处理。[Freesound · CC0](https://freesound.org/people/paul.h/sounds/557332/)
+- 手铃取自 John_Sauter 的 *hand_bell*，截取铃尾并叠加新做的门轴、木板和脚步拟音。[Freesound · CC BY 4.0](https://freesound.org/people/John_Sauter/sounds/148609/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## 验证
 

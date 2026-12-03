@@ -65,6 +65,9 @@ func _preview(key: String, probe: bool) -> void:
 			push_error("任务入口未保持可用：%s" % key)
 			tree.quit(1)
 			return
+		tree.unload_current_scene()
+		# 让音频线程先处理场景卸载产生的停播指令。
+		await tree.create_timer(0.10).timeout
 		print("MISSION_OK ", key)
 		tree.quit(0)
 

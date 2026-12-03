@@ -12,6 +12,7 @@ const QUALITY_FILTERS := [
 
 ## 关卡结果落盘、进度变化后发出，界面据此刷新
 signal progress_changed
+signal setting_changed(key: String)
 
 var data: Dictionary = {}
 ## 自检、导航探针与截图必须只改内存，不能覆盖玩家的正式存档。
@@ -223,10 +224,14 @@ func record_result(level_id: int, result: Dictionary) -> Dictionary:
 
 
 func set_setting(key: String, value: Variant) -> void:
-	(data["settings"] as Dictionary)[key] = value
+	var options: Dictionary = data["settings"]
+	var changed: bool = options.get(key) != value
+	options[key] = value
 	if key == "quality":
 		_apply_quality()
 	save_data()
+	if changed:
+		setting_changed.emit(key)
 
 
 func _apply_quality() -> void:
