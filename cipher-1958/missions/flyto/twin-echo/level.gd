@@ -45,6 +45,14 @@ func _ready() -> void:
 		Game.level_id == 0 or "--mission=flyto/twin-echo" in OS.get_cmdline_user_args()
 	)
 	$Hud/Preview.pressed.connect(_switch_preview)
+	# 标题字体子集不全时整行改用同一种字体，避免中间混入不同字形。
+	var brush := C1958Fonts.calligraphy()
+	for ch in $Hud/Title.text:
+		if not brush.has_char(ch.unicode_at(0)):
+			$Hud/Title.add_theme_font_override("font", C1958Fonts.body())
+			$Hud/Title.add_theme_constant_override("outline_size", 2)
+			$Hud/Title.add_theme_color_override("font_outline_color", INK)
+			break
 	get_viewport().size_changed.connect(_center_board)
 	_center_board()
 	_start_stage(Stage.FRONT)
@@ -71,7 +79,7 @@ func _start_stage(next: Stage) -> void:
 	$Hud/Restart.disabled = false
 	$Hud/Preview.disabled = false
 	$Hud/Desk.disabled = false
-	$Hud/Title.text = "一弦双响 · 前场" if stage == Stage.FRONT else "一弦双响 · 后场"
+	$Hud/StageName.text = "前场" if stage == Stage.FRONT else "后场"
 	$Hud/Preview.text = "试玩后场" if stage == Stage.FRONT else "试玩前场"
 	_build_frames()
 	targets_total = targets_left
@@ -148,21 +156,24 @@ func select_module(choice: Module) -> void:
 	_refresh()
 
 func _refresh() -> void:
-	$Hud/Status.text = "投掷机会   %d / %d      ·      余靶   %d / %d" % [
+	$Hud/Turns.update_turn(SHOTS - shots_left, flying)
+	$Hud/Status.text = "发射机会  %d / %d      ·      余靶  %d / %d" % [
 		shots_left, SHOTS, targets_left, targets_total
 	]
 	$Hud/Large.set_state(used.has(Module.LARGE), armed == Module.LARGE, flying or finished)
 	$Hud/Split.set_state(used.has(Module.SPLIT), armed == Module.SPLIT, flying or finished)
 	if armed == Module.LARGE:
-		$Hud/Hint.text = "下一发放大"
+		$Hud/Hint.text = "放大弹丸，击破木架"
 	elif armed == Module.SPLIT:
-		$Hud/Hint.text = "下一发上下分裂"
-	elif used.size() == 2:
-		$Hud/Hint.text = "两枚附件均已用过"
-	elif used.size() == 1:
-		$Hud/Hint.text = "还可用一次分裂" if used.has(Module.LARGE) else "还可用一次放大"
+		$Hud/Hint.text = "弹丸一分为二，上下分开飞行"
 	else:
-		$Hud/Hint.text = "每种各一次"
+		$Hud/Hint.text = "打碎木架，清除全部圆靶"
+	if used.size() == 2:
+		$Hud/Uses.text = "技能已用完"
+	elif used.size() == 1:
+		$Hud/Uses.text = "分裂还可用一次" if used.has(Module.LARGE) else "放大还可用一次"
+	else:
+		$Hud/Uses.text = "每招限用一次"
 	queue_redraw()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -308,11 +319,17 @@ func leave() -> void:
 func _draw() -> void:
 	var pouch := ANCHOR - pull
 	var fork := ANCHOR + Vector2(0,43)
-	draw_line(Vector2(ANCHOR.x,FLOOR_Y),fork,INK,16,true)
+	draw_line(Vector2(ANCHOR.x,FLOOR_Y),fork,INK,20,true)
+	draw_line(Vector2(ANCHOR.x-3,FLOOR_Y),fork,Color("a26538"),9,true)
 	for side in [-1,1]:
-		var tip := ANCHOR + Vector2(side*23,-4)
-		draw_line(fork,tip,Color("775332"),12,true)
-		draw_line(tip,pouch,INK,4,true)
+		var tip := ANCHOR+Vector2(side*25,-4)
+		draw_line(fork,tip,INK,16,true)
+		draw_line(fork,tip,Color("aa703c"),9,true)
+		draw_circle(tip,9,INK,true,-1,true)
+		draw_circle(tip,5,Color("eda94b"),true,-1,true)
+		draw_line(tip,pouch,INK,5,true)
+	for i in 5:
+		draw_line(fork+Vector2(-12,6+i*4),fork+Vector2(12,3+i*4),Color("ecba72"),2.5,true)
 	if finished or flying:
 		return
 	var v := pull * (LAUNCH_SPEED / MAX_PULL)
@@ -325,7 +342,8 @@ func _draw() -> void:
 			_draw_guide(pouch,v)
 		var readout := "%d%%   %d°" % [roundi(100*pull.length()/MAX_PULL),roundi(-rad_to_deg(v.angle()))]
 		draw_string(C1958Fonts.body(),ANCHOR+Vector2(40,69),readout,HORIZONTAL_ALIGNMENT_LEFT,-1,20,INK)
-	Rocket.draw_model(self,pouch,v.angle() if aiming else -0.20,r)
+	var tint := Rocket.LARGE if armed == Module.LARGE else (Rocket.SPLIT if armed == Module.SPLIT else Rocket.PLAIN)
+	Rocket.draw_model(self, pouch, v.angle() if aiming else -0.20, r, tint)
 
 func _draw_guide(start: Vector2, velocity: Vector2) -> void:
 	var gravity := float(ProjectSettings.get_setting("physics/2d/default_gravity")) * C1958Constants.GRAVITY_SCALE

@@ -1,5 +1,10 @@
 extends C1958Projectile
 
+const PLAIN := Color("bf3928")
+const LARGE := Color("f56d1e")
+const SPLIT := Color("266278")
+
+var tint := PLAIN
 var burning := true
 var flame_time := 0.0
 
@@ -10,6 +15,8 @@ func prepare(spawn: Vector2, velocity: Vector2, size_factor: float) -> void:
 	mass_value *= size_factor * size_factor
 	mass = mass_value
 	lock_rotation = true
+	z_index = 5
+	tint = LARGE if size_factor > 1.0 else (SPLIT if size_factor < 1.0 else PLAIN)
 	# 共用投射物提供轨迹采样。尾端渐隐，喷口附近保留淡暖色。
 	_trail.width = radius * 0.43
 	_trail.gradient = Gradient.new()
@@ -28,31 +35,40 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	var direction := linear_velocity.angle()
+	var angle := linear_velocity.angle()
 	if burning and linear_velocity.length_squared() > 10000.0:
-		var reach := 1.98 + 0.16 * sin(flame_time * 79.0)
-		draw_set_transform(Vector2.ZERO, direction, Vector2.ONE * radius)
+		draw_set_transform(Vector2.ZERO, angle, Vector2.ONE * (radius / C1958Constants.PROJECTILE_R))
+		var heat := 32 + sin(flame_time * 62) * 4
 		draw_colored_polygon(PackedVector2Array([
-			Vector2(-0.69, -0.27), Vector2(-reach, 0), Vector2(-0.69, 0.27)
-		]), Color("ed7926ca"))
+			Vector2(-12,-6), Vector2(-heat-10,0), Vector2(-12,6)
+		]), Color("f76b21cb"))
 		draw_colored_polygon(PackedVector2Array([
-			Vector2(-0.74, -0.15), Vector2(-reach * 0.79, 0), Vector2(-0.74, 0.15)
-		]), Color("fff1b5"))
-	draw_model(self, Vector2.ZERO, direction, radius)
+			Vector2(-12,-4), Vector2(-heat,0), Vector2(-12,4)
+		]), Color("fff7bf"))
+	draw_model(self, Vector2.ZERO, angle, radius, tint)
 
-static func draw_model(canvas: CanvasItem, center: Vector2, direction: float, r: float) -> void:
-	canvas.draw_set_transform(center, direction, Vector2.ONE * r)
-	var outline := PackedVector2Array([
-		Vector2(1.32, 0), Vector2(0.55, -0.43), Vector2(-0.55, -0.43), Vector2(-1.05, -0.78),
-		Vector2(-0.84, 0), Vector2(-1.05, 0.78), Vector2(-0.55, 0.43), Vector2(0.55, 0.43)
-	])
-	canvas.draw_colored_polygon(outline, Color("554639"))
-	canvas.draw_colored_polygon(PackedVector2Array([
-		Vector2(1.13, 0), Vector2(0.48, -0.33), Vector2(-0.58, -0.33),
-		Vector2(-0.58, 0.33), Vector2(0.48, 0.33)
-	]), Color("f6dfab"))
-	canvas.draw_colored_polygon(PackedVector2Array([
-		Vector2(1.16, 0), Vector2(0.49, -0.34), Vector2(0.49, 0.34)
-	]), Color("a8402e"))
-	canvas.draw_line(Vector2(-0.26, -0.3), Vector2(-0.26, 0.3), Color("ac4836"), 0.16)
-	canvas.draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+# 预瞄、技能图标和飞行共用一套造型，按原来的碰撞半径等比缩放。
+static func draw_model(canvas: CanvasItem, at: Vector2, angle: float, r: float, accent := PLAIN) -> void:
+	var ink := Color("482b2a")
+	canvas.draw_set_transform(at, angle, Vector2.ONE * (r / C1958Constants.PROJECTILE_R))
+	for side in [-1,1]:
+		var tip := Vector2(-15, 10*side)
+		canvas.draw_line(Vector2(-6,3*side),tip,ink,9,true)
+		canvas.draw_circle(tip,4.5,ink,true,-1,true)
+		canvas.draw_line(Vector2(-6,3*side),tip,accent,5,true)
+		canvas.draw_circle(tip,2.5,accent,true,-1,true)
+	canvas.draw_rect(Rect2(-19,-6,9,12),ink)
+	canvas.draw_rect(Rect2(-18,-4,5,8),Color("c19562"))
+	canvas.draw_circle(Vector2(-6,0),11,ink,true,-1,true)
+	canvas.draw_circle(Vector2(10,0),11,ink,true,-1,true)
+	canvas.draw_rect(Rect2(-6,-11,16,22),ink)
+	canvas.draw_circle(Vector2(-6,0),9,Color("ffe7ac"),true,-1,true)
+	canvas.draw_rect(Rect2(-6,-9,16,18),Color("ffe7ac"))
+	canvas.draw_circle(Vector2(10,0),9,accent,true,-1,true)
+	canvas.draw_rect(Rect2(1,-9,8,18),Color("ffe7ac"))
+	canvas.draw_rect(Rect2(-12,-7,3,14),accent)
+	canvas.draw_circle(Vector2(1,0),6,ink,true,-1,true)
+	canvas.draw_circle(Vector2(1,0),4,Color("4c9195"),true,-1,true)
+	canvas.draw_circle(Vector2(2,-1),1.8,Color("ebffde"),true,-1,true)
+	canvas.draw_arc(Vector2(10,0),6,-1.44,-0.35,10,Color("ffffffa5"),1.8,true)
+	canvas.draw_set_transform(Vector2.ZERO)
