@@ -52,6 +52,29 @@
 
 ## [未发布]
 
+### 2026-12-13
+
+- CHG-0128 | fix | cipher-1958 | 抢图纸和口粮的弹丸碰到构件或地面后减速反弹，瞄准轨迹和实际弹道统一首个碰撞位置，弹丸停下后再处理回位和弹药用尽 | clauses=L-1,L-2 | commit=pending | evidence=Godot 4.7.2 验证构件反弹、地面弹跳、反弹后二次命中及原通关和粮袋落地路径
+
+### 2026-12-07
+
+- CHG-0127 | feat | cipher-1958 | 加深木板纹理与边缘，抢图纸采用木质火源并移除纸包标字，口粮可击断支架使木箱坠碎，保留三块台体并在粮袋落地时判负 | clauses=G-3,G-5,L-1,L-2 | commit=pending | evidence=Godot 投掷回归覆盖直接清箱、打支架落箱、台体耐撞、粮袋落地和最后一发结算
+- CHG-0126 | ui | cipher-1958 | QP0901 四关对齐 Rongjin 分支 c842b34 的档案纸质水粉风格，复用砖院、地面、木架、木板、木箱和石块，接入新绘戈壁、仓房和道具贴图 | clauses=G-2,G-3,G-5,L-2 | commit=pending | evidence=Godot 4.7.2 四关渲染对照、三关原有投掷路线与点火连锁演出回归
+- CHG-0125 | feat | cipher-1958 | 点火改为单次中子注入的连锁演出，移动原子核经碰撞裂变并继续发射中子，第 16 次裂变触发白闪与蘑菇云 | clauses=E-12,G-3,G-4,L-1,L-2,L-3 | commit=pending | evidence=Godot 4.7.2 实机验证中子源与按钮注入、连锁分裂、暂停继续、白闪过场、重开结算与回书桌
+- CHG-0124 | feat | cipher-1958 | 抢图纸、口粮和点火改用远景观察与跟弹镜头，仓房开场燃烧暂缓蔓延，口粮一发起手分两处取粮，点火改为微观悬浮靶与白闪后的蘑菇云插图 | clauses=E-12,G-3,G-4,L-1,L-2,L-3 | commit=pending | evidence=Godot 4.7.2 三关参考路径、开场与暂停、图纸超时、口粮失败重开、点火过场渲染及五个任务包首帧
+- CHG-0123 | ui | cipher-1958 | 抢图纸、口粮和点火沿用黑风口的戈壁底色、构件纹理、弹弓和纸质界面，并细化图纸、粮袋与触发装置 | clauses=G-2,G-3,G-4,G-5,L-2 | commit=pending | evidence=Godot 渲染画面对照、任务包校验、黑风口与三关玩法回归
+
+### 2026-12-02
+
+- CHG-0122 | feat | cipher-1958 | 增加抢图纸、口粮和点火任务包，涵盖断木隔火、节省口粮与高架补给、限时连锁和白屏结算，终章归档展示单句回函 | clauses=E-11,E-12,B-2,B-6,L-1,L-2,T-2 | commit=pending | evidence=npm run catalog:check、Godot 无渲染验证三关通关和失败、补给、超时、重开及单句回函
+
+### 2026-12-01
+
+- CHG-0121 | ui | cipher-1958 | 黑风口密信省略行动建议，风况由风向旗呈现，最后一发居中闪现可点击收起的沙尘提醒 | clauses=E-11,E-12,G-4,L-2,T-2 | commit=pending | evidence=任务包校验、信纸和末发提醒的 Godot 无渲染交互回归
+- CHG-0120 | ui | cipher-1958 | 黑风口风线按当前风速持续在背景中移动，镜头扫入的风线延续原有轨迹，换风时保留累计位移 | clauses=L-2 | commit=pending | evidence=Godot 无渲染风线位移、镜头相对速度、第三发通关与重开验证
+- CHG-0119 | ui | cipher-1958 | 黑风口沙线、沙幕和弹弓周围清晰区随关卡背景移动，风向预告留在界面 | clauses=L-2 | commit=pending | evidence=Godot 无渲染镜头坐标、第三发沙尘与三发通关重开验证
+- CHG-0118 | perf | cipher-1958 | 黑风口用着色器绘制沙幕，镜头运动时仅更新清晰区位置；减少风向预告和瞄准层的重复绘制，结算后停用风沙层 | clauses=L-1,L-2 | commit=pending | evidence=Godot 4.7.2 无渲染三发通关与风沙、暂停、重开、退出验证，正式版自检 100/100，Demo 参考路径 5/5
+
 ### 2026-11-10
 
 - CHG-0117 | fix | cipher-1958 | 正式工程落在 cipher-1958/，Godot 运行直达书桌与签收样板；cipher-1958-demo/ 独立启动原五关，协作和导出入口指向正式目录 | clauses=M-5,E-14,E-16,B-2,L-3 | commit=0053572 | evidence=npm run godot:verify + 两工程默认启动 + npm run godot:pack

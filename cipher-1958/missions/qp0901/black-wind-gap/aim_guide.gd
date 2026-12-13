@@ -6,6 +6,7 @@ extends Node2D
 
 const Constants := preload("constants.gd")
 const MaterialArt := preload("material_art.gd")
+const StageArt := preload("res://scripts/mission_stage/stage_art.gd")
 
 var anchor := Constants.DEFAULT_ANCHOR
 var ground_y := Constants.DEFAULT_GROUND_Y
@@ -32,21 +33,11 @@ func _draw() -> void:
 # ============================================================ 弹弓
 
 func _draw_frame() -> void:
-	var wood := Color("6b4423")
-	draw_line(Vector2(anchor.x, ground_y), Vector2(anchor.x, anchor.y + 34), wood, 14.0)
-	draw_line(Vector2(anchor.x, anchor.y + 36), Vector2(anchor.x - 20, anchor.y - 6), wood, 11.0)
-	draw_line(Vector2(anchor.x, anchor.y + 36), Vector2(anchor.x + 20, anchor.y - 6), wood, 11.0)
-	# 高光：让木架有体积感
-	draw_line(
-		Vector2(anchor.x - 4, ground_y - 20), Vector2(anchor.x - 4, anchor.y + 40),
-		Color(1.0, 0.92, 0.78, 0.25), 3.0
-	)
+	StageArt.draw_sling_frame(self, anchor, ground_y)
 
 
 func _draw_bands() -> void:
-	var band := Color(0.24, 0.16, 0.12, 0.85)
-	draw_line(Vector2(anchor.x - 20, anchor.y - 6), pouch, band, 5.0)
-	draw_line(Vector2(anchor.x + 20, anchor.y - 6), pouch, band, 5.0)
+	StageArt.draw_sling_bands(self, anchor, pouch)
 
 
 func _draw_emblem() -> void:
@@ -56,17 +47,7 @@ func _draw_emblem() -> void:
 
 
 func _draw_trajectory() -> void:
-	if trajectory.is_empty():
-		return
-	for i in trajectory.size():
-		var t := float(i) / float(trajectory.size())
-		var radius := 5.0 - t * 2.6
-		draw_circle(trajectory[i], radius, Color(0.97, 0.95, 0.89, 0.75 * (1.0 - t * 0.85)))
-		draw_arc(trajectory[i], radius, 0, TAU, 12, Color(0.24, 0.15, 0.14, 0.35 * (1.0 - t)), 1.0)
-	if hit_point.is_finite():
-		draw_arc(hit_point, 12.0, 0, TAU, 24, Color("8d2f26"), 2.0)
-		draw_line(hit_point - Vector2(18, 0), hit_point + Vector2(18, 0), Color("8d2f26"), 2.0)
-		draw_line(hit_point - Vector2(0, 18), hit_point + Vector2(0, 18), Color("8d2f26"), 2.0)
+	StageArt.draw_trajectory(self, trajectory, hit_point)
 
 
 func _draw_meter() -> void:

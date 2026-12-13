@@ -11,12 +11,13 @@ const Projectile := preload("projectile.gd")
 @onready var particles: Node2D = $Particles
 @onready var slingshot_base: StaticBody2D = $SlingshotBase
 @onready var hud: CanvasLayer = $Hud
+@onready var camera: Node2D = $Camera
 
 var level: Dictionary = {}
 var ground_y := Constants.DEFAULT_GROUND_Y
 var anchor := Constants.DEFAULT_ANCHOR
 
-var phase := "ready"
+var phase := "intro"
 var shots_total := 3
 var shots_left := 3
 var shots_used := 0
@@ -58,13 +59,26 @@ func _ready() -> void:
 	shots_left = shots_total
 	_sync_hud()
 	_sync_guide()
+	_begin_intro()
+
+
+func _begin_intro() -> void:
+	phase = "intro"
+	_sync_hud()
+	_sync_guide()
+	await camera.play_intro()
+	if not is_inside_tree():
+		return
+	phase = "ready"
+	_sync_hud()
+	_sync_guide()
 
 
 func _setup_ground() -> void:
 	var shape := RectangleShape2D.new()
-	shape.size = Vector2(Constants.WORLD.x * 3.0, 400.0)
+	shape.size = Vector2(Constants.WORLD_WIDTH * 3.0, 400.0)
 	($Ground/CollisionShape2D as CollisionShape2D).shape = shape
-	$Ground.position = Vector2(Constants.WORLD.x / 2.0, ground_y + 200.0)
+	$Ground.position = Vector2(Constants.WORLD_WIDTH / 2.0, ground_y + 200.0)
 	# 弹弓底座：只在**地面以下**留一小截静态木桩，视觉上接住木架。
 	# 高度必须压在皮兜下方：H5 的「木架」只是画出来的，Godot 这边一旦给它碰撞体，
 	# 仰角较小的发射会立刻撞在自己脚上（实测 9° 出弹时被弹回）。
@@ -78,12 +92,11 @@ func _setup_ground() -> void:
 ## 世界边界：左右墙 + 天花板，把构件 / 投射物 / 目标都拦在摄像机范围（1280×720）内。
 ## 出界回收（_recycle_out_of_bounds）仍然保留，作为墙没拦住的兜底。
 func _setup_walls() -> void:
-	var world := Constants.WORLD
 	# 左右墙：厚 100，从天花板以上一路插到地面以下，贴在世界外沿
-	for x in [-50.0, world.x + 50.0]:
-		_make_wall(Vector2(100.0, 4000.0), Vector2(x, world.y / 2.0 - 1000.0))
+	for x in [-50.0, Constants.WORLD_WIDTH + 50.0]:
+		_make_wall(Vector2(100.0, 4000.0), Vector2(x, Constants.WORLD.y / 2.0 - 1000.0))
 	# 天花板：与地面同宽，贴在世界顶沿
-	_make_wall(Vector2(world.x * 3.0, 100.0), Vector2(world.x / 2.0, -50.0))
+	_make_wall(Vector2(Constants.WORLD_WIDTH * 3.0, 100.0), Vector2(Constants.WORLD_WIDTH / 2.0, -50.0))
 
 
 func _make_wall(size: Vector2, center: Vector2) -> void:
@@ -183,6 +196,7 @@ func launch() -> bool:
 	flight_time = 0.0
 	rest_time = 0.0
 	dragging = false
+	camera.follow_projectile(projectile)
 	Sfx.play("launch")
 	particles.call("dust", aim, 0.5)
 	_sync_hud()
@@ -210,7 +224,6 @@ func _physics_process(delta: float) -> void:
 		flight_time += delta
 		_recycle_out_of_bounds()
 		_check_settled(delta)
-	_sync_guide()
 
 
 func _check_settled(delta: float) -> void:
@@ -259,7 +272,7 @@ func _recycle_out_of_bounds() -> void:
 	var margin := Constants.OUT_OF_BOUNDS_MARGIN
 	for projectile in _alive_projectiles():
 		var p := projectile.global_position
-		if p.x < -margin or p.x > Constants.WORLD.x + margin \
+		if p.x < -margin or p.x > Constants.WORLD_WIDTH + margin \
 				or p.y > Constants.WORLD.y + margin or p.y < -2000.0:
 			projectile.queue_free()
 	# 构件掉出世界也回收（H5 只回收投射物，但掉出去的构件留着会白白占物理步）
@@ -280,9 +293,24 @@ func _end_shot() -> void:
 	elif shots_left <= 0:
 		_lose()
 	else:
-		phase = "ready"
-		cancel_aim()
+		_return_to_sling()
 	_sync_hud()
+
+
+func _return_to_sling() -> void:
+	phase = "returning"
+	dragging = false
+	aim = anchor
+	_sync_hud()
+	_sync_guide()
+	await camera.return_to_sling()
+	if _ended or not is_inside_tree():
+		return
+	phase = "ready"
+	_sync_hud()
+	_sync_guide()
+	if shots_left == 1 and is_storm(current_wind()):
+		hud.show_storm_warning()
 
 
 # ============================================================ 记分与胜负
@@ -372,6 +400,7 @@ func stars() -> int:
 
 
 func _finish() -> void:
+	_sync_guide()
 	var outcome := Game.finish_mission(self, bool(result["won"]), result)
 	result.merge(outcome, true)
 	await get_tree().create_timer(0.7).timeout
@@ -392,10 +421,6 @@ func _current_shot_index() -> int:
 
 func current_wind() -> Dictionary:
 	return _wind_at(_current_shot_index())
-
-
-func next_wind() -> Dictionary:
-	return _wind_at(_current_shot_index() + 1)
 
 
 func _wind_at(index: int) -> Dictionary:
@@ -431,7 +456,7 @@ func predict_trajectory() -> PackedVector2Array:
 		position += velocity * Constants.FIXED_DT
 		if step % Constants.PREDICT_STRIDE == 0:
 			points.append(position)
-			if position.x < -40.0 or position.x > Constants.WORLD.x + 200.0 \
+			if position.x < -40.0 or position.x > Constants.WORLD_WIDTH + 200.0 \
 					or position.y > Constants.WORLD.y + 100.0:
 				break
 			if blocks.hit_at(position, pad) != null:
@@ -448,22 +473,26 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 		if (event as InputEventMouseButton).pressed:
-			_try_grab((event as InputEventMouseButton).position)
+			_try_grab(_screen_to_world((event as InputEventMouseButton).position))
 		elif dragging:
 			dragging = false
 			launch()
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion and dragging:
-		aim_at((event as InputEventMouseMotion).position)
+		aim_at(_screen_to_world((event as InputEventMouseMotion).position))
 	elif event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
 		if touch.pressed:
-			_try_grab(touch.position)
+			_try_grab(_screen_to_world(touch.position))
 		elif dragging:
 			dragging = false
 			launch()
 	elif event is InputEventScreenDrag and dragging:
-		aim_at((event as InputEventScreenDrag).position)
+		aim_at(_screen_to_world((event as InputEventScreenDrag).position))
+
+
+func _screen_to_world(point: Vector2) -> Vector2:
+	return get_viewport().get_canvas_transform().affine_inverse() * point
 
 
 func _try_grab(point: Vector2) -> void:

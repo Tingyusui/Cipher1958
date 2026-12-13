@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="level.gd" id="1_level"]
 [ext_resource type="Script" path="backdrop.gd" id="2_backdrop"]
@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" path="res://scenes/menu/mission_result.tscn" id="7_result"]
 
 [ext_resource type="Script" path="wind_layer.gd" id="8_wind"]
+[ext_resource type="Script" path="backdrop_far.gd" id="9_backdrop_far"]
+[ext_resource type="Script" path="camera_director.gd" id="10_camera"]
+[ext_resource type="Shader" path="storm_haze.gdshader" id="11_haze"]
 
 [sub_resource type="RectangleShape2D" id="ground_shape"]
 size = Vector2(3840, 400)
@@ -53,11 +56,31 @@ content_margin_bottom = 32.0
 [sub_resource type="StyleBoxFlat" id="menu_dim"]
 bg_color = Color(0.06, 0.03, 0.02, 0.62)
 
+[sub_resource type="ShaderMaterial" id="storm_haze"]
+resource_local_to_scene = true
+shader = ExtResource("11_haze")
+
 [node name="BlackWindGap" type="Node2D"]
 script = ExtResource("1_level")
 
 [node name="Backdrop" type="Node2D" parent="."]
 script = ExtResource("2_backdrop")
+
+[node name="BackdropFar" type="Node2D" parent="."]
+script = ExtResource("9_backdrop_far")
+
+[node name="WindLayer" type="Node2D" parent="."]
+script = ExtResource("8_wind")
+
+[node name="StormHaze" type="ColorRect" parent="WindLayer"]
+visible = false
+show_behind_parent = true
+material = SubResource("storm_haze")
+mouse_filter = 2
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(1600, 360)
+script = ExtResource("10_camera")
 
 [node name="Ground" type="StaticBody2D" parent="."]
 collision_layer = 4
@@ -83,7 +106,18 @@ script = ExtResource("5_particles")
 script = ExtResource("4_aim")
 
 [node name="Hud" type="CanvasLayer" parent="."]
+layer = 2
 script = ExtResource("6_hud")
+
+[node name="WindFlag" type="Control" parent="Hud"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Root" type="Control" parent="Hud"]
 unique_name_in_owner = true
@@ -176,6 +210,31 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 20
 text = "☰"
 
+[node name="StormWarning" type="Label" parent="Hud"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -322.0
+offset_top = -42.0
+offset_right = 322.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"Calligraphy"
+theme_override_colors/font_color = Color(0.98, 0.91, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.24, 0.13, 0.08, 0.92)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 44
+text = "大风沙尘，辅助瞄准失效"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="PauseMenu" type="Control" parent="Hud"]
 unique_name_in_owner = true
 visible = false
@@ -237,6 +296,3 @@ layout_mode = 2
 text = "回到书桌"
 
 [node name="ResultMenu" parent="Hud" instance=ExtResource("7_result")]
-
-[node name="WindLayer" type="Node2D" parent="."]
-script = ExtResource("8_wind")

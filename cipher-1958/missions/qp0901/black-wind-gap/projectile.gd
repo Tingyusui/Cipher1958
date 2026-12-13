@@ -72,6 +72,9 @@ func configure(spawn: Vector2, velocity: Vector2) -> void:
 	contact_monitor = true
 	max_contacts_reported = 4
 	can_sleep = false          # 投射物一律不许睡着，否则会「挂」在空中
+	# REPLACE：项目默认 linear_damp=0.1 会叠加进来，让实际弹道比预测线短一截
+	linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
 	linear_damp = 0.0
 	angular_damp = 1.2         # 轻微自转，视觉上更像飞出去的校徽
 	name = "projectile"

@@ -85,6 +85,13 @@ func configure(definition: Dictionary) -> void:
 	contact_monitor = true
 	max_contacts_reported = 6
 	can_sleep = true
+	# 地形式构件（石台、挡风墙）：冻结成静态体，避免被一发撞倒后扫掉身后的目标
+	if bool(definition.get("static", false)):
+		freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
+		freeze = true
+	# REPLACE：避免项目默认阻尼（0.1 / 1.0）叠加到表值上
+	linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
+	angular_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
 	linear_damp = Constants.LINEAR_DAMP
 	angular_damp = Constants.ANGULAR_DAMP
 	name = body_id

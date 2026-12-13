@@ -12,9 +12,9 @@ config_version=5
 
 config/name="密信·1958"
 config/description="以 1958 年为背景的书信与独立任务"
+config/version="1.0.0-dev"
 run/main_scene="res://scenes/menu/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/version="1.0.0-dev"
 config/icon="res://icon.svg"
 
 [autoload]

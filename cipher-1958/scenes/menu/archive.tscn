@@ -413,6 +413,7 @@ theme_override_font_sizes/font_size = 15
 horizontal_alignment = 1
 
 [node name="Rule" type="ColorRect" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
 mouse_filter = 2
@@ -438,6 +439,7 @@ scroll_active = false
 mouse_filter = 2
 
 [node name="Footer" type="HBoxContainer" parent="Ui/StoryOverlay/StoryStage/Sheet/TextLayer/Column"]
+unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8

@@ -3,7 +3,7 @@
 # 对应 h5-demo/js/ui/app.js 的 HUD / 暂停菜单 / 结算浮层，按 README §4.3：
 #   · 计分显示、剩余投掷机会、暂停 / 重开 / 退出（合一按钮）；
 #   · 点击合一按钮后进入信纸样式的子菜单；
-#   · UI 不得过于显眼、不得遮挡游戏画面（所以只在四角，且用半透明纸片）。
+#   · 常驻界面保持轻量，最后一发的沙尘提示在屏幕中央短暂浮现。
 #
 # 措辞按 README 5.2 包装：得分→战果、发射次数→投掷机会、通关→任务达成。
 extends CanvasLayer
@@ -14,12 +14,14 @@ extends CanvasLayer
 @onready var letter_label: Label = %LetterLabel
 @onready var pause_button: Button = %PauseButton
 @onready var pause_menu: Control = %PauseMenu
+@onready var storm_warning: Label = %StormWarning
 @onready var result_menu: Control = $ResultMenu
 @onready var mission_root: Node2D = get_parent()
 
 var paused := false
 var _shake := 0.0
 var _shots_icons: Array[ColorRect] = []
+var _storm_warning_tween: Tween
 
 
 func _ready() -> void:
@@ -72,6 +74,39 @@ func shake(magnitude: float) -> void:
 	_shake = maxf(_shake, magnitude)
 
 
+func show_storm_warning() -> void:
+	_dismiss_storm_warning()
+	storm_warning.modulate.a = 0.0
+	storm_warning.show()
+	_storm_warning_tween = mission_root.create_tween().set_trans(Tween.TRANS_SINE)
+	_storm_warning_tween.tween_property(storm_warning, "modulate:a", 1.0, 0.26)
+	_storm_warning_tween.tween_interval(0.35)
+	for pulse in 2:
+		_storm_warning_tween.tween_property(storm_warning, "modulate:a", 0.1, 0.22)
+		_storm_warning_tween.tween_property(storm_warning, "modulate:a", 1.0, 0.22)
+		_storm_warning_tween.tween_interval(0.34)
+	_storm_warning_tween.tween_property(storm_warning, "modulate:a", 0.0, 0.36)
+	_storm_warning_tween.finished.connect(func() -> void:
+		_storm_warning_tween = null
+		storm_warning.hide())
+
+
+func _dismiss_storm_warning() -> void:
+	if _storm_warning_tween != null:
+		_storm_warning_tween.kill()
+		_storm_warning_tween = null
+	storm_warning.hide()
+
+
+func _input(event: InputEvent) -> void:
+	if not storm_warning.visible:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		_dismiss_storm_warning()
+	elif event is InputEventScreenTouch and event.pressed:
+		_dismiss_storm_warning()
+
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		toggle_pause()
@@ -104,4 +139,5 @@ func _leave() -> void:
 # ============================================================ 结算
 
 func show_result(result: Dictionary) -> void:
+	_dismiss_storm_warning()
 	result_menu.show_result(result)

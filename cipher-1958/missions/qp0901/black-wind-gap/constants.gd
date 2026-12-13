@@ -24,8 +24,17 @@ const MASK_DYNAMIC := LAYER_DYNAMIC | LAYER_TERRAIN | LAYER_PROJECTILE
 const MASK_PROJECTILE := LAYER_DYNAMIC | LAYER_TERRAIN
 
 # ------------------------------------------------------------ 世界
-## 逻辑分辨率
+## 单屏逻辑分辨率
 const WORLD := Vector2(1280, 720)
+## 横向世界长度：目标区在单屏之外
+const WORLD_WIDTH := 2240.0
+## 开场目标展示与弹弓待发机位
+const OVERVIEW_CAMERA := Vector2(1600, 360)
+const SLING_CAMERA := Vector2(640, 360)
+const INTRO_HOLD := 5.0
+const INTRO_PAN_TIME := 1.6
+const CAMERA_RETURN_TIME := 0.9
+const CAMERA_FOLLOW_SPEED := 8.0
 ## 缺省地面高度
 const DEFAULT_GROUND_Y := 620.0
 ## 缺省弹弓锚点
@@ -37,7 +46,7 @@ const FIXED_DT := 1.0 / 120.0
 ## 最大拉伸距离（像素）
 const MAX_DRAG := 132.0
 ## 满蓄力初速度（像素 / 秒）
-const MAX_SPEED := 1280.0
+const MAX_SPEED := 1600.0
 ## 小于此拉伸距离视为取消发射
 const MIN_DRAG := 10.0
 ## 投射物半径
@@ -45,7 +54,9 @@ const PROJECTILE_R := 16.0
 ## 可以在弹弓附近多大范围内开始拖拽
 const GRAB_RADIUS := 300.0
 ## 轨迹预测的最大点数与采样间隔（每 N 个固定步取一个点）
-const PREDICT_POINTS := 30
+## 地图拉长后目标在 1.2 秒左右的飞行距离上，30 点只覆盖前半程，
+## 因此放宽到 72 点（约 1.2 秒），让辅助线能落到前段标识架上。
+const PREDICT_POINTS := 72
 const PREDICT_STRIDE := 2
 
 # ------------------------------------------------------------ 结算
