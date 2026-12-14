@@ -54,7 +54,7 @@
 
 ### 2026-12-14
 
-- CHG-0139 | feat | cipher-1958 | 校史主线完成三封、六封后分别寄来戈壁和同窗邀请信，三线独立投递，主线档案分卷收纳，七枚支线勋章沿公文包后盖透视悬挂并可取下读旁白、放回或重玩 | clauses=G-6,M-2,M-4,M-5,M-10,E-2,E-16,E-17,B-1,B-4,B-6,B-9,B-10,L-3,T-1 | commit=pending | evidence=npm run godot:verify、Godot screen_shot.tscn -- --routes
+- CHG-0139 | feat | cipher-1958 | 校史主线完成三封、六封后分别寄来戈壁和同窗邀请信，三线独立投递，主线档案分卷收纳，七枚支线勋章沿公文包后盖透视悬挂并可取下读旁白、放回或重玩 | clauses=G-6,M-2,M-4,M-5,M-10,E-2,E-16,E-17,B-1,B-4,B-6,B-9,B-10,L-3,T-1 | commit=259e087 | evidence=npm run godot:verify、Godot screen_shot.tscn -- --routes
 - CHG-0134 | feat | cipher-1958 | 将三人合并版接入正式工程入口，按 Rongjin 主线、QP0901、Flyto 顺序投递十九封密信，沿用合并版存档 | clauses=G-8,E-16,E-17,B-6,L-1,L-2,L-3,S-1 | commit=393e205 | evidence=npm run catalog:check、Godot 正式入口、逐关加载与投递队首验证
 
 ### 2026-12-13

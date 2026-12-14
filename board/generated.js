@@ -1,24 +1,24 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-12-14T06:43:50.908Z",
-  "generatedAtLocal": "2026/12/14 14:43:50",
+  "generatedAt": "2026-12-14T14:01:08.268Z",
+  "generatedAtLocal": "2026/12/14 22:01:08",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 149,
+    "totalCommits": 151,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "393e205",
+      "sha": "259e087",
       "date": "2026-12-14",
-      "subject": "feat(cipher-1958): 接入三组正式任务与十九封密信"
+      "subject": "feat(cipher-1958): 分线投递校史与支线密信并按卷归档、悬挂勋章"
     },
     "branch": "main",
-    "dirty": 1,
-    "commitsLast7Days": 1,
+    "dirty": 2,
+    "commitsLast7Days": 3,
     "byType": {
-      "feat": 50,
+      "feat": 51,
+      "docs": 13,
       "other": 7,
-      "docs": 12,
       "fix": 22,
       "ui": 12,
       "refactor": 4,
@@ -28,6 +28,16 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "259e087",
+        "date": "2026-12-14",
+        "subject": "feat(cipher-1958): 分线投递校史与支线密信并按卷归档、悬挂勋章"
+      },
+      {
+        "sha": "356c5e7",
+        "date": "2026-12-14",
+        "subject": "docs: 回填 CHG-0134 并刷新看板"
+      },
       {
         "sha": "393e205",
         "date": "2026-12-14",
@@ -77,16 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "b526abe",
         "date": "2026-11-10",
         "subject": "docs: 协作分支统一使用 levels 前缀"
-      },
-      {
-        "sha": "088a8b5",
-        "date": "2026-11-10",
-        "subject": "docs: 回填正式版台账并刷新验收看板"
-      },
-      {
-        "sha": "07530da",
-        "date": "2026-11-10",
-        "subject": "feat(cipher-1958-demo): 启动正式版与并行任务框架"
       }
     ]
   },
@@ -94,16 +94,45 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 133,
+      "entries": 134,
       "exempt": 11,
-      "featureCommits": 76,
-      "registered": 76,
+      "featureCommits": 77,
+      "registered": 77,
       "unregistered": 0,
       "pending": 0,
       "errors": 0,
       "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0139",
+        "date": "2026-12-14",
+        "type": "feat",
+        "area": "cipher-1958",
+        "summary": "校史主线完成三封、六封后分别寄来戈壁和同窗邀请信，三线独立投递，主线档案分卷收纳，七枚支线勋章沿公文包后盖透视悬挂并可取下读旁白、放回或重玩",
+        "clauses": [
+          "G-6",
+          "M-2",
+          "M-4",
+          "M-5",
+          "M-10",
+          "E-2",
+          "E-16",
+          "E-17",
+          "B-1",
+          "B-4",
+          "B-6",
+          "B-9",
+          "B-10",
+          "L-3",
+          "T-1"
+        ],
+        "commits": [
+          "259e087"
+        ],
+        "evidence": "npm run godot:verify、Godot screen_shot.tscn -- --routes",
+        "pending": false
+      },
       {
         "id": "CHG-0134",
         "date": "2026-12-14",
@@ -2306,17 +2335,17 @@ window.BOARD_GENERATED = {
     "godotMain": {
       "label": "cipher-1958（主工程）",
       "scripts": {
-        "files": 108,
-        "lines": 25230
+        "files": 112,
+        "lines": 26283
       },
       "scenes": {
-        "files": 35,
-        "lines": 3765
+        "files": 36,
+        "lines": 3864
       }
     },
     "board": {
       "files": 4,
-      "lines": 1471
+      "lines": 1481
     }
   },
   "checks": {
@@ -2328,8 +2357,8 @@ window.BOARD_GENERATED = {
     "ran": true,
     "static": {
       "ok": true,
-      "count": 118,
-      "total": 118,
+      "count": 165,
+      "total": 165,
       "failures": [],
       "errors": 0
     },
@@ -2342,8 +2371,8 @@ window.BOARD_GENERATED = {
     },
     "nav": {
       "ok": true,
-      "count": 51,
-      "total": 51,
+      "count": 105,
+      "total": 105,
       "failures": [],
       "errors": 0
     },
