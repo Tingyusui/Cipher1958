@@ -54,7 +54,7 @@
 
 ### 2026-12-14
 
-- CHG-0134 | feat | cipher-1958 | 将三人合并版接入正式工程入口，按 Rongjin 主线、QP0901、Flyto 顺序投递十九封密信，沿用合并版存档 | clauses=G-8,E-16,E-17,B-6,L-1,L-2,L-3,S-1 | commit=pending | evidence=npm run catalog:check、Godot 正式入口、逐关加载与投递队首验证
+- CHG-0134 | feat | cipher-1958 | 将三人合并版接入正式工程入口，按 Rongjin 主线、QP0901、Flyto 顺序投递十九封密信，沿用合并版存档 | clauses=G-8,E-16,E-17,B-6,L-1,L-2,L-3,S-1 | commit=393e205 | evidence=npm run catalog:check、Godot 正式入口、逐关加载与投递队首验证
 
 ### 2026-12-13
 

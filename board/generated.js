@@ -1,25 +1,25 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-12-14T06:38:03.266Z",
-  "generatedAtLocal": "2026/12/14 14:38:03",
+  "generatedAt": "2026-12-14T06:43:50.908Z",
+  "generatedAtLocal": "2026/12/14 14:43:50",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 148,
+    "totalCommits": 149,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "f9cb509",
-      "date": "2026-11-24",
-      "subject": "fix :修复部分内容，仍有残留bug"
+      "sha": "393e205",
+      "date": "2026-12-14",
+      "subject": "feat(cipher-1958): 接入三组正式任务与十九封密信"
     },
     "branch": "main",
-    "dirty": 549,
-    "commitsLast7Days": 0,
+    "dirty": 1,
+    "commitsLast7Days": 1,
     "byType": {
+      "feat": 50,
       "other": 7,
       "docs": 12,
       "fix": 22,
-      "feat": 49,
       "ui": 12,
       "refactor": 4,
       "chore": 39,
@@ -28,6 +28,11 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "393e205",
+        "date": "2026-12-14",
+        "subject": "feat(cipher-1958): 接入三组正式任务与十九封密信"
+      },
       {
         "sha": "f9cb509",
         "date": "2026-11-24",
@@ -82,11 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "07530da",
         "date": "2026-11-10",
         "subject": "feat(cipher-1958-demo): 启动正式版与并行任务框架"
-      },
-      {
-        "sha": "85cf35e",
-        "date": "2026-11-03",
-        "subject": "fix: 更改文件显示和问题字体颜色"
       }
     ]
   },
@@ -96,12 +96,12 @@ window.BOARD_GENERATED = {
     "counts": {
       "entries": 133,
       "exempt": 11,
-      "featureCommits": 75,
-      "registered": 75,
+      "featureCommits": 76,
+      "registered": 76,
       "unregistered": 0,
-      "pending": 1,
+      "pending": 0,
       "errors": 0,
-      "warnings": 1
+      "warnings": 0
     },
     "entries": [
       {
@@ -121,10 +121,10 @@ window.BOARD_GENERATED = {
           "S-1"
         ],
         "commits": [
-          "pending"
+          "393e205"
         ],
         "evidence": "npm run catalog:check、Godot 正式入口、逐关加载与投递队首验证",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0128",
@@ -2270,20 +2270,9 @@ window.BOARD_GENERATED = {
       }
     ],
     "unregistered": [],
-    "pending": [
-      {
-        "id": "CHG-0134",
-        "summary": "将三人合并版接入正式工程入口，按 Rongjin 主线、QP0901、Flyto 顺序投递十九封密信，沿用合并版存档",
-        "line": 57
-      }
-    ],
+    "pending": [],
     "errors": [],
-    "warnings": [
-      {
-        "line": 57,
-        "message": "CHG-0134 尚未提交（commit=pending）：提交后请回填 sha"
-      }
-    ]
+    "warnings": []
   },
   "code": {
     "h5": {
