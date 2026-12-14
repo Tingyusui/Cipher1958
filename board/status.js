@@ -5,7 +5,7 @@ window.BOARD_STATUS = {
     "subtitle": "A Secret Letter from the Gobi",
     "standard": "README.md · 正式版 UI 与叙事契约",
     "standardNote": "正式 Godot 工程：cipher-1958/；并行任务规范见 DEVELOPMENT_PLAN.md",
-    "updatedAt": "2026-12-14",
+    "updatedAt": "2026-12-15",
     "generatedNote": "本页数字分两类：① 人工自评（模块进度、契约状态、风险）来自本文件；② 事实类（git、台账、测试、关卡验证）由 node tools/board-gen.js 现场跑出来。"
   },
   "headline": "校史主线完成第 3、第 6 封后，书桌依次收到戈壁来信与同窗来信。主线回函分卷收纳，两条支线的勋章挂在公文包后盖。",
@@ -76,11 +76,11 @@ window.BOARD_STATUS = {
       "name": "工程验证与交付",
       "weight": 25,
       "progress": 45,
-      "status": "三平台候选包已构建，真机验收进行中",
+      "status": "1.0.0 桌面发行包已构建，跨平台真机验收待补齐",
       "facts": [
         "正式 PCK 包含来信顺序和任务包，排除弹弓演示场景与自检资源",
         "macOS 通用包、Windows x86_64 包和 Linux 双架构包已解压校验，逐包检查书桌及发行关卡首帧",
-        "macOS 在 Apple Silicon 上从解压后的应用进入书桌，正常退出",
+        "Apple Silicon 实机从解压后的应用进入书桌并正常退出，包内资源已验证两封邀请和七枚勋章取放",
         "CI 检查工具、任务包目录、台账；本机完整运行 Godot 静态、界面、导航与演示回归"
       ],
       "evidence": [
@@ -463,7 +463,7 @@ window.BOARD_STATUS = {
   "risks": [
     {
       "level": "mid",
-      "text": "macOS 仅做本地临时签名，Windows 未签名。对外发行前复核签名、公证、书法字体和《第一课》录音授权。"
+      "text": "macOS 仅做本地临时签名，Windows 未签名。书法字体和《第一课》录音已附署名，仓库中尚未找到单独的分发授权记录。"
     },
     {
       "level": "mid",
@@ -480,7 +480,7 @@ window.BOARD_STATUS = {
       "why": "自动化已覆盖投递、回顾与任务入口，完整玩法仍需目标平台试玩"
     },
     {
-      "text": "在目标机器解压候选包并验收交互",
+      "text": "在目标机器解压发行包并验收交互",
       "why": "确认实际输入、显示比例和运行性能"
     }
   ]

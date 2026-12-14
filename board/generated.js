@@ -1,33 +1,48 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-12-14T15:05:26.959Z",
-  "generatedAtLocal": "2026/12/14 23:05:26",
+  "generatedAt": "2026-12-14T23:38:11.198Z",
+  "generatedAtLocal": "2026/12/15 07:38:11",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 155,
+    "totalCommits": 158,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "f6bf814",
-      "date": "2026-12-14",
-      "subject": "feat(tooling): 打包 macOS、Windows 和 Linux 发行候选并回测包内关卡"
+      "sha": "839b88e",
+      "date": "2026-12-15",
+      "subject": "chore(release): 将桌面正式版版本号更新至 1.0.0"
     },
     "branch": "main",
-    "dirty": 2,
-    "commitsLast7Days": 7,
+    "dirty": 5,
+    "commitsLast7Days": 10,
     "byType": {
+      "chore": 40,
+      "fix": 25,
+      "docs": 15,
       "feat": 52,
-      "fix": 24,
-      "docs": 14,
       "other": 7,
       "ui": 12,
       "refactor": 4,
-      "chore": 39,
       "merge": 1,
       "docx": 1,
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "839b88e",
+        "date": "2026-12-15",
+        "subject": "chore(release): 将桌面正式版版本号更新至 1.0.0"
+      },
+      {
+        "sha": "856e8c0",
+        "date": "2026-12-15",
+        "subject": "fix(tooling): 补齐书法字体署名并校正桌面发行包启动说明"
+      },
+      {
+        "sha": "7175d5a",
+        "date": "2026-12-14",
+        "subject": "docs: 回填 CHG-0142 并刷新桌面发行验收看板"
+      },
       {
         "sha": "f6bf814",
         "date": "2026-12-14",
@@ -72,21 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "8ae768c",
         "date": "2026-11-11",
         "subject": "Merge branch 'main' of https://git.intl.llco.xyz/QFR-Studio/Cipher1958"
-      },
-      {
-        "sha": "739b13f",
-        "date": "2026-11-11",
-        "subject": "feat :增添新关，大风"
-      },
-      {
-        "sha": "091eb9a",
-        "date": "2026-11-10",
-        "subject": "docs: 回填工程分离台账并刷新看板"
-      },
-      {
-        "sha": "0053572",
-        "date": "2026-11-10",
-        "subject": "fix(cipher-1958): 分离正式版和五关 Demo 的 Godot 工程"
       }
     ]
   },
@@ -94,16 +94,34 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 137,
-      "exempt": 11,
-      "featureCommits": 80,
-      "registered": 80,
+      "entries": 138,
+      "exempt": 12,
+      "featureCommits": 81,
+      "registered": 81,
       "unregistered": 0,
       "pending": 0,
       "errors": 0,
       "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0143",
+        "date": "2026-12-15",
+        "type": "fix",
+        "area": "tooling",
+        "summary": "桌面包随附书法字体子集的来源及版权信息，启动说明保留签名提示并移除测试包字样",
+        "clauses": [
+          "G-4",
+          "P-2",
+          "P-3",
+          "P-4"
+        ],
+        "commits": [
+          "856e8c0"
+        ],
+        "evidence": "npm run godot:release、检查四个归档的 README.txt 和 Notices 文件",
+        "pending": false
+      },
       {
         "id": "CHG-0142",
         "date": "2026-12-14",
