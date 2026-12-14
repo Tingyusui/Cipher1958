@@ -26,6 +26,19 @@ texture = ExtResource("3_art")
 [node name="EnvelopeArt" type="Sprite2D" parent="World"]
 texture = ExtResource("8_p1")
 
+[node name="Delivered" type="Label" parent="World"]
+visible = false
+offset_left = 282.0
+offset_top = 440.0
+offset_right = 426.0
+offset_bottom = 484.0
+rotation = -0.21
+mouse_filter = 2
+theme_type_variation = &"Calligraphy"
+theme_override_colors/font_color = Color(0.48, 0.07, 0.03, 0.92)
+theme_override_font_sizes/font_size = 31
+text = "已送达"
+
 [node name="Envelope" type="Area2D" parent="World" unique_id=1046453469]
 position = Vector2(426, 361)
 script = ExtResource("7_prop")
@@ -56,10 +69,11 @@ texture = ExtResource("6_gear_art")
 
 [node name="Toast" type="Label" parent="Ui" unique_id=1564147433]
 unique_name_in_owner = true
-offset_left = 440.0
-offset_top = 612.0
-offset_right = 840.0
-offset_bottom = 652.0
+mouse_filter = 2
+offset_left = 34.0
+offset_top = 649.0
+offset_right = 398.0
+offset_bottom = 697.0
 theme_type_variation = &"Calligraphy"
 theme_override_colors/font_color = Color(0.898, 0.827, 0.722, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)

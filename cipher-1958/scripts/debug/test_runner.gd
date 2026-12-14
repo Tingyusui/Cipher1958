@@ -20,6 +20,7 @@ func _ready() -> void:
 	Save.use_memory_only()
 	_check_save()
 	_check_release_catalog()
+	_check_route_progress()
 	C1958Missions.use_fixture(C1958Levels.list())
 	print("======== 《密信·1958》Godot 原型 · 静态自检 ========")
 	await _check_fonts()
@@ -93,10 +94,51 @@ func _check_save() -> void:
 
 func _check_release_catalog() -> void:
 	var ids := C1958Missions.ids()
+	var main := C1958Missions.ids(C1958Missions.MAIN)
 	_expect(1 not in ids and 5 not in ids, "正式目录不能自动收录弹弓样例")
-	_expect(Save.queue_head() == (0 if ids.is_empty() else ids[0]), "发行顺序决定首次投递")
+	_expect(Save.queue_head() == (0 if main.is_empty() else main[0]), "主线发行顺序决定首次投递")
 	for id in ids:
 		_expect(C1958Missions.get_level(id).scene.begins_with("res://missions/"), "正式场景来自独立任务包")
+
+
+func _check_route_progress() -> void:
+	var main := C1958Missions.ids(C1958Missions.MAIN)
+	var gobi := C1958Missions.ids("qp0901")
+	var classmates := C1958Missions.ids("flyto")
+	if main.size() < 6 or gobi.is_empty() or classmates.is_empty():
+		return
+	_expect(Save.queue_head("qp0901") == 0 and Save.queue_head("flyto") == 0, "新档没有支线来信")
+	for i in main.size():
+		var won := Save.record_result(main[i], {"won": true})
+		var next := main[i + 1] if i + 1 < main.size() else 0
+		_expect(won.unlocked_level == next, "主线只能递送本线下一封")
+	_expect(Save.queue_head() == 0 and not Save.all_delivered(), "主线送完仍可领取支线")
+	# 模拟上一版没有邀请信字段的磁盘存档。
+	Save.data.erase("invitations")
+	Save.data = Save.normalize(JSON.parse_string(JSON.stringify(Save.data)))
+	for route in ["qp0901", "flyto"]:
+		_expect(Save.pending_invitation() == route, "旧档按顺序补发两封邀请信")
+		Save.accept_invitation(route)
+		Save.data = Save.normalize(JSON.parse_string(JSON.stringify(Save.data)))
+	_expect(Save.pending_invitation().is_empty(), "读档保留已收好的邀请")
+	for route: String in C1958Missions.SIDE_ROUTES:
+		var ids := C1958Missions.ids(route)
+		for i in ids.size():
+			var id := ids[i]
+			Save.record_result(id, {"won": false})
+			_expect(Save.queue_head(route) == id and not Save.record(id).cleared, "支线失败不挂章、不推进")
+			var first := Save.record_result(id, {"won": true})
+			var replay := Save.record_result(id, {"won": true})
+			var next := ids[i + 1] if i + 1 < ids.size() else 0
+			_expect(first.first_clear and first.unlocked_level == next and Save.queue_head(route) == next,
+				"支线完成后只投递本线下一封")
+			_expect(not replay.first_clear and replay.unlocked_level == 0 and Save.cleared_count(route) == i + 1,
+				"任务回忆不重复挂章或推进")
+			_expect(Save.pending_invitation().is_empty() and Save.queue_head() == 0, "回忆不会重发邀请或推进主线")
+	_expect(Save.all_delivered(), "三线全部送达")
+	Save.reset()
+	_expect(Save.data.invitations.is_empty() and Save.cleared_count() == 0 and Save.queue_head() == main[0],
+		"清档同时清除来信、档案及勋章")
 
 
 func _check_levels() -> void:

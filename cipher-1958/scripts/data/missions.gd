@@ -3,6 +3,9 @@ class_name C1958Missions
 extends RefCounted
 
 const ROOT := "res://missions/"
+const MAIN := "rongjin"
+## 作者目录决定线路，发行表只决定各线内顺序。值为收到邀请所需的主线完成数。
+const SIDE_ROUTES := {"qp0901": 3, "flyto": 6}
 static var _catalog: Array[Dictionary] = []
 static var _loaded := false
 
@@ -40,6 +43,8 @@ static func load_package(key: String) -> Dictionary:
 		return {}
 	var mission: Dictionary = parsed
 	mission["id"] = int(mission.id)
+	var author := key.get_slice("/", 0)
+	mission["route"] = author if SIDE_ROUTES.has(author) else MAIN
 	mission["scene"] = folder + "level.tscn"
 	return mission
 
@@ -49,11 +54,18 @@ static func use_fixture(catalog: Array[Dictionary]) -> void:
 	_loaded = true
 
 
-static func ids() -> Array[int]:
+static func ids(route: String = "") -> Array[int]:
+	if not _loaded:
+		list()
 	var result: Array[int] = []
-	for mission in list():
-		result.append(mission.id)
+	for mission in _catalog:
+		if route.is_empty() or mission.get("route", MAIN) == route:
+			result.append(mission.id)
 	return result
+
+
+static func route_for(id: int) -> String:
+	return get_level(id).get("route", MAIN)
 
 
 static func get_level(id: int) -> Dictionary:

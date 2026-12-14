@@ -13,7 +13,6 @@ var _out := ""
 
 func _ready() -> void:
 	Save.use_memory_only()
-	C1958Missions.use_fixture(C1958Levels.list())
 	# 后台启动时窗口被终端盖住，macOS 会节流到不出帧，等 process_frame 就永远等不到
 	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, true)
 	DisplayServer.window_move_to_foreground()
@@ -24,6 +23,12 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(_out)
 	print("截图输出目录：%s" % _out)
 	await get_tree().process_frame
+	if OS.get_cmdline_user_args().has("--routes"):
+		await _shot_routes()
+		print("SHOT_DONE")
+		Game.quit(0)
+		return
+	C1958Missions.use_fixture(C1958Levels.list())
 	if OS.get_cmdline_user_args().has("--reply-only"):
 		await _shot_replies()
 		print("SHOT_DONE")
@@ -52,6 +57,48 @@ func _ready() -> void:
 func _frames(count: int) -> void:
 	for i in count:
 		await get_tree().process_frame
+
+
+## 正式发行表的两次来信、三线同桌、全归档与每枚勋章。全程只写内存存档。
+func _shot_routes() -> void:
+	var main := C1958Missions.ids(C1958Missions.MAIN)
+	for id in main.slice(0, 6):
+		Save.record_result(id, {"won": true})
+	var desk: Node = load(Game.SCENES.menu).instantiate()
+	add_child(desk)
+	desk.set_process_input(false)
+	for route: String in C1958Missions.SIDE_ROUTES:
+		await get_tree().create_timer(0.45).timeout
+		await _save("invite_" + route)
+		desk._accept_invitation()
+		await get_tree().create_timer(0.5).timeout
+	await _save("desk")
+	desk.queue_free()
+	await _frames(2)
+	for id in C1958Missions.ids():
+		Save.record_result(id, {"won": true, "score": 2200, "stars": 3})
+	desk = load(Game.SCENES.menu).instantiate()
+	add_child(desk)
+	await _frames(5)
+	await _save("delivered")
+	desk.queue_free()
+	await _frames(2)
+	var archive: Node = load(Game.SCENES.archive).instantiate()
+	add_child(archive)
+	await _frames(8)
+	await _save("case")
+	for tab in archive._tabs:
+		tab.pressed.emit()
+		await _frames(6)
+		await _save(tab.name)
+	for pin in archive.get_node("Ui/Case/Assembly/Medals").get_children():
+		pin.pressed.emit()
+		await get_tree().create_timer(0.55).timeout
+		await _save(pin.name)
+		archive._medal_view.close()
+		await archive._medal_view.put_back
+	archive.queue_free()
+	await _frames(2)
 
 
 func _save(name: String) -> void:

@@ -12,6 +12,12 @@ const ART_OFFSET := Vector2(-350, -56)
 const FLOOR_CORNERS: Array[Vector2] = [
 	Vector2(800, 387), Vector2(1160, 505), Vector2(1005, 627), Vector2(609, 481),
 ]
+# 后盖内衬四角，顺序为左上、右上、右下、左下。与包底使用同一摄影稿坐标。
+const LID_CORNERS: Array[Vector2] = [
+	Vector2(757, 106), Vector2(1186, 207), Vector2(1149, 451), Vector2(789, 350),
+]
+const LID_SIZE := Vector2(420, 250)
+const MEDAL_SIZE := Vector2(73, 93)
 # 沿摄影稿真实内沿逐段标定：右前角是 (1005,596)，不能用外侧桌面点 (1042,601)。
 # 同一轮廓同时控制前景合成和遮挡区域命中。
 const FRONT_OCCLUSION: Array[Vector2] = [
@@ -43,6 +49,21 @@ static func homography(quad: Array[Vector2]) -> Basis:
 static func project(point: Vector3) -> Vector2:
 	var mapped := homography(FLOOR_CORNERS) * Vector3(point.x / FLOOR_WIDTH, point.z / FLOOR_DEPTH, 1.0)
 	return Vector2(mapped.x, mapped.y - point.y * 0.95) / mapped.z
+
+
+## 在后盖平面布置两排挂钉，再统一投到摄影稿。下排绕开右侧文件袋的铜扣。
+static func medal_quad(row: int, index: int) -> Array[Vector2]:
+	var hook := Vector2(65 + 94 * index, 24)
+	if row == 1:
+		hook = Vector2(87 + 99 * index + (49 if index >= 2 else 0), 133)
+	var origin := hook - Vector2(MEDAL_SIZE.x * 0.5, 0)
+	var projection := homography(LID_CORNERS)
+	var corners: Array[Vector2] = []
+	for corner: Vector2 in [Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN]:
+		var uv := (origin + corner * MEDAL_SIZE) / LID_SIZE
+		var point := projection * Vector3(uv.x, uv.y, 1.0)
+		corners.append(Vector2(point.x, point.y) / point.z)
+	return corners
 
 
 static func paper_quad(origin: Vector3) -> Array[Vector2]:

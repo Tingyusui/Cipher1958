@@ -250,7 +250,8 @@ func _smoke_archive() -> void:
 	_expect(str(archive.state) == "story", "抽信动画结束后应进入重读页")
 	_expect(archive.story_overlay.visible, "点击档案应展开剧情（B-2）")
 	_expect(archive.letter_bg.visible and archive.sheet.visible, "回函应显示皮革底与档案内页（P4）")
-	_expect(archive.sheet.position.is_equal_approx(archive.SHEET_REST_POS), "信纸应停在画面中央")
+	_expect(archive.sheet.get_global_rect().get_center().is_equal_approx(get_viewport().get_visible_rect().get_center()),
+		"信纸应停在当前视口中央")
 	_expect(archive.text_layer.modulate.a > 0.99, "白屏退去后正文应已渐显完（E-14）")
 	_expect((archive.get_node("%Stamp") as Control).visible, "重读页应盖「已完成」印章（P4）")
 	_expect(not archive.story_replay.disabled, "重读页的「任务回忆」应可点（B-6）")

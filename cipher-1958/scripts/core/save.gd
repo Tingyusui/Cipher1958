@@ -37,6 +37,7 @@ static func defaults() -> Dictionary:
 	return {
 		"version": VERSION,
 		"levels": {},
+		"invitations": [],
 		"settings": {
 			"music_volume": 60,
 			"sfx_volume": 80,
@@ -73,6 +74,11 @@ static func normalize(raw: Variant) -> Dictionary:
 	if not (version is int or version is float) or version != VERSION:
 		return {}
 	var base := defaults()
+	var invitations: Variant = raw.get("invitations")
+	if invitations is Array:
+		for route: String in C1958Missions.SIDE_ROUTES:
+			if route in invitations:
+				base.invitations.append(route)
 	var levels: Variant = raw.get("levels")
 	if levels is Dictionary:
 		for key: Variant in levels:
@@ -155,25 +161,56 @@ func record(level_id: int) -> Dictionary:
 	return {"cleared": false, "stars": 0, "best": 0, "attempts": 0}
 
 
-## 当前密信（队首）：尚未通关的下一封；全部送达返回 0。
-func queue_head() -> int:
-	for id in C1958Missions.ids():
+## 邀请信只记录是否读过。开放条件、勋章和各线下一封均从完成记录推导。
+func route_available(route: String) -> bool:
+	if route == C1958Missions.MAIN:
+		return true
+	if not C1958Missions.SIDE_ROUTES.has(route) or C1958Missions.ids(route).is_empty():
+		return false
+	# 独立预览只装入一个任务包，无主线可走。
+	if not persistence_enabled and C1958Missions.ids(C1958Missions.MAIN).is_empty():
+		return true
+	return cleared_count(C1958Missions.MAIN) >= C1958Missions.SIDE_ROUTES[route]
+
+
+func pending_invitation() -> String:
+	for route: String in C1958Missions.SIDE_ROUTES:
+		if route_available(route) and route not in data.invitations:
+			return route
+	return ""
+
+
+func accept_invitation(route: String) -> void:
+	if not route.is_empty() and route == pending_invitation():
+		data.invitations.append(route)
+		save_data()
+
+
+## 本线首封未完成密信。未开放或已经送完都不跳到另一条线。
+func queue_head(route: String = C1958Missions.MAIN) -> int:
+	if not route_available(route):
+		return 0
+	for id in C1958Missions.ids(route):
 		if not bool(record(id).get("cleared", false)):
 			return id
 	return 0
 
 
 func all_delivered() -> bool:
-	return queue_head() == 0
+	return cleared_count() == C1958Missions.ids().size()
 
 
 ## 已归档（已通关）的密信数量
-func cleared_count() -> int:
-	var n := 0
-	for id in C1958Missions.ids():
+func cleared_ids(route: String = "") -> Array[int]:
+	var cleared: Array[int] = []
+	for id in C1958Missions.ids(route):
 		if bool(record(id).get("cleared", false)):
-			n += 1
-	return n
+			cleared.append(id)
+	return cleared
+
+
+func cleared_count(route: String = "") -> int:
+	return cleared_ids(route).size()
 
 
 ## 已归档密信的星级合计
@@ -190,15 +227,17 @@ func settings() -> Dictionary:
 
 # ============================================================ 写回
 
-## 记录一次密信结果。返回 {is_new_best, unlocked_level}。
+## 首次完成和后续回忆共用记录，只有首次完成授予勋章。
 func record_result(level_id: int, result: Dictionary) -> Dictionary:
-	var previous_head := queue_head()
+	var route := C1958Missions.route_for(level_id)
+	var previous_head := queue_head(route)
 	var key := str(level_id)
 	var levels: Dictionary = data["levels"]
 	var rec: Dictionary = levels.get(key, {"cleared": false, "stars": 0, "best": 0, "attempts": 0})
 	var score := _bounded_int(result.get("score"))
 	var is_new_best := score > int(rec.get("best", 0))
-	rec["cleared"] = bool(rec.get("cleared", false)) or bool(result.get("won", false))
+	var first_clear := bool(result.get("won", false)) and not bool(rec.get("cleared", false))
+	rec["cleared"] = bool(rec.get("cleared", false)) or first_clear
 	rec["stars"] = maxi(int(rec.get("stars", 0)), _bounded_int(result.get("stars"), 0, 3))
 	rec["best"] = maxi(int(rec.get("best", 0)), score)
 	rec["attempts"] = int(rec.get("attempts", 0)) + 1
@@ -207,8 +246,8 @@ func record_result(level_id: int, result: Dictionary) -> Dictionary:
 
 	# 通关即推进队首：这一封写进 cleared 之后，队首自然前移到下一封（E-16）
 	var unlocked := 0
-	if bool(result.get("won", false)):
-		var next_head := queue_head()
+	if first_clear:
+		var next_head := queue_head(route)
 		if next_head != previous_head:
 			unlocked = next_head
 
@@ -220,7 +259,7 @@ func record_result(level_id: int, result: Dictionary) -> Dictionary:
 
 	save_data()
 	progress_changed.emit()
-	return {"is_new_best": is_new_best, "unlocked_level": unlocked}
+	return {"is_new_best": is_new_best, "unlocked_level": unlocked, "first_clear": first_clear}
 
 
 func set_setting(key: String, value: Variant) -> void:

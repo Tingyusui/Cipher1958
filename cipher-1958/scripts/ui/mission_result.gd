@@ -34,12 +34,19 @@ func show_result(result: Dictionary) -> void:
 	if won:
 		if scored and result.get("is_new_best", false):
 			notes.append("新的最好成绩")
-		notes.append("回信已寄出")
+		var side := C1958Missions.route_for(Game.level_id) != C1958Missions.MAIN
+		if side:
+			if result.get("first_clear", false):
+				notes.append("公文包里多了一枚勋章")
+		else:
+			notes.append("回信已寄出")
 		var next_id := int(result.get("unlocked_level", 0))
 		if next_id > 0:
-			notes.append("桌上多了一封新密信（%s）" % Game.letter_label(next_id))
+			notes.append("下一封寄到了" if side else "桌上多了一封新密信（%s）" % Game.letter_label(next_id))
 		elif Save.all_delivered():
 			notes.append("密信已全部送达")
+		elif result.get("first_clear", false):
+			notes.append("这一叠信都送到了" if side else "校史密信已送达")
 	else:
 		var failure_note := str(result.get("failure_note", "")).strip_edges()
 		if not failure_note.is_empty():

@@ -14,7 +14,8 @@ const SCENES := {
 ## 信封界面的三个互斥状态（README §3.2 / E-3 ~ E-11）
 enum LetterState { PICKUP, NARRATION, LETTER }
 
-## 当前正在阅读的密信 id（1 基；0 表示未指定，由存档队首推导）
+## 选中的桌面信封决定线路，每次开信都重新读取该线队首。
+var letter_route := C1958Missions.MAIN
 var letter_id: int = 0
 ## 关卡内当前的密信 ID
 var level_id: int = 0
@@ -87,6 +88,7 @@ func _preview(key: String, probe: bool) -> void:
 		return
 	Save.use_memory_only()
 	C1958Missions.use_fixture([mission])
+	Save.accept_invitation(C1958Missions.route_for(mission.id))
 	if not start_level(mission.id):
 		quit(1)
 		return
@@ -117,6 +119,9 @@ func goto(scene_name: String) -> void:
 		push_error("无法打开场景：%s (%s)" % [path, error_string(error)])
 	elif scene_name != "level":
 		level_id = 0
+		if scene_name == "menu":
+			letter_route = C1958Missions.MAIN
+			letter_id = 0
 
 
 ## 打开设置界面，并记住来处（设置里的「返回」要回到原界面）。
@@ -141,7 +146,7 @@ func current_scene_name() -> String:
 
 ## 队首密信 id；全部送达返回 0（M-5）。
 func current_letter_id() -> int:
-	return Save.queue_head()
+	return Save.queue_head(letter_route)
 
 
 ## 按稳定 ID 取来信资料。
@@ -195,10 +200,12 @@ func _owns_mission(source: Node) -> bool:
 
 
 ## 打开信封界面：只认存档队首（E-2）。
-func open_envelope(id: int = 0) -> void:
-	letter_id = id if id > 0 else current_letter_id()
-	if letter_id == 0:
+func open_envelope(route: String = C1958Missions.MAIN) -> void:
+	var head := Save.queue_head(route)
+	if head == 0:
 		return          # 全部送达：由调用方给提示（M-5），不跳转
+	letter_route = route
+	letter_id = head
 	goto("envelope")
 
 
@@ -206,8 +213,8 @@ func open_envelope(id: int = 0) -> void:
 
 ## 「第 N 封密信」——禁止出现「第 N 关」
 static func letter_label(id: int) -> String:
-	var order := C1958Missions.ids().find(id) + 1
-	return "第%s封密信" % _cn_number(order if order > 0 else id)
+	var order := C1958Missions.ids(C1958Missions.route_for(id)).find(id) + 1
+	return "第%s封密信" % cn_number(order if order > 0 else id)
 
 
 ## 12345 → "12,345"
@@ -234,7 +241,7 @@ static func stars_text(stars: int) -> String:
 const _CN_DIGITS := ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"]
 
 
-static func _cn_number(value: int) -> String:
+static func cn_number(value: int) -> String:
 	if value <= 0:
 		return _CN_DIGITS[0]
 	if value < 10:

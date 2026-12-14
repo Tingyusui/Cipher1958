@@ -34,7 +34,7 @@ var _white_tween: Tween = null
 
 func _ready() -> void:
 	get_tree().paused = false
-	var id := Save.queue_head()
+	var id := Game.current_letter_id()
 	if id == 0:
 		# 全部送达：不黑屏、不报错，回书桌并给提示（M-5）
 		Game.goto("menu")

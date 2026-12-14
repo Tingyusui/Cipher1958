@@ -177,6 +177,142 @@ class _Driver extends Node:
 		Game.level_id = 0
 
 
+	## 正式发行表在样板和 Demo 替换目录前验证。只模拟完成记录，取信与回忆走实际热区。
+	func _check_routes() -> void:
+		var main := C1958Missions.ids(C1958Missions.MAIN)
+		var gobi := C1958Missions.ids("qp0901")
+		var classmates := C1958Missions.ids("flyto")
+		if main.size() < 6 or gobi.is_empty() or classmates.is_empty():
+			return
+		var desk: Node
+		for count: int in [3, 6]:
+			var route := "qp0901" if count == 3 else "flyto"
+			var first := gobi[0] if count == 3 else classmates[0]
+			for i in range(count - 3, count - 1):
+				Save.record_result(main[i], {"won": true})
+			Game.goto("menu")
+			desk = await _wait_scene(Game.SCENES.menu)
+			_expect(desk != null and not desk.has_node("Ui/Invitation") and not desk.has_node("World/" + route),
+				"主线完成 %d 封时不能提前发出 %s 邀请" % [count - 1, route])
+
+			Save.record_result(main[count - 1], {"won": true})
+			Game.goto("menu")
+			desk = await _wait_scene(Game.SCENES.menu)
+			if desk == null:
+				_expect(false, "未回到正式书桌")
+				return
+			await get_tree().create_timer(0.6).timeout
+			var accept := desk.get_node_or_null("Ui/Invitation/Accept") as BaseButton
+			_expect(accept != null and accept.is_visible_in_tree(), "完成主线 %d 封后应能收好邀请信" % count)
+			if accept == null:
+				return
+			await _click(accept)
+			await get_tree().create_timer(0.6).timeout
+			var entry := desk.get_node_or_null("World/" + route) as BaseButton
+			_expect(entry != null and entry.is_visible_in_tree(), "收信后应出现 %s 小信封" % route)
+			if entry == null:
+				return
+			await _click(entry)
+			var letter := await _wait_scene(Game.SCENES.envelope)
+			_expect(letter != null and letter.level.id == first, "%s 信封应投递本线第一封" % route)
+			if letter == null:
+				return
+			Save.data = Save.normalize(Save.data)
+			await _escape()
+			desk = await _wait_scene(Game.SCENES.menu)
+			_expect(desk != null and not desk.has_node("Ui/Invitation") and desk.has_node("World/qp0901")
+				and desk.has_node("World/" + route), "已收好的邀请不重复，已到达的小信封仍可用")
+			if desk == null:
+				return
+			if count == 3:
+				Save.record_result(first, {"won": true, "score": 1200, "stars": 2})
+				_expect(Save.queue_head() == main[3] and Save.queue_head(route) == (gobi[1] if gobi.size() > 1 else 0),
+					"完成戈壁来信只推进戈壁一线")
+
+		if main.size() > 6:
+			# 刚从信封返回时先让物理拾取同步新场景的 Area2D。
+			await get_tree().create_timer(0.15).timeout
+			await _click_at(desk.envelope.global_position)
+			var letter := await _wait_scene(Game.SCENES.envelope)
+			_expect(letter != null and letter.level.id == main[6], "读过同窗来信后大信封仍应投递主线")
+			if letter == null:
+				return
+			await _escape()
+			desk = await _wait_scene(Game.SCENES.menu)
+			if desk == null:
+				_expect(false, "信封返回书桌失败")
+				return
+		await get_tree().create_timer(0.15).timeout
+		await _click_at(desk.briefcase.global_position)
+		await _check_medal(gobi[0])
+
+
+	func _check_medal(id: int) -> void:
+		var archive := await _wait_scene(Game.SCENES.archive)
+		if archive == null:
+			_expect(false, "未能点开公文包")
+			return
+		var folders := archive.get_node("%FilesBox")
+		_expect(folders.get_child_count() in range(1, 5), "每卷主线档案应有一至四份")
+		for folder in folders.get_children():
+			_expect(C1958Missions.route_for(folder.level_id) == C1958Missions.MAIN, "支线不能占用主线档案夹")
+		_expect(archive.get_node("Ui/Case/Assembly/Medals").get_child_count() == 1, "未完成的勋章不占位")
+		await _check_full_case(archive)
+		for action in ["PutBack", "Replay"]:
+			var medal := archive.get_node_or_null("Ui/Case/Assembly/Medals/Medal%d" % id) as BaseButton
+			_expect(medal != null, "已完成的戈壁来信应挂上勋章")
+			if medal == null:
+				return
+			await _click(medal)
+			await get_tree().create_timer(0.6).timeout
+			var memory := archive.get_node_or_null("Ui/MedalView/Memory") as Label
+			_expect(memory != null and memory.is_visible_in_tree() and not memory.text.is_empty(),
+				"点开勋章应显示回忆旁白")
+			var button := archive.get_node_or_null("Ui/MedalView/" + action) as BaseButton
+			_expect(button != null and button.is_visible_in_tree(), "勋章应能放回和重玩")
+			if button == null:
+				return
+			await _click(button)
+			if action == "PutBack":
+				await get_tree().create_timer(0.6).timeout
+				_expect(not is_instance_valid(memory) or not memory.is_visible_in_tree(), "放回后应收起勋章旁白")
+		var replay := await _wait_scene(C1958Missions.get_level(id).scene)
+		_expect(replay != null and Game.level_id == id, "勋章任务回忆应重进对应支线任务")
+
+
+	func _check_full_case(archive: Node) -> void:
+		for mission_id in C1958Missions.ids():
+			Save.record_result(mission_id, {"won": true})
+		archive._build_files()
+		await get_tree().process_frame
+		var archived: Array[int] = []
+		for tab in archive._tabs:
+			await _click(tab)
+			for folder in archive._cards:
+				archived.append(folder.level_id)
+		_expect(archived == C1958Missions.ids(C1958Missions.MAIN), "索引签可查到每一封主线回函")
+		var pins := archive.get_node("Ui/Case/Assembly/Medals").get_children()
+		_expect(pins.size() == Save.cleared_count() - archived.size(), "每封支线只挂一枚勋章")
+		var names: Array[String] = []
+		for pin in pins:
+			var corners: Array[Vector2] = pin.screen_corners()
+			_expect(corners[1].y > corners[0].y and corners[2].y > corners[3].y,
+				"章面上下沿都应顺着包盖缝线向右下方倾斜")
+			await _click(pin)
+			await get_tree().create_timer(0.5).timeout
+			var title: Label = archive.get_node("Ui/MedalView/Title")
+			var memory: Label = archive.get_node("Ui/MedalView/Memory")
+			var replay: Button = archive.get_node("Ui/MedalView/Replay")
+			_expect(title.is_visible_in_tree() and not title.text.is_empty() and title.text not in names,
+				"每枚勋章均能独立点开并有专属章名")
+			names.append(title.text)
+			_expect(not memory.text.is_empty() and memory.get_global_rect().end.y < replay.get_global_rect().position.y,
+				"勋章旁白必须在按钮上方完整展示")
+			await _escape()
+			await get_tree().create_timer(0.4).timeout
+			_expect(archive.state == "case" and pin.visible, "Esc 放回原来的勋章")
+
+
 	func _check_formal_sample() -> void:
 		var mission := C1958Missions.load_package("framework/sample")
 		_expect(not mission.is_empty(), "正式版应保留最简样板")
@@ -240,6 +376,8 @@ class _Driver extends Node:
 		Game.letter_id = 0
 		Game.level_id = 0
 
+		await _check_routes()
+		Save.use_memory_only()
 		await _check_formal_sample()
 		C1958Missions.use_fixture(C1958Levels.list())
 		await _check_framework()

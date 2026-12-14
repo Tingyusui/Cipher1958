@@ -1,7 +1,7 @@
 # 《密信·1958》Godot 原型 —— 公文包界面（档案）
 #
 # PDF 手稿 P4：
-#   · 3/4 侧视打开的公文包停在书桌右侧，横版档案夹插在包内斜向层叠，每一枚代表一关；
+#   · 横版校史档案夹插在包底斜向层叠，支线勋章挂在后盖；
 #   · 鼠标悬停时仅沿夹子轮廓亮起暖光并呼吸（与信封 P2 同款），夹子保持原位不抽出；
 #   · 点击后同一张档案内页连续抽出，落定后显示正文，全程不闪白；
 #     档案内页上有「已完成」印章，一页看完任务完成回函，也可「任务回忆」重进关卡。
@@ -20,8 +20,12 @@ signal story_closed
 const ROOM_SIZE := Vector2(1280, 720)
 const CARD_SIZE := Vector2(240, 180)
 const SHEET_SIZE := Vector2(940, 626)
-const SHEET_REST_POS := Vector2(170, 47)
 const SHEET_REST_ROT := 0.0
+const VOLUME_SIZE := 4
+const Medal := preload("res://scripts/ui/mission_medal.gd")
+const MedalView := preload("res://scripts/ui/medal_view.gd")
+const MedalPin := preload("res://scripts/ui/pinned_medal.gd")
+const SideEnvelope := preload("res://scripts/ui/side_envelope.gd")
 
 @onready var case_layer: Control = %Case
 @onready var files_box: Control = %FilesBox
@@ -48,6 +52,9 @@ var _pulled_card: C1958ArchiveFolder = null
 var _caption_id := 0
 var _playing_level := 0
 var _reveal_tween: Tween
+var _medal_view := MedalView.new()
+var _main_ids: Array[int] = []
+var _tabs: Array[Button] = []
 
 
 func _ready() -> void:
@@ -72,20 +79,32 @@ func _ready() -> void:
 	front.polygon = PackedVector2Array(C1958ArchiveFolder.FRONT_OCCLUSION)
 	front.uv = front.polygon
 	_project_blank_page()
+	_medal_view.name = "MedalView"
+	$Ui.add_child(_medal_view)
+	_medal_view.put_back.connect(_put_back_medal)
 	_build_files()
 
 
 func _prepare_camera() -> void:
 	var assembly := Node2D.new()
 	assembly.name = "Assembly"
-	assembly.position = C1958ArchiveSpace.ART_OFFSET
 	assembly.scale = Vector2.ONE * C1958ArchiveSpace.ART_SCALE
 	case_layer.add_child(assembly)
 	for part in [files_box, blank_page, $Ui/Case/CaseFront]:
 		part.reparent(assembly, false)
 	var camera := ShaderMaterial.new()
 	camera.shader = preload("res://ui/archive_camera.gdshader")
+	camera.set_shader_parameter("camera_scale", C1958ArchiveSpace.ART_SCALE)
 	$Ui/Case/Backdrop.material = camera
+	case_layer.resized.connect(_align_case)
+	_align_case()
+
+
+## 窗口比例变化时，包盖、包底、实体热区和摄影稿一起平移，避免单独裁切底图。
+func _align_case() -> void:
+	var offset := C1958ArchiveSpace.ART_OFFSET + (case_layer.size - ROOM_SIZE) * 0.5
+	$Ui/Case/Assembly.position = offset
+	$Ui/Case/Backdrop.material.set_shader_parameter("camera_offset", offset)
 
 
 func _project_blank_page() -> void:
@@ -121,30 +140,116 @@ func _draw() -> void:
 # ============================================================ 档案列表
 
 func _build_files() -> void:
+	for tab in _tabs:
+		tab.free()
+	_tabs.clear()
+	var hooks := get_node_or_null("Ui/Case/Assembly/Medals")
+	if hooks:
+		hooks.free()
+	_main_ids = Save.cleared_ids(C1958Missions.MAIN)
+	var medal_count := _hang_medals()
+	blank_page.visible = _main_ids.is_empty() and medal_count == 0
+	files_box.visible = not _main_ids.is_empty()
+	header_count.text = "尚无归档" if blank_page.visible else "已归档 %d 封" % _main_ids.size()
+	$Ui/Case/Header/Hint.visible = not blank_page.visible
+	$Ui/Case/Header/Hint.text = "点开档案夹，翻看回信"
+	if medal_count > 0:
+		header_count.text += "　·　勋章 %d 枚" % medal_count
+		$Ui/Case/Header/Hint.text = "翻看档案夹，或取下包盖上的勋章"
+	var volumes := ceili(float(_main_ids.size()) / VOLUME_SIZE)
+	if volumes > 1:
+		for i in volumes:
+			var tab := Button.new()
+			tab.name = "Volume%d" % (i + 1)
+			var first := i * VOLUME_SIZE + 1
+			var last := mini((i + 1) * VOLUME_SIZE, _main_ids.size())
+			tab.text = "第%s卷　%02d" % [Game.cn_number(i + 1), first]
+			if last > first:
+				tab.text += " — %02d" % last
+			tab.add_theme_font_override("font", C1958Fonts.calligraphy())
+			tab.add_theme_font_size_override("font_size", 21)
+			tab.add_theme_color_override("font_focus_color", Color("892719"))
+			tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			tab.position = Vector2(48, 250 + i * 64)
+			tab.size = Vector2(202, 52)
+			tab.rotation = -0.025 + i * 0.022
+			tab.z_index = 49
+			tab.pressed.connect(_show_volume.bind(i))
+			case_layer.add_child(tab)
+			_tabs.append(tab)
+	_show_volume(maxi(0, volumes - 1))
+
+
+func _show_volume(index: int) -> void:
+	if state != "case":
+		return
+	if not _cards.is_empty():
+		Sfx.paper()
+	for i in _tabs.size():
+		_tabs[i].position.x = 68 if i == index else 48
+		_tabs[i].modulate = Color("ffdfa9") if i == index else Color("b99c75")
+		_tabs[i].add_theme_color_override("font_color", Color("892719") if i == index else Color("422916"))
+	_caption_id = 0
+	%FolderCaption.text = ""
 	for child in files_box.get_children():
 		files_box.remove_child(child)
 		child.queue_free()
 	_cards.clear()
 	_pulled_card = null
-	var cleared := _cleared_ids()
-	blank_page.visible = cleared.is_empty()
-	files_box.visible = not cleared.is_empty()
-	header_count.text = "尚无归档" if cleared.is_empty() else "已归档 %d 封" % cleared.size()
-	if cleared.is_empty():
-		return
-	for level_id in cleared:
+	for level_id in _main_ids.slice(index * VOLUME_SIZE, (index + 1) * VOLUME_SIZE):
 		var card := _make_folder(level_id)
 		files_box.add_child(card)
 		_cards.append(card)
 	_layout_cards()
 
 
-func _cleared_ids() -> Array[int]:
-	var out: Array[int] = []
-	for id in C1958Missions.ids():
-		if bool(Save.record(id).get("cleared", false)):
-			out.append(id)
-	return out
+## 两排绶带沿包盖缝线斜放，坐标与皮包共享相机。只为已获得的勋章创建热区。
+func _hang_medals() -> int:
+	var hooks := Node2D.new()
+	hooks.name = "Medals"
+	$Ui/Case/Assembly.add_child(hooks)
+	var row := 0
+	for route: String in C1958Missions.SIDE_ROUTES:
+		var cleared := Save.cleared_ids(route)
+		for i in cleared.size():
+			var id := cleared[i]
+			var pin := MedalPin.new()
+			pin.setup(id, C1958ArchiveSpace.medal_quad(row, i))
+			pin.pressed.connect(_open_medal.bind(pin))
+			pin.mouse_entered.connect(_preview_medal.bind(id, pin, true))
+			pin.mouse_exited.connect(_preview_medal.bind(id, pin, false))
+			hooks.add_child(pin)
+		row += 1
+	return hooks.get_child_count()
+
+
+func _preview_medal(id: int, pin: BaseButton, active: bool) -> void:
+	pin.modulate = Color(1.26, 1.17, 1.08) if active else Color.WHITE
+	if active and state == "case":
+		Sfx.play("hover")
+		_caption_id = id
+		%FolderCaption.text = "%s　·　%s" % [Medal.name_for(id), _short_title(Game.letter(id))]
+	else:
+		_clear_folder_caption(id)
+
+
+func _open_medal(pin: MedalPin) -> void:
+	var id := pin.mission_id
+	if state != "case" or not Save.record(id).cleared:
+		return
+	state = "medal"
+	_preview_medal(id, pin, false)
+	case_layer.process_mode = Node.PROCESS_MODE_DISABLED
+	var mission := Game.letter(id)
+	var caption := "%s　·　%s" % [SideEnvelope.LETTERS[mission.route].title, _short_title(mission)]
+	if mission.get("scored", false):
+		caption += "　　" + _record_text(mission, Save.record(id))
+	_medal_view.present(pin, caption)
+
+
+func _put_back_medal() -> void:
+	case_layer.process_mode = Node.PROCESS_MODE_INHERIT
+	state = "case"
 
 
 ## 纸夹贴合包底的两个消失方向，逐枚向右错开，露出左侧竖排标题带。
@@ -176,8 +281,8 @@ func _make_folder(level_id: int) -> C1958ArchiveFolder:
 func _add_card_text(card: C1958ArchiveFolder, level: Dictionary, record: Dictionary) -> void:
 	# 竖排标题写在每枚露出的左侧纸脊；成绩在抽起时读到，始终随纸面投影。
 	var vertical_title := "\n".join(_short_title(level).split(""))
-	var title := _card_label(vertical_title, 18, 1.0, C1958Fonts.calligraphy())
-	title.position = Vector2(22, 27)
+	var title := _card_label(vertical_title, 20, 1.0, C1958Fonts.calligraphy())
+	title.position = Vector2(15, 24)
 	title.add_theme_constant_override("line_spacing", -7)
 	title.size = Vector2(28, 150)
 	title.vertical_alignment = VERTICAL_ALIGNMENT_TOP
@@ -242,7 +347,7 @@ func _on_folder_pressed(level_id: int) -> void:
 # ============================================================ P4 → P3 重读页
 
 func _open_story(level_id: int) -> void:
-	if state != "case":
+	if state != "case" or not _main_ids.has(level_id):
 		return
 	var level := C1958Missions.get_level(level_id)
 	if level.is_empty() or not bool(Save.record(level_id).get("cleared", false)):
@@ -297,7 +402,7 @@ func _run_open() -> void:
 	var flight := create_tween().set_parallel(true)
 	flight.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	flight.tween_property(letter_bg, "modulate:a", 1.0, 0.45)
-	flight.tween_property(sheet, "position", SHEET_REST_POS, 0.55)
+	flight.tween_property(sheet, "position", (story_stage.size - SHEET_SIZE) * 0.5, 0.55)
 	flight.tween_property(sheet, "rotation", SHEET_REST_ROT, 0.55)
 	flight.tween_property(sheet, "scale", Vector2.ONE, 0.55)
 	await flight.finished
@@ -391,7 +496,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("ui_cancel") or event.is_echo():
 		return
 	get_viewport().set_input_as_handled()
-	if state == "story":
+	if state == "medal":
+		_medal_view.close()
+	elif state == "story":
 		_close_story()
 	elif state == "case" or state == "pulling":
 		_return_to_desk()
