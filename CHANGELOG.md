@@ -54,7 +54,8 @@
 
 ### 2026-12-14
 
-- CHG-0140 | fix | cipher-1958 | 书法标题和系统正文字体缺字时使用随包楷体，补全无中文字体环境中的来信、旁白和勋章文字 | clauses=G-4 | commit=pending | evidence=python3 cipher-1958/assets/fonts/desk_kai.py、npm run godot:verify
+- CHG-0141 | fix | cipher-1958 | 小信封抬起后停止接收鼠标事件，快速返回书桌时淡出的图层不再挡住主线信封 | clauses=M-5,M-10,E-16 | commit=pending | evidence=npm run godot:verify、连续运行 nav_probe.tscn
+- CHG-0140 | fix | cipher-1958 | 书法标题和系统正文字体缺字时使用随包楷体，补全无中文字体环境中的来信、旁白和勋章文字 | clauses=G-4 | commit=53be529 | evidence=python3 cipher-1958/assets/fonts/desk_kai.py、npm run godot:verify
 - CHG-0139 | feat | cipher-1958 | 校史主线完成三封、六封后分别寄来戈壁和同窗邀请信，三线独立投递，主线档案分卷收纳，七枚支线勋章沿公文包后盖透视悬挂并可取下读旁白、放回或重玩 | clauses=G-6,M-2,M-4,M-5,M-10,E-2,E-16,E-17,B-1,B-4,B-6,B-9,B-10,L-3,T-1 | commit=259e087 | evidence=npm run godot:verify、Godot screen_shot.tscn -- --routes
 - CHG-0134 | feat | cipher-1958 | 将三人合并版接入正式工程入口，按 Rongjin 主线、QP0901、Flyto 顺序投递十九封密信，沿用合并版存档 | clauses=G-8,E-16,E-17,B-6,L-1,L-2,L-3,S-1 | commit=393e205 | evidence=npm run catalog:check、Godot 正式入口、逐关加载与投递队首验证
 

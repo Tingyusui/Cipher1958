@@ -218,6 +218,8 @@ func _lift_envelope(side: BaseButton = null) -> void:
 		rig.position = side.global_position + side.pivot_offset
 		rig.rotation = side.rotation
 		rig.scale = side.scale * (side.size.x / ENVELOPE_P2.get_width())
+		# 切场景后这层才淡出。按钮即使 disabled 且透明，仍可能拦截下一次点击。
+		side.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		side.reparent(rig, false)
 		side.position = -side.pivot_offset
 		side.rotation = 0.0

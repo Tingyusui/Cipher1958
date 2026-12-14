@@ -217,6 +217,8 @@ class _Driver extends Node:
 			_expect(letter != null and letter.level.id == first, "%s 信封应投递本线第一封" % route)
 			if letter == null:
 				return
+			_expect(not is_instance_valid(entry) or entry.mouse_filter == Control.MOUSE_FILTER_IGNORE,
+				"%s 转场残留的小信封不能拦截下一次点击" % route)
 			Save.data = Save.normalize(Save.data)
 			await _escape()
 			desk = await _wait_scene(Game.SCENES.menu)
