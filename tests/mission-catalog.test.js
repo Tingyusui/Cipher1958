@@ -62,3 +62,28 @@ test('拒绝跨包依赖、作者 ID 越界、重复 ID、无效文本、草稿�
     assert.match(errors, expected);
   }
 });
+
+test('行动建议显式为 null 时省略，缺少字段或条目不足时仍报错', t => {
+  const { project, add } = fixture(t);
+  const mission = manifest(20042);
+  add('qp0901/one', { ...mission, strategy: null });
+  assert.deepEqual(inspectCatalog(project).errors, []);
+
+  delete mission.strategy;
+  add('qp0901/one', mission);
+  assert.match(inspectCatalog(project).errors.join('\n'), /行动建议 strategy\.zh/);
+
+  add('qp0901/one', { ...mission, strategy: { zh: ['先完成第一步'] } });
+  assert.match(inspectCatalog(project).errors.join('\n'), /行动建议 strategy\.zh/);
+});
+
+test('允许单句回函，拒绝空白正文或与三段回函混用', t => {
+  const { project, add } = fixture(t);
+  const mission = manifest(20042);
+  add('qp0901/finale', { ...mission, reply: { text: '我们都记得' } });
+  assert.deepEqual(inspectCatalog(project).errors, []);
+
+  add('qp0901/finale', { ...mission, reply: { ...mission.reply, text: ' ' } });
+  assert.match(inspectCatalog(project).errors.join('\n'), /缺少简短回函 reply\.text/);
+  assert.match(inspectCatalog(project).errors.join('\n'), /简短回函只填写 reply\.text/);
+});

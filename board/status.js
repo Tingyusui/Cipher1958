@@ -5,10 +5,10 @@ window.BOARD_STATUS = {
     "subtitle": "A Secret Letter from the Gobi",
     "standard": "README.md · 正式版 UI 与叙事契约",
     "standardNote": "正式 Godot 工程：cipher-1958/；并行任务规范见 DEVELOPMENT_PLAN.md",
-    "updatedAt": "2026-11-10",
+    "updatedAt": "2026-12-14",
     "generatedNote": "本页数字分两类：① 人工自评（模块进度、契约状态、风险）来自本文件；② 事实类（git、台账、测试、关卡验证）由 node tools/board-gen.js 现场跑出来。"
   },
-  "headline": "正式版框架已启动。rongjin、qp0901、flyto 各自开发独立任务包，集成只排列发行投递顺序。正式版默认投递一封签收样板，原五关 Demo 可单独运行。",
+  "headline": "正式工程已接入三人合并版。书桌先投递 Rongjin 校史主线，之后投递 QP0901 和 Flyto 的任务。",
   "legend": [
     {
       "key": "done",
@@ -56,19 +56,19 @@ window.BOARD_STATUS = {
       "name": "任务目录与正式内容",
       "weight": 30,
       "progress": 20,
-      "status": "正式任务待团队制作",
+      "status": "三组任务已接入正式版",
       "facts": [
-        "最简《交接回执》可签收、结算、归档并回忆；各作者仍可独立预览自己的任务",
+        "正式组内顺序沿用各作者完成的任务，顺次投递 Rongjin、QP0901 和 Flyto；《交接回执》供自检",
         "玩法脚本、资源、密信和回函随包维护；发行顺序单独编排",
-        "任务包校验包含标识、叙事字段、草稿、静态资源边界；Godot 可逐包启动检查"
+        "任务包校验包含标识、叙事字段、草稿、静态资源边界；Godot 可逐包启动检查",
+        "QP0901 四关按 Rongjin 的纸质水粉风格更新。已有验收覆盖三项投掷任务的通关路径、抢图纸与口粮的弹丸反弹、口粮的落箱与粮袋坠地，以及点火的过场、暂停、重开与结算"
       ],
       "evidence": [
         "npm run catalog:check",
         "npm run mission:check"
       ],
       "next": [
-        "三位作者制作并验收各自任务包",
-        "集成时确定发行顺序"
+        "收集三组内容在目标平台的完整试玩反馈"
       ]
     },
     {
@@ -132,7 +132,7 @@ window.BOARD_STATUS = {
           {
             "id": "M-1",
             "status": "unchecked",
-            "note": "仅验收 Godot；原跨端说明已失效，需按当前契约单独核查。"
+            "note": "已对照黑风口与 QP0901 三个新任务的旧纸界面和构件纹理，其余正式任务待逐包检查。"
           },
           {
             "id": "M-2",
@@ -223,7 +223,7 @@ window.BOARD_STATUS = {
           {
             "id": "E-11",
             "status": "done",
-            "note": "任务包校验检查背景、目标、建议，正式文案逐项复核。"
+            "note": "任务包校验检查背景和任务，并按任务契约检查行动建议。正式版黑风口来信展示背景和任务。"
           },
           {
             "id": "E-12",
@@ -274,7 +274,7 @@ window.BOARD_STATUS = {
           {
             "id": "B-2",
             "status": "done",
-            "note": "独立 reply 以完成口吻回应对应来信，不展示旧 story/epilogue"
+            "note": "独立 reply 回应对应来信。点火终章的信纸按契约显示单句正文。"
           },
           {
             "id": "B-3",
@@ -351,7 +351,7 @@ window.BOARD_STATUS = {
       },
       {
         "id": "W",
-        "title": "第 4 章 · 黑风口风力关卡",
+        "title": "第 4 章 · Demo 黑风口风力关卡",
         "clauses": [
           {
             "id": "W-1",
@@ -382,7 +382,7 @@ window.BOARD_STATUS = {
           {
             "id": "T-2",
             "status": "partial",
-            "note": "任务包必须提供至少两条建议；可执行性由作者验收。"
+            "note": "提供策略提示的任务至少写两条建议，可执行性由作者验收。"
           }
         ]
       }
@@ -410,19 +410,19 @@ window.BOARD_STATUS = {
       "title": "阶段二 · 团队并行制作",
       "items": [
         {
-          "name": "rongjin / qp0901 / flyto 分别制作任务",
-          "status": "todo",
-          "note": "各自选择数量、玩法和资源"
+          "name": "Rongjin、QP0901 和 Flyto 制作任务",
+          "status": "done",
+          "note": "三组均已有任务接入正式版，目标平台的完整试玩待验收"
         },
         {
-          "name": "黑风口独立风力玩法",
+          "name": "Demo 黑风口独立风力玩法",
           "status": "done",
-          "note": "已完成两发参考路径验证；正式任务总量仍由用户后续决定"
+          "note": "已完成两发参考路径验证"
         },
         {
           "name": "集成并排列来信顺序",
-          "status": "todo",
-          "note": "只组合已验收任务，无玩法依赖"
+          "status": "done",
+          "note": "正式投递顺序已登记在 missions/release_order.json"
         }
       ]
     },
@@ -445,10 +445,6 @@ window.BOARD_STATUS = {
   ],
   "risks": [
     {
-      "level": "high",
-      "text": "正式任务仍未形成完整内容计划。原五个弹弓样例与黑风口只验证框架及扩展玩法，不代表最终关卡数量。"
-    },
-    {
       "level": "mid",
       "text": "目标平台尚未完成独立可执行程序与真机验收。"
     },
@@ -463,12 +459,8 @@ window.BOARD_STATUS = {
   ],
   "next": [
     {
-      "text": "三位作者分别创建并完成任务包",
-      "why": "各自在专属目录独立预览并维护验收说明"
-    },
-    {
-      "text": "合入任务包并确定发行顺序",
-      "why": "排序只影响投递，任务身份由稳定 ID 决定"
+      "text": "逐组核查正式投递、档案和任务回忆",
+      "why": "验证三组任务在完整流程中的衔接和回顾入口"
     },
     {
       "text": "在目标机器执行导出与交互验收",

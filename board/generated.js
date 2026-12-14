@@ -1,22 +1,22 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-11-12T05:46:05.011Z",
-  "generatedAtLocal": "2026/11/12 13:46:05",
+  "generatedAt": "2026-12-14T06:38:03.266Z",
+  "generatedAtLocal": "2026/12/14 14:38:03",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 147,
+    "totalCommits": 148,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "8ae768c",
-      "date": "2026-11-11",
-      "subject": "Merge branch 'main' of https://git.intl.llco.xyz/QFR-Studio/Cipher1958"
+      "sha": "f9cb509",
+      "date": "2026-11-24",
+      "subject": "fix :修复部分内容，仍有残留bug"
     },
     "branch": "main",
-    "dirty": 6,
-    "commitsLast7Days": 10,
+    "dirty": 549,
+    "commitsLast7Days": 0,
     "byType": {
-      "other": 6,
+      "other": 7,
       "docs": 12,
       "fix": 22,
       "feat": 49,
@@ -28,6 +28,11 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "f9cb509",
+        "date": "2026-11-24",
+        "subject": "fix :修复部分内容，仍有残留bug"
+      },
       {
         "sha": "8ae768c",
         "date": "2026-11-11",
@@ -82,11 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "85cf35e",
         "date": "2026-11-03",
         "subject": "fix: 更改文件显示和问题字体颜色"
-      },
-      {
-        "sha": "9334f6c",
-        "date": "2026-10-29",
-        "subject": "docs: 回填提交台账并保存验收记录"
       }
     ]
   },
@@ -94,7 +94,7 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 121,
+      "entries": 133,
       "exempt": 11,
       "featureCommits": 75,
       "registered": 75,
@@ -104,6 +104,225 @@ window.BOARD_GENERATED = {
       "warnings": 1
     },
     "entries": [
+      {
+        "id": "CHG-0134",
+        "date": "2026-12-14",
+        "type": "feat",
+        "area": "cipher-1958",
+        "summary": "将三人合并版接入正式工程入口，按 Rongjin 主线、QP0901、Flyto 顺序投递十九封密信，沿用合并版存档",
+        "clauses": [
+          "G-8",
+          "E-16",
+          "E-17",
+          "B-6",
+          "L-1",
+          "L-2",
+          "L-3",
+          "S-1"
+        ],
+        "commits": [
+          "pending"
+        ],
+        "evidence": "npm run catalog:check、Godot 正式入口、逐关加载与投递队首验证",
+        "pending": true
+      },
+      {
+        "id": "CHG-0128",
+        "date": "2026-12-13",
+        "type": "fix",
+        "area": "cipher-1958",
+        "summary": "抢图纸和口粮的弹丸碰到构件或地面后减速反弹，瞄准轨迹和实际弹道统一首个碰撞位置，弹丸停下后再处理回位和弹药用尽",
+        "clauses": [
+          "L-1",
+          "L-2"
+        ],
+        "commits": [
+          "2163995"
+        ],
+        "evidence": "Godot 4.7.2 验证构件反弹、地面弹跳、反弹后二次命中及原通关和粮袋落地路径",
+        "pending": false
+      },
+      {
+        "id": "CHG-0127",
+        "date": "2026-12-07",
+        "type": "feat",
+        "area": "cipher-1958",
+        "summary": "加深木板纹理与边缘，抢图纸采用木质火源并移除纸包标字，口粮可击断支架使木箱坠碎，保留三块台体并在粮袋落地时判负",
+        "clauses": [
+          "G-3",
+          "G-5",
+          "L-1",
+          "L-2"
+        ],
+        "commits": [
+          "2163995"
+        ],
+        "evidence": "Godot 投掷回归覆盖直接清箱、打支架落箱、台体耐撞、粮袋落地和最后一发结算",
+        "pending": false
+      },
+      {
+        "id": "CHG-0126",
+        "date": "2026-12-07",
+        "type": "ui",
+        "area": "cipher-1958",
+        "summary": "QP0901 四关对齐 Rongjin 分支 c842b34 的档案纸质水粉风格，复用砖院、地面、木架、木板、木箱和石块，接入新绘戈壁、仓房和道具贴图",
+        "clauses": [
+          "G-2",
+          "G-3",
+          "G-5",
+          "L-2"
+        ],
+        "commits": [
+          "2163995"
+        ],
+        "evidence": "Godot 4.7.2 四关渲染对照、三关原有投掷路线与点火连锁演出回归",
+        "pending": false
+      },
+      {
+        "id": "CHG-0125",
+        "date": "2026-12-07",
+        "type": "feat",
+        "area": "cipher-1958",
+        "summary": "点火改为单次中子注入的连锁演出，移动原子核经碰撞裂变并继续发射中子，第 16 次裂变触发白闪与蘑菇云",
+        "clauses": [
+          "E-12",
+          "G-3",
+          "G-4",
+          "L-1",
+          "L-2",
+          "L-3"
+        ],
+        "commits": [
+          "2163995"
+        ],
+        "evidence": "Godot 4.7.2 实机验证中子源与按钮注入、连锁分裂、暂停继续、白闪过场、重开结算与回书桌",
+        "pending": false
+      },
+      {
+        "id": "CHG-0124",
+        "date": "2026-12-07",
+        "type": "feat",
+        "area": "cipher-1958",
+        "summary": "抢图纸、口粮和点火改用远景观察与跟弹镜头，仓房开场燃烧暂缓蔓延，口粮一发起手分两处取粮，点火改为微观悬浮靶与白闪后的蘑菇云插图",
+        "clauses": [
+          "E-12",
+          "G-3",
+          "G-4",
+          "L-1",
+          "L-2",
+          "L-3"
+        ],
+        "commits": [
+          "2163995"
+        ],
+        "evidence": "Godot 4.7.2 三关参考路径、开场与暂停、图纸超时、口粮失败重开、点火过场渲染及五个任务包首帧",
+        "pending": false
+      },
+      {
+        "id": "CHG-0123",
+        "date": "2026-12-07",
+        "type": "ui",
+        "area": "cipher-1958",
+        "summary": "抢图纸、口粮和点火沿用黑风口的戈壁底色、构件纹理、弹弓和纸质界面，并细化图纸、粮袋与触发装置",
+        "clauses": [
+          "G-2",
+          "G-3",
+          "G-4",
+          "G-5",
+          "L-2"
+        ],
+        "commits": [
+          "2163995"
+        ],
+        "evidence": "Godot 渲染画面对照、任务包校验、黑风口与三关玩法回归",
+        "pending": false
+      },
+      {
+        "id": "CHG-0122",
+        "date": "2026-12-02",
+        "type": "feat",
+        "area": "cipher-1958",
+        "summary": "增加抢图纸、口粮和点火任务包，涵盖断木隔火、节省口粮与高架补给、限时连锁和白屏结算，终章归档展示单句回函",
+        "clauses": [
+          "E-11",
+          "E-12",
+          "B-2",
+          "B-6",
+          "L-1",
+          "L-2",
+          "T-2"
+        ],
+        "commits": [
+          "2163995"
+        ],
+        "evidence": "npm run catalog:check、Godot 无渲染验证三关通关和失败、补给、超时、重开及单句回函",
+        "pending": false
+      },
+      {
+        "id": "CHG-0138",
+        "date": "2026-12-01",
+        "type": "ui",
+        "area": "cipher-1958",
+        "summary": "黑风口密信省略行动建议，风况由风向旗呈现，最后一发居中闪现可点击收起的沙尘提醒",
+        "clauses": [
+          "E-11",
+          "E-12",
+          "G-4",
+          "L-2",
+          "T-2"
+        ],
+        "commits": [
+          "2163995"
+        ],
+        "evidence": "任务包校验、信纸和末发提醒的 Godot 无渲染交互回归",
+        "pending": false
+      },
+      {
+        "id": "CHG-0137",
+        "date": "2026-12-01",
+        "type": "ui",
+        "area": "cipher-1958",
+        "summary": "黑风口风线按当前风速持续在背景中移动，镜头扫入的风线延续原有轨迹，换风时保留累计位移",
+        "clauses": [
+          "L-2"
+        ],
+        "commits": [
+          "2163995"
+        ],
+        "evidence": "Godot 无渲染风线位移、镜头相对速度、第三发通关与重开验证",
+        "pending": false
+      },
+      {
+        "id": "CHG-0136",
+        "date": "2026-12-01",
+        "type": "ui",
+        "area": "cipher-1958",
+        "summary": "黑风口沙线、沙幕和弹弓周围清晰区随关卡背景移动，风向预告留在界面",
+        "clauses": [
+          "L-2"
+        ],
+        "commits": [
+          "2163995"
+        ],
+        "evidence": "Godot 无渲染镜头坐标、第三发沙尘与三发通关重开验证",
+        "pending": false
+      },
+      {
+        "id": "CHG-0135",
+        "date": "2026-12-01",
+        "type": "perf",
+        "area": "cipher-1958",
+        "summary": "黑风口用着色器绘制沙幕，镜头运动时仅更新清晰区位置；减少风向预告和瞄准层的重复绘制，结算后停用风沙层",
+        "clauses": [
+          "L-1",
+          "L-2"
+        ],
+        "commits": [
+          "2163995"
+        ],
+        "evidence": "Godot 4.7.2 无渲染三发通关与风沙、暂停、重开、退出验证，正式版自检 100/100，Demo 参考路径 5/5",
+        "pending": false
+      },
       {
         "id": "CHG-0121",
         "date": "2026-11-12",
@@ -117,10 +336,10 @@ window.BOARD_GENERATED = {
           "T-2"
         ],
         "commits": [
-          "pending"
+          "f9cb509"
         ],
         "evidence": "两次常速 2370 分/2 发/3 星；55°→62°→55° 三发沙尘修正通关；实渲染弱风与沙尘截图，STORM_AIDS visible=false、points=0；godot-check 46 脚本、SELFCHECK 104、SMOKE 119 通过",
-        "pending": true
+        "pending": false
       },
       {
         "id": "CHG-0120",
@@ -2053,8 +2272,8 @@ window.BOARD_GENERATED = {
     "unregistered": [],
     "pending": [
       {
-        "id": "CHG-0121",
-        "summary": "黑风口改为逐发二维风：弱逆风上升、一级逆风上升与六级顺风下沉，物理和预测同步计入 ay；所有非零风都有随强度增密的沙粒，沙尘发隐藏全部瞄准辅助，黄沙蒙版从边缘向弹弓渐浅并保持弹弓周围清晰；参考路径调整为 55°/100%→58°/100%",
+        "id": "CHG-0134",
+        "summary": "将三人合并版接入正式工程入口，按 Rongjin 主线、QP0901、Flyto 顺序投递十九封密信，沿用合并版存档",
         "line": 57
       }
     ],
@@ -2062,7 +2281,7 @@ window.BOARD_GENERATED = {
     "warnings": [
       {
         "line": 57,
-        "message": "CHG-0121 尚未提交（commit=pending）：提交后请回填 sha"
+        "message": "CHG-0134 尚未提交（commit=pending）：提交后请回填 sha"
       }
     ]
   },
@@ -2098,17 +2317,17 @@ window.BOARD_GENERATED = {
     "godotMain": {
       "label": "cipher-1958（主工程）",
       "scripts": {
-        "files": 43,
-        "lines": 7428
+        "files": 108,
+        "lines": 25230
       },
       "scenes": {
-        "files": 14,
-        "lines": 1617
+        "files": 35,
+        "lines": 3765
       }
     },
     "board": {
       "files": 4,
-      "lines": 1479
+      "lines": 1471
     }
   },
   "checks": {
@@ -2120,8 +2339,8 @@ window.BOARD_GENERATED = {
     "ran": true,
     "static": {
       "ok": true,
-      "count": 100,
-      "total": 100,
+      "count": 118,
+      "total": 118,
       "failures": [],
       "errors": 0
     },

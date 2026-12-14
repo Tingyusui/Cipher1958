@@ -94,6 +94,12 @@ layout_mode = 2
 alignment = 1
 theme_override_constants/separation = 18
 
+[node name="DeskButton" type="Button" parent="Center/Paper/Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "回到书桌"
+
 [node name="RetryButton" type="Button" parent="Center/Paper/Box/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 48)
@@ -103,9 +109,3 @@ theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 text = "再来一次"
-
-[node name="DeskButton" type="Button" parent="Center/Paper/Box/Buttons"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 48)
-layout_mode = 2
-text = "回到书桌"

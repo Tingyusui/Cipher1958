@@ -27,7 +27,7 @@ func _ready() -> void:
 	if OS.get_cmdline_user_args().has("--reply-only"):
 		await _shot_replies()
 		print("SHOT_DONE")
-		get_tree().quit(0)
+		Game.quit(0)
 		return
 	if OS.get_cmdline_user_args().has("--archive-only"):
 		await _shot_archive_count(0, "05a_archive_empty")
@@ -36,7 +36,7 @@ func _ready() -> void:
 		await _shot_archive_count(5, "05d_archive_five")
 		await _shot_replies()
 		print("SHOT_DONE")
-		get_tree().quit(0)
+		Game.quit(0)
 		return
 	await _shot_menu()
 	await _shot_envelope()
@@ -46,7 +46,7 @@ func _ready() -> void:
 	await _shot_archive_count(5, "05d_archive_five")
 	await _shot_settings()
 	print("SHOT_DONE")
-	get_tree().quit(0)
+	Game.quit(0)
 
 
 func _frames(count: int) -> void:

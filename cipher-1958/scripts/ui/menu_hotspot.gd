@@ -31,6 +31,7 @@ func _on_mouse_entered() -> void:
 	if not enabled:
 		return
 	hovered = true
+	Sfx.play("hover")
 	DisplayServer.cursor_set_shape(DisplayServer.CURSOR_POINTING_HAND)
 	hover_changed.emit(true)
 

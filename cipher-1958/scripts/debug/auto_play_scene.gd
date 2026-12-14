@@ -40,7 +40,7 @@ func _ready() -> void:
 	# 注意：`--headless` 并不会让 OS.has_feature("headless") 为真（实测 4.7.2），
 	# 要靠 DisplayServer 的实际实现名判断，否则无渲染自检会一直挂着不退出。
 	if DisplayServer.get_name() == "headless":
-		get_tree().quit(0 if report["won"] else 1)
+		Game.quit(0 if report["won"] else 1)
 
 
 ## 解析 `--key=value` 形式的命令行参数。

@@ -251,6 +251,11 @@ func _open_story(level_id: int) -> void:
 	story_title.text = _short_title(level)
 	story_record.text = "致来信人　·　%s" % _record_text(level, Save.record(level_id))
 	story_replay.visible = bool(level.get("replayable", false))
+	var short_reply := not _short_reply(level).is_empty()
+	story_title.visible = not short_reply
+	story_record.visible = not short_reply
+	%Rule.visible = not short_reply
+	%Footer.visible = not short_reply
 	story_body.text = _reply_bbcode(level)
 
 	_pulled_card = null
@@ -262,7 +267,7 @@ func _open_story(level_id: int) -> void:
 		return
 
 	state = "pulling"
-	Sfx.open()
+	Sfx.play("letter")
 	_set_story_buttons_enabled(false)
 	story_scroll.scroll_vertical = 0
 	text_layer.modulate.a = 0.0
@@ -315,8 +320,16 @@ func _fade_story_in() -> void:
 	story_opened.emit()
 
 
-## 与密信一致的三段阅读结构；只读独立 reply，绝不回退到旧 story / epilogue。
+func _short_reply(level: Dictionary) -> String:
+	var reply: Dictionary = level.get("reply", {})
+	return str(reply.get("text", "")).strip_edges()
+
+
+## 回函默认分三段，终章可在信纸上只放一行正文。
 func _reply_bbcode(level: Dictionary) -> String:
+	var short_reply := _short_reply(level)
+	if not short_reply.is_empty():
+		return "[center][font_size=44]%s[/font_size][/center]" % short_reply.replace("[", "[lb]")
 	var reply: Dictionary = level.get("reply", {})
 	var parts := PackedStringArray()
 	for section in [["received", "来信收悉"], ["completed", "办理回报"], ["note", "归档附记"]]:

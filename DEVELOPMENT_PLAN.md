@@ -73,8 +73,8 @@ git push
 
 ## 任务包契约
 
-- **P-1** 每个包必须有 `level.tscn` 和 `mission.json`。描述文件记录稳定整数 `id`、`draft`、`scored`、`replayable`，以及 `title.zh`、`background.zh`（至少三段）、`mission.zh`、`strategy.zh`（至少两条）、`reply.received/completed/note`。
-- **P-2** 场景根可使用 Godot 的 2D、3D 或界面节点。物理、镜头、输入、角色、HUD、局内状态和胜负由任务控制。专属资源随包提交；允许读取共享美术和主题，也可以实例化共用结算场景 `res://scenes/menu/mission_result.tscn`。反重力等机制可用局部 `Area2D/Area3D`、物体参数或自有控制器。暂停使用场景内节点的处理模式；碰撞、输入与摄像机配置留在包内。任务脚本使用本地 `preload`，以任务根为生命周期边界，退出时释放外部连接或临时资源。
+- **P-1** 每个包必须有 `level.tscn` 和 `mission.json`。描述文件记录稳定整数 `id`、`draft`、`scored`、`replayable`，以及 `title.zh`、`background.zh`（至少三段）、`mission.zh`、`strategy.zh`（至少两条）、`reply.received/completed/note`。在 README 第 9 章登记省略策略提示的任务将 `strategy` 显式设为 `null`。登记采用简短回函的任务仅在 `reply.text` 写回函正文。
+- **P-2** 场景根可使用 Godot 的 2D、3D 或界面节点。物理、镜头、输入、角色、HUD、局内状态和胜负由任务控制。专属资源随包提交；允许读取共享美术和主题，也可以实例化共用结算场景 `res://scenes/menu/mission_result.tscn`。投掷任务可使用 `res://scripts/mission_stage/stage_art.gd` 中的通用绘制。采用固定弹弓与跟弹镜头的投掷任务可继承 `res://scripts/mission_stage/throw_stage.gd`，各自定义场地、碰撞目标和规则。反重力等机制可用局部 `Area2D/Area3D`、物体参数或自有控制器。暂停使用场景内节点的处理模式；碰撞、输入与摄像机配置留在包内。任务脚本使用本地 `preload`，以任务根为生命周期边界，退出时释放外部连接或临时资源。
 - **P-3** 包之间禁止引用、读取对方进度、跳转或依赖对方解锁。避免修改全局物理、`InputMap`、全局资源实例和设置。静态校验检查源码里可识别的资源路径，运行时拼接引用和全局副作用由评审核查。
 - **P-4** 从当前场景或它的子节点调用 `Game.finish_mission(self, true)` 提交成功，或用 `false` 记录失败。计分任务可附加 `{"score": 1200, "stars": 3}`。同一次尝试只接收一次结果；成功才归档。用 `Game.restart_mission(self)` 重载当前任务，用 `Game.leave_mission(self)` 返回书桌。任务自行提供结算表现与退出按钮。退出未完成的任务后，下一次仍可从信封进入。
 - **P-5** ID 一经采用永久保留。调整来信顺序不动 ID。下架只移除顺序表中的引用，保留任务包和 ID。彻底更换任务含义时新建任务包。分数、完成记录和回函查找都按稳定 ID。

@@ -50,9 +50,11 @@ FAIL=0
 
 check_entry() {
     local project="$1" label="$2"
+    shift 2
     local log="$HOME/logs/entry-$label.log"
-    if "$GODOT_BIN" --headless --path "$project" --quit-after 12 > "$log" 2>&1 \
-            && ! grep -qE '^SCRIPT ERROR|^ERROR' "$log"; then
+    if "$GODOT_BIN" --headless --path "$project" "$@" > "$log" 2>&1 \
+            && ! grep -qE '^SCRIPT ERROR|^ERROR' "$log" \
+            && { [ "$project" != "$PROJECT_DIR" ] || grep -q '^ENTRY_OK ' "$log"; }; then
         echo "✓ $label 默认主场景"
         return
     fi
@@ -60,7 +62,7 @@ check_entry() {
     FAIL=1
 }
 
-check_entry "$PROJECT_DIR" "正式版"
+check_entry "$PROJECT_DIR" "正式版" --max-fps 120 --quit-after 240 -- --probe-entry
 
 # ---------------------------------------------------------------- 静态自检
 echo "▶ 静态自检（字体 / 关卡数据 / 场景装配）"
@@ -128,7 +130,7 @@ if ! "$GODOT_BIN" --headless --path "$DEMO_DIR" --import > "$HOME/logs/demo-impo
     cat "$HOME/logs/demo-import.log"
     exit 1
 fi
-check_entry "$DEMO_DIR" "五关 Demo"
+check_entry "$DEMO_DIR" "五关 Demo" --quit-after 12
 
 # 从 arena.json 里取某一关的参考路径（用 Godot 读 JSON 会多起一个进程，这里直接解析）
 shots_for_level() {

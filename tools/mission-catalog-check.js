@@ -8,6 +8,10 @@ const SAMPLE_KEY = 'framework/sample';
 const SAMPLE_ID = 9000;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PACKAGE_KEY = /^(rongjin|qp0901|flyto)\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SHARED_RESOURCES = new Set([
+  'ui/theme.tres', 'scenes/menu/mission_result.tscn', 'scripts/mission_stage/throw_stage.gd',
+  'scripts/mission_stage/stage_art.gd',
+]);
 const hasText = value => typeof value === 'string' && Boolean(value.trim());
 const hasLines = (value, minimum) => Array.isArray(value)
   && value.length >= minimum && value.every(hasText);
@@ -35,9 +39,19 @@ function validatePackage(owner, mission) {
   if (!hasText(mission.title?.zh)) errors.push('缺少标题 title.zh');
   if (!hasLines(mission.background?.zh, 3)) errors.push('历史背景 background.zh 至少需要三段');
   if (!hasText(mission.mission?.zh)) errors.push('缺少任务 mission.zh');
-  if (!hasLines(mission.strategy?.zh, 2)) errors.push('行动建议 strategy.zh 至少需要两条');
-  for (const key of ['received', 'completed', 'note']) {
-    if (!hasText(mission.reply?.[key])) errors.push(`缺少回函段落 reply.${key}`);
+  if (mission.strategy !== null && !hasLines(mission.strategy?.zh, 2)) {
+    errors.push('行动建议 strategy.zh 至少需要两条，按契约省略时将 strategy 设为 null');
+  }
+  const replySections = ['received', 'completed', 'note'];
+  if (Object.hasOwn(mission.reply ?? {}, 'text')) {
+    if (!hasText(mission.reply?.text)) errors.push('缺少简短回函 reply.text');
+    if (replySections.some(key => Object.hasOwn(mission.reply, key))) {
+      errors.push('简短回函只填写 reply.text');
+    }
+  } else {
+    for (const key of replySections) {
+      if (!hasText(mission.reply?.[key])) errors.push(`缺少回函段落 reply.${key}`);
+    }
   }
   if ('scene' in mission) errors.push('入口固定为本目录的 level.tscn');
   return errors;
@@ -59,7 +73,7 @@ function checkResources(folder, key, errors) {
       for (const ref of source.matchAll(/["']res:\/\/([^"']+)["']/g)) {
         const resource = ref[1];
         if (resource !== path.posix.normalize(resource) || resource.includes('\\')
-          || !(resource.startsWith(`missions/${key}/`) || resource.startsWith('assets/') || (resource === 'ui/theme.tres' || resource === 'scenes/menu/mission_result.tscn'))) {
+          || !(resource.startsWith(`missions/${key}/`) || resource.startsWith('assets/') || SHARED_RESOURCES.has(resource))) {
           errors.push(`${filename}：依赖越过任务边界 res://${resource}`);
         }
       }

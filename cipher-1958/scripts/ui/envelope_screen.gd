@@ -7,7 +7,7 @@
 # 交互：
 #   · P2 信封本体常亮呼吸 + 边缘微光，提示可点击；
 #   · 点击后封泥渐隐、封口向上揭开、画面短暂变暗，白屏起场后展示信纸；
-#   · 白屏退去后，标题与三段正文同时渐显；点击信纸可立即显示全文。
+#   · 白屏退去后，标题与正文同时渐显；点击信纸可立即显示全文。
 extends Node2D
 
 const ROOM_SIZE := Vector2(1280, 720)
@@ -73,8 +73,7 @@ func _draw() -> void:
 func _on_envelope_clicked() -> void:
 	if state != "sealed":
 		return
-	Sfx.play("open")
-	Sfx.paper()
+	Sfx.play("letter")
 	_play_open()
 	_run_open()
 
@@ -170,10 +169,12 @@ func _letter_bbcode() -> String:
 	parts.append("[font_size=20][b][color=#6f2f1b]任务[/color][/b][/font_size]")
 	parts.append("")
 	parts.append(_text(level.get("mission", {})))
+	var strategy := _lines(level.get("strategy"))
+	if strategy.is_empty():
+		return "\n".join(parts)
 	parts.append("")
 	parts.append("[font_size=20][b][color=#6f2f1b]行动建议[/color][/b][/font_size]")
 	parts.append("")
-	var strategy := _lines(level.get("strategy", {}))
 	for i in strategy.size():
 		parts.append("· %s" % str(strategy[i]))
 		if i < strategy.size() - 1:

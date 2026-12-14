@@ -1,0 +1,157 @@
+{
+  "id": 20000,
+  "replayable": true,
+  "scored": true,
+  "reply": {
+    "received": "关于风口四处标识的来信已收悉，所托之事现已办妥。",
+    "completed": "前段两座标识架与远端观测段两根标识柱上的四处标识均已落地，大风间隙里完成了复核，无一遗漏。",
+    "note": "办理经过已按逐次风向记录留存，随本函一并归档；站志可补一句：大风，工作照常。"
+  },
+  "title": {
+    "zh": "黑风口",
+    "en": "The Black Wind Gap"
+  },
+  "background": {
+    "zh": [
+      "风口是戈壁上有名的地方：一年到头，大风从山口灌进来，帐篷能被连根拔起，仪器要用身体护着。",
+      "1958 年之后，一批批科研人员在这样的风里建站、架线、立塔。风向一乱，测绘就得停下；风一小，大家就连夜赶工。",
+      "那时没有精细的预报，看风全靠经验：看沙往哪边贴地飞，看风向袋是垂着还是绷直。老队员说，读懂风，活才干得下去。",
+      "很多年后，站志里只留下一句平淡的话：某日大风，工作照常。"
+    ],
+    "en": [
+      "The wind gap was a well-known place on the Gobi: wind poured through the mountain pass all year, tents could be torn out by the roots, and instruments had to be shielded with one's own body.",
+      "After 1958, wave after wave of researchers built stations, strung lines and raised towers in that wind. When the wind turned erratic, surveying stopped; when it eased, everyone worked through the night.",
+      "There was no fine forecasting back then. Reading the wind was all experience: which way the sand flew close to the ground, whether the windsock hung slack or stood straight. The veterans said that only those who could read the wind could get the work done.",
+      "Years later, the station log kept only one plain line: high wind that day; work as usual."
+    ]
+  },
+  "mission": {
+    "zh": "在三次投掷机会之内，让风口前段两座标识架和远端观测段两根标识柱上的四面靶标全部落地。近段是钢柱加木质顶板，远端是立在石台上的木柱。",
+    "en": "Within three throws, bring down all four targets: two on the marker stands in the forward section and two on the marker posts of the far observation section. The stands are steel posts with wooden caps; the far posts stand on a stone platform."
+  },
+  "strategy": null,
+  "shots": 3,
+  "starScores": [
+    1400,
+    1900,
+    2050
+  ],
+  "wind": {
+    "shots": [
+      {
+        "ax": -80.0,
+        "ay": -10.0,
+        "storm": false
+      },
+      {
+        "ax": -40.0,
+        "ay": -35.0,
+        "storm": false
+      },
+      {
+        "ax": 520.0,
+        "ay": 100.0,
+        "storm": true
+      }
+    ]
+  },
+  "bodies": [
+    {
+      "shape": "box",
+      "x": 1440.0,
+      "y": 511.0,
+      "w": 14.0,
+      "h": 218.0,
+      "material": "steel",
+      "static": true
+    },
+    {
+      "shape": "box",
+      "x": 1440.0,
+      "y": 396.0,
+      "w": 40.0,
+      "h": 12.0,
+      "material": "wood"
+    },
+    {
+      "shape": "circle",
+      "x": 1440.0,
+      "y": 368.0,
+      "r": 22.0,
+      "material": "target"
+    },
+    {
+      "shape": "box",
+      "x": 1515.0,
+      "y": 551.0,
+      "w": 14.0,
+      "h": 138.0,
+      "material": "steel",
+      "static": true
+    },
+    {
+      "shape": "box",
+      "x": 1515.0,
+      "y": 476.0,
+      "w": 40.0,
+      "h": 12.0,
+      "material": "wood"
+    },
+    {
+      "shape": "circle",
+      "x": 1515.0,
+      "y": 448.0,
+      "r": 22.0,
+      "material": "target"
+    },
+    {
+      "shape": "box",
+      "x": 1700.0,
+      "y": 525.0,
+      "w": 28.0,
+      "h": 190.0,
+      "material": "steel",
+      "static": true
+    },
+    {
+      "shape": "box",
+      "x": 1850.0,
+      "y": 600.0,
+      "w": 200.0,
+      "h": 40.0,
+      "material": "stone",
+      "static": true
+    },
+    {
+      "shape": "box",
+      "x": 1820.0,
+      "y": 515.0,
+      "w": 16.0,
+      "h": 130.0,
+      "material": "wood"
+    },
+    {
+      "shape": "circle",
+      "x": 1820.0,
+      "y": 428.0,
+      "r": 22.0,
+      "material": "target"
+    },
+    {
+      "shape": "box",
+      "x": 1880.0,
+      "y": 528.5,
+      "w": 16.0,
+      "h": 103.0,
+      "material": "wood"
+    },
+    {
+      "shape": "circle",
+      "x": 1880.0,
+      "y": 455.0,
+      "r": 22.0,
+      "material": "target"
+    }
+  ],
+  "draft": false
+}

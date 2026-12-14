@@ -31,12 +31,12 @@ func _ready() -> void:
 	print("--------------------------------------------------")
 	if _failures.is_empty():
 		print("SMOKE_OK %d 项交互检查全部通过" % _checks)
-		get_tree().quit(0)
+		Game.quit(0)
 		return
 	print("SMOKE_FAIL %d/%d 项未通过：" % [_failures.size(), _checks])
 	for failure in _failures:
 		print("  ✗ %s" % failure)
-	get_tree().quit(1)
+	Game.quit(1)
 
 
 func _expect(condition: bool, what: String) -> void:
