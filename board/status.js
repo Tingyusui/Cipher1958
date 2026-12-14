@@ -340,7 +340,7 @@ window.BOARD_STATUS = {
           {
             "id": "G-4",
             "status": "done",
-            "note": "Godot 字体子集已入库，主题变体与正文回落已接入；新增标题仍须做实际字形检查"
+            "note": "书法体和系统正文缺字时使用随包楷体。运行 python3 cipher-1958/assets/fonts/desk_kai.py 检查新增文案的字形覆盖。"
           },
           {
             "id": "G-5",

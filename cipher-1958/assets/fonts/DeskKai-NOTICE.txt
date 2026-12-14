@@ -1,0 +1,27 @@
+Desk Kai Regular · 《密信·1958》随包楷体
+
+本文件和 OFL.txt 适用于 DeskKai-Regular.ttf。
+
+原字体为 LXGW WenKai Regular，版本 1.530（2026-10-18）。
+发布页 https://github.com/lxgw/LxgwWenKai/releases/tag/v1.530
+原文件 LXGWWenKai-Regular.ttf
+SHA-256 2d73eea94ad808999d90c0000c239a84a33b09d4bc6ab6c5b8bbf1eda8a7fc8b
+
+原字体版权声明
+
+Copyright 2021-2026 LXGW (https://github.com/lxgw/LxgwWenKai), with Reserved Font Name '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩' and 'LXGW'.
+Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
+
+《密信·1958》项目使用 fontTools 4.60.2 对原字体进行子集裁剪，保留工程
+文本所用字符、可打印 ASCII、常用标点及交互符号。修改版的字体家族名为
+Desk Kai，完整名为 Desk Kai Regular，PostScript 名为 DeskKai-Regular。
+
+本子集沿用 SIL Open Font License 1.1。许可全文和版权声明已嵌入字体，
+另附 OFL.txt，原文来自
+https://github.com/lxgw/LxgwWenKai/blob/v1.530/OFL.txt
+
+维护时在仓库根目录用 Python 3 和 fontTools 检查字符覆盖
+    python3 cipher-1958/assets/fonts/desk_kai.py
+
+如需根据更新后的文案重新生成子集，指定上述原文件的实际路径
+    python3 cipher-1958/assets/fonts/desk_kai.py --source /path/to/LXGWWenKai-Regular.ttf
