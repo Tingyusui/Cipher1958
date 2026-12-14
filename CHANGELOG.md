@@ -54,7 +54,7 @@
 
 ### 2026-12-14
 
-- CHG-0142 | feat | tooling | 新增 macOS 通用包、Windows x86_64 和 Linux 双架构打包，保留同窗来信共享依赖，解压校验架构、macOS 签名和逐关首帧并生成 SHA-256 | clauses=E-16,E-17,G-4,P-2,P-3,P-4 | commit=pending | evidence=npm run godot:release、npm run verify、在 Apple Silicon 实机打开解压后的应用并退出
+- CHG-0142 | feat | tooling | 新增 macOS 通用包、Windows x86_64 和 Linux 双架构打包，保留同窗来信共享依赖，解压校验架构、macOS 签名和逐关首帧并生成 SHA-256 | clauses=E-16,E-17,G-4,P-2,P-3,P-4 | commit=f6bf814 | evidence=npm run godot:release、npm run verify、在 Apple Silicon 实机打开解压后的应用并退出
 - CHG-0141 | fix | cipher-1958 | 小信封抬起后停止接收鼠标事件，快速返回书桌时淡出的图层不再挡住主线信封 | clauses=M-5,M-10,E-16 | commit=f61a24a | evidence=npm run godot:verify、连续运行 nav_probe.tscn
 - CHG-0140 | fix | cipher-1958 | 书法标题和系统正文字体缺字时使用随包楷体，补全无中文字体环境中的来信、旁白和勋章文字 | clauses=G-4 | commit=53be529 | evidence=python3 cipher-1958/assets/fonts/desk_kai.py、npm run godot:verify
 - CHG-0139 | feat | cipher-1958 | 校史主线完成三封、六封后分别寄来戈壁和同窗邀请信，三线独立投递，主线档案分卷收纳，七枚支线勋章沿公文包后盖透视悬挂并可取下读旁白、放回或重玩 | clauses=G-6,M-2,M-4,M-5,M-10,E-2,E-16,E-17,B-1,B-4,B-6,B-9,B-10,L-3,T-1 | commit=259e087 | evidence=npm run godot:verify、Godot screen_shot.tscn -- --routes

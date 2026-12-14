@@ -1,25 +1,25 @@
 // 本文件由 tools/board-gen.js 自动生成，请勿手改。
 // 人工维护的进度 / 契约状态写在 board/status.js；重新生成：node tools/board-gen.js
 window.BOARD_GENERATED = {
-  "generatedAt": "2026-12-14T14:01:08.268Z",
-  "generatedAtLocal": "2026/12/14 22:01:08",
+  "generatedAt": "2026-12-14T15:05:26.959Z",
+  "generatedAtLocal": "2026/12/14 23:05:26",
   "generator": "tools/board-gen.js",
   "git": {
-    "totalCommits": 151,
+    "totalCommits": 155,
     "firstCommitDate": "2026-10-09",
     "head": {
-      "sha": "259e087",
+      "sha": "f6bf814",
       "date": "2026-12-14",
-      "subject": "feat(cipher-1958): 分线投递校史与支线密信并按卷归档、悬挂勋章"
+      "subject": "feat(tooling): 打包 macOS、Windows 和 Linux 发行候选并回测包内关卡"
     },
     "branch": "main",
     "dirty": 2,
-    "commitsLast7Days": 3,
+    "commitsLast7Days": 7,
     "byType": {
-      "feat": 51,
-      "docs": 13,
+      "feat": 52,
+      "fix": 24,
+      "docs": 14,
       "other": 7,
-      "fix": 22,
       "ui": 12,
       "refactor": 4,
       "chore": 39,
@@ -28,6 +28,26 @@ window.BOARD_GENERATED = {
       "delete": 1
     },
     "recent": [
+      {
+        "sha": "f6bf814",
+        "date": "2026-12-14",
+        "subject": "feat(tooling): 打包 macOS、Windows 和 Linux 发行候选并回测包内关卡"
+      },
+      {
+        "sha": "f61a24a",
+        "date": "2026-12-14",
+        "subject": "fix(cipher-1958): 避免转场小信封拦截快速返回后的点击"
+      },
+      {
+        "sha": "53be529",
+        "date": "2026-12-14",
+        "subject": "fix(cipher-1958): 为缺少中文字体的桌面系统补齐书法标题与正文缺字"
+      },
+      {
+        "sha": "9978ec6",
+        "date": "2026-12-14",
+        "subject": "docs: 回填 CHG-0139 并刷新分线投递验收看板"
+      },
       {
         "sha": "259e087",
         "date": "2026-12-14",
@@ -67,26 +87,6 @@ window.BOARD_GENERATED = {
         "sha": "0053572",
         "date": "2026-11-10",
         "subject": "fix(cipher-1958): 分离正式版和五关 Demo 的 Godot 工程"
-      },
-      {
-        "sha": "5d54fa4",
-        "date": "2026-11-10",
-        "subject": "docs: 回填样板台账并刷新界面验收看板"
-      },
-      {
-        "sha": "230ebb6",
-        "date": "2026-11-10",
-        "subject": "feat(cipher-1958-demo): 共用 Demo 界面并加入正式版样板"
-      },
-      {
-        "sha": "9162239",
-        "date": "2026-11-10",
-        "subject": "docs: 补充团队关卡分支操作步骤"
-      },
-      {
-        "sha": "b526abe",
-        "date": "2026-11-10",
-        "subject": "docs: 协作分支统一使用 levels 前缀"
       }
     ]
   },
@@ -94,16 +94,68 @@ window.BOARD_GENERATED = {
     "available": true,
     "ok": true,
     "counts": {
-      "entries": 134,
+      "entries": 137,
       "exempt": 11,
-      "featureCommits": 77,
-      "registered": 77,
+      "featureCommits": 80,
+      "registered": 80,
       "unregistered": 0,
       "pending": 0,
       "errors": 0,
       "warnings": 0
     },
     "entries": [
+      {
+        "id": "CHG-0142",
+        "date": "2026-12-14",
+        "type": "feat",
+        "area": "tooling",
+        "summary": "新增 macOS 通用包、Windows x86_64 和 Linux 双架构打包，保留同窗来信共享依赖，解压校验架构、macOS 签名和逐关首帧并生成 SHA-256",
+        "clauses": [
+          "E-16",
+          "E-17",
+          "G-4",
+          "P-2",
+          "P-3",
+          "P-4"
+        ],
+        "commits": [
+          "f6bf814"
+        ],
+        "evidence": "npm run godot:release、npm run verify、在 Apple Silicon 实机打开解压后的应用并退出",
+        "pending": false
+      },
+      {
+        "id": "CHG-0141",
+        "date": "2026-12-14",
+        "type": "fix",
+        "area": "cipher-1958",
+        "summary": "小信封抬起后停止接收鼠标事件，快速返回书桌时淡出的图层不再挡住主线信封",
+        "clauses": [
+          "M-5",
+          "M-10",
+          "E-16"
+        ],
+        "commits": [
+          "f61a24a"
+        ],
+        "evidence": "npm run godot:verify、连续运行 nav_probe.tscn",
+        "pending": false
+      },
+      {
+        "id": "CHG-0140",
+        "date": "2026-12-14",
+        "type": "fix",
+        "area": "cipher-1958",
+        "summary": "书法标题和系统正文字体缺字时使用随包楷体，补全无中文字体环境中的来信、旁白和勋章文字",
+        "clauses": [
+          "G-4"
+        ],
+        "commits": [
+          "53be529"
+        ],
+        "evidence": "python3 cipher-1958/assets/fonts/desk_kai.py、npm run godot:verify",
+        "pending": false
+      },
       {
         "id": "CHG-0139",
         "date": "2026-12-14",
@@ -2336,7 +2388,7 @@ window.BOARD_GENERATED = {
       "label": "cipher-1958（主工程）",
       "scripts": {
         "files": 112,
-        "lines": 26283
+        "lines": 26277
       },
       "scenes": {
         "files": 36,
@@ -2345,7 +2397,7 @@ window.BOARD_GENERATED = {
     },
     "board": {
       "files": 4,
-      "lines": 1481
+      "lines": 1488
     }
   },
   "checks": {
@@ -2371,8 +2423,8 @@ window.BOARD_GENERATED = {
     },
     "nav": {
       "ok": true,
-      "count": 105,
-      "total": 105,
+      "count": 107,
+      "total": 107,
       "failures": [],
       "errors": 0
     },
