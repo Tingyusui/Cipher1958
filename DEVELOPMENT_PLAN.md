@@ -100,3 +100,17 @@ git push
 5. `npm run godot:pack` 生成 `build/Cipher1958.pck`，用于框架资源验收。安装匹配的 Godot 导出模板后可用 `npm run godot:export:windows` 导出 Windows 桌面包。交付发行包前复核发行表、字体、史料、资源授权，并在目标机器验证输入、窗口比例及性能。
 
 正式版存档继续读取版本 1。读取顺序为正式存档、备份、原型目录中的旧存档；按字段清洗。写入先准备临时文件，再替换当前存档。原型的任务 ID 1–5 保留在旧档里，正式任务使用独立编号。
+
+### 桌面端候选包
+
+在装有 Godot 4.7.2 和 Xcode 命令行工具的 macOS 上运行 `npm run godot:release`。工程只用 GDScript，可安装匹配的导出模板，也可以直接指定 [Godot 4.7.2 标准版模板](https://godotengine.org/download/archive/4.7.2-stable/)。后一种方式先核对官方 SHA-256，再到临时目录解压，构建结束后清理。
+
+```bash
+GODOT_TEMPLATE_ARCHIVE="$HOME/Downloads/Godot_v4.7.2-stable_export_templates.tpz" npm run godot:release
+```
+
+- 版本取自 `package.json`，必须与 `project.godot` 一致。调整版本时同步检查导出预设中的 macOS 构建号和 Windows 数字版本。
+- 输出在 `build/releases/<版本>/`。同版本再次构建时目录名附加时间。macOS 通用包和 Windows x86_64 包使用 ZIP，Linux x86_64 与 arm64 使用 tar.gz。进入该目录运行 `shasum -a 256 -c SHA256SUMS.txt` 可复核文件。
+- 脚本会重新解压各包，检查架构、macOS 签名及 Linux 执行位，再用本机 Godot 从各自的 PCK 进入书桌和发行表中的每一关。Flyto 的任务复用投掷物、构件、材质与布局函数，排除演示关时须保留这些共享脚本。
+- 各包附带启动说明、项目及引擎许可、音频和字体署名。新增文案后按 [字体说明](cipher-1958/assets/fonts/DeskKai-NOTICE.txt) 检查随包楷体的覆盖范围。
+- 本地打包使用 macOS 临时签名，Windows 包未签名。对外发行前需复核签名与公证、书法字体和[《第一课》录音授权](cipher-1958/missions/rongjin/first-class/README.md#素材出处)，并在各目标系统实测启动、输入、显示、存档、完整玩法与回忆。打包命令不会创建标签或上传产物。

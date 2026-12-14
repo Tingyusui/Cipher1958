@@ -18,7 +18,7 @@ config/use_custom_user_dir=true
 config/custom_user_dir_name="Cipher1958-Integrated"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=60
-config/icon="res://icon.svg"
+config/icon="res://assets/art/prop_envelope_sealed.png"
 
 [autoload]
 
@@ -60,4 +60,5 @@ common/physics_ticks_per_second=120
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.173, 0.094, 0.063, 1)

@@ -76,18 +76,20 @@ window.BOARD_STATUS = {
       "name": "工程验证与交付",
       "weight": 25,
       "progress": 45,
-      "status": "资源包可构建，平台验收待完成",
+      "status": "三平台候选包已构建，真机验收进行中",
       "facts": [
         "正式 PCK 包含来信顺序和任务包，排除弹弓演示场景与自检资源",
+        "macOS 通用包、Windows x86_64 包和 Linux 双架构包已解压校验，逐包检查书桌及发行关卡首帧",
+        "macOS 在 Apple Silicon 上从解压后的应用进入书桌，正常退出",
         "CI 检查工具、任务包目录、台账；本机完整运行 Godot 静态、界面、导航与演示回归"
       ],
       "evidence": [
         "npm run verify",
-        "npm run godot:pack",
+        "npm run godot:release",
         "npm run board"
       ],
       "next": [
-        "安装 Windows 导出模板并验证独立运行",
+        "验证 Windows、Linux 和 Intel Mac 原生启动及中文显示",
         "按目标机器验收输入、画面和性能"
       ]
     }
@@ -446,9 +448,14 @@ window.BOARD_STATUS = {
           "note": "npm run godot:pack"
         },
         {
-          "name": "目标平台导出与真机验收",
+          "name": "三平台导出与解压回测",
+          "status": "done",
+          "note": "npm run godot:release 验证包内任务首帧、架构和 SHA-256"
+        },
+        {
+          "name": "各平台真机验收",
           "status": "todo",
-          "note": "Windows 导出模板与输入、窗口比例、性能验收"
+          "note": "Apple Silicon 已验证启动和退出。各平台仍需实测输入、窗口比例、存档与性能。"
         }
       ]
     }
@@ -456,7 +463,7 @@ window.BOARD_STATUS = {
   "risks": [
     {
       "level": "mid",
-      "text": "目标平台尚未完成独立可执行程序与真机验收。"
+      "text": "macOS 仅做本地临时签名，Windows 未签名。对外发行前复核签名、公证、书法字体和《第一课》录音授权。"
     },
     {
       "level": "mid",
@@ -473,7 +480,7 @@ window.BOARD_STATUS = {
       "why": "自动化已覆盖投递、回顾与任务入口，完整玩法仍需目标平台试玩"
     },
     {
-      "text": "在目标机器执行导出与交互验收",
+      "text": "在目标机器解压候选包并验收交互",
       "why": "确认实际输入、显示比例和运行性能"
     }
   ]
