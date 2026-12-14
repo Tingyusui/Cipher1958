@@ -80,6 +80,8 @@ run_godot --path "$PROJECT" --script "$ROOT/tools/godot-licenses.gd" -- "$work/n
 test -s "$work/notices/Godot.txt"
 cp LICENSE "$work/notices/LICENSE.txt"
 cp "$PROJECT"/assets/fonts/{OFL,DeskKai-NOTICE}.txt "$work/notices/"
+printf '%s\n' '郭沫若书法字体 · Guo Moruo Calligraphy 2.001' \
+    '(c) Copyright SCF 2009-2015' '游戏标题使用该字体的裁剪子集。' > "$work/notices/Calligraphy.txt"
 sed 's|(../../missions/rongjin/first-class/README.md#音频)|(#素材出处)|' \
     "$PROJECT/assets/audio/README.md" > "$work/notices/Audio.md"
 sed -n '/^### 素材出处/,/^## 验证/{ /^## 验证/!p; }' \
@@ -120,8 +122,8 @@ build_target() {
     fi
 }
 
-build_target macOS macos-universal app '打开 Cipher1958.app。此测试包使用本地临时签名，尚未公证。'
-build_target 'Windows Desktop' windows-x86_64 exe '双击 Cipher1958.exe，并保留同目录的 Cipher1958.pck。此测试包未签名。'
+build_target macOS macos-universal app '打开 Cipher1958.app。应用使用本地临时签名，尚未通过 Apple 公证。'
+build_target 'Windows Desktop' windows-x86_64 exe '双击 Cipher1958.exe，并保留同目录的 Cipher1958.pck。程序未签名。'
 build_target 'Linux x86_64' linux-x86_64 x86_64 '在解压目录运行 ./Cipher1958.x86_64，保留同目录的 Cipher1958.pck。'
 build_target 'Linux arm64' linux-arm64 arm64 '在解压目录运行 ./Cipher1958.arm64，保留同目录的 Cipher1958.pck。'
 

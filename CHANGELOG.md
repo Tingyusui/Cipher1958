@@ -52,6 +52,10 @@
 
 ## [未发布]
 
+### 2026-12-15
+
+- CHG-0143 | fix | tooling | 桌面包随附书法字体子集的来源及版权信息，启动说明保留签名提示并移除测试包字样 | clauses=G-4,P-2,P-3,P-4 | commit=pending | evidence=npm run godot:release、检查四个归档的 README.txt 和 Notices 文件
+
 ### 2026-12-14
 
 - CHG-0142 | feat | tooling | 新增 macOS 通用包、Windows x86_64 和 Linux 双架构打包，保留同窗来信共享依赖，解压校验架构、macOS 签名和逐关首帧并生成 SHA-256 | clauses=E-16,E-17,G-4,P-2,P-3,P-4 | commit=f6bf814 | evidence=npm run godot:release、npm run verify、在 Apple Silicon 实机打开解压后的应用并退出
