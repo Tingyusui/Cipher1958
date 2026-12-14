@@ -12,7 +12,7 @@ config_version=5
 
 config/name="密信·1958"
 config/description="以 1958 年为背景的书信与独立任务"
-config/version="1.0.0-dev"
+config/version="1.0.0"
 run/main_scene="res://scenes/menu/main_menu.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Cipher1958-Integrated"

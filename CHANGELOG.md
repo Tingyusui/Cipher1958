@@ -52,9 +52,11 @@
 
 ## [未发布]
 
+## [1.0.0] · 2026-12-15
+
 ### 2026-12-15
 
-- CHG-0143 | fix | tooling | 桌面包随附书法字体子集的来源及版权信息，启动说明保留签名提示并移除测试包字样 | clauses=G-4,P-2,P-3,P-4 | commit=pending | evidence=npm run godot:release、检查四个归档的 README.txt 和 Notices 文件
+- CHG-0143 | fix | tooling | 桌面包随附书法字体子集的来源及版权信息，启动说明保留签名提示并移除测试包字样 | clauses=G-4,P-2,P-3,P-4 | commit=856e8c0 | evidence=npm run godot:release、检查四个归档的 README.txt 和 Notices 文件
 
 ### 2026-12-14
 

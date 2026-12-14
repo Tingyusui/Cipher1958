@@ -1,6 +1,6 @@
 # 《密信·1958》正式版工程规范
 
-正式版基线为 `1.0.0-dev`。Godot 4.7.2、GDScript、Node 22+，完整回归另需 Bash 和 Python 3。在 Godot 导入正式版 `cipher-1958/project.godot` 或五关演示 `cipher-1958-demo/project.godot`。UI 与叙事契约见 [README](README.md)。
+正式版基线为 `1.0.0`。Godot 4.7.2、GDScript、Node 22+，完整回归另需 Bash 和 Python 3。在 Godot 导入正式版 `cipher-1958/project.godot` 或五关演示 `cipher-1958-demo/project.godot`。UI 与叙事契约见 [README](README.md)。
 
 ## 工程分工
 
@@ -101,7 +101,7 @@ git push
 
 正式版存档继续读取版本 1。读取顺序为正式存档、备份、原型目录中的旧存档；按字段清洗。写入先准备临时文件，再替换当前存档。原型的任务 ID 1–5 保留在旧档里，正式任务使用独立编号。
 
-### 桌面端候选包
+### 桌面端发行包
 
 在装有 Godot 4.7.2 和 Xcode 命令行工具的 macOS 上运行 `npm run godot:release`。工程只用 GDScript，可安装匹配的导出模板，也可以直接指定 [Godot 4.7.2 标准版模板](https://godotengine.org/download/archive/4.7.2-stable/)。后一种方式先核对官方 SHA-256，再到临时目录解压，构建结束后清理。
 

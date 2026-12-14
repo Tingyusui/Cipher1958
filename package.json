@@ -1,6 +1,6 @@
 {
   "name": "cipher-1958",
-  "version": "1.0.0-dev",
+  "version": "1.0.0",
   "private": true,
   "description": "《密信·1958》正式 Godot 框架与独立任务包",
   "license": "SEE LICENSE IN LICENSE",
